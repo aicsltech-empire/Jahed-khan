@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AICSL · Artificial Intelligence & Control Systems Lab</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Font: Inter (premium sans) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #03070f;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #eef2f6;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* ===== DESIGN SYSTEM ===== */
+    :root {
+      --bg-deep: #03070f;
+      --blue-accent: #0b1c2f;
+      --blue-light: #123456;
+      --gold-accent: #2f6f9f;   /* sophisticated steel-blue instead of gold – but keep deep blue/black palette */
+      --accent: #2f80b0;
+      --glass-edge: rgba(47, 128, 176, 0.25);
+      --glow: rgba(47, 128, 176, 0.5);
+    }
+
+    /* re-usable glass */
+    .glass-panel {
+      background: rgba(4, 15, 30, 0.7);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border: 1px solid var(--glass-edge);
+      border-radius: 36px;
+      box-shadow: 0 30px 45px -20px #000000cc;
+    }
+
+    .section-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 600;
+      margin-bottom: 60px;
+      border-left: 8px solid var(--accent);
+      padding-left: 30px;
+      background: linear-gradient(90deg, rgba(47,128,176,0.1) 0%, transparent 90%);
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    /* ===== PARTICLES OVERLAY ===== */
+    #particles-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle at 70% 30%, rgba(20, 70, 120, 0.2) 0%, transparent 60%);
+    }
+
+    .site-wrapper {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ===== HERO: FULL-SCREEN LIVE STAGE ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    /* massive LED background – deep blue / black gradient + tech grid */
+    .hero-led {
+      position: absolute;
+      inset: 0;
+      background: 
+        linear-gradient(125deg, #010613 0%, #0b1f33 40%, #020a15 90%),
+        repeating-linear-gradient(45deg, rgba(47,128,176,0.03) 0px, rgba(47,128,176,0.03) 4px, transparent 4px, transparent 16px);
+      background-blend-mode: overlay;
+      box-shadow: inset 0 0 150px #000000;
+      animation: ledBreath 14s infinite alternate;
+    }
+
+    @keyframes ledBreath {
+      0% { opacity: 0.9; filter: brightness(0.9); }
+      100% { opacity: 1; filter: brightness(1.15); }
+    }
+
+    .smoke {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxmaWx0ZXIgaWQ9ImYiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjUiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjZikiIG9wYWNpdHk9IjAuMTUiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=');
+      background-size: cover;
+      opacity: 0.25;
+      mix-blend-mode: screen;
+      animation: smokeDrift 20s infinite alternate;
+    }
+
+    @keyframes smokeDrift {
+      0% { transform: scale(1) translate(0,0); opacity: 0.2; }
+      100% { transform: scale(1.3) translate(-2%, 1%); opacity: 0.35; }
+    }
+
+    .spotlight {
+      position: absolute;
+      top: -10%;
+      left: 15%;
+      width: 80%;
+      height: 140%;
+      background: radial-gradient(ellipse at 40% 30%, rgba(47,128,176,0.25) 0%, transparent 70%);
+      mix-blend-mode: hard-light;
+    }
+
+    .floating-particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(circle, #2f80b0 1.2px, transparent 1px);
+      background-size: 70px 70px;
+      animation: particleFloat 30s linear infinite;
+      opacity: 0.25;
+    }
+
+    @keyframes particleFloat {
+      0% { background-position: 0 0; }
+      100% { background-position: 100px 100px; }
+    }
+
+    .lens-flare {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(180,220,255,0.1) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 70%, rgba(100,180,240,0.08) 0%, transparent 60%);
+      mix-blend-mode: screen;
+    }
+
+    /* formal silhouette (founder) */
+    .subject-silhouette {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 360px;
+      height: 80%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgNzAwIj48cGF0aCBkPSJNMTUwLDUwIGM0MCwwIDc1LDMwIDc1LDcwIDAsMzUgLTIwLDY1IC00NSw4MCAzNSwxNSA1NSw0NSA1NSw3NSAwLDUwIC00MCw5MCAtOTAsOTAgLTUwLDAgLTkwLC00MCAtOTAsLTkwIDAsLTMwIDIwLC02MCA1NSwtNzUgLTI1LC0xNSAtNDUsLTQ1IC00NSwtODAgMCwtNDAgMzUsLTcwIDc1LC03MHoiIGZpbGw9IiMxYzI4MzgiLz48cGF0aCBkPSJNMTEwLDMwMCBoODB2MTAwIGgtODB6IiBmaWxsPSIjMmMzZTUwIi8+PC9zdmc+') no-repeat center bottom / contain;
+      filter: drop-shadow(0 0 30px #000) drop-shadow(0 0 20px #2f80b080);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    /* hero text overlay */
+    .hero-content {
+      position: relative;
+      z-index: 40;
+      text-align: center;
+      padding: 40px 50px;
+      background: rgba(0, 5, 15, 0.45);
+      backdrop-filter: blur(8px);
+      border-radius: 80px;
+      border: 1px solid rgba(47,128,176,0.5);
+      animation: fadeScale 2.2s ease-out;
+      max-width: 1100px;
+      margin: 20px;
+    }
+
+    @keyframes fadeScale {
+      0% { opacity: 0; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .hero-name {
+      font-size: clamp(3.2rem, 9vw, 6.5rem);
+      font-weight: 700;
+      letter-spacing: 4px;
+      background: linear-gradient(135deg, #ffffff, #7fc3e0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px #2f80b0;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 400;
+      margin-top: 30px;
+      border-top: 1px solid #2f80b0;
+      padding-top: 30px;
+      display: inline-block;
+      letter-spacing: 2px;
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      padding: 100px 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Vision grid */
+    .vision-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .vision-tag {
+      background: rgba(15, 35, 60, 0.6);
+      backdrop-filter: blur(4px);
+      border: 1px solid #2f80b040;
+      padding: 16px 32px;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-weight: 400;
+    }
+
+    /* Portfolio grid (research) */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    .portfolio-item {
+      border-radius: 32px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: #0b1422;
+      border: 1px solid #1a2f44;
+      transition: all 0.5s;
+      cursor: pointer;
+      box-shadow: 0 25px 35px -15px #000;
+    }
+    .portfolio-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(1.1) contrast(1.1) brightness(0.9);
+      transition: transform 0.8s, filter 0.4s;
+    }
+    .portfolio-item:hover {
+      border-color: #2f80b0;
+      transform: scale(1.02);
+      box-shadow: 0 35px 55px -10px #1f6080;
+    }
+    .portfolio-item:hover img {
+      transform: scale(1.08);
+      filter: saturate(1.2) brightness(1.1);
+    }
+    .portfolio-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, #000000f0);
+      color: #9fd3ff;
+      padding: 20px 15px 12px;
+      font-weight: 500;
+    }
+
+    /* Services cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+    .service-card {
+      background: rgba(8, 20, 36, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid #2f80b030;
+      border-radius: 40px;
+      padding: 40px 20px;
+      transition: 0.3s;
+      text-align: center;
+    }
+    .service-card i {
+      font-size: 3.5rem;
+      color: #2f80b0;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 15px #2f80b0);
+      animation: iconPulse 3s infinite alternate;
+    }
+    @keyframes iconPulse {
+      0% { filter: drop-shadow(0 0 5px #1f6080); }
+      100% { filter: drop-shadow(0 0 20px #2f80b0); }
+    }
+    .service-card h3 {
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+    .service-card:hover {
+      background: #102433;
+      border-color: #2f80b0;
+      transform: translateY(-8px);
+    }
+
+    /* Innovation lab */
+    .lab-showcase {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      background: #030d1a;
+      border-radius: 70px;
+      padding: 50px;
+      border: 1px solid #2f80b0;
+    }
+    .lab-item {
+      flex: 1 1 160px;
+      height: 190px;
+      background: #0c1c30;
+      border-radius: 40px;
+      border: 1px solid #2f80b040;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .lab-item:hover { border-color: #2f80b0; transform: scale(1.02); }
+
+    /* timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .timeline-item {
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(8px);
+      border: 1px solid #2f80b040;
+      border-radius: 80px;
+      padding: 30px 45px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+    .timeline-year {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #2f80b0;
+      min-width: 160px;
+    }
+
+    /* contact */
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .contact-form {
+      flex: 2;
+      min-width: 320px;
+      background: rgba(4, 12, 26, 0.8);
+      backdrop-filter: blur(14px);
+      border-radius: 60px;
+      padding: 50px;
+      border: 1px solid #2f80b040;
+    }
+    .input-field {
+      width: 100%;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid #1f405e;
+      border-radius: 60px;
+      padding: 18px 28px;
+      font-size: 1rem;
+      color: white;
+      margin-bottom: 25px;
+    }
+    .input-field:focus {
+      border-color: #2f80b0;
+      outline: none;
+      box-shadow: 0 0 25px #2f80b060;
+    }
+    .contact-info {
+      flex: 1;
+      background: rgba(2, 10, 22, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 60px;
+      padding: 40px;
+      border: 1px solid #2f80b040;
+    }
+    .info-row {
+      font-size: 1.3rem;
+      margin: 25px 0;
+    }
+    .social-icons {
+      display: flex;
+      gap: 25px;
+      font-size: 2.5rem;
+      margin: 40px 0;
+    }
+    .social-icons a { color: #2f80b0; }
+    .map-placeholder {
+      width: 100%;
+      height: 170px;
+      background: #0a1c30;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #2f80b0;
+      margin-top: 30px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px;
+      border-top: 1px solid #2f80b040;
+    }
+
+    @media (max-width:700px){
+      .timeline-item{ flex-direction: column; align-items: start; }
+      .hero-content{ padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="particles-bg"></div>
+  <div class="site-wrapper">
+
+    <!-- HERO: full cinematic stage -->
+    <section class="hero">
+      <div class="hero-led"></div>
+      <div class="smoke"></div>
+      <div class="spotlight"></div>
+      <div class="floating-particles"></div>
+      <div class="lens-flare"></div>
+      <div class="subject-silhouette"></div>
+      <div class="hero-content">
+        <h1 class="hero-name">MD JAHEDUL ALAM KHAN</h1>
+        <div class="hero-tagline">Where Artificial Intelligence, Control Systems & Technology Converge</div>
+        <div style="margin-top: 25px; font-size: 1.2rem; letter-spacing: 4px; color: #7fc3e0;">FOUNDER · AICSL</div>
+      </div>
+      <div style="position: absolute; bottom: 30px; left:0; right:0; text-align:center; z-index:50; color:#2f80b0; font-weight:300;">Artificial Intelligence And Control Systems Lab</div>
+    </section>
+
+    <!-- Vision & Mission -->
+    <section class="section">
+      <h2 class="section-title">Vision & Mission</h2>
+      <div class="glass-panel" style="padding: 50px;">
+        <p style="font-size:1.8rem; font-weight:300; margin-bottom:40px;">Advancing the frontier where intelligence meets control.</p>
+        <div class="vision-grid">
+          <span class="vision-tag">Artificial Intelligence Research</span>
+          <span class="vision-tag">Control Systems Engineering</span>
+          <span class="vision-tag">Robotics & Automation</span>
+          <span class="vision-tag">App Development</span>
+          <span class="vision-tag">Website Development</span>
+          <span class="vision-tag">Database Development</span>
+          <span class="vision-tag">VFX & Visual Technology</span>
+          <span class="vision-tag">Full Technical Support & IT</span>
+          <span class="vision-tag">AI Automation Systems</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research & Portfolio (grid) -->
+    <section class="section">
+      <h2 class="section-title">Research & Portfolio</h2>
+      <div class="portfolio-grid">
+        <div class="portfolio-item"><img src="https://placehold.co/800x600/0a1a2a/2f80b0?text=AI+Lab+Research"><div class="portfolio-caption">AI Lab Research</div></div>
+        <div class="portfolio-item"><img src="https://placehold.co/800x600/0f1f30/2f80b0?text=Control+Panel+Systems"><div class="portfolio-caption">Control Panel Systems</div></div>
+        <div class="portfolio-item"><img src="https://placehold.co/800x600/122435/2f80b0?text=Robotics+Testing"><div class="portfolio-caption">Robotics Testing</div></div>
+        <div class="portfolio-item"><img src="https://placehold.co/800x600/0b1c2b/2f80b0?text=Software+%26+App+Interfaces"><div class="portfolio-caption">Software & App Interfaces</div></div>
+        <div class="portfolio-item"><img src="https://placehold.co/800x600/14273a/2f80b0?text=Database+Architecture"><div class="portfolio-caption">Database Architecture</div></div>
+        <div class="portfolio-item"><img src="https://placehold.co/800x600/0f2538/2f80b0?text=VFX+%26+Digital+Media"><div class="portfolio-caption">VFX & Digital Media Work</div></div>
+      </div>
+    </section>
+
+    <!-- Core Services (animated cards) -->
+    <section class="section">
+      <h2 class="section-title">Core Services</h2>
+      <div class="services-grid">
+        <div class="service-card"><i class="fas fa-microchip"></i><h3>AI System Development</h3></div>
+        <div class="service-card"><i class="fas fa-sliders-h"></i><h3>Control System Engineering</h3></div>
+        <div class="service-card"><i class="fas fa-mobile-alt"></i><h3>App Development</h3></div>
+        <div class="service-card"><i class="fas fa-code"></i><h3>Website Development</h3></div>
+        <div class="service-card"><i class="fas fa-database"></i><h3>Database Development</h3></div>
+        <div class="service-card"><i class="fas fa-film"></i><h3>VFX Production</h3></div>
+        <div class="service-card"><i class="fas fa-cogs"></i><h3>Software Solutions</h3></div>
+        <div class="service-card"><i class="fas fa-headset"></i><h3>Technical Support</h3></div>
+      </div>
+    </section>
+
+    <!-- Innovation Lab (futuristic) -->
+    <section class="section">
+      <h2 class="section-title">Innovation Lab</h2>
+      <div class="lab-showcase">
+        <div class="lab-item"><i class="fas fa-robot" style="margin-right:12px;"></i>Robotics arms</div>
+        <div class="lab-item"><i class="fas fa-server"></i> Server racks</div>
+        <div class="lab-item"><i class="fas fa-network-wired"></i> Neural screens</div>
+        <div class="lab-item"><i class="fas fa-flask"></i> Testing env</div>
+        <div class="lab-item"><i class="fas fa-eye"></i> Control rigs</div>
+      </div>
+    </section>
+
+    <!-- Projects Timeline -->
+    <section class="section">
+      <h2 class="section-title">Projects Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-item"><span class="timeline-year">2025</span><span>AI-driven predictive control system · NeuroCore</span></div>
+        <div class="timeline-item"><span class="timeline-year">2026</span><span>Industrial automation suite & mobile app ecosystem</span></div>
+        <div class="timeline-item"><span class="timeline-year">2027</span><span>Large-scale database architecture for smart grids</span></div>
+        <div class="timeline-item"><span class="timeline-year">2028</span><span>Global VFX pipeline + full-stack AIOps rollout</span></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section">
+      <h2 class="section-title">Connect with the Lab</h2>
+      <div class="contact-container">
+        <div class="contact-form">
+          <input type="text" placeholder="Name" class="input-field">
+          <input type="email" placeholder="Email" class="input-field">
+          <input type="tel" placeholder="Phone" class="input-field">
+          <textarea rows="4" placeholder="Message" class="input-field" style="border-radius:30px;"></textarea>
+          <div style="text-align:right;"><i class="fas fa-paper-plane" style="color:#2f80b0; font-size:2rem;"></i></div>
+        </div>
+        <div class="contact-info">
+          <div class="info-row"><i class="fas fa-phone-alt" style="margin-right:15px; color:#2f80b0;"></i> +8801997384492</div>
+          <div class="info-row"><i class="fas fa-envelope" style="margin-right:15px; color:#2f80b0;"></i> aiby101854@gmail.com</div>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-x-twitter"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+          </div>
+          <div class="map-placeholder"><i class="fas fa-map-pin" style="margin-right:10px; color:#2f80b0;"></i> AICSL Global HQ (map)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer">
+      <span style="color:#2f80b0; font-weight:600;">MD JAHEDUL ALAM KHAN</span> — Founder<br>
+      <span style="opacity:0.5;">© Artificial Intelligence And Control Systems Lab (AICSL) — International</span>
+    </div>
+  </div>
+
+  <!-- lightbox removed, but simple intersection fade -->
+  <script>
+    (function() {
+      const sections = document.querySelectorAll('.section');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+
+      sections.forEach(s => {
+        s.style.opacity = 0;
+        s.style.transform = 'translateY(30px)';
+        s.style.transition = 'opacity 0.9s cubic-bezier(0.2,0.9,0.3,1), transform 0.9s cubic-bezier(0.2,0.9,0.3,1)';
+        observer.observe(s);
+      });
+    })();
+  </script>
+</body>
+</html>
