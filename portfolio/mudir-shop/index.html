@@ -64,6 +64,10 @@ nav.main a:hover{color:var(--ink);background:var(--panel)}
 .frame-wrap{position:relative;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;margin:0 auto;transition:max-width .25s ease}
 .frame-wrap.desktop{max-width:100%}
 .frame-wrap.mobile{max-width:390px;box-shadow:0 0 0 10px #0a1d3f,0 0 0 11px var(--line)}
+.frame-wrap.fs-fallback{position:fixed;inset:0;z-index:300;max-width:none;width:100vw;height:100dvh;border:0;border-radius:0}
+.frame-wrap.fs-fallback iframe{height:100%}
+.fs-exit{position:absolute;top:12px;right:12px;z-index:5;display:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.frame-wrap:fullscreen .fs-exit,.frame-wrap.fs-fallback .fs-exit{display:block}
 .frame-wrap iframe{display:block;width:100%;height:640px;border:0;background:#fff}
 @media(max-width:760px){.frame-wrap iframe{height:560px}}
 .frame-loading{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:var(--bg-2);color:var(--muted);text-align:center;padding:20px;z-index:2}
@@ -90,7 +94,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="../../" aria-label="AICSL — home">
+    <a class="brand" href="../../" aria-label="A AICSL — home">
       <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#0a1d3f"/><text x="32" y="44" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#29c7e8" text-anchor="middle">A</text></svg>
       AICSL
     </a>
@@ -159,6 +163,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space
           </div>
         </div>
         <iframe id="demoFrame" src="https://aicsltech-empire.github.io/Jahed-khan/demos/mudir-shop/" title="Live preview of Mudir Shop Website" loading="lazy"></iframe>
+        <button type="button" class="fs-exit" id="fsExit" hidden>✕ Exit full screen</button>
       </div>
     </section>
     <section class="cta-band" aria-labelledby="ctaTitle">
@@ -200,9 +205,51 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space
   }
   btnD.addEventListener('click', function(){ setMode('desktop'); });
   btnM.addEventListener('click', function(){ setMode('mobile'); });
+  var btnExit=document.getElementById('fsExit');
+  function fsSupported(){ return !!(wrap.requestFullscreen || wrap.webkitRequestFullscreen); }
+  function inFs(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function syncFsBtn(){
+    var active = inFs() || wrap.classList.contains('fs-fallback');
+    btnFs.textContent = active ? 'Exit full screen' : 'Full screen';
+    btnFs.setAttribute('aria-pressed', String(active));
+    if (btnExit) { btnExit.hidden = !active; }
+  }
+  function enterFallback(){
+    wrap.classList.add('fs-fallback');
+    document.body.style.overflow = 'hidden';
+    syncFsBtn();
+    if (btnExit) { btnExit.focus(); }
+  }
+  function enterFs(){
+    if (!fsSupported()) { enterFallback(); return; }
+    var pr = null;
+    try {
+      if (wrap.requestFullscreen) { pr = wrap.requestFullscreen(); }
+      else if (wrap.webkitRequestFullscreen) { pr = wrap.webkitRequestFullscreen(); }
+    } catch (e) { enterFallback(); return; }
+    if (pr && pr.catch) { pr.catch(function(){ enterFallback(); }); }
+    else { setTimeout(function(){ if (!inFs() && !wrap.classList.contains('fs-fallback')) { enterFallback(); } }, 800); }
+  }
+  function exitFs(){
+    if (inFs()) {
+      if (document.exitFullscreen) { document.exitFullscreen(); }
+      else if (document.webkitExitFullscreen) { document.webkitExitFullscreen(); }
+    }
+    if (wrap.classList.contains('fs-fallback')) {
+      wrap.classList.remove('fs-fallback');
+      document.body.style.overflow = '';
+      syncFsBtn();
+      btnFs.focus();
+    }
+  }
   btnFs.addEventListener('click', function(){
-    if (wrap.requestFullscreen) { wrap.requestFullscreen(); }
-    else if (wrap.webkitRequestFullscreen) { wrap.webkitRequestFullscreen(); }
+    if (inFs() || wrap.classList.contains('fs-fallback')) { exitFs(); } else { enterFs(); }
+  });
+  if (btnExit) { btnExit.addEventListener('click', exitFs); }
+  document.addEventListener('fullscreenchange', syncFsBtn);
+  document.addEventListener('webkitfullscreenchange', syncFsBtn);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && wrap.classList.contains('fs-fallback')) { exitFs(); }
   });
   function markLoaded(){
     if (loaded) return;
