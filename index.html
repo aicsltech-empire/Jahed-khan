@@ -330,6 +330,8 @@
       form.contact > p { color: var(--muted); margin: 0 0 20px; font-size: 15.5px; }
       .field { margin-bottom: 16px; }
       .field label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 7px; }
+      .consent-line { display: flex !important; gap: 9px; align-items: flex-start; font-weight: 400 !important; line-height: 1.5; cursor: pointer; }
+      .consent-line input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); }
       .field input, .field select, .field textarea {
         width: 100%; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px;
         color: var(--ink); padding: 12px 14px; font: inherit; font-size: 16px; min-height: 48px;
@@ -1007,7 +1009,7 @@
         <div class="wrap">
           <div class="sec-head">
             <h2>Start a service request</h2>
-            <p>The formal way to open a project with the lab. Work through the five steps: choose a service, read its scope and limits, describe your project, review everything, then submit. You receive a unique reference number — <strong style="color:var(--ink)">AICSL-2026-XXXX</strong> — and send the request to the lab by WhatsApp or email.</p>
+            <p>The formal way to open a project with the lab. Work through the five steps: choose a service, read its scope and limits, describe your project, review everything, then submit. Your request is sent securely to the lab and you receive a unique reference number — <strong style="color:var(--ink)">AICSL-2026-XXXXXX</strong>. A copy is also saved in this browser so you can track it on this device. You can still send the request to the lab by WhatsApp or email if you prefer.</p>
           </div>
           <div class="two-col">
             <div class="wizard" id="intakeWizard">
@@ -1094,6 +1096,9 @@
                   <label for="inBudget">Estimated budget (optional)</label>
                   <input id="inBudget" type="text" autocomplete="off" placeholder="e.g. ৳20,000 — or leave blank" />
                 </div>
+                <div class="field">
+                  <label class="consent-line"><input type="checkbox" id="inConsent" /> <span>I agree that AICSL may store my name, contact details and project description to handle this request. Read the <button type="button" class="legal-open linklike" data-dialog="privacyDialog">Privacy Policy</button>.</span></label>
+                </div>
                 <p class="form-note">File attachments (logos, product lists, documents) are shared after submission, inside your WhatsApp or email conversation with the lab — secure file upload arrives with the Phase 2 customer portal.</p>
                 <div class="form-status" id="wizStatus3" role="status" aria-live="polite"></div>
                 <div class="wiz-nav">
@@ -1103,8 +1108,16 @@
               </div>
 
               <div class="wiz-pane" id="wizPane4" hidden>
-                <p>Check everything below. Submitting creates your reference number and saves the request in this browser so you can track it on this device. You then send it to the lab with one tap — WhatsApp or email.</p>
+                <p>Check everything below. Submitting sends your request securely to the lab, which issues your reference number. A copy is also saved in this browser so you can track it on this device.</p>
                 <div class="review-box" id="inReview"></div>
+                <div class="form-status" id="wizStatus4" role="status" aria-live="polite"></div>
+                <div id="wizFallback" hidden>
+                  <p class="form-note">The secure submission did not go through — your request was <strong>not</strong> saved in the lab's system. You can try again, or send the same request by WhatsApp or email instead.</p>
+                  <div class="form-actions">
+                    <a class="btn btn-wa" id="inSendWA4" href="#" target="_blank" rel="noopener">Send request via WhatsApp</a>
+                    <a class="btn btn-primary" id="inSendEmail4" href="#">Send request via Email</a>
+                  </div>
+                </div>
                 <div class="wiz-nav">
                   <button type="button" class="btn btn-ghost" data-wiz-back="3">Back</button>
                   <button type="button" class="btn btn-primary" id="wizSubmit">Submit request &amp; get my reference</button>
@@ -3161,6 +3174,25 @@
         var wizStepEls = document.querySelectorAll("#wizSteps li");
         var lastRequestText = "";
         var lastRequestRef = "";
+        /* ---------- Stage 6.9: production API integration ---------- */
+        var API_BASE = "https://aicsl-api.www-aicsltech-empire.workers.dev";
+        var API_TIMEOUT_MS = 20000;
+        /* Approved demo inventory — must match the backend DEMOS map.
+           Anything not in this list (e.g. the "D2–D4" library card) is
+           never sent as a demo_id. */
+        var DEMO_BY_ID = {
+          D1: { name: "Mudir Shop Website", slug: "mudir-shop", serviceIdx: 0 },
+          D2: { name: "NovaCloud — Tech Company Demo", slug: "novacloud", serviceIdx: 1 },
+          D3: { name: "Vertex Labs — Tech Company Demo", slug: "vertex-labs", serviceIdx: 1 },
+          D4: { name: "PulseAI — Tech Company Demo", slug: "pulseai", serviceIdx: 1 }
+        };
+        var attachedDemo = null; /* { id, name, slug, serviceIdx } or null */
+        var inFlight = false;
+        var submitIdemKey = null;
+        function newIdemKey() {
+          if (window.crypto && crypto.randomUUID) { return crypto.randomUUID(); }
+          return "aicsl-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+        }
         function wizShow(step) {
           wizPanes.forEach(function (p, i) { if (p) { p.hidden = (i !== step - 1); } });
           wizStepEls.forEach(function (li) {
@@ -3192,9 +3224,19 @@
             if (descEl) { descEl.value = descText; }
             wizShow(1);
             var st1 = document.getElementById("wizStatus1");
-            if (st1) {
+            if (!st1) { return; }
+            /* Only a demo from the approved inventory is attached to the
+               submission. Anything else (e.g. the "D2–D4" library card)
+               stays as plain text in the description only. */
+            var d = DEMO_BY_ID[demoId];
+            if (d && d.name === demoName && d.serviceIdx === serviceIdx) {
+              attachedDemo = { id: demoId, name: d.name, slug: d.slug, serviceIdx: serviceIdx };
               st1.className = "form-status ok";
-              st1.textContent = "Demo " + demoId + " — " + demoName + " — is attached to your request: the service is selected and the demo reference is written into your project description. Continue to check the scope, then submit.";
+              st1.textContent = "Demo " + demoId + " — " + d.name + " — is attached to your request: the service is selected and the demo reference is written into your project description. Continue to check the scope, then submit.";
+            } else {
+              attachedDemo = null;
+              st1.className = "form-status ok";
+              st1.textContent = "The demo reference is written into your project description below. Continue to check the scope, then submit.";
             }
           };
           /* Deep link from a demo detail page: #request-<slug> opens the intake
@@ -3220,6 +3262,17 @@
             if (sec) { sec.scrollIntoView(); }
             if (history.replaceState) { history.replaceState(null, "", "#intake"); }
           })();
+          /* If the visitor picks a different service, the attached demo no
+             longer matches the request — drop the structured demo link. */
+          inService.addEventListener("change", function () {
+            if (!attachedDemo) { return; }
+            var idx = parseInt(inService.value, 10);
+            if (idx !== attachedDemo.serviceIdx) {
+              attachedDemo = null;
+              var st1 = document.getElementById("wizStatus1");
+              if (st1) { st1.className = "form-status"; st1.textContent = ""; }
+            }
+          });
           document.getElementById("wizNext1").addEventListener("click", function () {
             var s = selectedService();
             var st = document.getElementById("wizStatus1");
@@ -3247,20 +3300,46 @@
             if (other && other.value.trim()) { out.push("Other: " + other.value.trim()); }
             return out;
           }
-          document.getElementById("wizNext3").addEventListener("click", function () {
-            var st = document.getElementById("wizStatus3");
+          /* Client-side validation, aligned with the server's rules so a
+             well-filled form is almost never rejected after sending. */
+          function validateIntake() {
+            var s = selectedService();
+            if (!s) { return "Please choose a service first — step 2 shows its exact scope, requirements and limitations."; }
             var name = document.getElementById("inName").value.trim();
             var email = document.getElementById("inEmail").value.trim();
             var phone = document.getElementById("inPhone").value.trim();
             var desc = document.getElementById("inDesc").value.trim();
-            var emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-            var phoneOk = !phone || phone.replace(/\D/g, "").length >= 7;
-            if (!name || (!email && !phone) || !emailOk || !phoneOk || desc.length < 10) {
+            var org = document.getElementById("inOrg").value.trim();
+            var budget = document.getElementById("inBudget").value.trim();
+            if (name.length < 2 || name.length > 100) { return "Please add your name (2–100 characters)."; }
+            var emailOk = !email || (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254);
+            if (!emailOk) { return "That email address does not look right — please check it."; }
+            var digits = phone.replace(/\D/g, "");
+            var phoneOk = !phone || (digits.length >= 7 && digits.length <= 20);
+            if (!phoneOk) { return "That phone number looks too short or too long — please check it."; }
+            if (!email && !phone) { return "Please add at least one way to reach you — an email or a phone / WhatsApp number."; }
+            if (desc.length < 10) { return "Please describe your project in at least a sentence (10 characters or more)."; }
+            if (desc.length > 5000) { return "Your project description is too long (maximum 5000 characters). Please shorten it."; }
+            if (org.length > 200) { return "The business / organisation name is too long (maximum 200 characters)."; }
+            if (budget.length > 100) { return "The estimated budget is too long (maximum 100 characters)."; }
+            if (selectedFeatures().length > 20) { return "Too many required features selected (maximum 20)."; }
+            var consent = document.getElementById("inConsent");
+            if (!consent || !consent.checked) { return "Please tick the privacy consent box so the lab can store your details to handle this request."; }
+            return "";
+          }
+          document.getElementById("wizNext3").addEventListener("click", function () {
+            var st = document.getElementById("wizStatus3");
+            var err = validateIntake();
+            if (err) {
               st.className = "form-status err";
-              st.textContent = !emailOk ? "That email address does not look right — please check it." : (!phoneOk ? "That phone number looks too short — please check it." : "Please add your name, at least one way to reach you (email or phone / WhatsApp), and a short description of your project (at least a sentence).");
+              st.textContent = err;
               return;
             }
             st.className = "form-status"; st.textContent = "";
+            var name = document.getElementById("inName").value.trim();
+            var email = document.getElementById("inEmail").value.trim();
+            var phone = document.getElementById("inPhone").value.trim();
+            var desc = document.getElementById("inDesc").value.trim();
             var s = selectedService();
             var lines = [
               "Service: " + (s ? s.n : ""),
@@ -3278,42 +3357,218 @@
             document.getElementById("inReview").textContent = lines.join("\n");
             wizShow(4);
           });
+          /* Customer-facing message for each API failure. Never a stack
+             trace, never a claim the request was saved. */
+          function apiErrorMessage(status, data) {
+            if (status === 400) {
+              var d = data && data.error && data.error.details;
+              if (d && d.length && d[0].message) { return d[0].message + " Please fix it and try again."; }
+              return "Some details were not accepted by the server. Please check the form and try again.";
+            }
+            if (status === 403) { return "The server refused this request from this page. Your request was NOT saved. Please send it by WhatsApp or email below."; }
+            if (status === 409) { return "This request was already received by the lab. Please check your reference, or send it by WhatsApp or email below."; }
+            if (status === 413) { return "Your request is too large to send. Please shorten the project description and try again."; }
+            if (status === 429) { return "Too many requests just now. Please wait a minute and try again — your details are still filled in."; }
+            if (status >= 500) { return "The AICSL server is having a problem right now. Your request was NOT saved. Please try again in a few minutes, or send it by WhatsApp or email below."; }
+            return "The server answered with an unexpected error (code " + status + "). Your request was NOT saved. Please try again, or send it by WhatsApp or email below.";
+          }
+          /* A failed submission is never shown as a success: the form stays
+             filled in, the data is kept locally for recovery, and the visitor
+             retries with the SAME idempotency key, so a retry can never
+             create a second inquiry. */
+          function failSubmit(message, payload, key) {
+            inFlight = false;
+            var btn = document.getElementById("wizSubmit");
+            btn.disabled = false;
+            btn.textContent = "Try sending again";
+            var st4 = document.getElementById("wizStatus4");
+            if (st4) { st4.className = "form-status err"; st4.textContent = message; }
+            savePending(payload, key);
+            var fallbackText = "Hello AICSL — my website request could not be submitted through the online form. Here are the details:\n\n" +
+              document.getElementById("inReview").textContent;
+            var wa4 = document.getElementById("inSendWA4");
+            if (wa4) { wa4.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(fallbackText); }
+            var em4 = document.getElementById("inSendEmail4");
+            if (em4) { em4.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Service request (online submission failed) — " + payload.service_category) + "&body=" + encodeURIComponent(fallbackText); }
+            var fb = document.getElementById("wizFallback");
+            if (fb) { fb.hidden = false; }
+          }
+          function savePending(payload, key) {
+            var list = lsGet("aicsl_pending_requests", []);
+            var found = false;
+            list.forEach(function (p) { if (p.key === key) { found = true; p.payload = payload; } });
+            if (!found) { list.push({ key: key, payload: payload, savedAt: new Date().toISOString() }); }
+            while (list.length > 3) { list.shift(); }
+            lsSet("aicsl_pending_requests", list);
+          }
+          function clearPending(key) {
+            var list = lsGet("aicsl_pending_requests", []);
+            lsSet("aicsl_pending_requests", list.filter(function (p) { return p.key !== key; }));
+          }
+          /* Offer to resume an unsent request — only on the visitor's click;
+             nothing stored locally is ever sent automatically. */
+          function showPendingNotice() {
+            var list = lsGet("aicsl_pending_requests", []);
+            if (!list.length) { return; }
+            var st1 = document.getElementById("wizStatus1");
+            if (!st1) { return; }
+            var last = list[list.length - 1];
+            st1.className = "form-status err";
+            st1.textContent = "You have an unsent request saved in this browser (" + (last.payload.service_category || "service request") + "). It was NOT sent to the lab. ";
+            var resume = document.createElement("button");
+            resume.type = "button"; resume.className = "btn btn-primary btn-sm"; resume.textContent = "Resume my unsent request";
+            resume.addEventListener("click", function () { resumePending(last); });
+            st1.appendChild(resume);
+            var drop = document.createElement("button");
+            drop.type = "button"; drop.className = "btn btn-ghost btn-sm"; drop.textContent = "Discard it";
+            drop.addEventListener("click", function () { lsSet("aicsl_pending_requests", []); st1.className = "form-status"; st1.textContent = ""; });
+            st1.appendChild(drop);
+          }
+          function resumePending(entry) {
+            var p = entry.payload || {};
+            var idx = -1;
+            intakeServices.forEach(function (s, i) { if (s.n === p.service_category) { idx = i; } });
+            if (idx >= 0) { inService.value = String(idx); }
+            document.getElementById("inName").value = p.customer_name || "";
+            document.getElementById("inEmail").value = p.customer_email || "";
+            document.getElementById("inPhone").value = p.customer_phone || "";
+            document.getElementById("inOrg").value = p.company_name || "";
+            document.getElementById("inDesc").value = p.project_description || "";
+            document.getElementById("inWhen").value = p.preferred_timeline || "As soon as possible";
+            document.getElementById("inBudget").value = p.estimated_budget || "";
+            document.querySelectorAll(".inFeat").forEach(function (c) { c.checked = (p.required_features || []).indexOf(c.value) >= 0; });
+            var other = document.getElementById("inFeatOther");
+            if (other) {
+              var o = (p.required_features || []).filter(function (f) { return f.indexOf("Other: ") === 0; });
+              other.value = o.length ? o[0].slice(7) : "";
+            }
+            var consent = document.getElementById("inConsent");
+            if (consent) { consent.checked = false; }
+            if (p.demo_id && DEMO_BY_ID[p.demo_id]) {
+              attachedDemo = { id: p.demo_id, name: DEMO_BY_ID[p.demo_id].name, slug: DEMO_BY_ID[p.demo_id].slug, serviceIdx: DEMO_BY_ID[p.demo_id].serviceIdx };
+            } else { attachedDemo = null; }
+            submitIdemKey = entry.key || null;
+            var st1 = document.getElementById("wizStatus1");
+            if (st1) { st1.className = "form-status ok"; st1.textContent = "Your unsent request is filled in again. Please tick the privacy consent box, review it, and submit."; }
+            wizShow(3);
+          }
           document.getElementById("wizSubmit").addEventListener("click", function () {
+            if (inFlight) { return; }
+            var btn = document.getElementById("wizSubmit");
+            var st4 = document.getElementById("wizStatus4");
+            var fb = document.getElementById("wizFallback");
+            if (fb) { fb.hidden = true; }
+            if (st4) { st4.className = "form-status"; st4.textContent = ""; }
+            var err = validateIntake();
+            if (err) {
+              if (st4) { st4.className = "form-status err"; st4.textContent = err; }
+              return;
+            }
             var s = selectedService();
-            var year = new Date().getFullYear();
-            var ref = "AICSL-" + year + "-" + pad4(nextSeq("aicsl_req_seq"));
             var emailV = document.getElementById("inEmail").value.trim();
             var phoneV = document.getElementById("inPhone").value.trim();
             var featsV = selectedFeatures();
-            var req = {
-              ref: ref,
-              service: s ? s.n : "",
-              name: document.getElementById("inName").value.trim(),
-              email: emailV,
-              phone: phoneV,
-              reach: [emailV, phoneV].filter(function (x) { return x; }).join(" · "),
-              org: document.getElementById("inOrg").value.trim(),
-              when: document.getElementById("inWhen").value,
-              budget: document.getElementById("inBudget").value.trim(),
-              desc: document.getElementById("inDesc").value.trim(),
-              features: featsV,
-              status: "Received",
-              date: new Date().toISOString().slice(0, 10)
+            var payload = {
+              customer_name: document.getElementById("inName").value.trim(),
+              customer_email: emailV,
+              customer_phone: phoneV,
+              company_name: document.getElementById("inOrg").value.trim(),
+              service_category: s.n,
+              project_description: document.getElementById("inDesc").value.trim(),
+              required_features: featsV,
+              preferred_timeline: document.getElementById("inWhen").value,
+              estimated_budget: document.getElementById("inBudget").value.trim(),
+              privacy_consent: true
             };
-            var all = lsGet("aicsl_requests", []);
-            all.push(req); lsSet("aicsl_requests", all);
-            lastRequestRef = ref;
-            lastRequestText = "Hello AICSL, I am submitting a service request.\n\nReference: " + ref + "\n" +
-              document.getElementById("inReview").textContent +
-              "\n\nSubmitted via the AICSL website intake form.";
-            document.getElementById("inRefText").textContent = ref;
-            document.getElementById("inSendWA").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lastRequestText);
-            document.getElementById("inSendEmail").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Service request " + ref + " — " + req.service) + "&body=" + encodeURIComponent(lastRequestText);
-            var ti = document.getElementById("trackInput"); if (ti) { ti.value = ref; }
-            renderMine();
-            wizShow(5);
+            if (attachedDemo) {
+              payload.demo_id = attachedDemo.id;
+              payload.demo_name = attachedDemo.name;
+              payload.source_url = "https://aicsltech-empire.github.io/Jahed-khan/demos/" + attachedDemo.slug + "/";
+            } else {
+              payload.source_url = location.href.split("#")[0];
+            }
+            if (!submitIdemKey) { submitIdemKey = newIdemKey(); }
+            var keyForThisAttempt = submitIdemKey;
+            inFlight = true;
+            btn.disabled = true;
+            btn.textContent = "Sending…";
+            if (st4) { st4.className = "form-status ok"; st4.textContent = "Sending your request securely to the lab…"; }
+            var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+            var timer = null;
+            if (ctrl) { timer = setTimeout(function () { ctrl.abort(); }, API_TIMEOUT_MS); }
+            var fetchOpts = {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Idempotency-Key": keyForThisAttempt },
+              body: JSON.stringify(payload)
+            };
+            if (ctrl) { fetchOpts.signal = ctrl.signal; }
+            fetch(API_BASE + "/api/v1/inquiries", fetchOpts).then(function (res) {
+              if (timer) { clearTimeout(timer); }
+              return res.json().then(function (data) {
+                return { status: res.status, data: data };
+              }).catch(function () {
+                return { status: res.status, data: null };
+              });
+            }).then(function (out) {
+              if ((out.status === 201 || out.status === 200) && out.data && out.data.reference_number) {
+                var ref = out.data.reference_number;
+                var req = {
+                  ref: ref,
+                  service: s.n,
+                  name: payload.customer_name,
+                  email: emailV,
+                  phone: phoneV,
+                  reach: [emailV, phoneV].filter(function (x) { return x; }).join(" · "),
+                  org: payload.company_name,
+                  when: payload.preferred_timeline,
+                  budget: payload.estimated_budget,
+                  desc: payload.project_description,
+                  features: featsV,
+                  status: "Received",
+                  date: new Date().toISOString().slice(0, 10),
+                  server: true
+                };
+                var all = lsGet("aicsl_requests", []);
+                all.push(req); lsSet("aicsl_requests", all);
+                clearPending(keyForThisAttempt);
+                submitIdemKey = null;
+                inFlight = false;
+                btn.disabled = false;
+                btn.textContent = "Submit request & get my reference";
+                lastRequestRef = ref;
+                lastRequestText = "Hello AICSL, I am submitting a service request.\n\nReference: " + ref + "\n" +
+                  document.getElementById("inReview").textContent +
+                  "\n\nSubmitted via the AICSL website intake form.";
+                document.getElementById("inRefText").textContent = ref;
+                document.getElementById("inSendWA").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lastRequestText);
+                document.getElementById("inSendEmail").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Service request " + ref + " — " + req.service) + "&body=" + encodeURIComponent(lastRequestText);
+                var ti = document.getElementById("trackInput"); if (ti) { ti.value = ref; }
+                renderMine();
+                wizShow(5);
+              } else {
+                failSubmit(apiErrorMessage(out.status, out.data), payload, keyForThisAttempt);
+              }
+            }).catch(function (e) {
+              if (timer) { clearTimeout(timer); }
+              var msg = (e && e.name === "AbortError")
+                ? "The request timed out — the lab's server did not answer in time. Your request was NOT saved. Please try again, or send it by WhatsApp or email below."
+                : "Could not reach the AICSL server — please check your connection. Your request was NOT saved. Please try again, or send it by WhatsApp or email below.";
+              failSubmit(msg, payload, keyForThisAttempt);
+            });
           });
-          document.getElementById("wizAgain").addEventListener("click", function () { wizShow(1); });
+          document.getElementById("wizAgain").addEventListener("click", function () {
+            submitIdemKey = null;
+            attachedDemo = null;
+            var btn = document.getElementById("wizSubmit");
+            btn.disabled = false;
+            btn.textContent = "Submit request & get my reference";
+            var st4 = document.getElementById("wizStatus4");
+            if (st4) { st4.className = "form-status"; st4.textContent = ""; }
+            var fb = document.getElementById("wizFallback");
+            if (fb) { fb.hidden = true; }
+            wizShow(1);
+          });
+          showPendingNotice();
           document.getElementById("inRefText").parentElement.querySelector("[data-copy]").addEventListener("click", function () {
             copyText2(lastRequestRef, this);
           });
