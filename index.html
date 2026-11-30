@@ -85,7 +85,7 @@
         font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer;
         border: 1px solid transparent; font-family: inherit;
       }
-      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary { background: #2563eb; color: #fff; }
       .btn-primary:hover { background: #2f7df2; }
       .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
       .btn-ghost:hover { border-color: var(--accent); }
@@ -383,10 +383,15 @@
       .wizard > p, .tool-panel > p { color: var(--muted); margin: 0 0 18px; font-size: 15.5px; }
       .wiz-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
       .wiz-steps li { font-size: 13.5px; font-weight: 700; color: var(--faint); border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; }
-      .wiz-steps li.on { color: #fff; background: var(--accent); border-color: var(--accent); }
+      .wiz-steps li.on { color: #fff; background: #2563eb; border-color: #2563eb; }
       .wiz-steps li.done { color: var(--accent-2); border-color: rgba(41,199,232,0.5); }
-      .wiz-pane h4 { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); margin: 18px 0 8px; font-family: "Manrope", sans-serif; }
-      .wiz-pane h4:first-child { margin-top: 0; }
+      .wiz-pane h4, .wiz-pane h3 { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); margin: 18px 0 8px; font-family: "Manrope", sans-serif; }
+      .feat-group{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:18px 0 0;display:grid;gap:8px}
+      .feat-group legend{font-weight:700;font-size:15px;padding:0 6px}
+      .feat-group label{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);cursor:pointer}
+      .feat-group input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent-2)}
+      .feat-group .feat-other input{flex:1;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit}
+      .wiz-pane h4:first-child, .wiz-pane h3:first-child { margin-top: 0; }
       .wiz-pane p { color: var(--muted); margin: 0 0 10px; }
       .wiz-nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
       .review-box { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15.5px; color: var(--ink); }
@@ -443,7 +448,7 @@
       .foot-grid nav button:hover { color: var(--ink); }
 
       /* Footer */
-      footer.site { border-top: 1px solid var(--line); background: var(--bg-2); padding: 44px 0 34px; }
+      footer.site { border-top: 1px solid var(--line); background: var(--bg-2); padding: 44px 0 130px; }
       .foot-grid { display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; }
       .foot-grid nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
       .foot-grid nav a { color: var(--muted); text-decoration: none; font-weight: 600; padding: 8px 2px; min-height: 40px; display: inline-flex; align-items: center; }
@@ -454,14 +459,14 @@
 
       /* Floating WhatsApp */
       .wa-float {
-        position: fixed; right: 18px; bottom: 18px; z-index: 60;
+        position: fixed; right: 18px; bottom: 18px; z-index: 60; transition: transform .35s ease, opacity .35s ease;
         width: 60px; height: 60px; border-radius: 50%; background: var(--wa);
         display: grid; place-items: center; box-shadow: 0 10px 28px rgba(0,0,0,0.45);
       }
       .wa-float svg { width: 32px; height: 32px; fill: #052e16; }
 
       /* Project dialog */
-      dialog.project { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 18px; padding: 0; max-width: 720px; width: calc(100% - 32px); }
+      dialog.project { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 18px; padding: 0; max-width: 720px; width: calc(100% - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; }
       dialog.project::backdrop { background: rgba(2, 6, 18, 0.78); }
       dialog.project img.pimg { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; }
       dialog.project .pbody { padding: 24px 26px 28px; }
@@ -574,7 +579,8 @@
       .welcome-close:hover { border-color: var(--accent); }
 
       /* Robot guide dock + panel */
-      .guide { position: fixed; left: 18px; bottom: 18px; z-index: 120; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+      .guide { position: fixed; left: 18px; bottom: 18px; z-index: 120; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; transition: transform .35s ease, opacity .35s ease; }
+      .guide.hide-floats, .wa-float.hide-floats { transform: translateY(140%); opacity: 0; pointer-events: none; }
       .guide-panel {
         width: min(368px, calc(100vw - 36px)); position: relative;
         background: linear-gradient(160deg, #0d2653, #081a3a);
@@ -639,6 +645,13 @@
             .work-filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
         .work-filters .btn[aria-pressed="true"]{background:var(--accent-2);color:#050d21;border-color:var(--accent-2)}
         .work-filter-count{color:var(--faint);font-size:15px;margin:0 0 18px}
+      html{scroll-padding-bottom:120px}
+      .work-search{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}
+      .work-search label{font-weight:700;font-size:15px}
+      .work-search input{flex:1 1 260px;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit}
+      .work-search input:focus{outline:2px solid var(--accent-2);outline-offset:2px}
+      .work-no-results{color:var(--muted);margin:0 0 18px}
+      .work-no-results .linklike{background:none;border:0;color:var(--accent-2);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;padding:0}
       </style>
   </head>
   <body>
@@ -664,9 +677,9 @@
     </svg>
     <header class="site">
       <div class="wrap nav">
-        <a class="brand" href="#home" aria-label="AICSL — home">
+        <a class="brand" href="#home" aria-label="AICSL Artificial Intelligence & Control Systems Lab — home">
           <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0d2450" stroke="#2a4d8f" stroke-width="2"/><path d="M14.5 35.5 L24 13.5 L33.5 35.5" fill="none" stroke="#7dd3fc" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.6 27.5 H29.4" stroke="#29c7e8" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="13.5" r="2.7" fill="#29c7e8"/></svg>
-          <span class="brand-name">AICSL<span class="brand-sub">Artificial Intelligence &amp; Control Systems Lab</span></span>
+          <span class="brand-name">AICSL <span class="brand-sub">Artificial Intelligence &amp; Control Systems Lab</span></span>
         </a>
         <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -873,7 +886,13 @@
             <button type="button" class="btn btn-ghost btn-sm" data-filter="D3" aria-pressed="false">Vertex Labs</button>
             <button type="button" class="btn btn-ghost btn-sm" data-filter="D4" aria-pressed="false">PulseAI</button>
           </div>
+          <div class="work-search">
+            <label for="workSearch">Search demos</label>
+            <input type="search" id="workSearch" placeholder="Search by name, category or service — e.g. shop, AI, cloud&hellip;" autocomplete="off" />
+            <button type="button" class="btn btn-ghost btn-sm" id="workSearchClear" hidden>Clear search</button>
+          </div>
           <p class="work-filter-count" id="workFilterCount" aria-live="polite">8 demos shown</p>
+          <p class="work-no-results" id="workNoResults" hidden>No demos match your search and filter. <button type="button" class="linklike" id="workNoResultsClear">Clear search and show all demos</button></p>
           <div class="work-grid" id="workGrid"><!-- cards injected by script --></div>
         </div>
       </section>
@@ -1013,12 +1032,28 @@
               </div>
 
               <div class="wiz-pane" id="wizPane2" hidden>
-                <h4>Scope — what this service covers</h4>
+                <h3>Scope — what this service covers</h3>
                 <p id="inScope"></p>
-                <h4>What the lab needs from you</h4>
+                <h3>What the lab needs from you</h3>
                 <ul class="deliv" id="inReq"></ul>
-                <h4>Limitations — read before you submit</h4>
+                <h3>Limitations — read before you submit</h3>
                 <ul class="deliv" id="inLim"></ul>
+                <fieldset class="feat-group">
+                  <legend>Required features — tick everything your website must have (optional)</legend>
+                  <label><input type="checkbox" class="inFeat" value="Product catalogue" /> Product catalogue</label>
+                  <label><input type="checkbox" class="inFeat" value="Online cart and ordering" /> Online cart and ordering</label>
+                  <label><input type="checkbox" class="inFeat" value="WhatsApp ordering" /> WhatsApp ordering</label>
+                  <label><input type="checkbox" class="inFeat" value="Contact or booking form" /> Contact or booking form</label>
+                  <label><input type="checkbox" class="inFeat" value="Pricing page" /> Pricing page</label>
+                  <label><input type="checkbox" class="inFeat" value="FAQ section" /> FAQ section</label>
+                  <label><input type="checkbox" class="inFeat" value="Photo gallery" /> Photo gallery</label>
+                  <label><input type="checkbox" class="inFeat" value="Blog or news" /> Blog or news</label>
+                  <label><input type="checkbox" class="inFeat" value="Multilingual (Bengali and English)" /> Multilingual (Bengali and English)</label>
+                  <label><input type="checkbox" class="inFeat" value="Payment integration (bKash, Nagad, card)" /> Payment integration (bKash, Nagad, card)</label>
+                  <label><input type="checkbox" class="inFeat" value="Admin dashboard" /> Admin dashboard</label>
+                  <label><input type="checkbox" class="inFeat" value="SEO setup" /> SEO setup</label>
+                  <label class="feat-other">Other: <input type="text" id="inFeatOther" placeholder="Any other must-have feature" autocomplete="off" /></label>
+                </fieldset>
                 <div class="wiz-nav">
                   <button type="button" class="btn btn-ghost" data-wiz-back="1">Back</button>
                   <button type="button" class="btn btn-primary" id="wizNext2">I understand — describe my project</button>
@@ -1031,9 +1066,14 @@
                   <input id="inName" type="text" autocomplete="name" placeholder="e.g. Rahim Uddin" />
                 </div>
                 <div class="field">
-                  <label for="inReach">Your phone or email (so the lab can reply)</label>
-                  <input id="inReach" type="text" autocomplete="email" placeholder="e.g. 01XXXXXXXXX or you@example.com" />
+                  <label for="inEmail">Customer email</label>
+                  <input id="inEmail" type="email" autocomplete="email" placeholder="e.g. you@example.com" />
                 </div>
+                <div class="field">
+                  <label for="inPhone">Customer phone / WhatsApp</label>
+                  <input id="inPhone" type="tel" autocomplete="tel" placeholder="e.g. 01XXXXXXXXX" />
+                </div>
+                <p class="form-note">Give at least one — an email or a phone / WhatsApp number — so the lab can reply to you.</p>
                 <div class="field">
                   <label for="inOrg">Business / organisation (optional)</label>
                   <input id="inOrg" type="text" autocomplete="organization" placeholder="e.g. Rahim Store" />
@@ -2176,7 +2216,7 @@
           <div>
             <a class="brand" href="#home" style="margin-right:0">
               <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0d2450" stroke="#2a4d8f" stroke-width="2"/><path d="M14.5 35.5 L24 13.5 L33.5 35.5" fill="none" stroke="#7dd3fc" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.6 27.5 H29.4" stroke="#29c7e8" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="13.5" r="2.7" fill="#29c7e8"/></svg>
-              <span class="brand-name">AICSL<span class="brand-sub">Artificial Intelligence &amp; Control Systems Lab</span></span>
+              <span class="brand-name">AICSL <span class="brand-sub">Artificial Intelligence &amp; Control Systems Lab</span></span>
             </a>
           </div>
           <nav aria-label="Footer navigation">
@@ -2584,6 +2624,8 @@
           card.className = "work-card";
           card.setAttribute("aria-haspopup", "dialog");
           card.setAttribute("data-demos", p.demoId === "D2–D4" ? "D2 D3 D4" : p.demoId);
+          var kw = p.demoId === "D1" ? "shop grocery store retail catalogue products whatsapp ordering" : "company portfolio agency tech cloud software ai startup business corporate website";
+          card.setAttribute("data-search", (p.title + " " + p.tag + " " + p.demoName + " " + p.category + " " + kw).toLowerCase());
           var img = document.createElement("img");
           img.src = p.img; img.alt = p.alt; img.loading = "lazy";
           var body = document.createElement("div");
@@ -2600,20 +2642,43 @@
           grid.appendChild(card);
         });
 
+        var workSearchInput = document.getElementById("workSearch");
+        var workSearchClear = document.getElementById("workSearchClear");
+        var workNoResults = document.getElementById("workNoResults");
+        function applyWorkFilter() {
+          var f = "all";
+          document.querySelectorAll(".work-filters [data-filter]").forEach(function (c) { if (c.getAttribute("aria-pressed") === "true") { f = c.getAttribute("data-filter"); } });
+          var q = workSearchInput ? workSearchInput.value.trim().toLowerCase() : "";
+          var shown = 0;
+          grid.querySelectorAll(".work-card").forEach(function (card) {
+            var byCat = f === "all" || (card.getAttribute("data-demos") || "").split(" ").indexOf(f) >= 0;
+            var hay = (card.getAttribute("data-search") || "").toLowerCase();
+            var byText = !q || q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+            var ok = byCat && byText;
+            card.style.display = ok ? "" : "none";
+            if (ok) { shown++; }
+          });
+          var count = document.getElementById("workFilterCount");
+          if (count) { count.textContent = shown + (shown === 1 ? " demo shown" : " demos shown"); }
+          if (workNoResults) { workNoResults.hidden = shown !== 0; }
+          if (workSearchClear) { workSearchClear.hidden = !q; }
+        }
         document.querySelectorAll(".work-filters [data-filter]").forEach(function (chip) {
           chip.addEventListener("click", function () {
-            var f = chip.getAttribute("data-filter");
             document.querySelectorAll(".work-filters [data-filter]").forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
-            var shown = 0;
-            grid.querySelectorAll(".work-card").forEach(function (card) {
-              var ok = f === "all" || (card.getAttribute("data-demos") || "").split(" ").indexOf(f) >= 0;
-              card.style.display = ok ? "" : "none";
-              if (ok) { shown++; }
-            });
-            var count = document.getElementById("workFilterCount");
-            if (count) { count.textContent = shown + (shown === 1 ? " demo shown" : " demos shown"); }
+            applyWorkFilter();
           });
         });
+        if (workSearchInput) { workSearchInput.addEventListener("input", applyWorkFilter); }
+        function clearWorkSearch() {
+          if (workSearchInput) { workSearchInput.value = ""; }
+          document.querySelectorAll(".work-filters [data-filter]").forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-filter") === "all")); });
+          applyWorkFilter();
+          if (workSearchInput) { workSearchInput.focus(); }
+        }
+        if (workSearchClear) { workSearchClear.addEventListener("click", clearWorkSearch); }
+        var workNoResultsClear = document.getElementById("workNoResultsClear");
+        if (workNoResultsClear) { workNoResultsClear.addEventListener("click", clearWorkSearch); }
         function openProject(i) {
           var p = projects[i];
           if (!p) { return; }
@@ -3175,14 +3240,24 @@
           document.querySelectorAll("[data-wiz-back]").forEach(function (b) {
             b.addEventListener("click", function () { wizShow(parseInt(b.getAttribute("data-wiz-back"), 10)); });
           });
+          function selectedFeatures() {
+            var out = [];
+            document.querySelectorAll(".inFeat:checked").forEach(function (c) { out.push(c.value); });
+            var other = document.getElementById("inFeatOther");
+            if (other && other.value.trim()) { out.push("Other: " + other.value.trim()); }
+            return out;
+          }
           document.getElementById("wizNext3").addEventListener("click", function () {
             var st = document.getElementById("wizStatus3");
             var name = document.getElementById("inName").value.trim();
-            var reach = document.getElementById("inReach").value.trim();
+            var email = document.getElementById("inEmail").value.trim();
+            var phone = document.getElementById("inPhone").value.trim();
             var desc = document.getElementById("inDesc").value.trim();
-            if (!name || !reach || desc.length < 10) {
+            var emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            var phoneOk = !phone || phone.replace(/\D/g, "").length >= 7;
+            if (!name || (!email && !phone) || !emailOk || !phoneOk || desc.length < 10) {
               st.className = "form-status err";
-              st.textContent = "Please add your name, a phone or email the lab can reply to, and a short description of your project (at least a sentence).";
+              st.textContent = !emailOk ? "That email address does not look right — please check it." : (!phoneOk ? "That phone number looks too short — please check it." : "Please add your name, at least one way to reach you (email or phone / WhatsApp), and a short description of your project (at least a sentence).");
               return;
             }
             st.className = "form-status"; st.textContent = "";
@@ -3190,10 +3265,12 @@
             var lines = [
               "Service: " + (s ? s.n : ""),
               "Name: " + name,
-              "Reply to: " + reach,
+              email ? "Customer email: " + email : null,
+              phone ? "Customer phone / WhatsApp: " + phone : null,
               document.getElementById("inOrg").value.trim() ? "Business / organisation: " + document.getElementById("inOrg").value.trim() : null,
               "Preferred start: " + document.getElementById("inWhen").value,
               document.getElementById("inBudget").value.trim() ? "Estimated budget: " + document.getElementById("inBudget").value.trim() : null,
+              selectedFeatures().length ? "Required features: " + selectedFeatures().join(", ") : null,
               "",
               "Project description:",
               desc
@@ -3205,15 +3282,21 @@
             var s = selectedService();
             var year = new Date().getFullYear();
             var ref = "AICSL-" + year + "-" + pad4(nextSeq("aicsl_req_seq"));
+            var emailV = document.getElementById("inEmail").value.trim();
+            var phoneV = document.getElementById("inPhone").value.trim();
+            var featsV = selectedFeatures();
             var req = {
               ref: ref,
               service: s ? s.n : "",
               name: document.getElementById("inName").value.trim(),
-              reach: document.getElementById("inReach").value.trim(),
+              email: emailV,
+              phone: phoneV,
+              reach: [emailV, phoneV].filter(function (x) { return x; }).join(" · "),
               org: document.getElementById("inOrg").value.trim(),
               when: document.getElementById("inWhen").value,
               budget: document.getElementById("inBudget").value.trim(),
               desc: document.getElementById("inDesc").value.trim(),
+              features: featsV,
               status: "Received",
               date: new Date().toISOString().slice(0, 10)
             };
@@ -3528,6 +3611,35 @@
           progressEl.hidden = !inTour;
           barEl.hidden = !inTour;
         }
+        /* Floating buttons hide while scrolling down (so they never cover
+           a button the visitor is trying to tap), and come back on scroll
+           up or near the top. Never hidden while the guide panel is open. */
+        (function () {
+          var guide = document.getElementById("guide");
+          var wa = document.querySelector(".wa-float");
+          var botBtn = document.getElementById("guideBot");
+          var chip = document.getElementById("guideChip");
+          var panel = document.getElementById("guidePanel");
+          var lastY = window.scrollY || 0;
+          function setHidden(hide) {
+            guide.classList.toggle("hide-floats", hide);
+            if (wa) { wa.classList.toggle("hide-floats", hide); }
+            [botBtn, chip, wa].forEach(function (el) {
+              if (!el) { return; }
+              if (hide) { el.setAttribute("tabindex", "-1"); }
+              else { el.removeAttribute("tabindex"); }
+            });
+          }
+          window.addEventListener("scroll", function () {
+            var y = window.scrollY || 0;
+            var panelOpen = panel && !panel.hidden;
+            if (panelOpen) { setHidden(false); }
+            else if (y > lastY + 6 && y > 120) { setHidden(true); }
+            else if (y < lastY - 6 || y <= 120) { setHidden(false); }
+            lastY = y;
+          }, { passive: true });
+        })();
+
         function openGuide() {
           panel.hidden = false;
           botBtn.setAttribute("aria-expanded", "true");
