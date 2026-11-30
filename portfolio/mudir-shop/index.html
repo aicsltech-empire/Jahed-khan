@@ -214,9 +214,20 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space
     btnFs.setAttribute('aria-pressed', String(active));
     if (btnExit) { btnExit.hidden = !active; }
   }
+  var pushedFs = false;
+  function exitFallbackUI(){
+    wrap.classList.remove('fs-fallback');
+    document.body.style.overflow = '';
+    syncFsBtn();
+    btnFs.focus();
+  }
   function enterFallback(){
     wrap.classList.add('fs-fallback');
     document.body.style.overflow = 'hidden';
+    /* Push a history entry so the phone Back button exits the fallback
+       instead of leaving the page (real API fullscreen is exited by the
+       browser itself, so this only applies to the fallback path). */
+    try { history.pushState({aicslFsFallback: true}, ''); pushedFs = true; } catch (e) {}
     syncFsBtn();
     if (btnExit) { btnExit.focus(); }
   }
@@ -236,10 +247,11 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space
       else if (document.webkitExitFullscreen) { document.webkitExitFullscreen(); }
     }
     if (wrap.classList.contains('fs-fallback')) {
-      wrap.classList.remove('fs-fallback');
-      document.body.style.overflow = '';
-      syncFsBtn();
-      btnFs.focus();
+      exitFallbackUI();
+      /* Consume the entry pushed on entry, so a later Back goes to the
+         real previous page instead of a no-op. The popstate it fires
+         finds the fallback already closed and does nothing. */
+      if (pushedFs) { pushedFs = false; history.back(); }
     }
   }
   btnFs.addEventListener('click', function(){
@@ -250,6 +262,11 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space
   document.addEventListener('webkitfullscreenchange', syncFsBtn);
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && wrap.classList.contains('fs-fallback')) { exitFs(); }
+  });
+  window.addEventListener('popstate', function(){
+    /* Back was pressed while the fallback was open: the pushed entry is
+       already popped, so just close the fallback and stay on the page. */
+    if (wrap.classList.contains('fs-fallback')) { pushedFs = false; exitFallbackUI(); }
   });
   function markLoaded(){
     if (loaded) return;
