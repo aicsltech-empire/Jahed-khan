@@ -70,7 +70,7 @@ body { margin: 0; }
       .d3 .hcard.tilt1 { transform: rotate(-1.2deg); }
       .d3 .hcard.tilt2 { transform: rotate(1.2deg); }
       .d3 .hcard .tagchip { display: inline-block; font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; border: 2px solid var(--ink); margin-bottom: 12px; }
-      .d3 .hcard h3 { margin: 0 0 6px; font-size: 1.1rem; }
+      .d3 .hcard h3, .hcard h2 { margin: 0 0 6px; font-size: 1.1rem; }
       .d3 .hcard p { margin: 0; font-size: .92rem; color: #4a463f; }
       .d3 section.blk { padding: 56px 0; }
       .d3 .sec-head { max-width: 38em; margin-bottom: 30px; }
@@ -147,7 +147,7 @@ body { margin: 0; }
       .d3 .cta-band p { margin: 0 0 20px; opacity: .92; }
       .d3 footer { border-top: 2.5px solid var(--ink); margin-top: 56px; padding: 40px 0 28px; background: var(--paper); }
       .d3 .f-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 26px; }
-      .d3 footer h4 { margin: 0 0 12px; font-size: .95rem; font-family: "Bricolage Grotesque", sans-serif; }
+      .d3 footer h3, footer h4 { margin: 0 0 12px; font-size: .95rem; font-family: "Bricolage Grotesque", sans-serif; }
       .d3 footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; color: #4a463f; font-size: .92rem; }
       .d3 footer .about { color: #4a463f; font-size: .92rem; max-width: 26em; }
       .d3 .f-bottom { border-top: 2px solid var(--ink); margin-top: 28px; padding-top: 16px; color: #6b665c; font-size: .85rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -189,6 +189,7 @@ body { margin: 0; }
               </div>
               <button type="button" class="aicsl-nav-toggle" aria-expanded="false" aria-controls="aicsl-nav-links" aria-label="Menu"><svg class="aicsl-ic-burger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="aicsl-ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><a class="btn" href="#contact" style="margin-left:auto">Try it free</a>
             </nav>
+<main id="main">
 
             <div class="hero"><div class="wrap">
               <span class="pill">✦ Backed by top startup investors</span>
@@ -200,9 +201,9 @@ body { margin: 0; }
               </div>
               <p class="hero-note">Free for 30 days · Set up in 10 minutes · Cancel anytime</p>
               <div class="hero-cards">
-                <div class="hcard tilt1"><span class="tagchip" style="background:#ffd9c7">For support teams</span><h3>AI Customer Chat</h3><p>Resolves 70% of customer questions instantly, and hands the tricky ones to your team with full context.</p></div>
-                <div class="hcard"><span class="tagchip" style="background:#ffe98a">For busy founders</span><h3>AI Office Assistant</h3><p>Drafts emails, summarises meetings and prepares your daily brief before you've had your tea.</p></div>
-                <div class="hcard tilt2"><span class="tagchip" style="background:#b8ecd9">For sales teams</span><h3>AI Sales Agent</h3><p>Follows up every lead within 60 seconds, qualifies them, and books meetings straight into your calendar.</p></div>
+                <div class="hcard tilt1"><span class="tagchip" style="background:#ffd9c7">For support teams</span><h2>AI Customer Chat</h2><p>Resolves 70% of customer questions instantly, and hands the tricky ones to your team with full context.</p></div>
+                <div class="hcard"><span class="tagchip" style="background:#ffe98a">For busy founders</span><h2>AI Office Assistant</h2><p>Drafts emails, summarises meetings and prepares your daily brief before you've had your tea.</p></div>
+                <div class="hcard tilt2"><span class="tagchip" style="background:#b8ecd9">For sales teams</span><h2>AI Sales Agent</h2><p>Follows up every lead within 60 seconds, qualifies them, and books meetings straight into your calendar.</p></div>
               </div>
             </div></div>
 
@@ -327,12 +328,13 @@ body { margin: 0; }
               </div>
             </div>
 
-            <footer><div class="wrap">
+            </main>
+<footer><div class="wrap">
               <div class="f-grid">
                 <div><a class="logo" href="#top" style="margin-bottom:12px"><span class="mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></span>PulseAI</a><p class="about">AI employees for businesses of every size. Founded 2023 · Dhaka · Remote-first, 28 people, 9 countries.</p></div>
-                <div><h4>Products</h4><ul><li>AI Chatbots</li><li>Office Assistant</li><li>Sales Agent</li><li>Computer Vision</li></ul></div>
-                <div><h4>Company</h4><ul><li>About</li><li>Careers</li><li>Blog</li><li>Press</li></ul></div>
-                <div><h4>Contact</h4><ul><li>hello@pulseai.io</li><li>WhatsApp: +880 1800-000000</li><li>Support: 24/7 live chat</li></ul></div>
+                <div><h3>Products</h3><ul><li>AI Chatbots</li><li>Office Assistant</li><li>Sales Agent</li><li>Computer Vision</li></ul></div>
+                <div><h3>Company</h3><ul><li>About</li><li>Careers</li><li>Blog</li><li>Press</li></ul></div>
+                <div><h3>Contact</h3><ul><li>hello@pulseai.io</li><li>WhatsApp: +880 1800-000000</li><li>Support: 24/7 live chat</li></ul></div>
               </div>
               <div class="f-bottom"><span>© 2026 PulseAI Ltd. Made with ⚡ in Dhaka.</span><span>Privacy · Terms</span></div>
             </div></footer>
