@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaCloud — Tech Company Demo | AICSL</title>
+<meta name="description" content="A dark, modern SaaS-style company website built by AICSL: hero with a dashboard mockup, services, stats, case studies, reviews, pricing with a monthly/annual toggle, team, FAQ and contact. Explore the live demo and request a similar website for your company.">
+<link rel="canonical" href="https://aicsltech-empire.github.io/Jahed-khan/portfolio/novacloud/">
+<meta property="og:title" content="NovaCloud — Tech Company Demo | AICSL">
+<meta property="og:description" content="A dark, modern SaaS-style company website built by AICSL: hero with a dashboard mockup, services, stats, case studies, reviews, pricing with a monthly/annual toggle, team, FAQ and contact. Explore the live demo and request a similar website for your company.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicsltech-empire.github.io/Jahed-khan/portfolio/novacloud/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050d21'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='bold' fill='%2329c7e8' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>/* Detail-page styles — AICSL tokens from the homepage (:root) */
+:root{--bg:#050d21;--bg-2:#071630;--panel:#0a1d3f;--panel-2:#0d2450;--line:#1c3a6e;--ink:#eef4ff;--muted:#a9bde0;--faint:#7e93bd;--accent:#3d8bff;--accent-2:#29c7e8;--wa:#25d366;--radius:14px;--maxw:1060px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-2)}
+h1,h2,h3{font-family:"Sora","Manrope",system-ui,sans-serif;line-height:1.15;margin:0 0 12px}
+h1{font-size:clamp(30px,5vw,44px)}
+h2{font-size:clamp(22px,3.4vw,28px);margin-top:44px}
+h3{font-size:19px}
+p{margin:0 0 14px}
+:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent-2);color:#050d21;padding:10px 16px;font-weight:700;z-index:20}
+.skip:focus{left:8px;top:8px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:10;background:rgba(5,13,33,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+header.site .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:"Sora",sans-serif;font-weight:700;font-size:20px;letter-spacing:.04em}
+.brand svg{flex:none}
+nav.main{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+nav.main a:hover{color:var(--ink);background:var(--panel)}
+.crumb{font-size:14px;color:var(--faint);margin:26px 0 8px}
+.crumb a{color:var(--faint)}
+.note{background:#fff3cd;color:#3a2e00;border:1px solid #e6c87a;border-radius:10px;padding:12px 16px;font-size:15px;margin:18px 0 26px}
+.note strong{color:#3a2e00}
+.hero .tag{display:inline-block;background:var(--panel-2);border:1px solid var(--line);color:var(--accent-2);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;margin-bottom:12px}
+.hero .lede{font-size:19px;color:var(--muted);max-width:760px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin:20px 0 6px;font-size:15px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:700}
+.meta a{word-break:break-all}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.card ul{margin:0;padding-left:20px}
+.card li{margin-bottom:8px}
+.card li::marker{color:var(--accent-2)}
+.preview{margin-top:8px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.toolbar .group{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.toolbar .group button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:15px;padding:9px 14px;cursor:pointer}
+.toolbar .group button[aria-pressed="true"]{background:var(--accent-2);color:#050d21}
+.btn{display:inline-block;border:0;border-radius:10px;font:inherit;font-weight:700;font-size:16px;padding:11px 18px;cursor:pointer;text-decoration:none;text-align:center}
+.btn-cta{background:var(--accent-2);color:#050d21}
+.btn-cta:hover{background:#4fd8f5}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--accent-2)}
+.frame-wrap{position:relative;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;margin:0 auto;transition:max-width .25s ease}
+.frame-wrap.desktop{max-width:100%}
+.frame-wrap.mobile{max-width:390px;box-shadow:0 0 0 10px #0a1d3f,0 0 0 11px var(--line)}
+.frame-wrap iframe{display:block;width:100%;height:640px;border:0;background:#fff}
+@media(max-width:760px){.frame-wrap iframe{height:560px}}
+.frame-loading{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:var(--bg-2);color:var(--muted);text-align:center;padding:20px;z-index:2}
+.frame-loading .spin{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--accent-2);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.frame-loading .spin{animation:none}}
+.frame-error{display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:var(--bg-2);color:var(--ink);text-align:center;padding:24px;z-index:3}
+.frame-error .box{max-width:460px}
+.frame-error p{color:var(--muted)}
+.cta-band{margin-top:44px;background:linear-gradient(135deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:28px;text-align:center}
+.cta-band p{color:var(--muted);max-width:640px;margin:0 auto 18px}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.related{grid-template-columns:1fr}}
+.rel-card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;text-decoration:none;color:var(--ink)}
+.rel-card:hover{border-color:var(--accent-2)}
+.rel-card b{display:block;font-family:"Sora",sans-serif;font-size:17px;margin-bottom:6px}
+.rel-card span{color:var(--muted);font-size:15px}
+footer.site{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--faint);font-size:15px}
+footer.site a{color:var(--muted)}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="AICSL — home">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#0a1d3f"/><text x="32" y="44" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#29c7e8" text-anchor="middle">A</text></svg>
+      AICSL
+    </a>
+    <nav class="main" aria-label="Main navigation">
+      <a href="../../">Home</a>
+      <a href="../../#services">Services</a>
+      <a href="../../#products">All demos</a>
+      <a href="../../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <p class="crumb"><a href="../../">Home</a> &rsaquo; <a href="../../#products">Demos</a> &rsaquo; NovaCloud — Tech Company Demo</p>
+    <div class="note" role="note"><strong>Demo project by AICSL.</strong> Demo website by AICSL — sample data only. Prices, testimonials, logos, stats and service claims on this page are fictional samples, not real offers. No real orders or payments are processed.</div>
+    <section class="hero" aria-labelledby="demoTitle">
+      <span class="tag">Company & portfolio website</span>
+      <h1 id="demoTitle">NovaCloud — Tech Company Demo</h1>
+      <p class="lede">A dark, modern SaaS-style company website. It shows how a cloud or software company presents its product: a hero with a dashboard mockup, services, customer proof, and pricing that switches between monthly and annual billing.</p>
+      <div class="meta">
+        <span>Demo ID: <b>D2</b></span>
+        <span>Service: <b>Company & portfolio website</b></span>
+        <span>Live demo: <a href="https://aicsltech-empire.github.io/Jahed-khan/demos/novacloud/">https://aicsltech-empire.github.io/Jahed-khan/demos/novacloud/</a></span>
+      </div>
+    </section>
+    <section aria-labelledby="capsTitle">
+      <h2 id="capsTitle">What this demo shows</h2>
+      <div class="cols">
+        <div class="card">
+          <h3>Key capabilities</h3>
+          <ul><li>Hero with a product dashboard mockup</li><li>Services, platform and customer sections</li><li>Pricing with a working monthly/annual toggle</li><li>Case studies and customer reviews</li><li>Team, FAQ accordion and contact section</li><li>Mobile hamburger navigation</li></ul>
+        </div>
+        <div class="card">
+          <h3>Features you can try</h3>
+          <ul><li>Pricing: $12 / $39 / $99 per month, or $9 / $31 / $79 per month billed annually (save 20%)</li><li>FAQ answers open and close in place</li><li>Navigation links scroll to their own sections</li><li>Call-to-action buttons scroll to the contact section</li><li>Responsive from 320 px phones to desktop</li></ul>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="techTitle">
+      <h2 id="techTitle">Technology</h2>
+      <div class="card">
+        <ul><li>Static website (HTML, CSS, JavaScript) — no backend, no database</li><li>Google Fonts: Sora, Manrope and Hind Siliguri</li><li>Pricing toggle is a small JavaScript switch; everything else is plain HTML and CSS</li><li>No accounts, no payments, no data collection in the demo</li></ul>
+      </div>
+    </section>
+    <section class="preview" aria-labelledby="previewTitle">
+      <h2 id="previewTitle">Explore the live website</h2>
+      <p>This is the actual demo website, running live — not a screenshot. Scroll, click and try it inside this page, or open it on its own.</p>
+      <div class="toolbar">
+        <div class="group" role="group" aria-label="Preview size">
+          <button type="button" id="viewDesktop" aria-pressed="true">Desktop</button>
+          <button type="button" id="viewMobile" aria-pressed="false">Mobile</button>
+        </div>
+        <button type="button" class="btn btn-ghost" id="viewFullscreen">Full screen</button>
+        <a class="btn btn-ghost" href="https://aicsltech-empire.github.io/Jahed-khan/demos/novacloud/" target="_blank" rel="noopener">Open in new tab</a>
+      </div>
+      <div class="frame-wrap desktop" id="frameWrap">
+        <div class="frame-loading" id="frameLoading" role="status">
+          <div class="spin" aria-hidden="true"></div>
+          <p>Loading the live demo&hellip;</p>
+        </div>
+        <div class="frame-error" id="frameError" role="alert">
+          <div class="box">
+            <h3>The live preview did not load</h3>
+            <p>The demo itself is still available — your connection or browser may be blocking the embedded preview. Open it directly instead:</p>
+            <p><a class="btn btn-cta" href="https://aicsltech-empire.github.io/Jahed-khan/demos/novacloud/" target="_blank" rel="noopener">Open the live demo in a new tab</a></p>
+          </div>
+        </div>
+        <iframe id="demoFrame" src="https://aicsltech-empire.github.io/Jahed-khan/demos/novacloud/" title="Live preview of NovaCloud — Tech Company Demo" loading="lazy"></iframe>
+      </div>
+    </section>
+    <section class="cta-band" aria-labelledby="ctaTitle">
+      <h2 id="ctaTitle">Want a website like this?</h2>
+      <p>Request a similar website for your own business. The inquiry form opens with this demo already attached — you do not need to describe which demo you mean.</p>
+      <a class="btn btn-cta" href="../../#request-novacloud">Request a Similar Website</a>
+    </section>
+    <section aria-labelledby="relatedTitle">
+      <h2 id="relatedTitle">More demos</h2>
+      <div class="related">
+        <a class="rel-card" href="../mudir-shop/"><b>Mudir Shop Website</b><span>Shop & small business website</span></a><a class="rel-card" href="../vertex-labs/"><b>Vertex Labs — Tech Company Demo</b><span>Company & portfolio website</span></a><a class="rel-card" href="../pulseai/"><b>PulseAI — Tech Company Demo</b><span>Company & portfolio website</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <span>Artificial Intelligence &amp; Control Systems Lab (AICSL) — a global technology lab.</span>
+    <span>WhatsApp: <a href="https://wa.me/8801642786027">+880 1642-786027</a> &middot; Email: <a href="mailto:www.aicsltech.empire@gmail.com">www.aicsltech.empire@gmail.com</a></span>
+    <span><a href="../../">Back to the AICSL homepage</a></span>
+  </div>
+</footer>
+<script>/* Detail-page behaviour: preview device toggle, fullscreen, iframe load/error states. */
+(function(){
+  var wrap=document.getElementById('frameWrap');
+  var frame=document.getElementById('demoFrame');
+  var loading=document.getElementById('frameLoading');
+  var errorBox=document.getElementById('frameError');
+  var btnD=document.getElementById('viewDesktop');
+  var btnM=document.getElementById('viewMobile');
+  var btnFs=document.getElementById('viewFullscreen');
+  var loaded=false;
+  function setMode(mode){
+    var mobile = mode==='mobile';
+    wrap.classList.toggle('mobile', mobile);
+    wrap.classList.toggle('desktop', !mobile);
+    btnD.setAttribute('aria-pressed', String(!mobile));
+    btnM.setAttribute('aria-pressed', String(mobile));
+  }
+  btnD.addEventListener('click', function(){ setMode('desktop'); });
+  btnM.addEventListener('click', function(){ setMode('mobile'); });
+  btnFs.addEventListener('click', function(){
+    if (wrap.requestFullscreen) { wrap.requestFullscreen(); }
+    else if (wrap.webkitRequestFullscreen) { wrap.webkitRequestFullscreen(); }
+  });
+  function markLoaded(){
+    if (loaded) return;
+    /* The load event is the signal. A same-origin read is only a best-effort
+       check: if the document is readable AND empty, wait for the timeout
+       fallback; if it cannot be read (e.g. the page is served cross-origin
+       in a test), the load event alone is enough. */
+    try {
+      var doc = frame.contentDocument;
+      if (doc && doc.documentElement && !doc.documentElement.innerHTML.trim()) { return; }
+    } catch (e) { /* unreadable: proceed on the load event */ }
+    loaded = true;
+    loading.style.display = 'none';
+    errorBox.style.display = 'none';
+  }
+  frame.addEventListener('load', markLoaded);
+  /* If the demo does not render within 12 seconds, offer the reliable fallback. */
+  setTimeout(function(){
+    if (!loaded) {
+      loading.style.display = 'none';
+      errorBox.style.display = 'flex';
+    }
+  }, 12000);
+})();
+</script>
+</body>
+</html>
