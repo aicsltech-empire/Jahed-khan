@@ -354,7 +354,14 @@
       .field { margin-bottom: 16px; }
       .field label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 7px; }
       .consent-line { display: flex !important; gap: 9px; align-items: flex-start; font-weight: 400 !important; line-height: 1.5; cursor: pointer; }
-      .consent-line input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); }
+      /* Defect fix (2026-12-02): the generic ".field input" rule below has
+         the same specificity and comes later, so its width:100% and
+         min-height:48px used to stretch this checkbox to full width and
+         48px tall, pushing its label off the card and overflowing it.
+         The stronger ".field .consent-line" selector wins, and min-width /
+         min-height pin the box back to 18px. */
+      .field .consent-line input { flex: none; width: 18px; min-width: 18px; height: 18px; min-height: 18px; margin-top: 2px; accent-color: var(--accent); }
+      .consent-line span { min-width: 0; }
       /* Stage 7.1A Section D honeypot: off-screen, never display:none, so
          bots see the field and people (and screen readers) never do. */
       .hp-field { position: absolute !important; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
@@ -4001,6 +4008,22 @@
           var supportEl = document.getElementById("support");
           var lastY = window.scrollY || 0;
           var formActive = false;
+          /* Defect fix (2026-12-02): the floats sit fixed in the bottom
+             corners, so they could cover a wizard nav button (e.g. "Review
+             my request") whenever the form was scrolled to the bottom edge
+             of the viewport. The old focus/scroll logic only hid them while
+             scrolling down or while a field had focus, so a tap could still
+             land on a float. Hide them whenever the intake/support form
+             area is visible in the viewport at all. */
+          var formVisible = false;
+          if ("IntersectionObserver" in window) {
+            var formObserver = new IntersectionObserver(function (entries) {
+              formVisible = entries.some(function (en) { return en.isIntersecting; });
+              updateFloats();
+            });
+            if (intakeEl) { formObserver.observe(intakeEl); }
+            if (supportEl) { formObserver.observe(supportEl); }
+          }
           function setHidden(hide) {
             guide.classList.toggle("hide-floats", hide);
             if (wa) { wa.classList.toggle("hide-floats", hide); }
@@ -4016,7 +4039,7 @@
             var dialogOpen = !!document.querySelector("dialog[open]");
             var hide;
             if (panelOpen) { hide = false; }
-            else if (formActive || dialogOpen) { hide = true; }
+            else if (formActive || dialogOpen || formVisible) { hide = true; }
             else if (y > lastY + 6 && y > 120) { hide = true; }
             else if (y < lastY - 6 || y <= 120) { hide = false; }
             else { hide = guide.classList.contains("hide-floats"); }
