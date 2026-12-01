@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aicsltech-empire.github.io/Jahed-khan/sitemap.xml
