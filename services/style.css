@@ -1,0 +1,156 @@
+/* AICSL service pages — lean stylesheet.
+   Rules extracted verbatim from the homepage (index.html <style>, lines 61-711):
+   same colour variables, typography, header, nav, buttons, cards and footer.
+   Only the rules these pages use are included; nothing was redesigned. */
+:root {
+  --bg: #050d21;
+  --bg-2: #071630;
+  --panel: #0a1d3f;
+  --panel-2: #0d2450;
+  --line: #1c3a6e;
+  --ink: #eef4ff;
+  --muted: #a9bde0;
+  --faint: #7e93bd;
+  --accent: #3d8bff;
+  --accent-2: #29c7e8;
+  --wa: #25d366;
+  --wa-ink: #052e16;
+  --radius: 14px;
+  --maxw: 1140px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--accent-2); }
+h1, h2, h3 { font-family: "Sora", "Manrope", system-ui, sans-serif; line-height: 1.15; margin: 0; }
+section { scroll-margin-top: 128px; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+/* ---------- Header / nav ---------- */
+header.site {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(5, 13, 33, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav { display: flex; align-items: center; gap: 18px; min-height: 68px; }
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); margin-right: auto; min-height: 48px; }
+.brand-logo { width: 40px; height: 40px; flex: none; display: block; }
+.brand-name { font-family: "Sora", sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.2px; line-height: 1.1; }
+.brand-sub { display: block; font-family: "Manrope", sans-serif; font-weight: 600; font-size: 11px; color: var(--faint); letter-spacing: 0.14em; text-transform: uppercase; }
+nav.main { display: flex; align-items: center; gap: 4px; }
+nav.main a {
+  color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14.5px;
+  padding: 9px 9px; border-radius: 9px; min-height: 44px; display: inline-flex; align-items: center;
+}
+.nav2 { border-top: 1px solid var(--line); }
+.nav2 nav.main { flex-wrap: wrap; padding: 4px 0; }
+nav.main a:hover, nav.main a:focus-visible { color: var(--ink); background: var(--panel); }
+.skip-link { position: absolute; left: 16px; top: -70px; z-index: 400; background: #2563eb; color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; transition: top 0.2s ease; }
+.skip-link:focus { top: 12px; }
+.menu-toggle {
+  display: none; background: var(--panel); border: 1px solid var(--line); color: var(--ink);
+  width: 48px; height: 48px; border-radius: 10px; cursor: pointer; align-items: center; justify-content: center;
+}
+.menu-toggle svg { width: 24px; height: 24px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 48px; padding: 12px 22px; border-radius: 11px;
+  font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer;
+  border: 1px solid transparent; font-family: inherit;
+}
+.btn-primary { background: #2563eb; color: #fff; }
+.btn-primary:hover { background: #2f7df2; }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--accent); }
+.btn-wa { background: var(--wa); color: var(--wa-ink); }
+.btn-wa:hover { background: #1fbe5b; }
+.btn-sm { min-height: 44px; padding: 9px 17px; font-size: 15px; }
+
+/* ---------- Sections ---------- */
+.section { padding: 72px 0; }
+.section.alt { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sec-head h2 { font-size: clamp(27px, 3.6vw, 38px); font-weight: 700; }
+.sec-head p { color: var(--muted); margin: 12px 0 0; font-size: 18px; }
+.page-hero h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; letter-spacing: -0.01em; }
+.page-hero h1 .hl { color: var(--accent-2); }
+.lede { color: var(--muted); font-size: 19px; margin: 20px 0 0; max-width: 34em; }
+.crumbs { color: var(--faint); font-size: 14.5px; margin: 0 0 18px; }
+.crumbs a { color: var(--muted); text-decoration: none; font-weight: 600; }
+.crumbs a:hover { color: var(--ink); }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+/* ---------- Cards / deliverables ---------- */
+.cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cat-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; }
+.cat-card h3 { font-size: 18.5px; font-weight: 700; margin-bottom: 8px; }
+.cat-card > p { color: var(--muted); margin: 0 0 14px; font-size: 15.5px; }
+.cat-card .deliv li { font-size: 15px; }
+.cat-card .svc-actions { margin-top: auto; padding-top: 18px; }
+.deliv { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.deliv li { position: relative; padding-left: 26px; color: var(--muted); font-size: 16px; }
+.deliv li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 9px; height: 9px; border-radius: 3px; background: var(--accent); }
+.svc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: step; }
+.steps li { position: relative; padding-left: 46px; color: var(--muted); }
+.steps li::before {
+  counter-increment: step; content: counter(step);
+  position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--accent-2);
+  font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.steps li strong { color: var(--ink); }
+
+/* ---------- CTA band (homepage rule, verbatim) ---------- */
+.cta-band { margin-top: 34px; background: linear-gradient(120deg, #0b2a5e, #0d3a75); border: 1px solid var(--line); border-radius: 16px; padding: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.cta-band h3 { font-size: 24px; flex: 1 1 320px; }
+.cta-band p { color: var(--muted); margin: 6px 0 0; font-family: "Manrope", sans-serif; font-weight: 500; font-size: 16px; }
+
+/* ---------- Footer (homepage rules, verbatim) ---------- */
+footer.site { border-top: 1px solid var(--line); background: var(--bg-2); padding: 44px 0 40px; }
+.foot-grid { display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; }
+.foot-grid nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.foot-grid nav a { color: var(--muted); text-decoration: none; font-weight: 600; padding: 8px 2px; min-height: 40px; display: inline-flex; align-items: center; }
+.foot-grid nav a:hover { color: var(--ink); }
+.foot-contact { color: var(--muted); font-size: 15.5px; display: grid; gap: 4px; }
+.foot-contact a { color: var(--muted); }
+.copy { color: var(--faint); font-size: 14.5px; margin-top: 30px; border-top: 1px solid var(--line); padding-top: 20px; }
+
+/* ---------- Responsive (homepage breakpoints, adapted to these pages) ---------- */
+@media (max-width: 1120px) {
+  .nav .btn { display: none; }
+  nav.main a { padding: 10px 9px; }
+}
+@media (max-width: 960px) {
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .nav2 { border-top: none; padding: 0; }
+  .nav2 nav.main { padding: 10px 16px 16px; }
+  nav.main {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--bg-2); border-bottom: 1px solid var(--line);
+    flex-direction: column; align-items: stretch; gap: 2px;
+  }
+  nav.main.open { display: flex; }
+  nav.main a { padding: 12px; }
+  .menu-toggle { display: inline-flex; }
+  .nav .btn { display: none; }
+  .cat-grid { grid-template-columns: 1fr; }
+  .section { padding: 54px 0; }
+  .cta-band { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  }
