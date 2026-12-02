@@ -153,4 +153,8 @@ footer.site { border-top: 1px solid var(--line); background: var(--bg-2); paddin
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  }
+}
+
+.faq-item{border:1px solid rgba(125,211,252,.25);border-radius:12px;padding:14px 16px;margin:10px 0;background:rgba(13,36,80,.35)}
+.faq-item summary{cursor:pointer;font-weight:700}
+.faq-item p{margin:10px 0 2px}
