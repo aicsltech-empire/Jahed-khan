@@ -1,5 +1,5 @@
-const CACHE='aicsl-pwa-v60';
-const CORE=['./index.html','./offline.html','./manifest.webmanifest','./brand/icon-192.svg','./brand/icon-512.svg','./brand/icon-maskable-512.svg'];
+const CACHE='aicsl-pwa-v61';
+const CORE=['./index.html','./offline.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
