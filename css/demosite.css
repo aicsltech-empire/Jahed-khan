@@ -94,3 +94,6 @@
 .ds-anim *{animation-play-state:paused}
 .ds-anim.playing *{animation-play-state:running}
 .ds-anim.paused *{animation-play-state:paused!important}
+
+/* V59 a11y: visible keyboard focus inside demo sites */
+.ds-site :focus-visible{outline:3px solid #f5d67b;outline-offset:2px}

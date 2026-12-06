@@ -6,36 +6,39 @@
 <title>Page not found — AICSL</title>
 <meta name="description" content="This page does not exist on the AICSL website. Return to the homepage or contact the lab." />
 <meta name="robots" content="noindex" />
+<meta name="theme-color" content="#070605" />
+<link rel="icon" href="https://aicsltech-empire.github.io/Jahed-khan/brand/aicsl-logo-royal-orbit.svg" />
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     min-height: 100vh; display: grid; place-items: center; padding: 24px;
-    background: linear-gradient(165deg, #071630 0%, #050d21 100%);
-    color: #eef4ff; font-family: Arial, Helvetica, sans-serif; text-align: center;
+    background: radial-gradient(700px 400px at 50% 30%, rgba(212,175,55,.14), transparent 60%), linear-gradient(165deg, #0d0b08 0%, #070605 100%);
+    color: #f4ecd9; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; text-align: center;
   }
   .card { max-width: 560px; }
   .logo { width: 96px; height: 96px; margin: 0 auto 20px; display: block; }
   h1 { font-size: clamp(34px, 7vw, 52px); line-height: 1.1; }
-  h1 span { color: #29c7e8; }
-  p { color: #a9bde0; font-size: 18px; line-height: 1.6; margin-top: 16px; }
+  h1 span { color: #d4af37; }
+  p { color: #cfc6ae; font-size: 18px; line-height: 1.6; margin-top: 16px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
   a.btn {
     display: inline-block; padding: 13px 24px; border-radius: 10px;
     font-weight: 700; text-decoration: none; font-size: 16px;
   }
-  a.primary { background: #2563eb; color: #fff; }
-  a.ghost { border: 1px solid #2a4d8f; color: #eef4ff; }
-  .foot { margin-top: 32px; color: #7e93bd; font-size: 14px; }
+  a.primary { background: linear-gradient(180deg, #f5d67b, #d4af37); color: #070605; }
+  a.ghost { border: 1px solid #5a4a24; color: #f5d67b; }
+  .foot { margin-top: 32px; color: #a99a76; font-size: 14px; }
+  a:focus-visible { outline: 3px solid #f5d67b; outline-offset: 3px; }
 </style>
 </head>
 <body>
   <main class="card">
-    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0d2450" stroke="#2a4d8f" stroke-width="2"/><path d="M14.5 35.5 L24 13.5 L33.5 35.5" fill="none" stroke="#7dd3fc" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.6 27.5 H29.4" stroke="#29c7e8" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="13.5" r="2.7" fill="#29c7e8"/></svg>
+    <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="AICSL logo"><defs><linearGradient id="lg404" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d67b"/><stop offset=".55" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6d1f"/></linearGradient></defs><ellipse cx="50" cy="50" rx="44" ry="17" fill="none" stroke="url(#lg404)" stroke-width="2.5" transform="rotate(-24 50 50)"/><circle cx="90" cy="34" r="4" fill="#d4af37"/><path d="M50 12 L84 84 L66 84 L50 48 L34 84 L16 84 Z" fill="none" stroke="url(#lg404)" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="66" r="6" fill="#d4af37"/></svg>
     <h1>Page not found<span>.</span></h1>
     <p>This page doesn&rsquo;t exist on the AICSL website, or it was moved. The homepage has everything the lab offers — websites, apps, AI, robotics and security.</p>
     <div class="actions">
       <a class="btn primary" href="https://aicsltech-empire.github.io/Jahed-khan/">Back to the homepage</a>
-      <a class="btn ghost" href="https://aicsltech-empire.github.io/Jahed-khan/#contact">Contact AICSL</a>
+      <a class="btn ghost" href="https://aicsltech-empire.github.io/Jahed-khan/#page=contact">Contact AICSL</a>
     </div>
     <p class="foot">AICSL — Artificial Intelligence &amp; Control Systems Lab</p>
   </main>

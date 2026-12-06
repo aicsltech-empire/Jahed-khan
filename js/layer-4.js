@@ -371,8 +371,8 @@ function shopBody(sv){
    (ids.length?ids.map(function(k){var x=p.find(function(y){return y.id==k});
     return '<div class="ds-line"><img class="ds-thumb" src="'+x.img+'" alt="">'+
      '<span>'+E(x.name)+' — '+money(x.price)+'</span>'+
-     '<button class="ds-btn" data-ds="qty" data-arg="'+k+':-1">−</button><b>'+S.cart[k]+'</b>'+
-     '<button class="ds-btn" data-ds="qty" data-arg="'+k+':1">+</button>'+
+     '<button class="ds-btn" aria-label="Decrease quantity" data-ds="qty" data-arg="'+k+':-1">−</button><b>'+S.cart[k]+'</b>'+
+     '<button class="ds-btn" aria-label="Increase quantity" data-ds="qty" data-arg="'+k+':1">+</button>'+
      '<button class="ds-btn" data-ds="remove" data-arg="'+k+'">Remove</button></div>'}).join("")+
     '<p><b>Total: '+money(cartTotal(sv))+'</b></p>'+
     '<button class="ds-btn ds-gold" data-ds="page" data-arg="2">Go to checkout</button> '+
