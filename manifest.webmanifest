@@ -1,0 +1,39 @@
+{
+  "name": "AICSL",
+  "short_name": "AICSL",
+  "description": "AICSL \u2014 Websites, Apps, AI, Robotics, Security & Automation",
+  "id": "/Jahed-khan/",
+  "start_url": "/Jahed-khan/",
+  "scope": "/Jahed-khan/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#070605",
+  "background_color": "#070605",
+  "icons": [
+    {
+      "src": "brand/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "brand/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "brand/icon-maskable-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
+  "lang": "en",
+  "dir": "ltr"
+}
