@@ -129,7 +129,7 @@ document.addEventListener("submit",function(ev){
   if(/^https?:$/.test(location.protocol))payload.source_url=location.href.slice(0,500);
   var idem="v51-"+Date.now()+"-"+Math.random().toString(36).slice(2,12);
   var ctrl=("AbortController" in window)?new AbortController():null;
-  var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},30000):null;
   fetch(ENDPOINT+"/api/v1/inquiries",{method:"POST",
     headers:{"Content-Type":"application/json","Idempotency-Key":idem},
     body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
@@ -154,7 +154,7 @@ document.addEventListener("submit",function(ev){
     if(box){
       var warn=document.createElement("div");warn.className="err";warn.id="cobackenderr51";
       warn.setAttribute("role","alert");
-      warn.textContent="Backend submission did not complete ("+(err&&err.message?err.message:"network error")+"). Nothing was received by the server — use the email option below or retry on the deployed site.";
+      warn.textContent="Backend submission did not complete ("+(err&&err.message?err.message:"network error")+"). It may already have been received by the server — please email www.aicsltech.empire@gmail.com to confirm before submitting again, or use the email option below.";
       box.insertBefore(warn,box.firstChild);
     }
   });
@@ -171,7 +171,7 @@ document.addEventListener("submit",function(ev){
 var ENDPOINT="https://aicsl-api.www-aicsltech-empire.workers.dev";
 var SITE_KEY="0x4AAAAAAGbptHQPcUJTeHYN";
 var ALLOWED=(location.hostname==="aicsltech-empire.github.io");
-var tkToken="";
+var tkToken="";var tkWidget=null;var tkBusy=false;var tkIdem="";var tkIdemSig="";
 if(window.AICSL_BACKEND){AICSL_BACKEND.trackLive=true;AICSL_BACKEND.supportLive=true;}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function inject(){
@@ -196,7 +196,7 @@ function inject(){
     if(ALLOWED){
       var render=function(){var box=document.getElementById("tkts");
         if(window.turnstile&&box&&!box.dataset.done){box.dataset.done="1";
-          try{turnstile.render(box,{sitekey:SITE_KEY,
+          try{tkWidget=turnstile.render(box,{sitekey:SITE_KEY,
             callback:function(t){tkToken=t;},
             "expired-callback":function(){tkToken="";},
             "error-callback":function(){tkToken="";}});}catch(e){}}};
@@ -212,9 +212,9 @@ new MutationObserver(function(){if(queued)return;queued=true;
   requestAnimationFrame(function(){queued=false;inject();});})
   .observe(document.body,{childList:true,subtree:true});
 inject();
-function post(path,payload,idem){
+function post(path,payload,idem,timeoutMs){
   var ctrl=("AbortController" in window)?new AbortController():null;
-  var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},timeoutMs||15000):null;
   var headers={"Content-Type":"application/json"};
   if(idem)headers["Idempotency-Key"]=idem;
   return fetch(ENDPOINT+path,{method:"POST",headers:headers,
@@ -236,7 +236,7 @@ function doTrack(){
     out.innerHTML='<p class="err" role="alert">Live tracking activates on the deployed site origin. Nothing was checked with the server from this preview.</p>';
     return;}
   out.innerHTML='<p class="muted">Checking AICSL backend…</p>';
-  post("/api/v1/track",{reference_number:ref,email:em}).then(function(res){
+  post("/api/v1/track",{reference_number:ref,email:em},null,15000).then(function(res){
     if(res.status===200&&res.data.status){
       out.innerHTML='<div class="refbox"><b>'+esc(res.data.reference_number||ref)+'</b>'+
         '<p>Status: <b>'+esc(res.data.status)+'</b></p>'+
@@ -247,7 +247,7 @@ function doTrack(){
     out.innerHTML='<p class="err" role="alert">Tracking service unreachable right now. Nothing was checked — retry later or email www.aicsltech.empire@gmail.com.</p>';
   });
 }
-function doTicket(orig){
+function doTicket(orig,btn){
   var g=function(id){var e=document.getElementById(id);return e?e.value.trim():"";};
   var sj=g("tksubj"),ms=g("tkmsg"),pr=g("tkprio")||"Normal";
   var nm=g("tkname"),em=g("tkemail");
@@ -262,25 +262,40 @@ function doTicket(orig){
     var o2=document.getElementById("tkout");
     if(o2)o2.innerHTML='<p class="err" role="alert">Preview origin: live ticket submission activates on the deployed site. Nothing was received by the server.</p>'+o2.innerHTML;
     return;}
+  if(tkBusy)return;
+  var tok=tkToken;
+  if(!tok&&window.turnstile&&tkWidget!==null){
+    try{tok=turnstile.getResponse(tkWidget)||"";}catch(e){tok="";}}
+  if(!tok){
+    out.innerHTML='<p class="err" role="alert">Please complete the "Verify you are human" spam check first, then press Create ticket again. Your ticket has not been sent yet.</p>';
+    return;}
+  var sig=[nm,em,pr,sj,ms].join("\n");
+  if(sig!==tkIdemSig){tkIdemSig=sig;
+    tkIdem="v57-tkt-"+Date.now()+"-"+Math.random().toString(36).slice(2,12);}
+  tkBusy=true;if(btn)btn.disabled=true;
   out.innerHTML='<p class="muted">Sending ticket to AICSL backend…</p>';
-  var idem="v56-tkt-"+Date.now()+"-"+Math.random().toString(36).slice(2,12);
+  var done=function(){tkBusy=false;if(btn)btn.disabled=false;tkToken="";
+    if(window.turnstile&&tkWidget!==null){try{turnstile.reset(tkWidget);}catch(e){}}};
   post("/api/v1/support-tickets",{
     customer_name:nm,contact_email:em,category:"Technical",priority:pr,
     message:(sj+" — "+ms).slice(0,5000),privacy_consent:true,
-    turnstile_token:tkToken,inWebsite:g("tkinWebsite")},idem)
+    turnstile_token:tok,inWebsite:g("tkinWebsite")},tkIdem,30000)
   .then(function(res){
+    done();
     if((res.status===201||res.status===200)&&res.data.reference_number){
+      tkIdem="";tkIdemSig="";
       out.innerHTML='<div class="refbox"><b>Support ticket received by the AICSL backend.</b>'+
         '<p>Your ticket reference: <b>'+esc(res.data.reference_number)+'</b></p>'+
         '<p class="muted">Status: '+esc(res.data.status||"OPEN")+'. Support is available 24/7; response within 24 hours.</p></div>';
       return;}
-    throw new Error((res.data.error&&res.data.error.message)||("HTTP "+res.status));
+    out.innerHTML='<p class="err" role="alert">The server did not accept the ticket ('+
+      esc((res.data.error&&res.data.error.message)||("HTTP "+res.status))+
+      '). Nothing was saved. Please complete the spam check again and retry — your form entries are kept. Or email www.aicsltech.empire@gmail.com.</p>';
   }).catch(function(err){
-    if(orig)orig();
-    var o3=document.getElementById("tkout");
-    if(o3)o3.innerHTML='<p class="err" role="alert">Backend ticket submission did not complete ('+
+    done();
+    out.innerHTML='<p class="err" role="alert">Backend ticket submission did not complete ('+
       esc(err&&err.message?err.message:"network error")+
-      '). Nothing was received by the server — the copy below is on this device only. Email www.aicsltech.empire@gmail.com or retry.</p>'+o3.innerHTML;
+      '). It may already have been received by the server. Please complete the spam check again and press Create ticket to retry safely (the same submission key prevents a duplicate), or email www.aicsltech.empire@gmail.com to confirm.</p>';
   });
 }
 document.addEventListener("click",function(ev){
@@ -289,6 +304,6 @@ document.addEventListener("click",function(ev){
   var oc=b.getAttribute("onclick")||"";
   if(oc.indexOf("track34()")>=0){ev.preventDefault();ev.stopPropagation();inject();doTrack();}
   else if(oc.indexOf("ticket34()")>=0){ev.preventDefault();ev.stopPropagation();inject();
-    doTicket(typeof window.ticket34==="function"?window.ticket34:null);}
+    doTicket(typeof window.ticket34==="function"?window.ticket34:null,b);}
 },true);
 })();
