@@ -39,7 +39,7 @@ var SITE_KEY="0x4AAAAAAGbptHQPcUJTeHYN"; /* public by design (public/config) */
 var token="";
 var ALLOWED=(location.hostname==="aicsltech-empire.github.io");
 window.AICSL_BACKEND={endpoint:ENDPOINT,connected:true,
-  trackLive:false,supportLive:false};
+  trackLive:true,supportLive:true};
 try{
   if(window.AICSL_CONFIG&&AICSL_CONFIG.enquiry){
     AICSL_CONFIG.enquiry.mode="live-worker";
@@ -71,7 +71,7 @@ function loadTurnstile(form){
   var out=document.getElementById("coout");
   form.insertBefore(box,out||null);
   var note=document.createElement("p");note.className="muted";note.id="cobackend51";
-  note.textContent=ALLOWED?"Backend connected: enquiries submit to the live AICSL API (spam check applies). Track/support remain on-device until those endpoints go live.":"Backend connected in code: live submission activates on the deployed site origin (API CORS + spam check). In this preview, submitting saves an honest NOT SENT copy with email option. Track/support remain on-device until those endpoints go live.";
+  note.textContent=ALLOWED?"Backend connected: enquiries submit to the live AICSL API (spam check applies). Track/support submit to the live backend.":"Backend connected in code: live submission activates on the deployed site origin (API CORS + spam check). In this preview, submitting saves an honest NOT SENT copy with email option. Track/support submit to the live backend.";
   form.insertBefore(note,box);
   function render(){
     if(window.turnstile&&!box.dataset.done){box.dataset.done="1";
@@ -158,5 +158,137 @@ document.addEventListener("submit",function(ev){
       box.insertBefore(warn,box.firstChild);
     }
   });
+},true);
+})();
+
+/* ---- V56 track/support live wiring (Jahed authorised 2026-12-07) ----
+   POST /api/v1/track {reference_number,email}
+   POST /api/v1/support-tickets {customer_name,contact_email,category,priority,
+     message,privacy_consent,turnstile_token,inWebsite:""} + Idempotency-Key.
+   Honest fallback if backend not yet deployed / unreachable. */
+(function(){
+"use strict";
+var ENDPOINT="https://aicsl-api.www-aicsltech-empire.workers.dev";
+var SITE_KEY="0x4AAAAAAGbptHQPcUJTeHYN";
+var ALLOWED=(location.hostname==="aicsltech-empire.github.io");
+var tkToken="";
+if(window.AICSL_BACKEND){AICSL_BACKEND.trackLive=true;AICSL_BACKEND.supportLive=true;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function inject(){
+  var tr=document.getElementById("trackref");
+  if(tr&&!document.getElementById("trackemail")){
+    var d=document.createElement("div");
+    d.innerHTML='<label for="trackemail">Email used on the enquiry</label>'+
+      '<input id="trackemail" type="email" autocomplete="email" placeholder="you@example.com">'+
+      '<p class="muted">Live tracking checks the AICSL backend (reference + email).</p>';
+    tr.parentNode.insertBefore(d,tr.nextSibling);
+  }
+  var sj=document.getElementById("tksubj");
+  if(sj&&!document.getElementById("tkname")){
+    var d2=document.createElement("div");
+    d2.innerHTML='<label for="tkname">Your name</label><input id="tkname" autocomplete="name">'+
+      '<label for="tkemail">Contact email</label><input id="tkemail" type="email" autocomplete="email">'+
+      '<input id="tkinWebsite" name="inWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">'+
+      '<label><input id="tkconsent" type="checkbox"> I agree to the privacy policy</label>'+
+      '<div id="tkts" role="group" aria-label="Spam check"></div>'+
+      '<p class="muted">Tickets submit to the live AICSL backend (spam check applies).</p>';
+    sj.parentNode.insertBefore(d2,sj);
+    if(ALLOWED){
+      var render=function(){var box=document.getElementById("tkts");
+        if(window.turnstile&&box&&!box.dataset.done){box.dataset.done="1";
+          try{turnstile.render(box,{sitekey:SITE_KEY,
+            callback:function(t){tkToken=t;},
+            "expired-callback":function(){tkToken="";},
+            "error-callback":function(){tkToken="";}});}catch(e){}}};
+      if(window.turnstile)render();
+      else{var s=document.createElement("script");
+        s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        s.async=true;s.onload=render;document.head.appendChild(s);}
+    }
+  }
+}
+var queued=false;
+new MutationObserver(function(){if(queued)return;queued=true;
+  requestAnimationFrame(function(){queued=false;inject();});})
+  .observe(document.body,{childList:true,subtree:true});
+inject();
+function post(path,payload,idem){
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+  var headers={"Content-Type":"application/json"};
+  if(idem)headers["Idempotency-Key"]=idem;
+  return fetch(ENDPOINT+path,{method:"POST",headers:headers,
+    body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){return r.json().catch(function(){return{};})
+    .then(function(d){return{status:r.status,data:d};});})
+  .then(function(res){if(timer)clearTimeout(timer);return res;},
+        function(err){if(timer)clearTimeout(timer);throw err;});
+}
+function doTrack(){
+  var ref=(document.getElementById("trackref").value||"").trim().toUpperCase();
+  var em=(document.getElementById("trackemail")||{}).value||"";
+  em=em.trim();
+  var out=document.getElementById("trackout");
+  if(!ref){out.innerHTML='<p class="err">Enter a reference number first.</p>';return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){
+    out.innerHTML='<p class="err">Enter the email used on the enquiry to track it live.</p>';return;}
+  if(!ALLOWED){
+    out.innerHTML='<p class="err" role="alert">Live tracking activates on the deployed site origin. Nothing was checked with the server from this preview.</p>';
+    return;}
+  out.innerHTML='<p class="muted">Checking AICSL backend…</p>';
+  post("/api/v1/track",{reference_number:ref,email:em}).then(function(res){
+    if(res.status===200&&res.data.status){
+      out.innerHTML='<div class="refbox"><b>'+esc(res.data.reference_number||ref)+'</b>'+
+        '<p>Status: <b>'+esc(res.data.status)+'</b></p>'+
+        '<p class="muted">Live status from the AICSL backend. An enquiry is not a contract; the owner reviews before any acceptance.</p></div>';
+      return;}
+    out.innerHTML='<p class="err" role="alert">No matching request found for that reference and email — or the tracking service is not available yet. Check both and retry, or email www.aicsltech.empire@gmail.com.</p>';
+  }).catch(function(){
+    out.innerHTML='<p class="err" role="alert">Tracking service unreachable right now. Nothing was checked — retry later or email www.aicsltech.empire@gmail.com.</p>';
+  });
+}
+function doTicket(orig){
+  var g=function(id){var e=document.getElementById(id);return e?e.value.trim():"";};
+  var sj=g("tksubj"),ms=g("tkmsg"),pr=g("tkprio")||"Normal";
+  var nm=g("tkname"),em=g("tkemail");
+  var cs=document.getElementById("tkconsent");
+  var out=document.getElementById("tkout");
+  if(sj.length<3||ms.length<5){
+    out.innerHTML='<p class="err">Add a subject (3+ characters) and message (5+ characters).</p>';return;}
+  if(nm.length<2||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||!(cs&&cs.checked)){
+    out.innerHTML='<p class="err">Add your name, a valid contact email, and tick privacy consent.</p>';return;}
+  if(!ALLOWED){
+    if(orig)orig();
+    var o2=document.getElementById("tkout");
+    if(o2)o2.innerHTML='<p class="err" role="alert">Preview origin: live ticket submission activates on the deployed site. Nothing was received by the server.</p>'+o2.innerHTML;
+    return;}
+  out.innerHTML='<p class="muted">Sending ticket to AICSL backend…</p>';
+  var idem="v56-tkt-"+Date.now()+"-"+Math.random().toString(36).slice(2,12);
+  post("/api/v1/support-tickets",{
+    customer_name:nm,contact_email:em,category:"Technical",priority:pr,
+    message:(sj+" — "+ms).slice(0,5000),privacy_consent:true,
+    turnstile_token:tkToken,inWebsite:g("tkinWebsite")},idem)
+  .then(function(res){
+    if((res.status===201||res.status===200)&&res.data.reference_number){
+      out.innerHTML='<div class="refbox"><b>Support ticket received by the AICSL backend.</b>'+
+        '<p>Your ticket reference: <b>'+esc(res.data.reference_number)+'</b></p>'+
+        '<p class="muted">Status: '+esc(res.data.status||"OPEN")+'. Support is available 24/7; response within 24 hours.</p></div>';
+      return;}
+    throw new Error((res.data.error&&res.data.error.message)||("HTTP "+res.status));
+  }).catch(function(err){
+    if(orig)orig();
+    var o3=document.getElementById("tkout");
+    if(o3)o3.innerHTML='<p class="err" role="alert">Backend ticket submission did not complete ('+
+      esc(err&&err.message?err.message:"network error")+
+      '). Nothing was received by the server — the copy below is on this device only. Email www.aicsltech.empire@gmail.com or retry.</p>'+o3.innerHTML;
+  });
+}
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest?ev.target.closest("button"):null;
+  if(!b)return;
+  var oc=b.getAttribute("onclick")||"";
+  if(oc.indexOf("track34()")>=0){ev.preventDefault();ev.stopPropagation();inject();doTrack();}
+  else if(oc.indexOf("ticket34()")>=0){ev.preventDefault();ev.stopPropagation();inject();
+    doTicket(typeof window.ticket34==="function"?window.ticket34:null);}
 },true);
 })();
