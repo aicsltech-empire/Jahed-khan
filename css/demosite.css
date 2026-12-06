@@ -1,0 +1,96 @@
+
+.ds-site{border:1px solid var(--gold,#c9a227);border-radius:18px;overflow:hidden;background:#0d0b07;color:#f3ead2;margin:14px 0}
+.ds-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;background:#141007;border-bottom:1px solid #c9a22766}
+.ds-brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:1.05rem}
+.ds-logo{color:#e8c65a;font-size:1.4rem}
+.ds-chip{display:inline-block;border:1px solid #c9a22788;color:#e8c65a;border-radius:999px;padding:2px 10px;font-size:.75rem;margin:2px 0}
+.ds-nav{display:flex;flex-wrap:wrap;gap:6px}
+.ds-navbtn{background:transparent;color:#f3ead2;border:1px solid #c9a22755;border-radius:999px;padding:7px 14px;cursor:pointer}
+.ds-navbtn.on{background:#c9a227;color:#141007;font-weight:700}
+.ds-btn{background:#1d1809;color:#f3ead2;border:1px solid #c9a22777;border-radius:10px;padding:8px 14px;cursor:pointer}
+.ds-btn:hover{border-color:#e8c65a}
+.ds-gold{background:#c9a227;color:#141007;font-weight:700}
+.ds-ghost{background:transparent}
+.ds-link{background:none;border:none;color:#e8c65a;cursor:pointer;text-align:left;padding:2px 0;display:block}
+.ds-status{padding:8px 18px;background:#191307;color:#e8c65a;font-size:.9rem;border-bottom:1px solid #c9a22733}
+.ds-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;padding:28px 22px}
+.ds-hero h1{font-size:clamp(1.6rem,4vw,2.6rem);margin:.3em 0}
+.ds-heroimg{width:100%;height:260px;object-fit:cover;border-radius:14px;border:1px solid #c9a22766}
+.ds-sec{padding:20px 22px}
+.ds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:14px 0}
+.ds-card{border:1px solid #c9a22744;border-radius:14px;padding:16px;background:#151106}
+.ds-prodimg{width:100%;height:130px;object-fit:cover;border-radius:10px}
+.ds-row{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:10px 0}
+.ds-lab{display:block;margin:10px 0;font-size:.9rem;color:#d8c9a3}
+.ds-lab input,.ds-lab select,.ds-lab textarea{display:block;width:100%;max-width:520px;margin-top:5px;padding:10px;border-radius:10px;border:1px solid #c9a22766;background:#0d0b07;color:#f3ead2}
+.ds-inline{display:inline-block;margin:0}
+.ds-inline input,.ds-inline select{width:auto}
+.ds-line{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid #c9a2272b;padding:10px 0}
+.ds-thumb{width:56px;height:42px;object-fit:cover;border-radius:8px}
+.ds-ok{color:#9fe6a8}
+.ds-muted{color:#b7a67f}
+.ds-faq{border-bottom:1px solid #c9a2272b;padding:8px 0}
+.ds-faqbtn{background:none;border:none;color:#f3ead2;font-weight:700;cursor:pointer;padding:6px 0;text-align:left}
+.ds-foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:22px;background:#141007;border-top:1px solid #c9a22766}
+.ds-bar{display:grid;grid-template-columns:130px 1fr 90px;gap:10px;align-items:center;margin:8px 0}
+.ds-bar i{display:block;height:16px;background:linear-gradient(90deg,#8a6d14,#e8c65a);border-radius:6px;min-width:2px}
+.ds-chat{display:grid;gap:8px;margin:12px 0;max-height:420px;overflow:auto}
+.ds-msg{border:1px solid #c9a22744;border-radius:12px;padding:10px 14px;background:#151106}
+.ds-msg.you{background:#241b08;margin-left:12%}
+.ds-msg.ai{margin-right:12%}
+.ds-mobilewrap{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+.ds-phone{border:2px solid #c9a227;border-radius:34px;overflow:hidden;background:#0d0b07;max-width:340px;margin:auto;width:100%}
+.ds-phonehead{padding:14px;background:#191307;font-weight:700;text-align:center}
+.ds-phonescreen{padding:16px;min-height:380px}
+.ds-phonebar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #c9a22755}
+.ds-phonebar button{background:none;border:none;color:#d8c9a3;padding:12px 2px;cursor:pointer}
+.ds-phonebar button.on{color:#141007;background:#c9a227;font-weight:700}
+.ds-slide{font-size:1.15rem;min-height:2.6em}
+.ds-scenario{padding:0 22px}
+.ds-stage{border:1px solid #c9a22744;border-radius:12px;padding:12px;background:#151106}
+.ds-stage.done{border-color:#9fe6a8}.ds-stage.now{border-color:#e8c65a;background:#241b08}
+.ds-sev{font-weight:700}.ds-sev.High{color:#ff9d8a}.ds-sev.Medium{color:#e8c65a}.ds-sev.Low{color:#9fe6a8}
+.ds-viewer{perspective:900px;overflow:hidden;border-radius:14px;border:1px solid #c9a22766}
+.ds-viewer img{width:100%;height:300px;object-fit:cover;display:block;transition:transform .3s}
+.ds-targets{display:grid;grid-template-columns:repeat(3,minmax(70px,110px));gap:10px;margin:14px 0}
+.ds-target{height:74px;border-radius:14px;border:1px solid #c9a22777;background:#1d1809;color:#f3ead2;font-size:1.4rem;cursor:pointer}
+.ds-target.on{background:#c9a227;color:#141007}
+.ds-swatch{width:38px;height:38px;border-radius:50%;border:2px solid #c9a22788;cursor:pointer}
+.ds-swatch.on{outline:3px solid #e8c65a}
+@media(max-width:760px){.ds-hero,.ds-mobilewrap{grid-template-columns:1fr}
+ .ds-bar{grid-template-columns:90px 1fr 70px}.ds-msg.you{margin-left:4%}.ds-msg.ai{margin-right:4%}}
+.ds-timeline{display:flex;gap:6px;margin:14px 0}
+.ds-clip{flex:1;min-width:0;padding:14px 8px;border-radius:10px;border:1px solid #c9a22766;background:#1d1809;color:#f3ead2;cursor:pointer;overflow:hidden}
+.ds-clip.on{background:#c9a227;color:#141007;font-weight:700}
+@media(max-width:760px){.ds-timeline{flex-wrap:wrap}.ds-clip{flex:1 1 40%}}
+
+.ds-anim{grid-column:1/-1;border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:10px 14px;background:radial-gradient(ellipse at center,rgba(212,175,55,.08),transparent 70%)}
+.ds-anim svg{width:100%;height:140px;display:block}
+.ds-anim-cap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#cbbd8f;font-size:.85rem}
+.ds-anim-ring{fill:none;stroke:#d4af37;stroke-width:1.6;opacity:.75}
+.ds-anim-core{fill:rgba(212,175,55,.25);stroke:#d4af37;stroke-width:1.6}
+.ds-anim-dot{fill:#f3d27a}
+.ds-anim-line{fill:none;stroke:#f3d27a;stroke-width:2.4;stroke-dasharray:520;stroke-dashoffset:520;animation:dsDash 2.6s linear infinite}
+.ds-anim-orbit{transform-origin:200px 80px;animation:dsSpin 7s linear infinite}
+.ds-anim-orbit2{transform-origin:200px 80px;animation:dsSpinR 11s linear infinite}
+.ds-anim-bars rect{fill:rgba(212,175,55,.55);stroke:#d4af37;transform-origin:bottom;transform-box:fill-box;animation:dsBar 1.8s ease-in-out infinite alternate}
+.ds-anim-bars rect:nth-child(2){animation-delay:.25s}.ds-anim-bars rect:nth-child(3){animation-delay:.5s}
+.ds-anim-bars rect:nth-child(4){animation-delay:.75s}.ds-anim-bars rect:nth-child(5){animation-delay:1s}
+.ds-anim-scanline{stroke:#f3d27a;stroke-width:2.4;animation:dsScan 2.8s ease-in-out infinite alternate}
+.ds-anim-links line{stroke:rgba(212,175,55,.6);stroke-width:1.6;stroke-dasharray:6 5;animation:dsDash 3s linear infinite}
+.ds-anim-float{animation:dsFloat 2.6s ease-in-out infinite alternate}
+.ds-anim-float2{animation:dsFloat 3.4s ease-in-out infinite alternate-reverse}
+.ds-anim-ping{transform-origin:200px 80px;animation:dsPing 2s ease-out infinite}
+.ds-anim.paused *{animation-play-state:paused!important}
+@keyframes dsSpin{to{transform:rotate(360deg)}}
+@keyframes dsSpinR{to{transform:rotate(-360deg)}}
+@keyframes dsDash{to{stroke-dashoffset:0}}
+@keyframes dsBar{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+@keyframes dsScan{from{transform:translateY(0)}to{transform:translateY(110px)}}
+@keyframes dsFloat{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+@keyframes dsPing{from{transform:scale(.6);opacity:.9}to{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ds-anim *{animation:none!important}}
+
+.ds-anim *{animation-play-state:paused}
+.ds-anim.playing *{animation-play-state:running}
+.ds-anim.paused *{animation-play-state:paused!important}

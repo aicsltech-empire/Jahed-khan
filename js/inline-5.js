@@ -1,0 +1,1 @@
+(function(){function mark(){var app=document.getElementById("app");if(app){var hero=app.querySelector(".hero"),grid=document.getElementById("grid");hero&&grid&&hero.classList.add("royal-home")}}new MutationObserver(mark).observe(document.getElementById("app"),{childList:!0}),mark()})();
