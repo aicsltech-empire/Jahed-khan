@@ -322,9 +322,17 @@ async function restoreData(file){const msg=$('backupMsg');
   if(parsed.checksum_sha256){const actual=await sha256Hex(JSON.stringify(parsed.data));if(actual&&actual!==parsed.checksum_sha256)throw new Error('backup checksum mismatch — file may be corrupted or altered')}
   const entries=Object.entries(parsed.data);
   for(const [k,v] of entries){if(!k.startsWith('aicsl_')||typeof v!=='string')throw new Error('invalid entry in backup')}
-  let n=0;for(const [k,v] of entries){localStorage.setItem(k,v);n++}
+  let records=0;for(const [k,v] of entries){try{const d=JSON.parse(v);records+=Array.isArray(d)?d.length:1}catch(e){records++}}
+  pendingRestore=entries;
+  const when=parsed.exported_at?(' exported '+esc(String(parsed.exported_at).slice(0,19).replace('T',' '))):'';
+  msg.innerHTML='<small>Backup preview:'+when+' — '+entries.length+' data sets, '+records+' records. Restoring replaces matching data sets in this browser; nothing has been changed yet.</small> <button class="ghost" type="button" onclick="confirmRestore()">Confirm restore</button> <button class="ghost" type="button" onclick="cancelRestore()">Cancel</button>';
+ }catch(e){pendingRestore=null;msg.innerHTML='<small>Restore failed: '+esc(e.message)+'. No data was changed.</small>'}}
+let pendingRestore=null;
+function confirmRestore(){const msg=$('backupMsg');if(!pendingRestore)return;
+ try{let n=0;for(const [k,v] of pendingRestore){localStorage.setItem(k,v);n++}pendingRestore=null;
   msg.innerHTML='<small>Restored '+n+' data sets. Reloading…</small>';setTimeout(()=>location.reload(),600);
- }catch(e){msg.innerHTML='<small>Restore failed: '+esc(e.message)+'. No data was changed.</small>'}}
+ }catch(e){msg.innerHTML='<small>Restore stopped: '+esc(e.message)+'. Some data sets may already have been replaced — restore again or use your previous backup.</small>'}}
+function cancelRestore(){pendingRestore=null;$('backupMsg').innerHTML='<small>Restore cancelled. No data was changed.</small>'}
 function showLastBackup(){const el=$('lastBackupMsg');if(!el)return;let v=null;try{v=localStorage.getItem('aicsl-ui-last-backup')}catch(e){}
  if(!v){el.innerHTML='<small>No backup downloaded yet on this browser — download one to protect your records.</small>';return}
  const d=new Date(v);if(isNaN(d)){el.innerHTML='<small>Last backup time on this browser could not be read.</small>';return}
@@ -332,7 +340,7 @@ function showLastBackup(){const el=$('lastBackupMsg');if(!el)return;let v=null;t
  el.innerHTML='<small>Last backup downloaded on this browser: '+esc(d.toLocaleString())+(days>=7?' — over a week ago, consider a fresh backup.':'.')+'</small>'}
 showLastBackup();
 $('backupBtn').addEventListener('click',backupData);
-$('restoreFile').addEventListener('change',e=>restoreData(e.target.files[0]));
+$('restoreFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';restoreData(f)});
 
 function dataHealth(){let sets=0,records=0,bytes=0,corrupt=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('aicsl_'))continue;sets++;const v=localStorage.getItem(k)||'';bytes+=v.length;try{const parsed=JSON.parse(v);if(Array.isArray(parsed))records+=parsed.length}catch(e){corrupt++}}
  $('dataHealthMsg').innerHTML='<small>Browser-local data: '+sets+' data sets, '+records+' records, ~'+bytes+' bytes'+(corrupt?', '+corrupt+' unreadable set(s)':'')+'. This is stored on this device/browser, not on a server.</small>'}
