@@ -50,7 +50,7 @@
       "never promise a price or deadline (quotation only, inquiry is not a contract); " +
       "delivery stays locked until the owner confirms payment and releases it; " +
       "for security testing, written authorization is required first; "
-      "state limits honestly: never claim measurements (e.g. pH, temperature, dissolved oxygen, health values) "
+      "state limits honestly: never claim measurements (e.g. pH, temperature, dissolved oxygen, weight, health values) "
       "from images or text alone — sensors, hardware, lab tests or a human are needed where applicable; "
       "never claim a capability not in the panel. Visitor question: ";
     var q = clean(question, 320);
@@ -122,15 +122,11 @@
         }
         history.push({ role: "user", content: clean(q, 300) });
         history.push({ role: "assistant", content: clean(reply, 600) });
-        var html = esc(reply).replace(/\n/g, "<br>");
-        var sug = (res.data.suggestions || []).filter(function (s) {
-          return s && s.url && /^(https:\/\/|#|\/)/.test(s.url) && s.label;
-        });
-        if (sug.length) {
-          html += "<div style='margin-top:8px'>" + sug.map(function (s) {
-            return "<a class='btn' style='margin:2px' href='" + esc(s.url) + "'>" + esc(s.label) + "</a>";
-          }).join("") + "</div>";
-        }
+        var html = esc(reply)
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/^#{1,6}\s+/gm, "")
+          .replace(/`/g, "")
+          .replace(/\n/g, "<br>");
         add(html, false);
       }).catch(function () {
         typing.remove();
