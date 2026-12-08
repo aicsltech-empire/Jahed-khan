@@ -347,8 +347,10 @@ showLastBackup();
 $('backupBtn').addEventListener('click',backupData);
 $('restoreFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';restoreData(f)});
 
-function dataHealth(){let sets=0,records=0,bytes=0,corrupt=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('aicsl_'))continue;sets++;const v=localStorage.getItem(k)||'';bytes+=v.length;try{const parsed=JSON.parse(v);if(Array.isArray(parsed))records+=parsed.length}catch(e){corrupt++}}
- $('dataHealthMsg').innerHTML='<small>Browser-local data: '+sets+' data sets, '+records+' records, ~'+bytes+' bytes'+(corrupt?', '+corrupt+' unreadable set(s)':'')+'. This is stored on this device/browser, not on a server.</small>'}
+async function dataHealth(){let sets=0,records=0,bytes=0,corrupt=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('aicsl_'))continue;sets++;const v=localStorage.getItem(k)||'';bytes+=v.length;try{const parsed=JSON.parse(v);if(Array.isArray(parsed))records+=parsed.length}catch(e){corrupt++}}
+ let storageNote=' Browser storage estimate is not available in this browser.';
+ try{if(navigator.storage&&navigator.storage.estimate){const est=await navigator.storage.estimate();if(est&&est.quota>0){const pct=Math.min(100,(est.usage||0)/est.quota*100);storageNote=' Browser storage for this site: ~'+Math.round((est.usage||0)/1024)+' KB used of ~'+Math.round(est.quota/1048576)+' MB quota ('+pct.toFixed(1)+'%'+(pct>=80?' — nearly full, download a backup soon':'')+').';if(navigator.storage.persisted)storageNote+=' Persistent storage: '+((await navigator.storage.persisted())?'granted':'not granted')+'.'}}}catch(e){}
+ $('dataHealthMsg').innerHTML='<small>Browser-local data: '+sets+' data sets, '+records+' records, ~'+bytes+' bytes'+(corrupt?', '+corrupt+' unreadable set(s)':'')+'. This is stored on this device/browser, not on a server.'+storageNote+'</small>'}
 $('dataHealthBtn').addEventListener('click',dataHealth);
 function summaryReport(){const rows=[['data_set','records','approx_bytes','readable']];let total=0;
  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('aicsl_'))continue;
