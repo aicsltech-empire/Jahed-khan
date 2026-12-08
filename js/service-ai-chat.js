@@ -1,4 +1,4 @@
-/* AICSL V98: each service's own AI panel is a working chat, wired to the real
+/* AICSL V99: each service's own AI panel is a working chat, wired to the real
    backend assistant (Cloudflare Worker /api/v1/assistant/chat, no key in the
    browser). Every question carries that service's own context (name, slug,
    AI type, stack, pipeline steps). The panel answers questions and plans; it
@@ -49,7 +49,10 @@
       " Rules: answer only about this service, in the visitor's language; help plan and explain the steps; " +
       "never promise a price or deadline (quotation only, inquiry is not a contract); " +
       "delivery stays locked until the owner confirms payment and releases it; " +
-      "for security testing, written authorization is required first. Visitor question: ";
+      "for security testing, written authorization is required first; "
+      "state limits honestly: never claim measurements (e.g. pH, temperature, dissolved oxygen, health values) "
+      "from images or text alone — sensors, hardware, lab tests or a human are needed where applicable; "
+      "never claim a capability not in the panel. Visitor question: ";
     var q = clean(question, 320);
     var msg = ctx + q;
     if (msg.length > 980) msg = ctx.slice(0, 980 - q.length) + q;
