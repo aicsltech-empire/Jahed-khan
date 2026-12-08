@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AICSL Software Suite — CRM, POS, Chatbot, Monitoring, Security, Booking, HR, School, Clinic, Restaurant</title>
-<meta name="description" content="AICSL working software modules: CRM pipeline, POS and inventory, AI chatbot, monitoring, security checker, booking, HR attendance, school management, clinic appointments and restaurant orders. Data saves in your browser with export.">
+<title>AICSL Software Suite — CRM, POS, AI Chatbot, Monitoring, Security, Booking, HR, School, Clinic, Restaurant, Accounting, Logistics, Property, Helpdesk</title>
+<meta name="description" content="AICSL working software modules: CRM pipeline, POS and inventory, AI chatbot, monitoring, security checker, booking, HR attendance, school management, clinic appointments, restaurant orders, accounting invoices, logistics, property management and helpdesk aftercare. Data saves in your browser with export.">
 <style>
 :root{--bg:#070604;--card:#14110a;--gold:#d4af37;--gold2:#f5d97e;--text:#f5efe0;--muted:#b8ad94;--line:#3a3220;--ok:#7ee2a0;--bad:#ff9a9a}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#2a2110,var(--bg));color:var(--text)}
@@ -23,9 +23,9 @@ small{color:var(--muted)}a{color:var(--gold2)}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 @media(max-width:640px){table{font-size:13px}td,th{padding:6px}section{padding:14px}}
 </style></head><body>
-<header><h1>AICSL Software Suite</h1><p>Real working modules — your data saves in this browser. Export anytime. <a href="../">← AICSL Home</a></p></header>
-<nav id="tabs"></nav>
-<main>
+<header><h1>AICSL Software Suite</h1><p>Real working modules — your data saves in this browser. Export anytime. <a href="../">← AICSL Home</a> · <a href="../builder/">AI Builder</a> · <a href="../trust/">Trust & Status</a></p></header>
+<nav id="tabs" role="tablist" aria-label="Software modules"></nav>
+<main id="main">
 <section id="crm"><h2>CRM / Inquiry Pipeline</h2>
 <div id="crmstats"></div>
 <div class="row"><input id="cname" placeholder="Client name"><input id="cphone" placeholder="Phone / WhatsApp"><input id="cservice" placeholder="Service needed">
@@ -41,9 +41,9 @@ small{color:var(--muted)}a{color:var(--gold2)}
 <h3>Sales log</h3><div id="saleslog"><small>No sales yet.</small></div></section>
 
 <section id="chat"><h2>AI Chatbot (AICSL Assistant)</h2>
-<div id="chatlog"></div>
-<div class="row"><input id="chatin" placeholder="Ask about services, price, contact…" onkeydown="if(event.key==='Enter')sendChat()"><button class="act" onclick="sendChat()">Send</button></div>
-<small>Answers from AICSL service knowledge. For a quotation, contact WhatsApp +8801642786027.</small></section>
+<div id="chatlog" aria-live="polite" aria-label="AI Assistant conversation"></div>
+<div class="row"><input id="chatin" placeholder="Ask about services, price, contact…" onkeydown="if(event.key==='Enter')sendChat()"><button class="act" id="chatsend" onclick="sendChat()">Send</button></div>
+<small>Real AICSL AI Assistant (backend). Pricing is quotation-based; a human reviews every inquiry. WhatsApp +8801642786027.</small></section>
 
 <section id="mon"><h2>Monitoring</h2>
 <div class="row"><button class="act" onclick="runMonitor()">Check Now</button></div>
@@ -88,15 +88,45 @@ small{color:var(--muted)}a{color:var(--gold2)}
 <select id="rstatus" aria-label="Order status"><option>New</option><option>Preparing</option><option>Ready</option><option>Delivered</option><option>Cancelled</option></select>
 <button class="act" onclick="addOrder()">Add Order</button><button class="ghost" onclick="exportCSV('orders')">Export CSV</button></div>
 <table><thead><tr><th>Customer</th><th>Item</th><th>Qty</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="restbody"></tbody></table></section>
+
+<section id="acct" aria-label="Accounting and invoices"><h2>Accounting / Invoices</h2><div id="acctstats"></div>
+<div class="row"><input id="acct_client" placeholder="Client" aria-label="Invoice client"><input id="acct_item" placeholder="Item / service" aria-label="Invoice item"><input id="acct_amount" type="number" min="0" placeholder="Amount (৳)" aria-label="Invoice amount"><input id="acct_due" type="date" aria-label="Due date">
+<select id="acct_status" aria-label="Invoice status"><option>Draft</option><option>Sent</option><option>Paid</option><option>Overdue</option></select>
+<button class="act" onclick="addGeneric('acct')">Add Invoice</button><button class="ghost" onclick="exportGeneric('acct')">Export CSV</button></div>
+<div class="row"><input id="acct_search" placeholder="Search invoices…" aria-label="Search invoices" oninput="renderGeneric('acct')"></div>
+<table><thead><tr><th>Client</th><th>Item</th><th>Amount</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody id="acctbody"></tbody></table></section>
+
+<section id="logi" aria-label="Logistics and fleet"><h2>Logistics / Fleet</h2><div id="logistats"></div>
+<div class="row"><input id="logi_shipment" placeholder="Shipment / order" aria-label="Shipment"><input id="logi_route" placeholder="Route" aria-label="Route"><input id="logi_vehicle" placeholder="Vehicle" aria-label="Vehicle"><input id="logi_date" type="date" aria-label="Delivery date">
+<select id="logi_status" aria-label="Shipment status"><option>Booked</option><option>In transit</option><option>Delivered</option><option>Delayed</option></select>
+<button class="act" onclick="addGeneric('logi')">Add Shipment</button><button class="ghost" onclick="exportGeneric('logi')">Export CSV</button></div>
+<div class="row"><input id="logi_search" placeholder="Search shipments…" aria-label="Search shipments" oninput="renderGeneric('logi')"></div>
+<table><thead><tr><th>Shipment</th><th>Route</th><th>Vehicle</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody id="logibody"></tbody></table></section>
+
+<section id="prop" aria-label="Property management"><h2>Property Management</h2><div id="propstats"></div>
+<div class="row"><input id="prop_property" placeholder="Property" aria-label="Property"><input id="prop_location" placeholder="Location" aria-label="Location"><input id="prop_rent" type="number" min="0" placeholder="Rent (৳)" aria-label="Rent"><input id="prop_tenant" placeholder="Tenant" aria-label="Tenant">
+<select id="prop_status" aria-label="Property status"><option>Available</option><option>Occupied</option><option>Maintenance</option></select>
+<button class="act" onclick="addGeneric('prop')">Add Property</button><button class="ghost" onclick="exportGeneric('prop')">Export CSV</button></div>
+<div class="row"><input id="prop_search" placeholder="Search properties…" aria-label="Search properties" oninput="renderGeneric('prop')"></div>
+<table><thead><tr><th>Property</th><th>Location</th><th>Rent</th><th>Tenant</th><th>Status</th><th></th></tr></thead><tbody id="propbody"></tbody></table></section>
+
+<section id="help" aria-label="Helpdesk and client aftercare"><h2>Helpdesk / Client Aftercare</h2><div id="helpstats"></div>
+<p><small>Track support, training and follow-up after delivery so no client is left waiting without a next step.</small></p>
+<div class="row"><input id="help_ticket" placeholder="Issue / request" aria-label="Support issue"><input id="help_client" placeholder="Client" aria-label="Support client"><input id="help_followup" type="date" aria-label="Follow-up date">
+<select id="help_priority" aria-label="Priority"><option>Normal</option><option>High</option><option>Urgent</option><option>Low</option></select>
+<select id="help_status" aria-label="Support status"><option>Open</option><option>In progress</option><option>Resolved</option><option>Closed</option></select>
+<button class="act" onclick="addGeneric('help')">Add Ticket</button><button class="ghost" onclick="exportGeneric('help')">Export CSV</button></div>
+<div class="row"><input id="help_search" placeholder="Search tickets…" aria-label="Search tickets" oninput="renderGeneric('help')"></div>
+<table><thead><tr><th>Issue</th><th>Client</th><th>Follow-up</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody id="helpbody"></tbody></table></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const tabs=[['crm','CRM'],['pos','POS / Inventory'],['chat','AI Chatbot'],['mon','Monitoring'],['sec','Security'],['book','Booking'],['hr','HR'],['school','School'],['clinic','Clinic'],['rest','Restaurant']];
-$('tabs').innerHTML=tabs.map(([id,l],i)=>`<button class="${i?'':'active'}" onclick="show('${id}',this)">${l}</button>`).join('');
-function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+const tabs=[['crm','CRM'],['pos','POS / Inventory'],['chat','AI Chatbot'],['mon','Monitoring'],['sec','Security'],['book','Booking'],['hr','HR'],['school','School'],['clinic','Clinic'],['rest','Restaurant'],['acct','Accounting'],['logi','Logistics'],['prop','Property'],['help','Helpdesk / Aftercare']];
+$('tabs').innerHTML=tabs.map(([id,l],i)=>`<button role="tab" aria-selected="${i?'false':'true'}" class="${i?'':'active'}" onclick="show('${id}',this)">${l}</button>`).join('');
+function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});btn.classList.add('active');btn.setAttribute('aria-selected','true')}
 document.querySelector('section').classList.add('active');
 // CRM
 let leads=load('aicsl_crm',[]);
@@ -112,19 +142,18 @@ function renderPOS(){const rev=sales.reduce((a,s)=>a+s.total,0);
  $('posstats').innerHTML=`<span class="stat">Products: <b>${products.length}</b></span><span class="stat">Sales: <b>${sales.length}</b></span><span class="stat">Revenue: <b>৳${rev}</b></span><span class="stat">Low stock (≤5): <b>${products.filter(p=>p.stock<=5).length}</b></span>`;
  $('posbody').innerHTML=products.map((p,i)=>`<tr><td>${esc(p.name)}</td><td>৳${p.price}</td><td>${p.stock}</td><td><input id="qty${i}" type="number" value="1" min="1" style="min-width:70px"></td><td><button class="act" onclick="sell(${i})">Sell</button> <button class="ghost" onclick="products.splice(${i},1);save('aicsl_products',products);renderPOS()">Delete</button></td></tr>`).join('')||'<tr><td colspan="5"><small>No products yet.</small></td></tr>';
  $('saleslog').innerHTML=sales.slice(-10).reverse().map(s=>`<div>${esc(s.at.slice(0,16).replace('T',' '))} — ${esc(s.product)} × ${s.qty} = ৳${s.total}</div>`).join('')||'<small>No sales yet.</small>'}
-// Chatbot
+// Chatbot — real AICSL backend assistant (no canned answers, no key in browser)
 let chatlog=load('aicsl_chat',[]);
-function botReply(q){q=q.toLowerCase();
- if(/price|cost|দাম|খরচ/.test(q))return 'Pricing is quotation-based per project. Tell us the service on WhatsApp +8801642786027 and we will quote.';
- if(/robot/.test(q))return 'AICSL robotics covers automation, control systems and intelligent machines. See the Robotics services on the homepage catalogue.';
- if(/chatbot|ai|automation/.test(q))return 'We build AI chatbots and automation for websites, WhatsApp and business workflows.';
- if(/website|app|software/.test(q))return 'We build websites, web apps, mobile apps (PWA/Android/iOS) and business software like this suite.';
- if(/security|hack/.test(q))return 'Ethical hacking and security testing are available for your own systems with written permission.';
- if(/contact|whatsapp|phone|email/.test(q))return 'WhatsApp: +8801642786027 · Email: www.aicsltech.empire@gmail.com';
- if(/founder|owner|ceo/.test(q))return 'AICSL founder is MD Jahedul Alam.';
- return 'AICSL offers 221 technology services worldwide. Ask about websites, apps, AI, robotics, security or contact details.'}
-function renderChat(){$('chatlog').innerHTML=chatlog.map(m=>`<div class="msg ${m.who}"><b>${m.who==='me'?'You':'AICSL'}:</b> ${esc(m.text)}</div>`).join('');$('chatlog').scrollTop=1e9}
-function sendChat(){const v=$('chatin').value.trim();if(!v)return;chatlog.push({who:'me',text:v},{who:'bot',text:botReply(v)});save('aicsl_chat',chatlog);$('chatin').value='';renderChat()}
+function renderChat(){$('chatlog').innerHTML=chatlog.map(m=>`<div class="msg ${m.who}"><b>${m.who==='me'?'You':'AICSL'}:</b> ${esc(m.text).replace(/\n/g,'<br>')}${m.suggestions&&m.suggestions.length?'<div>'+m.suggestions.map(x=>`<a href="${esc(x.url)}">${esc(x.label)}</a>`).join(' · ')+'</div>':''}</div>`).join('');$('chatlog').scrollTop=1e9}
+async function sendChat(){const v=$('chatin').value.trim();if(!v)return;
+ chatlog.push({who:'me',text:v});save('aicsl_chat',chatlog);$('chatin').value='';renderChat();
+ $('chatsend').disabled=true;$('chatsend').textContent='Thinking…';
+ const history=chatlog.slice(-7,-1).map(m=>({role:m.who==='me'?'user':'assistant',content:m.text}));
+ try{const r=await fetch('https://aicsl-api.www-aicsltech-empire.workers.dev/api/v1/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:v,history})});
+  const d=await r.json().catch(()=>({}));
+  chatlog.push({who:'bot',text:d.reply||'The AI Assistant is unavailable right now. Please send an inquiry or WhatsApp +8801642786027.',suggestions:Array.isArray(d.suggestions)?d.suggestions:[]});
+ }catch(e){chatlog.push({who:'bot',text:'Connection problem. Please send an inquiry or WhatsApp +8801642786027.'})}
+ save('aicsl_chat',chatlog);$('chatsend').disabled=false;$('chatsend').textContent='Send';renderChat()}
 // Monitoring
 let monlog=load('aicsl_monitor',[]);
 async function probe(label,url){const t=performance.now();try{const r=await fetch(url,{cache:'no-store'});return{label,ok:r.ok,status:r.status,ms:Math.round(performance.now()-t)}}catch(e){return{label,ok:false,status:'error',ms:Math.round(performance.now()-t)}}}
@@ -174,9 +203,37 @@ function addOrder(){const n=$('rname').value.trim(),item=$('ritem').value.trim()
 function renderRest(){const rev=orders.filter(o=>o.status!=='Cancelled').reduce((a,o)=>a+o.total,0);
  $('reststats').innerHTML=`<span class="stat">Orders: <b>${orders.length}</b></span><span class="stat">Order value: <b>৳${rev}</b></span>`;
  $('restbody').innerHTML=orders.map((o,i)=>`<tr><td>${esc(o.customer)}</td><td>${esc(o.item)}</td><td>${o.qty}</td><td>৳${o.total}</td><td><select onchange="orders[${i}].status=this.value;save('aicsl_orders',orders);renderRest()">${['New','Preparing','Ready','Delivered','Cancelled'].map(x=>`<option ${x===o.status?'selected':''}>${x}</option>`).join('')}</select></td><td><button class="ghost" onclick="orders.splice(${i},1);save('aicsl_orders',orders);renderRest()">Delete</button></td></tr>`).join('')||'<tr><td colspan="6"><small>No orders yet.</small></td></tr>'}
+
+// Accounting, logistics, property and helpdesk modules
+const genericCfg={
+ acct:{key:'aicsl_invoices',fields:['client','item','amount','due','status'],statuses:['Draft','Sent','Paid','Overdue'],money:'amount'},
+ logi:{key:'aicsl_shipments',fields:['shipment','route','vehicle','date','status'],statuses:['Booked','In transit','Delivered','Delayed']},
+ prop:{key:'aicsl_properties',fields:['property','location','rent','tenant','status'],statuses:['Available','Occupied','Maintenance'],money:'rent'},
+ help:{key:'aicsl_helpdesk',fields:['ticket','client','followup','priority','status'],statuses:['Open','In progress','Resolved','Closed']}
+};
+const genericData={};Object.entries(genericCfg).forEach(([id,c])=>genericData[id]=load(c.key,[]));
+function addGeneric(id){const c=genericCfg[id],row={};
+ for(const f of c.fields){const v=$(id+'_'+f).value.trim();row[f]=(f===c.money)?Number(v||0):v}
+ if(!row[c.fields[0]])return alert('First field is required');
+ if(c.money&&!(row[c.money]>=0))return alert('Amount must be zero or more');
+ row.at=new Date().toISOString();genericData[id].push(row);save(c.key,genericData[id]);
+ c.fields.forEach(f=>{if(f!=='status'&&f!=='priority')$(id+'_'+f).value=''});renderGeneric(id)}
+function renderGeneric(id){const c=genericCfg[id],rows=genericData[id],q=($(id+'_search').value||'').toLowerCase();
+ let stats=c.statuses.map(x=>`<span class="stat">${x}: <b>${rows.filter(r=>r.status===x).length}</b></span>`).join('');
+ if(id==='acct'){const paid=rows.filter(r=>r.status==='Paid').reduce((a,r)=>a+Number(r.amount||0),0),total=rows.reduce((a,r)=>a+Number(r.amount||0),0);
+  stats+=`<span class="stat">Paid: <b>৳${paid}</b></span><span class="stat">Outstanding: <b>৳${total-paid}</b></span>`}
+ if(id==='prop')stats+=`<span class="stat">Monthly rent roll: <b>৳${rows.filter(r=>r.status==='Occupied').reduce((a,r)=>a+Number(r.rent||0),0)}</b></span>`;
+ $(id+'stats').innerHTML=stats;
+ $(id+'body').innerHTML=rows.map((r,i)=>({r,i})).filter(({r})=>Object.values(r).join(' ').toLowerCase().includes(q)).map(({r,i})=>'<tr>'+c.fields.map(f=>{
+   if(f==='status')return `<td><select aria-label="Change status" onchange="genericData['${id}'][${i}].status=this.value;save(genericCfg['${id}'].key,genericData['${id}']);renderGeneric('${id}')">${c.statuses.map(x=>`<option ${x===r.status?'selected':''}>${x}</option>`).join('')}</select></td>`;
+   return `<td>${f===c.money?'৳':''}${esc(r[f])}</td>`}).join('')+`<td><button class="ghost" onclick="genericData['${id}'].splice(${i},1);save(genericCfg['${id}'].key,genericData['${id}']);renderGeneric('${id}')">Delete</button></td></tr>`).join('')||`<tr><td colspan="${c.fields.length+1}"><small>No records yet — add your first above.</small></td></tr>`}
+function exportGeneric(id){const data=genericData[id];if(!data.length)return alert('Nothing to export yet');
+ const keys=Object.keys(data[0]);const csv=[keys.join(','),...data.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='aicsl-'+id+'.csv';a.click()}
+document.querySelectorAll('input,select,textarea').forEach(el=>{if(!el.getAttribute('aria-label'))el.setAttribute('aria-label',el.placeholder||el.id||'Field')});
 // Export
 function exportCSV(kind){const data={crm:leads,sales,bookings,hr,students,clinic,orders}[kind];if(!data.length)return alert('Nothing to export yet');
  const keys=Object.keys(data[0]);const csv=[keys.join(','),...data.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='aicsl-'+kind+'.csv';a.click()}
-renderCRM();renderPOS();renderChat();renderMon();renderBook();renderHR();renderSchool();renderClinic();renderRest();
+renderCRM();renderPOS();renderChat();renderMon();renderBook();renderHR();renderSchool();renderClinic();renderRest();Object.keys(genericCfg).forEach(renderGeneric);
 </script></body></html>

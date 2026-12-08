@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AICSL AI Builder — Approved Client Workspace</title>
+<meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Approved AICSL clients guide their service AI step by step with their reference number. Final delivery is released by AICSL after payment confirmation.">
 <style>
 :root{--bg:#0a0906;--card:#16130c;--gold:#d4af37;--text:#f5eeda;--muted:#b8ab8a;--line:#3a3220}
@@ -15,7 +16,7 @@ button{background:linear-gradient(135deg,#b8912a,#e8c95a);color:#191305;border:0
 button:disabled{opacity:.5}.msg{white-space:pre-wrap;margin:10px 0;padding:12px;border-radius:10px}
 .me{background:#241d0e}.ai{background:#101408;border:1px solid var(--line)}
 .lock{color:var(--gold);font-weight:700}.small{color:var(--muted);font-size:14px}
-a{color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.check{display:block;margin:8px 0;color:var(--text)}progress{width:100%;height:14px}button.secondary{background:transparent;color:var(--gold);border:1px solid var(--line)}a{color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </style></head><body><main>
 <p class="small"><a href="../">AICSL</a> · AI Builder</p>
 <h1>AI Builder — Approved Client Workspace</h1>
@@ -32,6 +33,27 @@ only after payment confirmation</span> — the AI never delivers the final produ
 <p class="small">No approval yet? <a href="../">Send an inquiry first</a> or WhatsApp
 <a href="https://wa.me/8801642786027">+8801642786027</a>.</p>
 </section>
+
+<section class="card" aria-labelledby="readyTitle">
+<h2 id="readyTitle">Requirement readiness</h2>
+<p class="small">Tick what you have ready. This helps your service AI ask fewer questions and build the right draft first time.</p>
+<label class="check"><input type="checkbox" class="ready" value="Goal and target users"> Goal and target users</label>
+<label class="check"><input type="checkbox" class="ready" value="Must-have features"> Must-have features</label>
+<label class="check"><input type="checkbox" class="ready" value="Content, data or examples"> Content, data or examples</label>
+<label class="check"><input type="checkbox" class="ready" value="Design or brand preference"> Design or brand preference</label>
+<label class="check"><input type="checkbox" class="ready" value="Deadline and budget range"> Deadline and budget range</label>
+<progress id="readyProgress" max="5" value="0" aria-label="Requirement readiness progress"></progress>
+<p class="small" id="readyText" role="status">0 of 5 ready</p>
+<label for="files">Reference files you plan to share</label>
+<input id="files" type="file" multiple>
+<p class="small" id="fileText">Files stay on your device here — only their names and sizes are listed in your message. AICSL will tell you the secure route if the actual files are needed.</p>
+<button id="brief" class="secondary" type="button">Add readiness + file list to my next message</button>
+</section>
+<section class="card" aria-labelledby="afterTitle">
+<h2 id="afterTitle">Aftercare</h2>
+<p class="small">After delivery, AICSL provides handover guidance and support through the agreed channel. If anything is unclear or not working as agreed, contact AICSL with your reference number so it can be checked and fixed.</p>
+<p><a href="../trust/">Trust, status & API information</a> · <a href="https://wa.me/8801642786027">WhatsApp AICSL</a></p>
+</section>
 <section class="card" id="work" hidden>
 <p id="status" class="small" role="status"></p>
 <div id="chat" aria-live="polite"></div>
@@ -39,15 +61,29 @@ only after payment confirmation</span> — the AI never delivers the final produ
 <textarea id="text" rows="3" maxlength="1500"></textarea>
 <button id="send">Send to service AI</button>
 <button id="deliver" type="button">Get final delivery</button>
+<button id="exportBrief" class="secondary" type="button">Download my draft brief (.txt)</button>
 <p class="small" id="workMsg" role="status"></p>
 </section>
 <script>
 var API='https://aicsl-api.www-aicsltech-empire.workers.dev',token=null;
 var q=new URLSearchParams(location.search);if(q.get('service'))document.getElementById('slug').value=q.get('service');
 function el(id){return document.getElementById(id)}
-function add(cls,text){var d=document.createElement('div');d.className='msg '+cls;d.textContent=text;el('chat').appendChild(d);d.scrollIntoView({behavior:'smooth'})}
+function add(cls,text){transcript.push((cls==='me'?'Client: ':'Service AI: ')+text);var d=document.createElement('div');d.className='msg '+cls;d.textContent=text;el('chat').appendChild(d);d.scrollIntoView({behavior:'smooth'})}
 function showStatus(d){el('status').textContent=d.reference_number+' · '+d.service+' · AI: '+d.ai_capability+
  ' · Draft: '+(d.draft_ready?'ready':'building')+' · Delivery: '+(d.delivery_locked?'LOCKED (released by AICSL after payment confirmation)':'RELEASED')}
+
+var transcript=[];
+function readyItems(){return Array.prototype.slice.call(document.querySelectorAll('.ready:checked')).map(function(x){return x.value})}
+function updateReady(){var n=readyItems().length;el('readyProgress').value=n;el('readyText').textContent=n+' of 5 ready'}
+document.querySelectorAll('.ready').forEach(function(x){x.addEventListener('change',updateReady)});
+el('files').addEventListener('change',function(){var f=Array.prototype.slice.call(el('files').files);
+ el('fileText').textContent=f.length?f.map(function(x){return x.name+' ('+Math.max(1,Math.round(x.size/1024))+' KB)'}).join(', ')+' — listed only, not uploaded.':'Files stay on your device here — only their names and sizes are listed in your message.'});
+el('brief').onclick=function(){var f=Array.prototype.slice.call(el('files').files).map(function(x){return x.name+' ('+Math.max(1,Math.round(x.size/1024))+' KB)'});
+ var text='Requirement readiness: '+(readyItems().join(', ')||'not ticked yet')+'\nReference files I can share: '+(f.join(', ')||'none listed')+'\nPlease guide me step by step.';
+ el('text').value=(el('text').value.trim()?el('text').value.trim()+'\n':'')+text;
+ if(el('work').hidden){el('gateMsg').textContent='Readiness note prepared. Open your approved workspace to send it.'}else{el('text').focus()}};
+el('exportBrief').onclick=function(){var body='AICSL AI Builder draft brief\nReference: '+el('ref').value+'\nService: '+el('slug').value+'\nReadiness: '+readyItems().join(', ')+'\n\n'+transcript.join('\n\n')+'\n\nPreview only. Final delivery is released by AICSL after payment confirmation.';
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/plain'}));a.download='aicsl-draft-brief.txt';a.click();URL.revokeObjectURL(a.href)};
 el('open').onclick=function(){el('open').disabled=true;el('gateMsg').textContent='Checking approval…';
  fetch(API+'/api/v1/builder/session',{method:'POST',headers:{'Content-Type':'application/json'},
  body:JSON.stringify({reference_number:el('ref').value,email:el('email').value,service_slug:el('slug').value})})

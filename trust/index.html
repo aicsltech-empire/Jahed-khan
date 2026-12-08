@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AICSL Trust, Status & API — Security, Aftercare and Developer Information</title>
+<meta name="description" content="Live AICSL service status, trust and security practices, public API information, accessibility statement, changelog and client aftercare.">
+<link rel="canonical" href="https://aicsltech-empire.github.io/Jahed-khan/trust/">
+<meta property="og:title" content="AICSL Trust, Status & API">
+<meta property="og:description" content="Live status, security practices, API information and client aftercare from AICSL.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicsltech-empire.github.io/Jahed-khan/trust/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AICSL Trust, Status & API","url":"https://aicsltech-empire.github.io/Jahed-khan/trust/","isPartOf":{"@type":"WebSite","name":"AICSL","url":"https://aicsltech-empire.github.io/Jahed-khan/"},"about":{"@type":"Organization","name":"AICSL","founder":{"@type":"Person","name":"MD Jahedul Alam"}}}</script>
+<style>
+:root{--bg:#070604;--card:#14110a;--gold:#d4af37;--gold2:#f5d97e;--text:#f5efe0;--muted:#c9bda0;--line:#3a3220;--ok:#7ee2a0;--bad:#ff9a9a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#2a2110,var(--bg));color:var(--text);line-height:1.6}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--gold);color:#171204;padding:10px;z-index:5}
+header,main,footer{max-width:980px;margin:auto;padding:20px}header{text-align:center;padding-top:36px}
+h1{font-family:Georgia,serif;color:var(--gold2);font-size:clamp(30px,6vw,48px);margin:8px 0}h2{color:var(--gold2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.stat{border:1px solid var(--line);border-radius:12px;padding:14px;background:#0d0b07}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.muted{color:var(--muted)}a{color:var(--gold2)}
+button{background:var(--gold);color:#171204;border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}code{color:var(--gold2);word-break:break-word}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}@media(max-width:640px){table{font-size:14px}th,td{padding:7px}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><p><a href="../">AICSL Home</a> · <a href="../software/">Software Suite</a> · <a href="../builder/">AI Builder</a> · <a href="../founder/">Founder</a></p>
+<h1>Trust, Status & API</h1><p class="muted">How AICSL protects clients, checks its own systems, and supports work after delivery.</p></header>
+<main id="main">
+<section class="card" aria-labelledby="statusTitle"><h2 id="statusTitle">Live status</h2>
+<p>These checks run from your browser when you press the button. They show the result now; they are not an uptime guarantee.</p>
+<button id="check" type="button">Check live status</button> <span id="checked" class="muted" role="status"></span>
+<div class="grid" id="statusGrid" style="margin-top:14px">
+<div class="stat"><b>Website</b><div data-status="website">Not checked yet</div></div>
+<div class="stat"><b>Backend & database</b><div data-status="backend">Not checked yet</div></div>
+<div class="stat"><b>AI service catalogue</b><div data-status="catalog">Not checked yet</div></div>
+<div class="stat"><b>Software Suite</b><div data-status="software">Not checked yet</div></div>
+</div></section>
+
+<section class="card"><h2>Trust & security</h2><ul>
+<li><b>Owner-controlled acceptance:</b> an inquiry is not a contract. AICSL reviews capability, scope and feasibility before accepting work.</li>
+<li><b>Approval-gated AI Builder:</b> only an approved client with a matching reference and email can open a service workspace. Final delivery stays locked until AICSL confirms payment and releases it.</li>
+<li><b>Client isolation:</b> clients never receive AICSL admin access, and one client cannot view another client's project.</li>
+<li><b>Secrets stay secret:</b> passwords and API keys are never published on the website or sent in ordinary project files.</li>
+<li><b>Payment safety:</b> payment method names may be shown publicly; account and wallet details are shared privately only after contact and confirmation.</li>
+<li><b>Authorized security testing only:</b> cybersecurity work requires the system owner's written permission and an agreed scope.</li>
+<li><b>No invented proof:</b> AICSL does not publish fake clients, reviews, revenue, offices or certifications.</li>
+</ul></section>
+
+<section class="card"><h2>Public API information</h2>
+<p class="muted">Base: <code>https://aicsl-api.www-aicsltech-empire.workers.dev</code>. Protected endpoints require the correct client or owner authorization. Rate limits apply.</p>
+<div style="overflow:auto"><table><thead><tr><th>Endpoint</th><th>Purpose</th><th>Access</th></tr></thead><tbody>
+<tr><td><code>GET /api/v1/health</code></td><td>Backend and database health</td><td>Public</td></tr>
+<tr><td><code>GET /api/v1/ai/catalog</code></td><td>Service-to-AI capability catalogue</td><td>Public</td></tr>
+<tr><td><code>POST /api/v1/assistant/chat</code></td><td>Real AI Assistant answers and service suggestions</td><td>Public, rate-limited</td></tr>
+<tr><td><code>POST /api/v1/builder/session</code></td><td>Open an approved client AI workspace</td><td>Approved reference + email</td></tr>
+<tr><td><code>POST /api/v1/builder/chat</code></td><td>Guide the service AI and build a draft</td><td>Builder token</td></tr>
+<tr><td><code>GET /api/v1/builder/status</code></td><td>Draft and delivery-lock status</td><td>Builder token</td></tr>
+<tr><td><code>GET /api/v1/builder/deliverable</code></td><td>Released final delivery</td><td>Builder token + owner release</td></tr>
+</tbody></table></div></section>
+
+<section class="card"><h2>Client aftercare</h2>
+<p>Delivery is not the end of the relationship. AICSL's aftercare path is:</p>
+<ol><li><b>Handover:</b> what was delivered, how to use it, and what to keep safe.</li>
+<li><b>Training guidance:</b> practical steps in plain language for the agreed users.</li>
+<li><b>Support:</b> contact AICSL with your reference number if something is unclear or not working as agreed.</li>
+<li><b>Follow-up:</b> agreed updates and next improvements are reviewed before any new charge.</li>
+<li><b>Feedback:</b> honest feedback is welcomed and used to improve; reviews are never invented or bought.</li></ol>
+<p>WhatsApp <a href="https://wa.me/8801642786027">+8801642786027</a> · Email <a href="mailto:www.aicsltech.empire@gmail.com">www.aicsltech.empire@gmail.com</a></p></section>
+
+<section class="card"><h2>Accessibility</h2>
+<p>AICSL aims for keyboard access, visible focus, readable contrast, labelled controls and mobile layouts across its pages. This is an ongoing quality process, not a certification claim. If any page is difficult to use with assistive technology, contact AICSL and it will be reviewed.</p></section>
+
+<section class="card"><h2>Changelog</h2><ul>
+<li><b>V70:</b> four more working software modules, real AI wiring in the Software Suite, Builder readiness and draft-brief export, this Trust/Status/API page, safer offline caching.</li>
+<li><b>V69:</b> Real View standard across all 221 services.</li>
+<li><b>V68:</b> approval-gated AI Builder with owner delivery lock.</li>
+<li><b>V67:</b> real backend AI Assistant.</li>
+<li><b>V65–V66:</b> Software Suite launched and expanded to ten modules.</li>
+</ul></section>
+</main>
+<footer class="muted">AICSL · Founder: MD Jahedul Alam · <a href="../">Home</a></footer>
+<script>
+const API='https://aicsl-api.www-aicsltech-empire.workers.dev';
+async function probe(url){const started=performance.now();const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),8000);
+ try{const r=await fetch(url,{cache:'no-store',signal:ctl.signal});return{ok:r.ok,status:r.status,ms:Math.round(performance.now()-started)}}
+ catch(e){return{ok:false,status:'unreachable',ms:Math.round(performance.now()-started)}}finally{clearTimeout(timer)}}
+function show(name,result,extra){const el=document.querySelector('[data-status="'+name+'"]');
+ el.innerHTML='<span class="'+(result.ok?'ok':'bad')+'">'+(result.ok?'Operational':'Needs attention')+'</span><br><small>'+result.status+' · '+result.ms+' ms'+(extra?' · '+extra:'')+'</small>'}
+document.getElementById('check').onclick=async function(){this.disabled=true;document.getElementById('checked').textContent='Checking…';
+ const [website,backend,catalog,software]=await Promise.all([probe('../'),probe(API+'/api/v1/health'),probe(API+'/api/v1/ai/catalog'),probe('../software/')]);
+ show('website',website);show('backend',backend);show('catalog',catalog);show('software',software);
+ document.getElementById('checked').textContent='Last checked '+new Date().toLocaleString();this.disabled=false};
+</script></body></html>
