@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AICSL Software Suite — CRM, POS, Chatbot, Monitoring, Security, Booking</title>
-<meta name="description" content="AICSL working software modules: CRM pipeline, POS and inventory, AI chatbot, monitoring, security checker and booking. Data saves in your browser with export.">
+<title>AICSL Software Suite — CRM, POS, Chatbot, Monitoring, Security, Booking, HR, School, Clinic, Restaurant</title>
+<meta name="description" content="AICSL working software modules: CRM pipeline, POS and inventory, AI chatbot, monitoring, security checker, booking, HR attendance, school management, clinic appointments and restaurant orders. Data saves in your browser with export.">
 <style>
 :root{--bg:#070604;--card:#14110a;--gold:#d4af37;--gold2:#f5d97e;--text:#f5efe0;--muted:#b8ad94;--line:#3a3220;--ok:#7ee2a0;--bad:#ff9a9a}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#2a2110,var(--bg));color:var(--text)}
@@ -20,6 +20,8 @@ table{width:100%;border-collapse:collapse;margin-top:12px}td,th{border-bottom:1p
 #chatlog{height:260px;overflow:auto;background:#0d0b07;border:1px solid var(--line);border-radius:12px;padding:12px}
 .msg{margin:8px 0}.me{color:var(--gold2)}.bot{color:var(--ok)}
 small{color:var(--muted)}a{color:var(--gold2)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media(max-width:640px){table{font-size:13px}td,th{padding:6px}section{padding:14px}}
 </style></head><body>
 <header><h1>AICSL Software Suite</h1><p>Real working modules — your data saves in this browser. Export anytime. <a href="../">← AICSL Home</a></p></header>
 <nav id="tabs"></nav>
@@ -60,13 +62,39 @@ small{color:var(--muted)}a{color:var(--gold2)}
 <button class="act" onclick="addBooking()">Book</button><button class="ghost" onclick="exportCSV('bookings')">Export CSV</button></div>
 <div id="bookmsg"></div>
 <table><thead><tr><th>Name</th><th>Service</th><th>Date</th><th>Time</th><th></th></tr></thead><tbody id="bookbody"></tbody></table></section>
+
+<section id="hr"><h2>HR / Attendance</h2><div id="hrstats"></div>
+<div class="row"><input id="hname" placeholder="Employee name" aria-label="Employee name"><input id="hrole" placeholder="Role" aria-label="Role"><input id="hdate" type="date" aria-label="Date">
+<select id="hstatus" aria-label="Attendance status"><option>Present</option><option>Absent</option><option>Leave</option><option>Late</option></select>
+<button class="act" onclick="addHR()">Save Attendance</button><button class="ghost" onclick="exportCSV('hr')">Export CSV</button></div>
+<div class="row"><input id="hsearch" placeholder="Search employee…" aria-label="Search employee" oninput="renderHR()"></div>
+<table><thead><tr><th>Employee</th><th>Role</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody id="hrbody"></tbody></table></section>
+
+<section id="school"><h2>School Management</h2><div id="schoolstats"></div>
+<div class="row"><input id="sname" placeholder="Student name" aria-label="Student name"><input id="sclass" placeholder="Class" aria-label="Class"><input id="sroll" placeholder="Roll" aria-label="Roll">
+<select id="sfee" aria-label="Fee status"><option>Paid</option><option>Due</option><option>Partial</option></select>
+<button class="act" onclick="addStudent()">Add Student</button><button class="ghost" onclick="exportCSV('students')">Export CSV</button></div>
+<div class="row"><input id="ssearch" placeholder="Search student…" aria-label="Search student" oninput="renderSchool()"></div>
+<table><thead><tr><th>Student</th><th>Class</th><th>Roll</th><th>Fees</th><th></th></tr></thead><tbody id="schoolbody"></tbody></table></section>
+
+<section id="clinic"><h2>Clinic Appointments</h2><div id="clinicstats"></div>
+<div class="row"><input id="pname2" placeholder="Patient name" aria-label="Patient name"><input id="pdoctor" placeholder="Doctor" aria-label="Doctor"><input id="pdate" type="date" aria-label="Date"><input id="ptime" type="time" aria-label="Time">
+<button class="act" onclick="addClinic()">Book Appointment</button><button class="ghost" onclick="exportCSV('clinic')">Export CSV</button></div>
+<div id="clinicmsg" role="status"></div>
+<table><thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th></th></tr></thead><tbody id="clinicbody"></tbody></table></section>
+
+<section id="rest"><h2>Restaurant Orders</h2><div id="reststats"></div>
+<div class="row"><input id="rname" placeholder="Customer name" aria-label="Customer name"><input id="ritem" placeholder="Item" aria-label="Item"><input id="rqty" type="number" min="1" value="1" aria-label="Quantity"><input id="rprice" type="number" min="0" placeholder="Unit price (৳)" aria-label="Unit price">
+<select id="rstatus" aria-label="Order status"><option>New</option><option>Preparing</option><option>Ready</option><option>Delivered</option><option>Cancelled</option></select>
+<button class="act" onclick="addOrder()">Add Order</button><button class="ghost" onclick="exportCSV('orders')">Export CSV</button></div>
+<table><thead><tr><th>Customer</th><th>Item</th><th>Qty</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="restbody"></tbody></table></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const tabs=[['crm','CRM'],['pos','POS / Inventory'],['chat','AI Chatbot'],['mon','Monitoring'],['sec','Security'],['book','Booking']];
+const tabs=[['crm','CRM'],['pos','POS / Inventory'],['chat','AI Chatbot'],['mon','Monitoring'],['sec','Security'],['book','Booking'],['hr','HR'],['school','School'],['clinic','Clinic'],['rest','Restaurant']];
 $('tabs').innerHTML=tabs.map(([id,l],i)=>`<button class="${i?'':'active'}" onclick="show('${id}',this)">${l}</button>`).join('');
 function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
 document.querySelector('section').classList.add('active');
@@ -119,9 +147,36 @@ function addBooking(){const n=$('bname').value.trim(),d=$('bdate').value,t=$('bt
  if(bookings.some(b=>b.date===d&&b.time===t)){$('bookmsg').innerHTML='<span style="color:var(--bad)">That slot is already booked — choose another time.</span>';return}
  bookings.push({name:n,service:$('bservice').value.trim(),date:d,time:t});save('aicsl_bookings',bookings);$('bookmsg').innerHTML='<span style="color:var(--ok)">Booked successfully.</span>';renderBook()}
 function renderBook(){$('bookbody').innerHTML=bookings.map((b,i)=>`<tr><td>${esc(b.name)}</td><td>${esc(b.service)}</td><td>${esc(b.date)}</td><td>${esc(b.time)}</td><td><button class="ghost" onclick="bookings.splice(${i},1);save('aicsl_bookings',bookings);renderBook()">Cancel</button></td></tr>`).join('')||'<tr><td colspan="5"><small>No bookings yet.</small></td></tr>'}
+
+// HR / Attendance
+let hr=load('aicsl_hr',[]);
+function addHR(){const n=$('hname').value.trim(),d=$('hdate').value;if(!n||!d)return alert('Employee name and date required');hr.push({name:n,role:$('hrole').value.trim(),date:d,status:$('hstatus').value});save('aicsl_hr',hr);renderHR()}
+function renderHR(){const q=($('hsearch').value||'').toLowerCase();
+ $('hrstats').innerHTML=['Present','Absent','Leave','Late'].map(x=>`<span class="stat">${x}: <b>${hr.filter(r=>r.status===x).length}</b></span>`).join('');
+ $('hrbody').innerHTML=hr.map((r,i)=>({r,i})).filter(({r})=>(r.name+r.role).toLowerCase().includes(q)).map(({r,i})=>`<tr><td>${esc(r.name)}</td><td>${esc(r.role)}</td><td>${esc(r.date)}</td><td>${esc(r.status)}</td><td><button class="ghost" onclick="hr.splice(${i},1);save('aicsl_hr',hr);renderHR()">Delete</button></td></tr>`).join('')||'<tr><td colspan="5"><small>No attendance records yet.</small></td></tr>'}
+// School
+let students=load('aicsl_students',[]);
+function addStudent(){const n=$('sname').value.trim();if(!n)return alert('Student name required');students.push({name:n,class:$('sclass').value.trim(),roll:$('sroll').value.trim(),fees:$('sfee').value});save('aicsl_students',students);renderSchool()}
+function renderSchool(){const q=($('ssearch').value||'').toLowerCase();
+ $('schoolstats').innerHTML=`<span class="stat">Students: <b>${students.length}</b></span><span class="stat">Fees paid: <b>${students.filter(x=>x.fees==='Paid').length}</b></span><span class="stat">Due: <b>${students.filter(x=>x.fees==='Due').length}</b></span>`;
+ $('schoolbody').innerHTML=students.map((x,i)=>({x,i})).filter(({x})=>(x.name+x.class+x.roll).toLowerCase().includes(q)).map(({x,i})=>`<tr><td>${esc(x.name)}</td><td>${esc(x.class)}</td><td>${esc(x.roll)}</td><td>${esc(x.fees)}</td><td><button class="ghost" onclick="students.splice(${i},1);save('aicsl_students',students);renderSchool()">Delete</button></td></tr>`).join('')||'<tr><td colspan="5"><small>No students yet.</small></td></tr>'}
+// Clinic
+let clinic=load('aicsl_clinic',[]);
+function addClinic(){const n=$('pname2').value.trim(),doc=$('pdoctor').value.trim(),d=$('pdate').value,t=$('ptime').value;if(!n||!doc||!d||!t)return alert('Patient, doctor, date and time required');
+ if(clinic.some(c=>c.doctor.toLowerCase()===doc.toLowerCase()&&c.date===d&&c.time===t)){$('clinicmsg').innerHTML='<span style="color:var(--bad)">That doctor slot is already booked.</span>';return}
+ clinic.push({patient:n,doctor:doc,date:d,time:t});save('aicsl_clinic',clinic);$('clinicmsg').innerHTML='<span style="color:var(--ok)">Appointment booked.</span>';renderClinic()}
+function renderClinic(){$('clinicstats').innerHTML=`<span class="stat">Appointments: <b>${clinic.length}</b></span>`;
+ $('clinicbody').innerHTML=clinic.map((c,i)=>`<tr><td>${esc(c.patient)}</td><td>${esc(c.doctor)}</td><td>${esc(c.date)}</td><td>${esc(c.time)}</td><td><button class="ghost" onclick="clinic.splice(${i},1);save('aicsl_clinic',clinic);renderClinic()">Cancel</button></td></tr>`).join('')||'<tr><td colspan="5"><small>No appointments yet.</small></td></tr>'}
+// Restaurant
+let orders=load('aicsl_orders',[]);
+function addOrder(){const n=$('rname').value.trim(),item=$('ritem').value.trim(),q=Math.max(1,+$('rqty').value||1),price=+$('rprice').value;if(!n||!item||!(price>=0))return alert('Customer, item and price required');
+ orders.push({customer:n,item,qty:q,total:q*price,status:$('rstatus').value,at:new Date().toISOString()});save('aicsl_orders',orders);renderRest()}
+function renderRest(){const rev=orders.filter(o=>o.status!=='Cancelled').reduce((a,o)=>a+o.total,0);
+ $('reststats').innerHTML=`<span class="stat">Orders: <b>${orders.length}</b></span><span class="stat">Order value: <b>৳${rev}</b></span>`;
+ $('restbody').innerHTML=orders.map((o,i)=>`<tr><td>${esc(o.customer)}</td><td>${esc(o.item)}</td><td>${o.qty}</td><td>৳${o.total}</td><td><select onchange="orders[${i}].status=this.value;save('aicsl_orders',orders);renderRest()">${['New','Preparing','Ready','Delivered','Cancelled'].map(x=>`<option ${x===o.status?'selected':''}>${x}</option>`).join('')}</select></td><td><button class="ghost" onclick="orders.splice(${i},1);save('aicsl_orders',orders);renderRest()">Delete</button></td></tr>`).join('')||'<tr><td colspan="6"><small>No orders yet.</small></td></tr>'}
 // Export
-function exportCSV(kind){const data={crm:leads,sales,bookings}[kind];if(!data.length)return alert('Nothing to export yet');
+function exportCSV(kind){const data={crm:leads,sales,bookings,hr,students,clinic,orders}[kind];if(!data.length)return alert('Nothing to export yet');
  const keys=Object.keys(data[0]);const csv=[keys.join(','),...data.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='aicsl-'+kind+'.csv';a.click()}
-renderCRM();renderPOS();renderChat();renderMon();renderBook();
+renderCRM();renderPOS();renderChat();renderMon();renderBook();renderHR();renderSchool();renderClinic();renderRest();
 </script></body></html>
