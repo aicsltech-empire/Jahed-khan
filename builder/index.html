@@ -46,7 +46,7 @@ only after payment confirmation</span> — the AI never delivers the final produ
 <p class="small" id="readyText" role="status">0 of 5 ready</p>
 <label for="files">Reference files you plan to share</label>
 <input id="files" type="file" multiple>
-<p class="small" id="fileText">Files stay on your device here — only their names and sizes are listed in your message. AICSL will tell you the secure route if the actual files are needed.</p>
+<p class="small" id="fileText">Upload readiness check: files stay on your device — type, size and SHA-256 fingerprint are checked here and only the manifest is listed. AICSL will tell you the secure route if the actual files are needed. Max 10 files, 25 MB each.</p>
 <button id="brief" class="secondary" type="button">Add readiness + file list to my next message</button>
 </section>
 <section class="card" aria-labelledby="afterTitle">
@@ -76,9 +76,14 @@ var transcript=[];
 function readyItems(){return Array.prototype.slice.call(document.querySelectorAll('.ready:checked')).map(function(x){return x.value})}
 function updateReady(){var n=readyItems().length;el('readyProgress').value=n;el('readyText').textContent=n+' of 5 ready'}
 document.querySelectorAll('.ready').forEach(function(x){x.addEventListener('change',updateReady)});
-el('files').addEventListener('change',function(){var f=Array.prototype.slice.call(el('files').files);
- el('fileText').textContent=f.length?f.map(function(x){return x.name+' ('+Math.max(1,Math.round(x.size/1024))+' KB)'}).join(', ')+' — listed only, not uploaded.':'Files stay on your device here — only their names and sizes are listed in your message.'});
-el('brief').onclick=function(){var f=Array.prototype.slice.call(el('files').files).map(function(x){return x.name+' ('+Math.max(1,Math.round(x.size/1024))+' KB)'});
+var fileManifest=[];
+el('files').addEventListener('change',async function(){var f=Array.prototype.slice.call(el('files').files).slice(0,10);fileManifest=[];
+ for(var i=0;i<f.length;i++){var x=f[i];var ok=x.size<=25*1024*1024;var hash='';
+  if(ok&&crypto.subtle){try{var b=await crypto.subtle.digest('SHA-256',await x.arrayBuffer());
+   hash=Array.prototype.map.call(new Uint8Array(b),function(n){return n.toString(16).padStart(2,'0')}).join('').slice(0,16)}catch(e){}}
+  fileManifest.push({name:x.name,size_kb:Math.max(1,Math.round(x.size/1024)),type:x.type||'unknown',sha256_prefix:hash,ready:ok});}
+ el('fileText').textContent=fileManifest.length?fileManifest.map(function(m){return m.name+' ('+m.size_kb+' KB'+(m.sha256_prefix?', sha256:'+m.sha256_prefix:'')+(m.ready?'':', TOO LARGE - max 25 MB')+')'}).join(', ')+' — manifest only, not uploaded.':'No files listed.'});
+el('brief').onclick=function(){var f=fileManifest.filter(function(m){return m.ready}).map(function(m){return m.name+' ('+m.size_kb+' KB, sha256:'+m.sha256_prefix+')'});
  var text='Requirement readiness: '+(readyItems().join(', ')||'not ticked yet')+'\nReference files I can share: '+(f.join(', ')||'none listed')+'\nPlease guide me step by step.';
  el('text').value=(el('text').value.trim()?el('text').value.trim()+'\n':'')+text;
  if(el('work').hidden){el('gateMsg').textContent='Readiness note prepared. Open your approved workspace to send it.'}else{el('text').focus()}};
