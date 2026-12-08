@@ -176,7 +176,7 @@ const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const tabs=[['crm','CRM'],['pos','POS / Inventory'],['chat','AI Chatbot'],['mon','Monitoring'],['sec','Security'],['book','Booking'],['hr','HR'],['school','School'],['clinic','Clinic'],['rest','Restaurant'],['acct','Accounting'],['logi','Logistics'],['prop','Property'],['help','Helpdesk / Aftercare'],['agri','Agriculture'],['mfg','Manufacturing'],['energy','Energy'],['legal','Legal / Contracts'],['ecom','E-commerce'],['constr','Construction'],['media','Media / Content'],['telecom','Telecom'],['pharm','Pharmacy'],['wh','Warehouse'],['hotel','Hotel'],['lib','Library']];
+const csvCell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}; const tabs=[['crm','CRM'],['pos','POS / Inventory'],['chat','AI Chatbot'],['mon','Monitoring'],['sec','Security'],['book','Booking'],['hr','HR'],['school','School'],['clinic','Clinic'],['rest','Restaurant'],['acct','Accounting'],['logi','Logistics'],['prop','Property'],['help','Helpdesk / Aftercare'],['agri','Agriculture'],['mfg','Manufacturing'],['energy','Energy'],['legal','Legal / Contracts'],['ecom','E-commerce'],['constr','Construction'],['media','Media / Content'],['telecom','Telecom'],['pharm','Pharmacy'],['wh','Warehouse'],['hotel','Hotel'],['lib','Library']];
 $('tabs').innerHTML=tabs.map(([id,l],i)=>`<button role="tab" id="tab-${id}" aria-controls="${id}" aria-selected="${i?'false':'true'}" class="${i?'':'active'}" onclick="show('${id}',this)">${l}</button>`).join('');
 function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});btn.classList.add('active');btn.setAttribute('aria-selected','true');try{localStorage.setItem('aicsl-ui-last-module',id)}catch(e){}}
 function filterModules(){const q=($('moduleFinder').value||'').trim().toLowerCase();let shown=0,only=null;document.querySelectorAll('#tabs button').forEach(b=>{const hit=!q||b.textContent.toLowerCase().includes(q);b.style.display=hit?'':'none';if(hit){shown++;only=b}});$('moduleCount').textContent=shown+' of '+tabs.length+' modules shown'+(shown?'':" — no module matches, try another word or Show all modules");if(q&&shown===1&&only)show(only.id.replace('tab-',''),only)}
@@ -298,12 +298,12 @@ function renderGeneric(id){const c=genericCfg[id],rows=genericData[id],q=($(id+'
    if(f==='status')return `<td><select aria-label="Change status" onchange="genericData['${id}'][${i}].status=this.value;save(genericCfg['${id}'].key,genericData['${id}']);renderGeneric('${id}')">${c.statuses.map(x=>`<option ${x===r.status?'selected':''}>${x}</option>`).join('')}</select></td>`;
    return `<td>${f===c.money?'৳':''}${esc(r[f])}</td>`}).join('')+`<td><button class="ghost" aria-label="Delete record" onclick="snapshotForUndo();genericData['${id}'].splice(${i},1);save(genericCfg['${id}'].key,genericData['${id}']);renderGeneric('${id}')">Delete</button></td></tr>`).join('')||`<tr><td colspan="${c.fields.length+1}"><small>No records yet — add your first above.</small></td></tr>`}
 function exportGeneric(id){const data=genericData[id];if(!data.length)return alert('Nothing to export yet');
- const keys=Object.keys(data[0]);const csv=[keys.join(','),...data.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');
+ const keys=Object.keys(data[0]);const csv=[keys.map(k=>csvCell(k)).join(','),...data.map(r=>keys.map(k=>csvCell(r[k])).join(','))].join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='aicsl-'+id+'.csv';a.click()}
 document.querySelectorAll('input,select,textarea').forEach(el=>{if(!el.getAttribute('aria-label'))el.setAttribute('aria-label',el.placeholder||el.id||'Field')});
 // Export
 function exportCSV(kind){const data={crm:leads,sales,bookings,hr,students,clinic,orders}[kind];if(!data.length)return alert('Nothing to export yet');
- const keys=Object.keys(data[0]);const csv=[keys.join(','),...data.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');
+ const keys=Object.keys(data[0]);const csv=[keys.map(k=>csvCell(k)).join(','),...data.map(r=>keys.map(k=>csvCell(r[k])).join(','))].join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='aicsl-'+kind+'.csv';a.click()}
 
 // Undo delete — in-memory snapshot of this suite's browser data taken just before a delete/cancel
@@ -356,7 +356,7 @@ function summaryReport(){const rows=[['data_set','records','approx_bytes','reada
   total+=n;rows.push([k.replace(/^aicsl_/,''),n,v.length,ok])}
  rows.sort((a,b)=>a[0]==='data_set'?-1:b[0]==='data_set'?1:String(a[0]).localeCompare(String(b[0])));
  rows.push(['TOTAL',total,'','']);
- const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const csv=rows.map(r=>r.map(x=>csvCell(x)).join(',')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='aicsl-software-summary.csv';a.click();URL.revokeObjectURL(a.href);
  $('dataHealthMsg').innerHTML='<small>Summary downloaded: '+(rows.length-2)+' data sets, '+total+' records. Counts only — no record contents; data stays in this browser.</small>'}
 $('summaryBtn').addEventListener('click',summaryReport);
