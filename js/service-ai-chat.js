@@ -1,4 +1,4 @@
-/* AICSL V99: each service's own AI panel is a working chat, wired to the real
+/* AICSL V101: each service's own AI panel is a working chat, wired to the real
    backend assistant (Cloudflare Worker /api/v1/assistant/chat, no key in the
    browser). Every question carries that service's own context (name, slug,
    AI type, stack, pipeline steps). The panel answers questions and plans; it
@@ -41,7 +41,7 @@
     var clone = panel.cloneNode(true);
     var chat = clone.querySelector(".aicsl-svc-chat");
     if (chat) chat.remove();
-    return clean(clone.textContent, 420);
+    return clean(clone.textContent, 340);
   }
   function buildMessage(panel, question) {
     var ctx = "[AICSL service AI] Service: " + serviceName(panel) +
@@ -52,7 +52,8 @@
       "for security testing, written authorization is required first; "
       "state limits honestly: never claim measurements (e.g. pH, temperature, dissolved oxygen, weight, health values) "
       "from images or text alone — sensors, hardware, lab tests or a human are needed where applicable; "
-      "never claim a capability not in the panel. Visitor question: ";
+      "never claim a capability not in the panel; prototypes are sandbox/testnet only — never offer mainnet, live-money, "+
+      "medical-diagnosis or other regulated live deployment; reply in plain text, no markdown. Visitor question: ";
     var q = clean(question, 320);
     var msg = ctx + q;
     if (msg.length > 980) msg = ctx.slice(0, 980 - q.length) + q;
@@ -123,8 +124,10 @@
         history.push({ role: "user", content: clean(q, 300) });
         history.push({ role: "assistant", content: clean(reply, 600) });
         var html = esc(reply)
-          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*\*/g, "")
           .replace(/^#{1,6}\s+/gm, "")
+          .replace(/^\s*\*\s+/gm, "• ")
           .replace(/`/g, "")
           .replace(/\n/g, "<br>");
         add(html, false);
