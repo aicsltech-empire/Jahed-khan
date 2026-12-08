@@ -68,7 +68,7 @@ function cardChips(){
 }
 var busy=false;
 function run(){if(busy)return;busy=true;requestAnimationFrame(function(){busy=false;
-  cleanText(document.getElementById("app")||document.body);inject();cardChips();});}
+  cleanText(document.body);inject();cardChips();});}
 window.addEventListener("hashchange",run);
 new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
 run();
