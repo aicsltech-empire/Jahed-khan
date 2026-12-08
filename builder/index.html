@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AICSL AI Builder — Approved Client Workspace</title>
+<meta name="description" content="Approved AICSL clients guide their service AI step by step with their reference number. Final delivery is released by AICSL after payment confirmation.">
+<style>
+:root{--bg:#0a0906;--card:#16130c;--gold:#d4af37;--text:#f5eeda;--muted:#b8ab8a;--line:#3a3220}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+h1{font-family:Georgia,serif;color:var(--gold);font-size:clamp(26px,5vw,40px);margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;margin:12px 0 4px;color:var(--muted);font-size:14px}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0f0d08;color:var(--text);font-size:16px}
+button{background:linear-gradient(135deg,#b8912a,#e8c95a);color:#191305;border:0;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer;margin-top:14px}
+button:disabled{opacity:.5}.msg{white-space:pre-wrap;margin:10px 0;padding:12px;border-radius:10px}
+.me{background:#241d0e}.ai{background:#101408;border:1px solid var(--line)}
+.lock{color:var(--gold);font-weight:700}.small{color:var(--muted);font-size:14px}
+a{color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style></head><body><main>
+<p class="small"><a href="../">AICSL</a> · AI Builder</p>
+<h1>AI Builder — Approved Client Workspace</h1>
+<p>Every AICSL service has its own AI. After AICSL approves your request, enter your
+<b>reference number</b>, inquiry email and service to guide your service AI step by step.
+The AI builds your draft with you. <span class="lock">Final delivery is released by AICSL
+only after payment confirmation</span> — the AI never delivers the final product directly.</p>
+<section class="card" id="gate">
+<label for="ref">Reference number</label><input id="ref" autocomplete="off" placeholder="AICSL-2026-000000">
+<label for="email">Inquiry email</label><input id="email" type="email" autocomplete="email">
+<label for="slug">Service</label><input id="slug" autocomplete="off" placeholder="business-website-development">
+<button id="open">Open my AI workspace</button>
+<p class="small" id="gateMsg" role="status"></p>
+<p class="small">No approval yet? <a href="../">Send an inquiry first</a> or WhatsApp
+<a href="https://wa.me/8801642786027">+8801642786027</a>.</p>
+</section>
+<section class="card" id="work" hidden>
+<p id="status" class="small" role="status"></p>
+<div id="chat" aria-live="polite"></div>
+<label for="text">Guide your AI — one step at a time</label>
+<textarea id="text" rows="3" maxlength="1500"></textarea>
+<button id="send">Send to service AI</button>
+<button id="deliver" type="button">Get final delivery</button>
+<p class="small" id="workMsg" role="status"></p>
+</section>
+<script>
+var API='https://aicsl-api.www-aicsltech-empire.workers.dev',token=null;
+var q=new URLSearchParams(location.search);if(q.get('service'))document.getElementById('slug').value=q.get('service');
+function el(id){return document.getElementById(id)}
+function add(cls,text){var d=document.createElement('div');d.className='msg '+cls;d.textContent=text;el('chat').appendChild(d);d.scrollIntoView({behavior:'smooth'})}
+function showStatus(d){el('status').textContent=d.reference_number+' · '+d.service+' · AI: '+d.ai_capability+
+ ' · Draft: '+(d.draft_ready?'ready':'building')+' · Delivery: '+(d.delivery_locked?'LOCKED (released by AICSL after payment confirmation)':'RELEASED')}
+el('open').onclick=function(){el('open').disabled=true;el('gateMsg').textContent='Checking approval…';
+ fetch(API+'/api/v1/builder/session',{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({reference_number:el('ref').value,email:el('email').value,service_slug:el('slug').value})})
+ .then(function(r){return r.json().then(function(d){return{s:r.status,d:d}})})
+ .then(function(x){el('open').disabled=false;
+  if(x.s!==200){el('gateMsg').textContent=(x.d.error&&x.d.error.message)||'Could not open workspace.';return}
+  token=x.d.builder_token;el('gate').hidden=true;el('work').hidden=false;showStatus(x.d);
+  add('ai','Welcome. I am your service AI. Step 1: tell me your goal and must-have features.');})
+ .catch(function(){el('open').disabled=false;el('gateMsg').textContent='Network error. Please try again.'})};
+el('send').onclick=function(){var t=el('text').value.trim();if(!t||!token)return;
+ add('me',t);el('text').value='';el('send').disabled=true;
+ fetch(API+'/api/v1/builder/chat',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+ body:JSON.stringify({message:t})})
+ .then(function(r){return r.json()}).then(function(d){el('send').disabled=false;
+  add('ai',d.reply||((d.error&&d.error.message)||'Unavailable.'));if(d.service)showStatus(d);})
+ .catch(function(){el('send').disabled=false;add('ai','Network error. Please try again.')})};
+el('deliver').onclick=function(){if(!token)return;
+ fetch(API+'/api/v1/builder/deliverable',{headers:{'Authorization':'Bearer '+token}})
+ .then(function(r){return r.json().then(function(d){return{s:r.status,d:d}})})
+ .then(function(x){el('workMsg').textContent=x.s===200?'Delivery released by AICSL. Package received ('+
+   (x.d.deliverable_draft_package||'').length+' characters).':((x.d.error&&x.d.error.message)||'Locked.')})
+ .catch(function(){el('workMsg').textContent='Network error.'})};
+</script></main></body></html>
