@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AICSL Software Suite — CRM, POS, Chatbot, Monitoring, Security, Booking</title>
+<meta name="description" content="AICSL working software modules: CRM pipeline, POS and inventory, AI chatbot, monitoring, security checker and booking. Data saves in your browser with export.">
+<style>
+:root{--bg:#070604;--card:#14110a;--gold:#d4af37;--gold2:#f5d97e;--text:#f5efe0;--muted:#b8ad94;--line:#3a3220;--ok:#7ee2a0;--bad:#ff9a9a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#2a2110,var(--bg));color:var(--text)}
+header{padding:28px 20px 8px;text-align:center}h1{margin:0;color:var(--gold2);letter-spacing:.04em}header p{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px}
+nav button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer}
+nav button.active{background:var(--gold);color:#171204;font-weight:700}
+main{max-width:980px;margin:0 auto;padding:10px 16px 60px}
+section{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+section.active{display:block}h2{color:var(--gold2);margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}input,select,textarea{background:#0d0b07;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;flex:1;min-width:140px}
+button.act{background:var(--gold);color:#171204;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;font-size:14px}
+.stat{display:inline-block;background:#0d0b07;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:4px}
+#chatlog{height:260px;overflow:auto;background:#0d0b07;border:1px solid var(--line);border-radius:12px;padding:12px}
+.msg{margin:8px 0}.me{color:var(--gold2)}.bot{color:var(--ok)}
+small{color:var(--muted)}a{color:var(--gold2)}
+</style></head><body>
+<header><h1>AICSL Software Suite</h1><p>Real working modules — your data saves in this browser. Export anytime. <a href="../">← AICSL Home</a></p></header>
+<nav id="tabs"></nav>
+<main>
+<section id="crm"><h2>CRM / Inquiry Pipeline</h2>
+<div id="crmstats"></div>
+<div class="row"><input id="cname" placeholder="Client name"><input id="cphone" placeholder="Phone / WhatsApp"><input id="cservice" placeholder="Service needed">
+<select id="cstage"><option>New</option><option>Contacted</option><option>Proposal</option><option>Won</option><option>Lost</option></select>
+<button class="act" onclick="addLead()">Add Lead</button></div>
+<div class="row"><input id="csearch" placeholder="Search leads…" oninput="renderCRM()"><button class="ghost" onclick="exportCSV('crm')">Export CSV</button></div>
+<table><thead><tr><th>Name</th><th>Phone</th><th>Service</th><th>Stage</th><th></th></tr></thead><tbody id="crmbody"></tbody></table></section>
+
+<section id="pos"><h2>POS / Inventory</h2><div id="posstats"></div>
+<div class="row"><input id="pname" placeholder="Product name"><input id="pprice" type="number" min="0" placeholder="Price (৳)"><input id="pstock" type="number" min="0" placeholder="Stock">
+<button class="act" onclick="addProduct()">Add Product</button><button class="ghost" onclick="exportCSV('sales')">Export Sales CSV</button></div>
+<table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Sell qty</th><th></th></tr></thead><tbody id="posbody"></tbody></table>
+<h3>Sales log</h3><div id="saleslog"><small>No sales yet.</small></div></section>
+
+<section id="chat"><h2>AI Chatbot (AICSL Assistant)</h2>
+<div id="chatlog"></div>
+<div class="row"><input id="chatin" placeholder="Ask about services, price, contact…" onkeydown="if(event.key==='Enter')sendChat()"><button class="act" onclick="sendChat()">Send</button></div>
+<small>Answers from AICSL service knowledge. For a quotation, contact WhatsApp +8801642786027.</small></section>
+
+<section id="mon"><h2>Monitoring</h2>
+<div class="row"><button class="act" onclick="runMonitor()">Check Now</button></div>
+<div id="monout"><small>Checks AICSL website + backend health and response time. History saves here.</small></div>
+<div id="monlog"></div></section>
+
+<section id="sec"><h2>Security Checker</h2>
+<div class="row"><input id="securl" value="../"><button class="act" onclick="runSecurity()">Check Headers</button></div>
+<div id="secout"><small>Checks security headers of a same-origin page.</small></div>
+<h3>Password strength</h3>
+<div class="row"><input id="pw" type="password" placeholder="Type a password to test (not saved)" oninput="pwCheck()"></div>
+<div id="pwout"></div></section>
+
+<section id="book"><h2>Booking / Appointment</h2>
+<div class="row"><input id="bname" placeholder="Your name"><input id="bservice" placeholder="Service"><input id="bdate" type="date"><input id="btime" type="time">
+<button class="act" onclick="addBooking()">Book</button><button class="ghost" onclick="exportCSV('bookings')">Export CSV</button></div>
+<div id="bookmsg"></div>
+<table><thead><tr><th>Name</th><th>Service</th><th>Date</th><th>Time</th><th></th></tr></thead><tbody id="bookbody"></tbody></table></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tabs=[['crm','CRM'],['pos','POS / Inventory'],['chat','AI Chatbot'],['mon','Monitoring'],['sec','Security'],['book','Booking']];
+$('tabs').innerHTML=tabs.map(([id,l],i)=>`<button class="${i?'':'active'}" onclick="show('${id}',this)">${l}</button>`).join('');
+function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+document.querySelector('section').classList.add('active');
+// CRM
+let leads=load('aicsl_crm',[]);
+function addLead(){const n=$('cname').value.trim();if(!n)return alert('Name required');leads.push({name:n,phone:$('cphone').value.trim(),service:$('cservice').value.trim(),stage:$('cstage').value,at:new Date().toISOString()});save('aicsl_crm',leads);$('cname').value=$('cphone').value=$('cservice').value='';renderCRM()}
+function renderCRM(){const q=($('csearch').value||'').toLowerCase();
+ $('crmstats').innerHTML=['New','Contacted','Proposal','Won','Lost'].map(s=>`<span class="stat">${s}: <b>${leads.filter(l=>l.stage===s).length}</b></span>`).join('')+`<span class="stat">Total: <b>${leads.length}</b></span>`;
+ $('crmbody').innerHTML=leads.map((l,i)=>({l,i})).filter(({l})=>(l.name+l.phone+l.service).toLowerCase().includes(q)).map(({l,i})=>`<tr><td>${esc(l.name)}</td><td>${esc(l.phone)}</td><td>${esc(l.service)}</td><td><select onchange="leads[${i}].stage=this.value;save('aicsl_crm',leads);renderCRM()">${['New','Contacted','Proposal','Won','Lost'].map(s=>`<option ${s===l.stage?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="ghost" onclick="leads.splice(${i},1);save('aicsl_crm',leads);renderCRM()">Delete</button></td></tr>`).join('')||'<tr><td colspan="5"><small>No leads yet — add your first above.</small></td></tr>'}
+// POS
+let products=load('aicsl_products',[]),sales=load('aicsl_sales',[]);
+function addProduct(){const n=$('pname').value.trim(),p=+$('pprice').value,s=+$('pstock').value;if(!n||!(p>=0))return alert('Product name and price required');products.push({name:n,price:p,stock:s||0});save('aicsl_products',products);renderPOS()}
+function sell(i){const q=Math.max(1,+$('qty'+i).value||1);if(products[i].stock<q)return alert('Not enough stock');products[i].stock-=q;sales.push({product:products[i].name,qty:q,total:q*products[i].price,at:new Date().toISOString()});save('aicsl_products',products);save('aicsl_sales',sales);renderPOS()}
+function renderPOS(){const rev=sales.reduce((a,s)=>a+s.total,0);
+ $('posstats').innerHTML=`<span class="stat">Products: <b>${products.length}</b></span><span class="stat">Sales: <b>${sales.length}</b></span><span class="stat">Revenue: <b>৳${rev}</b></span><span class="stat">Low stock (≤5): <b>${products.filter(p=>p.stock<=5).length}</b></span>`;
+ $('posbody').innerHTML=products.map((p,i)=>`<tr><td>${esc(p.name)}</td><td>৳${p.price}</td><td>${p.stock}</td><td><input id="qty${i}" type="number" value="1" min="1" style="min-width:70px"></td><td><button class="act" onclick="sell(${i})">Sell</button> <button class="ghost" onclick="products.splice(${i},1);save('aicsl_products',products);renderPOS()">Delete</button></td></tr>`).join('')||'<tr><td colspan="5"><small>No products yet.</small></td></tr>';
+ $('saleslog').innerHTML=sales.slice(-10).reverse().map(s=>`<div>${esc(s.at.slice(0,16).replace('T',' '))} — ${esc(s.product)} × ${s.qty} = ৳${s.total}</div>`).join('')||'<small>No sales yet.</small>'}
+// Chatbot
+let chatlog=load('aicsl_chat',[]);
+function botReply(q){q=q.toLowerCase();
+ if(/price|cost|দাম|খরচ/.test(q))return 'Pricing is quotation-based per project. Tell us the service on WhatsApp +8801642786027 and we will quote.';
+ if(/robot/.test(q))return 'AICSL robotics covers automation, control systems and intelligent machines. See the Robotics services on the homepage catalogue.';
+ if(/chatbot|ai|automation/.test(q))return 'We build AI chatbots and automation for websites, WhatsApp and business workflows.';
+ if(/website|app|software/.test(q))return 'We build websites, web apps, mobile apps (PWA/Android/iOS) and business software like this suite.';
+ if(/security|hack/.test(q))return 'Ethical hacking and security testing are available for your own systems with written permission.';
+ if(/contact|whatsapp|phone|email/.test(q))return 'WhatsApp: +8801642786027 · Email: www.aicsltech.empire@gmail.com';
+ if(/founder|owner|ceo/.test(q))return 'AICSL founder is MD Jahedul Alam.';
+ return 'AICSL offers 221 technology services worldwide. Ask about websites, apps, AI, robotics, security or contact details.'}
+function renderChat(){$('chatlog').innerHTML=chatlog.map(m=>`<div class="msg ${m.who}"><b>${m.who==='me'?'You':'AICSL'}:</b> ${esc(m.text)}</div>`).join('');$('chatlog').scrollTop=1e9}
+function sendChat(){const v=$('chatin').value.trim();if(!v)return;chatlog.push({who:'me',text:v},{who:'bot',text:botReply(v)});save('aicsl_chat',chatlog);$('chatin').value='';renderChat()}
+// Monitoring
+let monlog=load('aicsl_monitor',[]);
+async function probe(label,url){const t=performance.now();try{const r=await fetch(url,{cache:'no-store'});return{label,ok:r.ok,status:r.status,ms:Math.round(performance.now()-t)}}catch(e){return{label,ok:false,status:'error',ms:Math.round(performance.now()-t)}}}
+async function runMonitor(){$('monout').textContent='Checking…';
+ const res=[await probe('Website','../'),await probe('Backend health','https://aicsl-api.www-aicsltech-empire.workers.dev/api/v1/health')];
+ const entry={at:new Date().toISOString(),res};monlog.push(entry);save('aicsl_monitor',monlog);
+ $('monout').innerHTML=res.map(r=>`<span class="stat">${r.label}: <b style="color:${r.ok?'var(--ok)':'var(--bad)'}">${r.status}</b> · ${r.ms} ms</span>`).join('');renderMon()}
+function renderMon(){$('monlog').innerHTML=monlog.slice(-8).reverse().map(e=>`<div><small>${esc(e.at.slice(0,16).replace('T',' '))}</small> — ${e.res.map(r=>`${r.label} ${r.status} (${r.ms}ms)`).join(' · ')}</div>`).join('')}
+// Security
+async function runSecurity(){$('secout').textContent='Checking…';try{const r=await fetch($('securl').value||'../',{cache:'no-store'});
+ const want=['strict-transport-security','content-security-policy','x-frame-options','x-content-type-options','referrer-policy','permissions-policy'];
+ const got=want.filter(h=>r.headers.get(h));
+ $('secout').innerHTML=`<span class="stat">Score: <b>${got.length}/${want.length}</b></span>`+want.map(h=>`<div>${r.headers.get(h)?'✅':'⚠️'} ${h}</div>`).join('');
+ }catch(e){$('secout').textContent='Could not fetch that page (cross-origin pages block header reading).'}}
+function pwCheck(){const v=$('pw').value;let s=0;if(v.length>=8)s++;if(v.length>=12)s++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+ $('pwout').innerHTML=v?`<span class="stat">Strength: <b>${['Very weak','Weak','Fair','Good','Strong','Excellent'][s]}</b> (${s}/5)</span>`:''}
+// Booking
+let bookings=load('aicsl_bookings',[]);
+function addBooking(){const n=$('bname').value.trim(),d=$('bdate').value,t=$('btime').value;if(!n||!d||!t)return alert('Name, date and time required');
+ if(bookings.some(b=>b.date===d&&b.time===t)){$('bookmsg').innerHTML='<span style="color:var(--bad)">That slot is already booked — choose another time.</span>';return}
+ bookings.push({name:n,service:$('bservice').value.trim(),date:d,time:t});save('aicsl_bookings',bookings);$('bookmsg').innerHTML='<span style="color:var(--ok)">Booked successfully.</span>';renderBook()}
+function renderBook(){$('bookbody').innerHTML=bookings.map((b,i)=>`<tr><td>${esc(b.name)}</td><td>${esc(b.service)}</td><td>${esc(b.date)}</td><td>${esc(b.time)}</td><td><button class="ghost" onclick="bookings.splice(${i},1);save('aicsl_bookings',bookings);renderBook()">Cancel</button></td></tr>`).join('')||'<tr><td colspan="5"><small>No bookings yet.</small></td></tr>'}
+// Export
+function exportCSV(kind){const data={crm:leads,sales,bookings}[kind];if(!data.length)return alert('Nothing to export yet');
+ const keys=Object.keys(data[0]);const csv=[keys.join(','),...data.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='aicsl-'+kind+'.csv';a.click()}
+renderCRM();renderPOS();renderChat();renderMon();renderBook();
+</script></body></html>
