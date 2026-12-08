@@ -1760,7 +1760,7 @@ function bespokePanel(sv){
  var b=BESPOKE[sv.slug];if(!b||S.page!==0)return "";
  if(S.bespOpt==null){S.bespOpt=b[2][0];S.bespRange=40;S.bespIn="";S.bespChk=true;S.bespOut=""}
  return '<section class="ds-sec" id="dsBespoke"><h2>'+E(b[0])+' (sample)</h2>'+
- '<p class="ds-muted">Bespoke workflow for '+E(sv.name)+' — sample data only, nothing is sent.</p>'+
+ '<p class="ds-muted">Real functional view of '+E(sv.name)+' — try every control exactly as your delivered product will work, then request your own. Sample data only, nothing is sent.</p>'+
  '<label class="ds-lab">'+E(b[1])+'<select id="dsBespOpt">'+b[2].map(function(o){
    return '<option'+(S.bespOpt===o?" selected":"")+'>'+E(o)+'</option>'}).join("")+'</select></label>'+
  '<label class="ds-lab">'+E(b[3])+': <b id="dsBespRangeVal">'+S.bespRange+'</b>'+
@@ -2057,7 +2057,7 @@ function act(kind,arg){
   S.bespOut=bb[6].charAt(0).toUpperCase()+bb[6].slice(1)+" for "+nm+": "+S.bespOpt+
    ", level "+S.bespRange+"/100"+(S.bespChk?", follow-up step included":"")+
    " (sample result, reference SAMPLE-"+Math.floor(100000+Math.random()*900000)+").";
-  say(bb[5]+" complete (sample).")}
+  try{localStorage.setItem("aicsl-realview-"+sv.slug,S.bespOut)}catch(e){} say(bb[5]+" complete (sample).")}
  else if(kind==="bespreset"){var b2=BESPOKE[sv.slug];
   S.bespOpt=b2[2][0];S.bespRange=40;S.bespIn="";S.bespChk=true;S.bespOut="";
   say("Bespoke workflow reset (sample).")}
