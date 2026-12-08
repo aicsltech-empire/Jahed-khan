@@ -275,13 +275,13 @@ function animScene(sv){
  };
  return '<div class="ds-anim'+paused+'" role="img" aria-label="Animated sample visual: '+E(m[0])+' for '+E(sv.name)+'">'+
   '<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+shapes[m[1]]+'</svg>'+
-  '<div class="ds-anim-cap"><span>Animated sample visual — '+E(m[0])+' (simulated)</span>'+
+  '<div class="ds-anim-cap"><span>Animated sample visual — '+E(m[0])+' for '+E(sv.name)+' (simulated)</span>'+
   '<button class="ds-btn" data-ds="animtoggle">'+(S.animPaused?"Play animation":"Pause animation")+'</button></div></div>';
 }
 
 function hero(sv,cta,act){
  var c=catOf(sv);
- return '<section class="ds-hero"><div><span class="ds-chip">'+E(c.short)+(sv.cat>=18?' · Planned':'')+' · Sample / Demo</span>'+
+ return '<section class="ds-hero"><div><span class="ds-chip">'+E(c.short)+' · '+E(sv.status||'Planned')+' · Sample / Demo</span>'+
   '<h1>'+E(sv.name)+'</h1><p>'+E(sv.concept)+'.</p><p class="ds-muted">Demo: '+E(sv.demo)+'.</p>'+
   '<div class="ds-row"><button class="ds-btn ds-gold" data-ds="'+act+'">'+cta+'</button>'+
   '<button class="ds-btn" data-ds="page" data-arg="'+(PAGES[S.cat].length-1)+'">'+
@@ -416,9 +416,9 @@ function mobileBody(sv){
    return '<div class="ds-line"><span>'+k+'</span><button class="ds-btn" data-ds="toggle" data-arg="'+k+'">'+
     (S.toggles[k]?"On":"Off")+'</button></div>'}).join("")+
   '<button class="ds-btn ds-gold" data-ds="request">Request this app</button>';
- return '<section class="ds-sec ds-mobilewrap"><div><h2>'+E(sv.name)+' — app demo</h2>'+
+ return '<section class="ds-sec ds-mobilewrap"><div><span class="ds-chip">'+E(catOf(sv).short)+' · '+E(sv.status||'Planned')+' · Sample / Demo</span><h2>'+E(sv.name)+' — app demo</h2>'+
   '<p>Tap through the sample app screens. Everything responds; sample data only.</p>'+
-  '<img class="ds-heroimg" src="'+svcImg(sv)+'" alt="Sample mobile app visual"></div>'+
+  '<img class="ds-heroimg" src="'+svcImg(sv)+'" alt="Sample mobile app visual">'+animScene(sv)+'</div>'+
   '<div class="ds-phone"><div class="ds-phonehead">'+E(S.brand)+'</div>'+
   '<div class="ds-phonescreen">'+inner+'</div>'+
   '<nav class="ds-phonebar">'+PAGES[2].map(function(p,i){
