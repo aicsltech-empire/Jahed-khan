@@ -27,7 +27,7 @@ section{overflow-x:auto}td,th{overflow-wrap:anywhere}.restoreWrap{position:relat
 <div class="row" style="justify-content:center" aria-label="Backup and restore">
 <button class="ghost" id="backupBtn" type="button">Download backup (.json)</button> <button class="ghost" id="dataHealthBtn" type="button">Check data health</button> <button class="ghost" id="summaryBtn" type="button">Download summary report (.csv)</button> <span id="dataHealthMsg" role="status"></span>
 <span class="restoreWrap"><input id="restoreFile" class="fileInput" type="file" accept="application/json,.json" aria-label="Restore backup file"><label class="ghost" for="restoreFile" style="cursor:pointer">Restore backup</label></span>
-<span id="backupMsg" role="status" aria-live="polite"><small>Backup includes only AICSL Software Suite data saved in this browser.</small></span>
+<span id="backupMsg" role="status" aria-live="polite"><small>Backup includes only AICSL Software Suite data saved in this browser.</small></span> <span id="lastBackupMsg" role="status"><small>Last backup on this browser: checking…</small></span>
 </div></header>
 <div class="row" id="moduleFinderWrap" style="justify-content:center;max-width:980px;margin:0 auto;padding:0 16px"><input id="moduleFinder" type="search" placeholder="Find a module… e.g. pharmacy, hotel, CRM  ( / )" aria-label="Find a software module" oninput="filterModules()"><button class="ghost" type="button" onclick="clearModuleFilter()">Show all modules</button><button class="ghost" type="button" onclick="window.print()">Print current module</button><span id="moduleCount" role="status" aria-live="polite"></span></div>
 <div class="row" style="justify-content:center;max-width:980px;margin:0 auto;padding:0 16px"><input id="globalSearch" type="search" placeholder="Search all saved records… e.g. a client, medicine, booking" aria-label="Search all saved records in this browser" oninput="searchAllRecords()"><button class="ghost" type="button" onclick="clearGlobalSearch()">Clear search</button><span id="globalSearchMsg" role="status" aria-live="polite"></span></div><div id="globalSearchResults" style="max-width:980px;margin:0 auto;padding:0 16px"></div>
@@ -313,7 +313,8 @@ async function backupData(){const data={};for(let i=0;i<localStorage.length;i++)
  const checksum=await sha256Hex(JSON.stringify(data));
  const blob=new Blob([JSON.stringify({app:'aicsl-software-suite',version:2,exported_at:new Date().toISOString(),checksum_sha256:checksum,data},null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aicsl-software-backup.json';a.click();URL.revokeObjectURL(a.href);
- $('backupMsg').innerHTML='<small>Backup downloaded ('+Object.keys(data).length+' data sets).</small>'}
+ try{localStorage.setItem('aicsl-ui-last-backup',new Date().toISOString())}catch(e){}
+ $('backupMsg').innerHTML='<small>Backup downloaded ('+Object.keys(data).length+' data sets).</small>';showLastBackup()}
 async function restoreData(file){const msg=$('backupMsg');
  try{if(!file)return;if(file.size>2*1024*1024)throw new Error('file too large (max 2 MB)');
   const parsed=JSON.parse(await file.text());
@@ -324,6 +325,12 @@ async function restoreData(file){const msg=$('backupMsg');
   let n=0;for(const [k,v] of entries){localStorage.setItem(k,v);n++}
   msg.innerHTML='<small>Restored '+n+' data sets. Reloading…</small>';setTimeout(()=>location.reload(),600);
  }catch(e){msg.innerHTML='<small>Restore failed: '+esc(e.message)+'. No data was changed.</small>'}}
+function showLastBackup(){const el=$('lastBackupMsg');if(!el)return;let v=null;try{v=localStorage.getItem('aicsl-ui-last-backup')}catch(e){}
+ if(!v){el.innerHTML='<small>No backup downloaded yet on this browser — download one to protect your records.</small>';return}
+ const d=new Date(v);if(isNaN(d)){el.innerHTML='<small>Last backup time on this browser could not be read.</small>';return}
+ const days=Math.floor((Date.now()-d.getTime())/86400000);
+ el.innerHTML='<small>Last backup downloaded on this browser: '+esc(d.toLocaleString())+(days>=7?' — over a week ago, consider a fresh backup.':'.')+'</small>'}
+showLastBackup();
 $('backupBtn').addEventListener('click',backupData);
 $('restoreFile').addEventListener('change',e=>restoreData(e.target.files[0]));
 
