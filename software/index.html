@@ -25,7 +25,7 @@ small{color:var(--muted)}a{color:var(--gold2)}
 section{overflow-x:auto}td,th{overflow-wrap:anywhere}.restoreWrap{position:relative;display:inline-flex}.fileInput{position:absolute;inset:0;opacity:0;cursor:pointer}.fileInput:focus-visible+label{outline:3px solid var(--gold2);outline-offset:2px}.skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#171204;padding:10px 16px;z-index:10}.skip:focus{left:8px;top:8px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style></head><body>
 <a class="skip" href="#main">Skip to software modules</a><header><h1>AICSL Software Suite</h1><p>Real working modules — your data saves in this browser. Export or back up anytime. <a href="../">← AICSL Home</a> · <a href="../builder/">AI Builder</a> · <a href="../trust/">Trust & Status</a></p>
 <div class="row" style="justify-content:center" aria-label="Backup and restore">
-<button class="ghost" id="backupBtn" type="button">Download backup (.json)</button>
+<button class="ghost" id="backupBtn" type="button">Download backup (.json)</button> <button class="ghost" id="dataHealthBtn" type="button">Check data health</button> <span id="dataHealthMsg" role="status"></span>
 <span class="restoreWrap"><input id="restoreFile" class="fileInput" type="file" accept="application/json,.json" aria-label="Restore backup file"><label class="ghost" for="restoreFile" style="cursor:pointer">Restore backup</label></span>
 <span id="backupMsg" role="status" aria-live="polite"><small>Backup includes only AICSL Software Suite data saved in this browser.</small></span>
 </div></header>
@@ -300,15 +300,18 @@ function exportCSV(kind){const data={crm:leads,sales,bookings,hr,students,clinic
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='aicsl-'+kind+'.csv';a.click()}
 
 // Backup / restore — only this suite's own browser data, validated on restore
-function backupData(){const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+async function sha256Hex(text){if(!crypto||!crypto.subtle)return null;const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function backupData(){const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
  if(k&&k.startsWith('aicsl_'))data[k]=localStorage.getItem(k)}
- const blob=new Blob([JSON.stringify({app:'aicsl-software-suite',version:1,exported_at:new Date().toISOString(),data},null,2)],{type:'application/json'});
+ const checksum=await sha256Hex(JSON.stringify(data));
+ const blob=new Blob([JSON.stringify({app:'aicsl-software-suite',version:2,exported_at:new Date().toISOString(),checksum_sha256:checksum,data},null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aicsl-software-backup.json';a.click();URL.revokeObjectURL(a.href);
  $('backupMsg').innerHTML='<small>Backup downloaded ('+Object.keys(data).length+' data sets).</small>'}
 async function restoreData(file){const msg=$('backupMsg');
  try{if(!file)return;if(file.size>2*1024*1024)throw new Error('file too large (max 2 MB)');
   const parsed=JSON.parse(await file.text());
   if(!parsed||parsed.app!=='aicsl-software-suite'||typeof parsed.data!=='object'||!parsed.data)throw new Error('not an AICSL Software Suite backup');
+  if(parsed.checksum_sha256){const actual=await sha256Hex(JSON.stringify(parsed.data));if(actual&&actual!==parsed.checksum_sha256)throw new Error('backup checksum mismatch — file may be corrupted or altered')}
   const entries=Object.entries(parsed.data);
   for(const [k,v] of entries){if(!k.startsWith('aicsl_')||typeof v!=='string')throw new Error('invalid entry in backup')}
   let n=0;for(const [k,v] of entries){localStorage.setItem(k,v);n++}
@@ -316,5 +319,9 @@ async function restoreData(file){const msg=$('backupMsg');
  }catch(e){msg.innerHTML='<small>Restore failed: '+esc(e.message)+'. No data was changed.</small>'}}
 $('backupBtn').addEventListener('click',backupData);
 $('restoreFile').addEventListener('change',e=>restoreData(e.target.files[0]));
+
+function dataHealth(){let sets=0,records=0,bytes=0,corrupt=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('aicsl_'))continue;sets++;const v=localStorage.getItem(k)||'';bytes+=v.length;try{const parsed=JSON.parse(v);if(Array.isArray(parsed))records+=parsed.length}catch(e){corrupt++}}
+ $('dataHealthMsg').innerHTML='<small>Browser-local data: '+sets+' data sets, '+records+' records, ~'+bytes+' bytes'+(corrupt?', '+corrupt+' unreadable set(s)':'')+'. This is stored on this device/browser, not on a server.</small>'}
+$('dataHealthBtn').addEventListener('click',dataHealth);
 renderCRM();renderPOS();renderChat();renderMon();renderBook();renderHR();renderSchool();renderClinic();renderRest();Object.keys(genericCfg).forEach(renderGeneric);
 </script></body></html>
