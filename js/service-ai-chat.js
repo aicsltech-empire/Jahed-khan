@@ -1,4 +1,4 @@
-/* AICSL V148 (live V147 LIS retest still PARTIAL: generic Inputs copied from prompt parenthetical, '8 numbered steps' promised but 7 listed, run-on schedule/amount/photo template sentence from missing-items supplement, hyphen/bullet mix; also badReply referenced undefined longReply. Now: prompt requires service-specific input artefacts and exact step-count match, supplement template fragments removed unless asked, sanitize corrects announced step count to actual, normalises Inputs checklist lines, longReply defined.) V146 (live V145 LIS retest still PARTIAL: Inputs run-on inline hyphen list because an answer starting 'Inputs:' suppressed the supplement, and privacy specifics absent because one of encryption/audit-trail/retention anywhere suppressed the whole supplement. Now: line-separated Inputs checklist appended whenever asked and not already line-separated, privacy supplement unless ALL of least-privilege/encryption/audit trail/retention-deletion present, broader privacy trigger words, no 400-char gate for these two, neutral Specifics prefix instead of species/pond wording on non-pond services.) V145 (live V144 biotech LIS retest PARTIAL: steps jumped 3->6 after archetype sentences were stripped, 'Team Handover' space variant survived, 'working version version' duplication, inputs embedded in steps not a distinct checklist, privacy/regulatory specifics missing. Deterministic: renumber steps sequentially, team[- ]handover variants forbidden/stripped, duplicate working-version collapsed, distinct Inputs checklist + privacy/access/regulatory supplement when asked, coverage meta wording removed.) V142 (live V141 fish-pond planning+photo question: photo guardrail pre-empted the whole multi-part planning question, returning only the canned cannot-measure refusal with no DO/pH/feeding/mortality/inputs. Photo/tracking guardrails now fire only for narrow requests, not when planning/threshold/feeding/mortality/inputs are also asked - those go to the AI plus deterministic specifics supplement. Feeding checks broadened to feed/how-often/how-much wording.) V141 (live V140 fish-pond planning retest: DO 5 mg/L, pH 6.5-8.5 and feeding 2-3% biomass now concrete, BUT photo-only limits not explicit - question said 'photos alone' plural which the photo regex missed and 'what cannot be inferred from photos' suppressed the supplement; mortality trigger had no numeric value; no explicit Inputs list. Plural photo regex, explicit cannot-measure check, numeric mortality starting example, deterministic Inputs supplement.) V135 (per-term specifics: live V134 fish-pond answer had pH/mortality numbers so the any-digit check passed while dissolved-oxygen numeric threshold, feeding schedule/amounts and photo-only cannot limits were still missing/deferred; badReply and deterministic supplement now check each asked term separately. V134 (specificity: live V133 fish-pond retest passed coverage words but steps were generic phases, thresholds/mortality/feeding deferred with no values, photo-only limits unstated; generic step titles + deferral phrases + threshold-without-digit + photo-limit-without-cannot now badReply/retry, prompt requires starting-example values to confirm, deterministic specifics supplement keyed to asked terms. V133 (full-word coverage + deterministic missing-item supplement: live V132 fish-pond retest still omitted mortality alerts and photo-only limits, feeding was only a reminder, and the still-bad retry was shown as-is. badReply now checks every significant word of each named item, the retry names the missing items, and if the retry still misses them a coverage-check sentence naming them and the decisions to confirm is appended - no values assumed. V132 empty-step + plan-list coverage: see badReply). V128 (coverage+testing: PARTIAL retests kept omitting items named in the question - school data migration, fish-pond feeding/aeration/calibration/field test - and lacked a dedicated testing step; prompt now requires covering every named module, adding none unasked, plus a dedicated testing/validation step, and badReply retries once when steps/testing/raw-markdown checks fail. V122 (live V121 Smart Device retest still returned Intake/working version-config/Simulate/Team-Handover with gate labels: V121 strip/forbid lists missed 'working version-config' and gate/draft-only, badReply missed Simulate, and a still-bad retry answer was shown anyway. V122 closes all three deterministically. V121 archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
+/* AICSL V150 (Jahed 2026-12-10: some AI answers arrive incomplete/cut off, and voice chat requested beside text chat. Completeness gate: truncatedReply detects answers ending mid-sentence/mid-step/without terminal punctuation; one continuation request finishes from the cut point without repeating, merged answer rechecked; still-truncated answers are trimmed to the last complete sentence and labelled incomplete with inquiry/WhatsApp route - never shown as complete. Voice: microphone speech input (bn-BD/en-US selectable, interim transcript into the box, final transcript auto-sends), optional spoken reply via speechSynthesis in the question language, stop on new question, honest fallback text when recognition/synthesis or microphone permission is unavailable. Built on V148; not live until pushed and propagation verified.) V148 (live V147 LIS retest still PARTIAL: generic Inputs copied from prompt parenthetical, '8 numbered steps' promised but 7 listed, run-on schedule/amount/photo template sentence from missing-items supplement, hyphen/bullet mix; also badReply referenced undefined longReply. Now: prompt requires service-specific input artefacts and exact step-count match, supplement template fragments removed unless asked, sanitize corrects announced step count to actual, normalises Inputs checklist lines, longReply defined.) V146 (live V145 LIS retest still PARTIAL: Inputs run-on inline hyphen list because an answer starting 'Inputs:' suppressed the supplement, and privacy specifics absent because one of encryption/audit-trail/retention anywhere suppressed the whole supplement. Now: line-separated Inputs checklist appended whenever asked and not already line-separated, privacy supplement unless ALL of least-privilege/encryption/audit trail/retention-deletion present, broader privacy trigger words, no 400-char gate for these two, neutral Specifics prefix instead of species/pond wording on non-pond services.) V145 (live V144 biotech LIS retest PARTIAL: steps jumped 3->6 after archetype sentences were stripped, 'Team Handover' space variant survived, 'working version version' duplication, inputs embedded in steps not a distinct checklist, privacy/regulatory specifics missing. Deterministic: renumber steps sequentially, team[- ]handover variants forbidden/stripped, duplicate working-version collapsed, distinct Inputs checklist + privacy/access/regulatory supplement when asked, coverage meta wording removed.) V142 (live V141 fish-pond planning+photo question: photo guardrail pre-empted the whole multi-part planning question, returning only the canned cannot-measure refusal with no DO/pH/feeding/mortality/inputs. Photo/tracking guardrails now fire only for narrow requests, not when planning/threshold/feeding/mortality/inputs are also asked - those go to the AI plus deterministic specifics supplement. Feeding checks broadened to feed/how-often/how-much wording.) V141 (live V140 fish-pond planning retest: DO 5 mg/L, pH 6.5-8.5 and feeding 2-3% biomass now concrete, BUT photo-only limits not explicit - question said 'photos alone' plural which the photo regex missed and 'what cannot be inferred from photos' suppressed the supplement; mortality trigger had no numeric value; no explicit Inputs list. Plural photo regex, explicit cannot-measure check, numeric mortality starting example, deterministic Inputs supplement.) V135 (per-term specifics: live V134 fish-pond answer had pH/mortality numbers so the any-digit check passed while dissolved-oxygen numeric threshold, feeding schedule/amounts and photo-only cannot limits were still missing/deferred; badReply and deterministic supplement now check each asked term separately. V134 (specificity: live V133 fish-pond retest passed coverage words but steps were generic phases, thresholds/mortality/feeding deferred with no values, photo-only limits unstated; generic step titles + deferral phrases + threshold-without-digit + photo-limit-without-cannot now badReply/retry, prompt requires starting-example values to confirm, deterministic specifics supplement keyed to asked terms. V133 (full-word coverage + deterministic missing-item supplement: live V132 fish-pond retest still omitted mortality alerts and photo-only limits, feeding was only a reminder, and the still-bad retry was shown as-is. badReply now checks every significant word of each named item, the retry names the missing items, and if the retry still misses them a coverage-check sentence naming them and the decisions to confirm is appended - no values assumed. V132 empty-step + plan-list coverage: see badReply). V128 (coverage+testing: PARTIAL retests kept omitting items named in the question - school data migration, fish-pond feeding/aeration/calibration/field test - and lacked a dedicated testing step; prompt now requires covering every named module, adding none unasked, plus a dedicated testing/validation step, and badReply retries once when steps/testing/raw-markdown checks fail. V122 (live V121 Smart Device retest still returned Intake/working version-config/Simulate/Team-Handover with gate labels: V121 strip/forbid lists missed 'working version-config' and gate/draft-only, badReply missed Simulate, and a still-bad retry answer was shown anyway. V122 closes all three deterministically. V121 archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
    pipeline, so steps must name subsystems/protocols/data/failure cases
    unique to this service; panel boilerplate stripped to free budget. V118: panel context
    budget raised and prompt compressed so the panel's own AI type, stack and
@@ -149,6 +149,7 @@
   function badReply(reply, question) {
     var r = String(reply || "").trim();
     if (unrelatedLimit(r, question)) return true;
+    if (truncatedReply(r)) return true;
     if (/^(i cannot|i can't|i am afraid|i'm afraid|no\b|sorry\b)/i.test(r) && r.length < 260) return true;
     if (/\b(intake|simulate|team[- ]handover|prototype-config|working version-config|draft-only)\b/i.test(r) || /\(gate:/i.test(r)) return true;
     if (/\*\*|^#{1,3}\s/m.test(r)) return true;
@@ -187,6 +188,23 @@
     if (longReply && /feed(ing)?/.test(ql2) && /(schedule|amount|ration|how often|how much)/.test(ql2) && r.length > 400 && !/(%\s*of\s*(estimated\s*)?biomass|ration[^.]{0,60}\d|\d\s*(times|feedings)\s*(a|per)\s*day)/i.test(r)) return true;
     if (longReply && /mortality/.test(ql2) && /alert|threshold/.test(ql2) && r.length > 400 && !/(mortality[^.]{0,80}\d|\d[^.]{0,40}mortality)/i.test(r)) return true;
     return false;
+  }
+  function truncatedReply(reply) {
+    var r = String(reply || "").trim();
+    if (r.length < 120) return false;
+    if (/(\.\.\.|\u2026)$/.test(r)) return true;
+    if (/[,;:([\-\u2013\u2014]$/.test(r)) return true;
+    if (/\b(and|or|but|with|without|for|to|of|the|a|an|in|on|at|by|from|as|is|are|was|were|be|will|can|should|must|that|which|when|where|if|then|than|into|over|under|per|via)$/i.test(r)) return true;
+    var tail = r.slice(-160);
+    var lastStep = tail.match(/(?:^|\s)[1-8][.)]\s+([^.!?\u0964]*)$/);
+    if (lastStep && lastStep[1].trim().length < 25) return true;
+    if (!/[.!?\u0964)"'\u201D]$/.test(r)) return true;
+    return false;
+  }
+  function trimToComplete(reply) {
+    var r = String(reply || "").trim();
+    var m = r.match(/^[\s\S]*[.!?\u0964](?=\s|$)/);
+    return m && m[0].trim().length > 80 ? m[0].trim() : r;
   }
   function stripUnrelated(reply, question) {
     var parts = String(reply || "").split(/(?<=[.!?])\s+/);
@@ -291,7 +309,12 @@
       "<div style='display:flex;gap:8px;flex-wrap:wrap'>" +
       "<input class='aicsl-svc-in' type='text' maxlength='320' aria-label='Ask this service AI a question' " +
       "placeholder='e.g. What do you need from me to start?' style='flex:1;min-width:220px;padding:11px;border-radius:12px;border:1px solid #5a4a24;background:#12100b;color:#f7f1e0'>" +
-      "<button type='button' class='btn primary aicsl-svc-send'>Ask AI</button></div>" +
+      "<button type='button' class='btn primary aicsl-svc-send'>Ask AI</button>" +
+      "<button type='button' class='btn aicsl-svc-mic' aria-label='Speak your question'>Speak</button>" +
+      "<select class='aicsl-svc-lang' aria-label='Voice language' style='padding:11px;border-radius:12px;border:1px solid #5a4a24;background:#12100b;color:#f7f1e0'>" +
+      "<option value='en-US'>English voice</option><option value='bn-BD'>\u09ac\u09be\u0982\u09b2\u09be voice</option></select>" +
+      "<label style='display:flex;align-items:center;gap:6px;font-size:13px'><input type='checkbox' class='aicsl-svc-tts'> Voice reply</label></div>" +
+      "<p class='aicsl-svc-voice-note' style='margin:6px 0 0;font-size:13px;opacity:.8' aria-live='polite'></p>" +
       "<p style='margin:8px 0 0;font-size:13px;opacity:.8'>Free AI answers are rate-limited. If it cannot answer, send an inquiry or " +
       "<a href='" + WA + "' target='_blank' rel='noopener'>WhatsApp</a> — a human reviews every inquiry.</p>";
     panel.appendChild(box);
@@ -299,6 +322,21 @@
     var log = box.querySelector(".aicsl-svc-log");
     var input = box.querySelector(".aicsl-svc-in");
     var sendBtn = box.querySelector(".aicsl-svc-send");
+    var micBtn = box.querySelector(".aicsl-svc-mic");
+    var langSel = box.querySelector(".aicsl-svc-lang");
+    var ttsBox = box.querySelector(".aicsl-svc-tts");
+    var voiceNote = box.querySelector(".aicsl-svc-voice-note");
+    function speak(text, bn) {
+      if (!ttsBox.checked || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        var cleanText = String(text || "").replace(/\s+/g, " ").trim().slice(0, 900);
+        if (!cleanText) return;
+        var u = new SpeechSynthesisUtterance(cleanText);
+        u.lang = bn ? "bn-BD" : (langSel.value || "en-US");
+        window.speechSynthesis.speak(u);
+      } catch (e) { /* voice is optional; text answer already shown */ }
+    }
     var history = [];
 
     function add(html, mine) {
@@ -323,6 +361,7 @@
         history.push({ role: "user", content: clean(q, 300) });
         history.push({ role: "assistant", content: clean(guarded, 600) });
         add(esc(guarded), false);
+        speak(guarded, /[\u0980-\u09FF]/.test(q));
         input.focus();
         return;
       }
@@ -340,7 +379,32 @@
           });
         });
       }
+      function askContinue(partial) {
+        var tailText = clean(partial.slice(-350), 350);
+        return fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: "[AICSL] Your previous answer was cut off mid-way. Continue exactly from where it stopped, do not repeat earlier text, finish the remaining steps, inputs and limits, plain text, no price/deadline promise. It ended with: " + tailText, history: history.slice(-6) })
+        }).then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) {
+            return { status: r.status, data: d };
+          });
+        });
+      }
       ask(false).then(function (res) {
+        var firstReply = res.data && res.data.reply;
+        if (res.status === 200 && firstReply && truncatedReply(firstReply)) {
+          return askContinue(firstReply).then(function (resC) {
+            var cont = resC.data && resC.data.reply;
+            if (resC.status === 200 && cont) {
+              var merged = String(firstReply).trim() + " " + String(cont).trim();
+              return { status: 200, data: { reply: merged } };
+            }
+            return res;
+          }).catch(function () { return res; });
+        }
+        return res;
+      }).then(function (res) {
         var first = res.data && res.data.reply;
         if (res.status === 200 && first && badReply(first, q)) {
           missing = missingItems(first, q);
@@ -365,6 +429,8 @@
           return;
         }
         var reply = res.data && res.data.reply;
+        var incomplete = !!(reply && truncatedReply(reply));
+        if (incomplete) reply = trimToComplete(reply);
         if (reply && unrelatedLimit(reply, q)) reply = stripUnrelated(reply, q) || reply;
         if (reply) reply = sanitizeReply(reply, q);
         if (res.status !== 200 || !reply) {
@@ -382,6 +448,8 @@
           .replace(/`/g, "")
           .replace(/\n/g, "<br>");
         add(html, false);
+        speak(reply, /[\u0980-\u09FF]/.test(q));
+        if (incomplete) fallback("That answer arrived incomplete even after a continuation attempt, so it may be missing its ending.");
       }).catch(function () {
         typing.remove();
         fallback("Connection problem reaching the AI backend, so I cannot answer right now.");
@@ -392,6 +460,47 @@
     }
     sendBtn.addEventListener("click", send);
     input.addEventListener("keydown", function (e) { if (e.key === "Enter") send(); });
+    var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Rec) {
+      micBtn.disabled = true;
+      micBtn.title = "Voice input is not supported in this browser";
+      voiceNote.textContent = "Voice input is not supported in this browser - please type your question.";
+    } else {
+      var rec = null;
+      micBtn.addEventListener("click", function () {
+        if (rec) { try { rec.stop(); } catch (e) {} return; }
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        rec = new Rec();
+        rec.lang = langSel.value || "en-US";
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+        micBtn.textContent = "Listening - tap to stop";
+        voiceNote.textContent = "Listening... speak now. Your words will appear in the box.";
+        rec.onresult = function (ev) {
+          var text = "", finalText = "";
+          for (var i = ev.resultIndex; i < ev.results.length; i++) {
+            text += ev.results[i][0].transcript;
+            if (ev.results[i].isFinal) finalText += ev.results[i][0].transcript;
+          }
+          input.value = (finalText || text).trim().slice(0, 320);
+          if (finalText.trim()) { voiceNote.textContent = ""; send(); }
+        };
+        rec.onerror = function (ev) {
+          voiceNote.textContent = ev && ev.error === "not-allowed"
+            ? "Microphone permission was denied - allow it in the browser, or type your question."
+            : "Voice input could not hear that - please try again or type your question.";
+        };
+        rec.onend = function () { rec = null; micBtn.textContent = "Speak"; };
+        try { rec.start(); } catch (e) {
+          rec = null; micBtn.textContent = "Speak";
+          voiceNote.textContent = "Voice input could not start - please type your question.";
+        }
+      });
+    }
+    if (!("speechSynthesis" in window)) {
+      ttsBox.disabled = true;
+      voiceNote.textContent = (voiceNote.textContent ? voiceNote.textContent + " " : "") + "Voice replies are not supported in this browser.";
+    }
   }
 
   function findPanels() {
