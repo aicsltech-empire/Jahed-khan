@@ -1,4 +1,4 @@
-/* AICSL V120 (V118 + domain-unique steps): panel workflow is an archetype
+/* AICSL V121 (archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
    pipeline, so steps must name subsystems/protocols/data/failure cases
    unique to this service; panel boilerplate stripped to free budget. V118: panel context
    budget raised and prompt compressed so the panel's own AI type, stack and
@@ -50,6 +50,8 @@
       .replace(/This service's own AI\s*/i, "")
       .replace(/Mode:[^.]*\.[^.]*\.[^.]*real, orderable service\./i, "")
       .replace(/\(gate: [^)]+\)/g, "")
+      .replace(/[^.]*\b(intake|prototype-config|team-handover|simulate)\b[^.]*\.?/gi, "")
+      .replace(/[\w][\w -]*(\u2192|->)[^.]*\.?/g, "")
       .replace(/Order with this AI.*$/i, "")
       .replace(/\s+/g, " ").trim();
     return clean(text, max || 420);
@@ -104,11 +106,11 @@
     var q = clean(question, 200);
     var svc = serviceName(panel);
     var head = "[AICSL] " + svc + ". Visitor language, plain text, no markdown, never refuse first. " +
-      "Inputs (data/format, users/roles, access, acceptance criteria) + numbered steps ONLY for " + svc + ": " +
+      "Inputs (data/format, users/roles, access, acceptance criteria) + 6-8 numbered steps ONLY for " + svc + ": " +
       "each step names a subsystem, protocol, data record or failure case unique to this service " +
-      "(unusable for another service) + how it is checked; generic discovery/design/build/test/deploy phases forbidden. " +
+      "(unusable for another service) + how it is checked; generic phases and labels Intake/Simulate/Team-Handover/prototype-config forbidden. " +
       "No price/deadline/absolutes/demo/sample words; state the relevant limit. " +
-      (retry ? "Previous answer wrongly refused; answer directly. " : "") + "Panel: ";
+      (retry ? "Previous answer refused or used generic pipeline labels; answer directly with domain steps. " : "") + "Panel: ";
     var tail = " Question: " + q;
     var budget = Math.max(160, 980 - head.length - tail.length);
     return head + panelContext(panel, budget) + tail;
@@ -126,6 +128,7 @@
     var r = String(reply || "").trim();
     if (unrelatedLimit(r, question)) return true;
     if (/^(i cannot|i can't|i am afraid|i'm afraid|no\b|sorry\b)/i.test(r) && r.length < 260) return true;
+    if (/\b(intake|team-handover|prototype-config|working version-config)\b/i.test(r)) return true;
     return false;
   }
   function stripUnrelated(reply, question) {
