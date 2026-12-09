@@ -1,4 +1,4 @@
-/* AICSL V128 (coverage+testing: PARTIAL retests kept omitting items named in the question - school data migration, fish-pond feeding/aeration/calibration/field test - and lacked a dedicated testing step; prompt now requires covering every named module, adding none unasked, plus a dedicated testing/validation step, and badReply retries once when steps/testing/raw-markdown checks fail. V122 (live V121 Smart Device retest still returned Intake/working version-config/Simulate/Team-Handover with gate labels: V121 strip/forbid lists missed 'working version-config' and gate/draft-only, badReply missed Simulate, and a still-bad retry answer was shown anyway. V122 closes all three deterministically. V121 archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
+/* AICSL V132 (empty-step + plan-list coverage: see badReply). V128 (coverage+testing: PARTIAL retests kept omitting items named in the question - school data migration, fish-pond feeding/aeration/calibration/field test - and lacked a dedicated testing step; prompt now requires covering every named module, adding none unasked, plus a dedicated testing/validation step, and badReply retries once when steps/testing/raw-markdown checks fail. V122 (live V121 Smart Device retest still returned Intake/working version-config/Simulate/Team-Handover with gate labels: V121 strip/forbid lists missed 'working version-config' and gate/draft-only, badReply missed Simulate, and a still-bad retry answer was shown anyway. V122 closes all three deterministically. V121 archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
    pipeline, so steps must name subsystems/protocols/data/failure cases
    unique to this service; panel boilerplate stripped to free budget. V118: panel context
    budget raised and prompt compressed so the panel's own AI type, stack and
@@ -135,6 +135,12 @@
        testing/validation step is incomplete (school/fish-pond PARTIALs). */
     var steps = (r.match(/(?:^|\s)[1-8\u09E7-\u09EE][.)]\s/g) || []).length;
     if (r.length > 400 && steps < 6) return true;
+    /* V132: live fish-pond answer showed blank steps "1. 2. 3. ..." (strip
+       orphaned the numbers) and omitted dissolved oxygen/pH/mortality named
+       in a "plan X, Y and Z" question - the V130 coverage check only fired
+       on covering/including phrasing. Empty step = bad; coverage list also
+       parsed after plan/planning. */
+    if (/(?:^|\s)[1-8][.)]\s*(?=[1-8][.)]\s)/.test(r)) return true;
     if (r.length > 400 && !/(testing|validation|field test|acceptance test|\bqa\b|পরীক্ষা|যাচাই)/i.test(r)) return true;
     /* V130: live V128 school retest still omitted parent communication,
        roles/permissions by name and spreadsheet data migration, had no
@@ -144,13 +150,13 @@
     if (r.length > 400) {
       if (!/\binputs?\b/i.test(r)) return true;
       var ql = String(question || "").toLowerCase();
-      var m = ql.match(/(?:covering|including|cover|include)\s+([^?.]+)/);
+      var m = ql.match(/(?:covering|including|cover|include|plan|planning)\s+([^?.]+)/);
       if (m) {
         var rl = r.toLowerCase();
         var items = m[1].split(/,|\band\b/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 2 && x.length < 60; });
         for (var i = 0; i < items.length; i++) {
-          var words = items[i].split(/\s+/).filter(function (w) { return w.length > 3; });
-          var hit = words.some(function (w) { return rl.indexOf(w.replace(/s$/, "")) >= 0; });
+          var words = items[i].split(/\s+/).filter(function (w) { return w.length > 3 && !/^(with|from|that|this|your|their|into|over|under)$/.test(w); });
+          var hit = words.length && rl.indexOf(words[0].replace(/s$/, "")) >= 0;
           if (words.length && !hit) return true;
         }
       }
@@ -203,6 +209,8 @@
       .replace(/\bdemo site\b/gi, "service view")
       .replace(/\bdemo\b/gi, "service view")
       .replace(/\bmeets all (regulatory )?requirements\b/gi, "is designed around the applicable requirements, subject to human review");
+    var prev; do { prev = r; r = r.replace(/(^|\s)[1-8][.)]\s+(?=[1-8][.)]\s)/g, "$1"); } while (r !== prev);
+    r = r.replace(/\s{2,}/g, " ");
     var bn = /[\u0980-\u09FF]/.test(r);
     if (!/delivery (stays |is )?locked|owner confirms payment|মালিক.*পেমেন্ট|ডেলিভারি.*লক/i.test(r)) {
       r += bn
