@@ -22,6 +22,7 @@
 <style id="v36-perf">.card,.catpanel,.bento .cardlink,.hshow .cardlink,.indcard{content-visibility:auto;contain-intrinsic-size:auto 340px}.catpanel{contain-intrinsic-size:auto 300px}.bento .cardlink,.hshow .cardlink{contain-intrinsic-size:auto 260px}img[data-src]{background:#14110a}
 </style>
 <style id="v38-perf">.royal .bento a,.royal .hshow a,#grid .card,.showcase .panel,section.dash,.royal .founder{content-visibility:auto;contain-intrinsic-size:auto 300px}</style>
+<style id="v131-showcase-fix">/* V131: .hshow flex items are the <a class=cardlink> wrappers, not the figures; without a flex basis (and with content-visibility:auto) the five Showcase cards collapsed to border-width lines at the left. Give the link the intended card size and always render it. */.hshow>a.cardlink{flex:0 0 min(520px,86vw);scroll-snap-align:start;content-visibility:visible;contain-intrinsic-size:none}.hshow>a.cardlink figure{height:100%;min-height:280px}</style>
 
 
 
