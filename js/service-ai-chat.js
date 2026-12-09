@@ -1,4 +1,4 @@
-/* AICSL V132 (empty-step + plan-list coverage: see badReply). V128 (coverage+testing: PARTIAL retests kept omitting items named in the question - school data migration, fish-pond feeding/aeration/calibration/field test - and lacked a dedicated testing step; prompt now requires covering every named module, adding none unasked, plus a dedicated testing/validation step, and badReply retries once when steps/testing/raw-markdown checks fail. V122 (live V121 Smart Device retest still returned Intake/working version-config/Simulate/Team-Handover with gate labels: V121 strip/forbid lists missed 'working version-config' and gate/draft-only, badReply missed Simulate, and a still-bad retry answer was shown anyway. V122 closes all three deterministically. V121 archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
+/* AICSL V133 (full-word coverage + deterministic missing-item supplement: live V132 fish-pond retest still omitted mortality alerts and photo-only limits, feeding was only a reminder, and the still-bad retry was shown as-is. badReply now checks every significant word of each named item, the retry names the missing items, and if the retry still misses them a coverage-check sentence naming them and the decisions to confirm is appended - no values assumed. V132 empty-step + plan-list coverage: see badReply). V128 (coverage+testing: PARTIAL retests kept omitting items named in the question - school data migration, fish-pond feeding/aeration/calibration/field test - and lacked a dedicated testing step; prompt now requires covering every named module, adding none unasked, plus a dedicated testing/validation step, and badReply retries once when steps/testing/raw-markdown checks fail. V122 (live V121 Smart Device retest still returned Intake/working version-config/Simulate/Team-Handover with gate labels: V121 strip/forbid lists missed 'working version-config' and gate/draft-only, badReply missed Simulate, and a still-bad retry answer was shown anyway. V122 closes all three deterministically. V121 archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
    pipeline, so steps must name subsystems/protocols/data/failure cases
    unique to this service; panel boilerplate stripped to free budget. V118: panel context
    budget raised and prompt compressed so the panel's own AI type, stack and
@@ -92,7 +92,7 @@
     }
     return "";
   }
-  function buildMessage(panel, question, retry) {
+  function buildMessage(panel, question, retry, missing) {
     /* Positive planning frame first: live tests (geospatial, landing page,
        customer portal) showed refusal-style openings and unrelated
        live-payment limits recited for ordinary planning questions.
@@ -111,7 +111,7 @@
       "one step is dedicated testing/validation naming the real device/data/user check (hardware/sensor: field test, calibration, power/connectivity limits); " +
       "labels Intake/Simulate/Team-Handover/prototype-config/working version-config/gate/draft-only forbidden. " +
       "No price/deadline/absolutes/demo/sample words; state the relevant limit. " +
-      (retry ? "Previous answer missed named items, the testing step, or used forbidden labels/markdown; rewrite covering every named item with 6-8 subsystem steps incl. dedicated testing, plain text. " : "") + "Panel: ";
+      (retry ? "Previous answer missed " + (missing && missing.length ? missing.join("; ") : "named items") + ", the testing step, or used forbidden labels/markdown; rewrite covering every named item verbatim as step titles with thresholds/inputs, alert rules and limits where asked, 6-8 subsystem steps incl. dedicated testing, plain text. " : "") + "Panel: ";
     var tail = " Question: " + q;
     var budget = Math.max(160, 980 - head.length - tail.length);
     return head + panelContext(panel, budget) + tail;
@@ -124,6 +124,25 @@
     if (!asksMoney && /(live payment|live transaction|real transaction|sandbox|merchant account|payment processing)/.test(r)) return true;
     if (!asksPhoto && /(measurement|estimate).{0,40}(photo|image)|photo.{0,40}(measurement|estimate)/.test(r)) return true;
     return false;
+  }
+  function missingItems(reply, question) {
+    /* V133: every significant word of each named item must appear (stemmed),
+       not just the first word - "dissolved oxygen" passing hid missing
+       "mortality alerts" and "photo-only limits" in the V132 retest. */
+    var ql = String(question || "").toLowerCase();
+    var m = ql.match(/(?:covering|including|cover|include|plan|planning)\s+([^?.]+)/);
+    if (!m) return [];
+    var rl = String(reply || "").toLowerCase();
+    var items = m[1].split(/,|\band\b/).map(function (x) { return x.trim().replace(/\s+for\s+.*$/, ""); }).filter(function (x) { return x.length > 1 && x.length < 60; });
+    var missing = [];
+    for (var i = 0; i < items.length; i++) {
+      var words = items[i].split(/[\s-]+/).filter(function (w) { return w.length > 1 && !/^(with|from|that|this|your|their|into|over|under|only)$/.test(w); });
+      for (var j = 0; j < words.length; j++) {
+        var stem = words[j].replace(/s$/, "").slice(0, 6);
+        if (rl.indexOf(stem) < 0) { missing.push(items[i]); break; }
+      }
+    }
+    return missing;
   }
   function badReply(reply, question) {
     var r = String(reply || "").trim();
@@ -149,17 +168,7 @@
        covering/including in the question must appear in the answer. */
     if (r.length > 400) {
       if (!/\binputs?\b/i.test(r)) return true;
-      var ql = String(question || "").toLowerCase();
-      var m = ql.match(/(?:covering|including|cover|include|plan|planning)\s+([^?.]+)/);
-      if (m) {
-        var rl = r.toLowerCase();
-        var items = m[1].split(/,|\band\b/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 2 && x.length < 60; });
-        for (var i = 0; i < items.length; i++) {
-          var words = items[i].split(/\s+/).filter(function (w) { return w.length > 3 && !/^(with|from|that|this|your|their|into|over|under)$/.test(w); });
-          var hit = words.length && rl.indexOf(words[0].replace(/s$/, "")) >= 0;
-          if (words.length && !hit) return true;
-        }
-      }
+      if (missingItems(r, question).length) return true;
     }
     return false;
   }
@@ -181,7 +190,7 @@
     return out.length > 25 ? out : "";
   }
 
-  function sanitizeReply(reply) {
+  function sanitizeReply(reply, question) {
     /* V112 deterministic hygiene: live retests of the 31 PARTIAL services kept
        failing on the same class despite the prompt — absolute claims
        ("free of defects", "seamless", "ensure secure") and no limits or
@@ -211,6 +220,11 @@
       .replace(/\bmeets all (regulatory )?requirements\b/gi, "is designed around the applicable requirements, subject to human review");
     var prev; do { prev = r; r = r.replace(/(^|\s)[1-8][.)]\s+(?=[1-8][.)]\s)/g, "$1"); } while (r !== prev);
     r = r.replace(/\s{2,}/g, " ");
+    var missing = missingItems(r, question);
+    if (missing.length && r.length > 400) {
+      r += " Coverage check — also plan explicitly: " + missing.join("; ") +
+        ". For each, confirm the inputs and thresholds, who receives alerts and escalation, schedule/amount rules, and what cannot be inferred from photos alone before build; no values are assumed here.";
+    }
     var bn = /[\u0980-\u09FF]/.test(r);
     if (!/delivery (stays |is )?locked|owner confirms payment|মালিক.*পেমেন্ট|ডেলিভারি.*লক/i.test(r)) {
       r += bn
@@ -270,11 +284,12 @@
       }
       sendBtn.disabled = true;
       var typing = add("This service's AI is thinking…", false);
+      var missing = [];
       function ask(retry) {
         return fetch(API, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: buildMessage(panel, q, retry), history: history.slice(-6) })
+          body: JSON.stringify({ message: buildMessage(panel, q, retry, retry ? missing : null), history: history.slice(-6) })
         }).then(function (r) {
           return r.json().catch(function () { return {}; }).then(function (d) {
             return { status: r.status, data: d };
@@ -284,6 +299,7 @@
       ask(false).then(function (res) {
         var first = res.data && res.data.reply;
         if (res.status === 200 && first && badReply(first, q)) {
+          missing = missingItems(first, q);
           /* One automatic retry only when the model wrongly refused an
              ordinary planning question; never for guardrail triggers. */
           return ask(true).then(function (res2) {
@@ -306,7 +322,7 @@
         }
         var reply = res.data && res.data.reply;
         if (reply && unrelatedLimit(reply, q)) reply = stripUnrelated(reply, q) || reply;
-        if (reply) reply = sanitizeReply(reply);
+        if (reply) reply = sanitizeReply(reply, q);
         if (res.status !== 200 || !reply) {
           fallback("The AI could not answer just now (backend error), so I will not guess.");
           return;
