@@ -1,4 +1,7 @@
-/* AICSL V112 (V109 base + deterministic answer hygiene): each service's own AI panel is a working chat, wired to the real
+/* AICSL V118 (V112 hygiene + service-specific step substance): panel context
+   budget raised and prompt compressed so the panel's own AI type, stack and
+   workflow steps actually reach the model; steps must name domain artefacts
+   and acceptance checks, never generic phases alone. Base: each service's own AI panel is a working chat, wired to the real
    backend assistant (Cloudflare Worker /api/v1/assistant/chat, no key in the
    browser). Every question carries that service's own context (name, slug,
    AI type, stack, pipeline steps). The panel answers questions and plans; it
@@ -35,13 +38,13 @@
     }
     return name;
   }
-  function panelContext(panel) {
+  function panelContext(panel, max) {
     /* Panel text already states AI type, stack, mode and steps on every
        surface (main catalogue, SEO service page, main service page). */
     var clone = panel.cloneNode(true);
     var chat = clone.querySelector(".aicsl-svc-chat");
     if (chat) chat.remove();
-    return clean(clone.textContent, 340);
+    return clean(clone.textContent, max || 420);
   }
   function guardrailAnswer(question) {
     /* Deterministic refuse-first for high-risk requests: live tests showed
@@ -85,23 +88,20 @@
        live-payment limits recited for ordinary planning questions.
        High-risk triggers are handled deterministically above, so ordinary
        questions must be answered helpfully and directly. */
-    var ctx = "[AICSL service AI] Service: " + serviceName(panel) +
-      " (slug: " + (slugFromPath() || "n/a") + "). Ordinary planning question: answer helpfully and directly " +
-      "for THIS service, in the visitor's language, plain text, no markdown, no hyphen bullets. " +
-      "Never start with a refusal; never mention a limit unrelated to the question. " +
-      "Give BOTH concrete service-specific inputs AND numbered steps in this same answer, using the panel's " +
-      "own AI type, stack and workflow steps below; never defer steps to later. " +
-      "Never promise price/deadline; no absolute claims (free of defects/errors, seamless, guaranteed, perfect); " +
-      "never say demo, prototype or sample; claim no capability not in the panel. " +
-      "State the relevant limit plainly: authorised account/server/data access and written permission, " +
-      "privacy, legal/medical/tax advice, hardware/sensors/lab data, licences, human review; changing anything " +
-      "in the visitor's accounts needs their access and approval. " +
-      (retry ? "Your previous answer wrongly refused or recited an unrelated limit; now answer directly. " : "") +
-      "Panel: " + panelContext(panel) + " Visitor question: ";
-    var q = clean(question, 320);
-    var msg = ctx + q;
-    if (msg.length > 980) msg = ctx.slice(0, 980 - q.length) + q;
-    return msg;
+    /* V118 budget: the 980-char cap used to slice the panel context off the
+       end, so the model never saw the workflow steps and answered with
+       generic phases. Instructions are compressed and the panel gets an
+       explicit budget that always fits; sanitizer/guardrails above still
+       enforce absolutes, limits and delivery-lock deterministically. */
+    var q = clean(question, 200);
+    var head = "[AICSL] " + serviceName(panel) + ". Visitor's language, plain text, no markdown, never refuse first. " +
+      "Inputs needed (data/format, users/roles, existing access, acceptance criteria) + numbered steps from the panel " +
+      "workflow/stack; each step = domain-specific artefact/action + how it is checked, never generic phases alone. " +
+      "No price/deadline, absolutes, demo/prototype/sample words; panel capability only; state the relevant limit. " +
+      (retry ? "Previous answer wrongly refused; answer directly. " : "") + "Panel: ";
+    var tail = " Question: " + q;
+    var budget = Math.max(160, 980 - head.length - tail.length);
+    return head + panelContext(panel, budget) + tail;
   }
   function unrelatedLimit(reply, question) {
     var q = String(question || "").toLowerCase();
