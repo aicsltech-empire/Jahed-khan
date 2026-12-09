@@ -106,8 +106,8 @@
     var q = clean(question, 200);
     var svc = serviceName(panel);
     var head = "[AICSL] " + svc + ". Visitor language, plain text, no markdown, never refuse first. " +
-      "Inputs (data/format, users/roles, access, acceptance criteria) + 6-8 numbered steps ONLY for " + svc + ": " +
-      "cover EVERY module/feature named in the question by name, add none unasked; each step names a subsystem, protocol, data record or failure case unique to this service + its check; " +
+      "Start with Inputs: (data/format, users/roles, access, acceptance criteria), then 6-8 numbered steps ONLY for " + svc + ": " +
+      "use every module/feature named in the question verbatim as a step title, add none unasked; each step names a subsystem, protocol, data record or failure case unique to this service + its check; " +
       "one step is dedicated testing/validation naming the real device/data/user check (hardware/sensor: field test, calibration, power/connectivity limits); " +
       "labels Intake/Simulate/Team-Handover/prototype-config/working version-config/gate/draft-only forbidden. " +
       "No price/deadline/absolutes/demo/sample words; state the relevant limit. " +
@@ -136,6 +136,25 @@
     var steps = (r.match(/(?:^|\s)[1-8\u09E7-\u09EE][.)]\s/g) || []).length;
     if (r.length > 400 && steps < 6) return true;
     if (r.length > 400 && !/(testing|validation|field test|acceptance test|\bqa\b|পরীক্ষা|যাচাই)/i.test(r)) return true;
+    /* V130: live V128 school retest still omitted parent communication,
+       roles/permissions by name and spreadsheet data migration, had no
+       inputs list and no dedicated testing step, and added unasked
+       modules. Check coverage deterministically: items named after
+       covering/including in the question must appear in the answer. */
+    if (r.length > 400) {
+      if (!/\binputs?\b/i.test(r)) return true;
+      var ql = String(question || "").toLowerCase();
+      var m = ql.match(/(?:covering|including|cover|include)\s+([^?.]+)/);
+      if (m) {
+        var rl = r.toLowerCase();
+        var items = m[1].split(/,|\band\b/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 2 && x.length < 60; });
+        for (var i = 0; i < items.length; i++) {
+          var words = items[i].split(/\s+/).filter(function (w) { return w.length > 3; });
+          var hit = words.some(function (w) { return rl.indexOf(w.replace(/s$/, "")) >= 0; });
+          if (words.length && !hit) return true;
+        }
+      }
+    }
     return false;
   }
   function stripUnrelated(reply, question) {
