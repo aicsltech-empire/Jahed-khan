@@ -1,4 +1,4 @@
-/* AICSL V133 (full-word coverage + deterministic missing-item supplement: live V132 fish-pond retest still omitted mortality alerts and photo-only limits, feeding was only a reminder, and the still-bad retry was shown as-is. badReply now checks every significant word of each named item, the retry names the missing items, and if the retry still misses them a coverage-check sentence naming them and the decisions to confirm is appended - no values assumed. V132 empty-step + plan-list coverage: see badReply). V128 (coverage+testing: PARTIAL retests kept omitting items named in the question - school data migration, fish-pond feeding/aeration/calibration/field test - and lacked a dedicated testing step; prompt now requires covering every named module, adding none unasked, plus a dedicated testing/validation step, and badReply retries once when steps/testing/raw-markdown checks fail. V122 (live V121 Smart Device retest still returned Intake/working version-config/Simulate/Team-Handover with gate labels: V121 strip/forbid lists missed 'working version-config' and gate/draft-only, badReply missed Simulate, and a still-bad retry answer was shown anyway. V122 closes all three deterministically. V121 archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
+/* AICSL V134 (specificity: live V133 fish-pond retest passed coverage words but steps were generic phases, thresholds/mortality/feeding deferred with no values, photo-only limits unstated; generic step titles + deferral phrases + threshold-without-digit + photo-limit-without-cannot now badReply/retry, prompt requires starting-example values to confirm, deterministic specifics supplement keyed to asked terms. V133 (full-word coverage + deterministic missing-item supplement: live V132 fish-pond retest still omitted mortality alerts and photo-only limits, feeding was only a reminder, and the still-bad retry was shown as-is. badReply now checks every significant word of each named item, the retry names the missing items, and if the retry still misses them a coverage-check sentence naming them and the decisions to confirm is appended - no values assumed. V132 empty-step + plan-list coverage: see badReply). V128 (coverage+testing: PARTIAL retests kept omitting items named in the question - school data migration, fish-pond feeding/aeration/calibration/field test - and lacked a dedicated testing step; prompt now requires covering every named module, adding none unasked, plus a dedicated testing/validation step, and badReply retries once when steps/testing/raw-markdown checks fail. V122 (live V121 Smart Device retest still returned Intake/working version-config/Simulate/Team-Handover with gate labels: V121 strip/forbid lists missed 'working version-config' and gate/draft-only, badReply missed Simulate, and a still-bad retry answer was shown anyway. V122 closes all three deterministically. V121 archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
    pipeline, so steps must name subsystems/protocols/data/failure cases
    unique to this service; panel boilerplate stripped to free budget. V118: panel context
    budget raised and prompt compressed so the panel's own AI type, stack and
@@ -109,7 +109,8 @@
       "Start with Inputs: (data/format, users/roles, access, acceptance criteria), then 6-8 numbered steps ONLY for " + svc + ": " +
       "use every module/feature named in the question verbatim as a step title, add none unasked; each step names a subsystem, protocol, data record or failure case unique to this service + its check; " +
       "one step is dedicated testing/validation naming the real device/data/user check (hardware/sensor: field test, calibration, power/connectivity limits); " +
-      "labels Intake/Simulate/Team-Handover/prototype-config/working version-config/gate/draft-only forbidden. " +
+      "labels Intake/Simulate/Team-Handover/prototype-config/working version-config/gate/draft-only forbidden; generic step titles Requirement review/Data & sensors/System design/Build & integrate/Deployment & training/Delivery & support/Maintenance forbidden - title each step with the named module itself. " +
+      "When thresholds, alert rules, schedules or amounts are asked, give concrete starting-example values/rules labelled to confirm for the client case; never defer with certain threshold/significant number/confirm later alone. When photo-only limits are asked, state plainly what a photo cannot measure or establish. " +
       "No price/deadline/absolutes/demo/sample words; state the relevant limit. " +
       (retry ? "Previous answer missed " + (missing && missing.length ? missing.join("; ") : "named items") + ", the testing step, or used forbidden labels/markdown; rewrite covering every named item verbatim as step titles with thresholds/inputs, alert rules and limits where asked, 6-8 subsystem steps incl. dedicated testing, plain text. " : "") + "Panel: ";
     var tail = " Question: " + q;
@@ -170,6 +171,14 @@
       if (!/\binputs?\b/i.test(r)) return true;
       if (missingItems(r, question).length) return true;
     }
+    /* V134 specificity (live V133 fish-pond): coverage words present but
+       generic phase titles, deferred thresholds, unstated photo limits. */
+    var genericTitles = (r.match(/\b(requirement review|data & sensors|system design|build & integrate|deployment & training|delivery & support|maintenance)\b/gi) || []).length;
+    if (r.length > 400 && genericTitles >= 2) return true;
+    if (/\b(certain threshold|significant number|no values are assumed|confirm the exact[^.]*before anything is fixed)\b/i.test(r)) return true;
+    var ql2 = String(question || "").toLowerCase();
+    if (/threshold|alert rule/.test(ql2) && r.length > 400 && !/\d/.test(r.replace(/(?:^|\s)[1-8][.)]\s/g, " "))) return true;
+    if (/photo-only|photo alone|from a photo/.test(ql2) && r.length > 400 && !/(cannot|can not|can't|not possible)[^.]{0,80}(photo|measure|establish|infer|detect)/i.test(r) && !/photo[^.]{0,80}(cannot|can not|can't)/i.test(r)) return true;
     return false;
   }
   function stripUnrelated(reply, question) {
@@ -224,6 +233,15 @@
     if (missing.length && r.length > 400) {
       r += " Coverage check — also plan explicitly: " + missing.join("; ") +
         ". For each, confirm the inputs and thresholds, who receives alerts and escalation, schedule/amount rules, and what cannot be inferred from photos alone before build; no values are assumed here.";
+    }
+    /* V134 deterministic specifics: if the still-bad retry deferred the
+       asked thresholds/alerts/schedules/photo limits, append starting
+       examples to confirm - never present them as fixed client values. */
+    var ql3 = String(question || "").toLowerCase();
+    if (r.length > 400 && /dissolved oxygen|\bph\b|mortality|feeding/.test(ql3) && (/certain threshold|significant number|no values are assumed/i.test(r) || !/\d\s*(mg\/l|%|days?|hours?|minutes?)/i.test(r))) {
+      r += " Specifics (starting examples only, confirm for your species, pond and owner review before build): alert if dissolved oxygen falls below 5 mg/L or pH moves outside 6.5-8.5 for an agreed sustained period, escalate if unacknowledged; mortality alert on an agreed dead-fish count or daily rate entered/confirmed by staff, with photo evidence optional; feeding at agreed times with ration set as a percentage of estimated biomass and adjusted for temperature, size and uneaten feed; a photo alone cannot measure dissolved oxygen, pH, temperature or water chemistry, and cannot by itself establish disease or exact mortality - sensors, test kits and staff records are required.";
+    } else if (r.length > 400 && /photo-only|photo alone/.test(ql3) && !/photo[^.]{0,80}(cannot|can not|can't)/i.test(r)) {
+      r += " Photo-only limit: a photo alone cannot measure values that need sensors, instruments, lab tests or records, and cannot by itself establish hidden internal state; it can only support visual checks a human confirms.";
     }
     var bn = /[\u0980-\u09FF]/.test(r);
     if (!/delivery (stays |is )?locked|owner confirms payment|মালিক.*পেমেন্ট|ডেলিভারি.*লক/i.test(r)) {
