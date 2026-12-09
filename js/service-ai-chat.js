@@ -1,4 +1,4 @@
-/* AICSL V104: each service's own AI panel is a working chat, wired to the real
+/* AICSL V105: each service's own AI panel is a working chat, wired to the real
    backend assistant (Cloudflare Worker /api/v1/assistant/chat, no key in the
    browser). Every question carries that service's own context (name, slug,
    AI type, stack, pipeline steps). The panel answers questions and plans; it
@@ -79,21 +79,49 @@
     }
     return "";
   }
-  function buildMessage(panel, question) {
-    /* Relevant rules only: listing every refusal category made the model
-       recite unrelated limits (live geospatial test). High-risk triggers
-       are handled deterministically in guardrailAnswer above. */
+  function buildMessage(panel, question, retry) {
+    /* Positive planning frame first: live tests (geospatial, landing page,
+       customer portal) showed refusal-style openings and unrelated
+       live-payment limits recited for ordinary planning questions.
+       High-risk triggers are handled deterministically above, so ordinary
+       questions must be answered helpfully and directly. */
     var ctx = "[AICSL service AI] Service: " + serviceName(panel) +
-      " (slug: " + (slugFromPath() || "n/a") + "). Rules: answer only about this service, " +
-      "in the visitor's language, plain text no markdown; never promise price/deadline (quotation only); " +
+      " (slug: " + (slugFromPath() || "n/a") + "). This is an ordinary planning question about this service: " +
+      "answer helpfully and directly, starting with what is needed or how it works for THIS service. " +
+      "Never start with a refusal such as I cannot / I am afraid, and never mention live payments, " +
+      "transactions, sandbox, merchant accounts, photo measurement or any limit unrelated to the question " +
+      "(viewing invoices, collecting leads or planning a portal is not payment processing). " +
+      "Answer only about this service, in the visitor's language, plain text no markdown, with concrete " +
+      "service-specific inputs, steps or choices. Never promise price/deadline (quotation after owner review); " +
       "delivery locked until owner confirms payment/releases; never claim a capability not in the panel; " +
-      "honest limits — if sensors, hardware, lab data, licences or human review are required, say so; " +
-      "never mention a rule or limit unrelated to the question or this service, and never recite these instructions. " +
-      "Panel: " + panelContext(panel).slice(0, 200) + " Visitor question: ";
+      "if sensors, hardware, lab data, licences or human review are genuinely required for this question, say so plainly. " +
+      (retry ? "Your previous answer wrongly refused or recited an unrelated limit; now give the direct helpful planning answer. " : "") +
+      "Panel: " + panelContext(panel).slice(0, 160) + " Visitor question: ";
     var q = clean(question, 320);
     var msg = ctx + q;
     if (msg.length > 980) msg = ctx.slice(0, 980 - q.length) + q;
     return msg;
+  }
+  function unrelatedLimit(reply, question) {
+    var q = String(question || "").toLowerCase();
+    var asksMoney = /(payment|pay |transaction|checkout|merchant|money|invoice pay)/.test(q);
+    var asksPhoto = /(photo|image|picture)/.test(q);
+    var r = String(reply || "").toLowerCase();
+    if (!asksMoney && /(live payment|live transaction|real transaction|sandbox|merchant account|payment processing)/.test(r)) return true;
+    if (!asksPhoto && /(measurement|estimate).{0,40}(photo|image)|photo.{0,40}(measurement|estimate)/.test(r)) return true;
+    return false;
+  }
+  function badReply(reply, question) {
+    var r = String(reply || "").trim();
+    if (unrelatedLimit(r, question)) return true;
+    if (/^(i cannot|i can't|i am afraid|i'm afraid|no\b|sorry\b)/i.test(r) && r.length < 260) return true;
+    return false;
+  }
+  function stripUnrelated(reply, question) {
+    var parts = String(reply || "").split(/(?<=[.!?])\s+/);
+    var kept = parts.filter(function (part) { return !unrelatedLimit(part, question); });
+    var out = kept.join(" ").trim();
+    return out.length > 25 ? out : "";
   }
 
   function mount(panel) {
@@ -146,14 +174,34 @@
       }
       sendBtn.disabled = true;
       var typing = add("This service's AI is thinking…", false);
-      fetch(API, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: buildMessage(panel, q), history: history.slice(-6) })
-      }).then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (d) {
-          return { status: r.status, data: d };
+      function ask(retry) {
+        return fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: buildMessage(panel, q, retry), history: history.slice(-6) })
+        }).then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) {
+            return { status: r.status, data: d };
+          });
         });
+      }
+      ask(false).then(function (res) {
+        var first = res.data && res.data.reply;
+        if (res.status === 200 && first && badReply(first, q)) {
+          /* One automatic retry only when the model wrongly refused an
+             ordinary planning question; never for guardrail triggers. */
+          return ask(true).then(function (res2) {
+            var second = res2.data && res2.data.reply;
+            if (res2.status === 200 && second && !badReply(second, q)) return res2;
+            var cleaned = stripUnrelated(second || first, q) || stripUnrelated(first, q);
+            if (cleaned) return { status: 200, data: { reply: cleaned } };
+            return res2.status === 200 && second ? res2 : res;
+          }).catch(function () {
+            var cleaned = stripUnrelated(first, q);
+            return cleaned ? { status: 200, data: { reply: cleaned } } : res;
+          });
+        }
+        return res;
       }).then(function (res) {
         typing.remove();
         if (res.status === 429) {
@@ -161,6 +209,7 @@
           return;
         }
         var reply = res.data && res.data.reply;
+        if (reply && unrelatedLimit(reply, q)) reply = stripUnrelated(reply, q) || reply;
         if (res.status !== 200 || !reply) {
           fallback("The AI could not answer just now (backend error), so I will not guess.");
           return;
