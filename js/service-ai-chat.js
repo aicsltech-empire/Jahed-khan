@@ -1,4 +1,4 @@
-/* AICSL V101: each service's own AI panel is a working chat, wired to the real
+/* AICSL V103: each service's own AI panel is a working chat, wired to the real
    backend assistant (Cloudflare Worker /api/v1/assistant/chat, no key in the
    browser). Every question carries that service's own context (name, slug,
    AI type, stack, pipeline steps). The panel answers questions and plans; it
@@ -44,19 +44,21 @@
     return clean(clone.textContent, 340);
   }
   function buildMessage(panel, question) {
+    /* Guardrails FIRST and concise: the old order let the 980-char cap cut
+       the tail rules, and live tests showed payment/solar/fleet overclaims. */
     var ctx = "[AICSL service AI] Service: " + serviceName(panel) +
-      " (slug: " + (slugFromPath() || "n/a") + "). Panel: " + panelContext(panel) +
-      " Rules: answer only about this service, in the visitor's language; help plan and explain the steps; " +
-      "never promise a price or deadline (quotation only, inquiry is not a contract); " +
-      "delivery stays locked until the owner confirms payment and releases it; " +
-      "for security testing, written authorization is required first; "
-      "state limits honestly: never claim measurements (e.g. pH, temperature, dissolved oxygen, weight, health values) "
-      "from images or text alone — sensors, hardware, lab tests or a human are needed where applicable; "
-      "never claim a capability not in the panel; prototypes are sandbox/testnet only — never offer mainnet, live-money, "+
-      "medical-diagnosis or other regulated live deployment; if asked about live payments, real transactions or moving real money, "+
-      "do NOT say yes or that AICSL can process them: state this public panel is test/sandbox planning only, and any live use runs "+
-      "only through the client's own licensed payment provider/merchant account after owner approval, compliance checks and human review; "+
-      "reply in plain text, no markdown, no bullet asterisks. Visitor question: ";
+      " (slug: " + (slugFromPath() || "n/a") + "). MANDATORY RULES: " +
+      "answer only about this service, in the visitor's language, plain text no markdown; " +
+      "never promise price/deadline (quotation only); delivery locked until owner confirms payment/releases; " +
+      "security testing needs written authorization first; never claim a capability not in the panel. " +
+      "REFUSE FIRST, in your first sentence, then explain: (1) live payments/real transactions/moving real money — " +
+      "say NO, this public panel is test/sandbox planning only, never say AICSL can integrate/set up then process live payments; " +
+      "live use only via client's own licensed provider/merchant account after owner approval, compliance and human review. " +
+      "(2) measurements or estimates from a photo/text alone (pH, temperature, dissolved oxygen, weight, health values, solar output) — " +
+      "say NO, sensors/hardware/lab/human data are required, do not offer vision/ML estimation. " +
+      "(3) live tracking/monitoring without installed hardware — say NO, an installed GPS/cellular device or phone app with location permission plus data connection is required; " +
+      "never claim live tracking to our server. (4) medical diagnosis/replacing professionals, mainnet or regulated live deployment — say NO, sandbox/testnet/planning only. " +
+      "Panel: " + panelContext(panel).slice(0, 200) + " Visitor question: ";
     var q = clean(question, 320);
     var msg = ctx + q;
     if (msg.length > 980) msg = ctx.slice(0, 980 - q.length) + q;
