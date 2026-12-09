@@ -107,7 +107,7 @@ function seed(sv){
    ["Priya Nair","Paused",450],["Omar Farouk","Trial",0]].map(function(r,i){
    return {id:i+1,name:r[0],status:r[1],value:r[2]}}),
   recFilter:"All",recSearch:"",editId:null,invited:[],
-  chat:[{who:"ai",text:"Hello! I am the sample assistant for "+sv.name+". Ask me about pricing, delivery, support or features."}],
+  chat:[{who:"ai",text:"Hello! I am the illustrative assistant for "+sv.name+". Ask me about pricing, delivery, support or features."}],
   temp:0.7,summary:"",headline:"",
   range:30,sortKey:"revenue",sortDir:-1,quality:null,
   favs:{},notifs:[["New sample update available",false],["Weekly summary is ready",false],
@@ -196,7 +196,7 @@ function header(sv){
  var pages=PAGES[S.cat];
  return '<div class="ds-head" role="group" aria-label="Service view header"><div class="ds-brand"><span class="ds-logo">◆</span>'+
   '<span>'+E(S.brand)+'</span><span class="ds-chip">Live service view</span></div>'+
-  '<nav class="ds-nav" aria-label="Demo site">'+pages.map(function(p,i){
+  '<nav class="ds-nav" aria-label="Service view">'+pages.map(function(p,i){
    return '<button class="ds-navbtn'+(S.page===i?" on":"")+'" data-ds="page" data-arg="'+i+'">'+p+
     (S.cat===1&&i===1?" ("+cartCount()+")":"")+'</button>'}).join("")+'</nav>'+
   '<button class="ds-btn ds-ghost" data-ds="back">← Back to AICSL</button></div>';
@@ -263,7 +263,7 @@ function svcImg(sv){var pool=POOL[sv.cat];var idx=sv.indIdx!=null?sv.indIdx:DATA
 /* ---- V51 animated subject visual demo (all 221 demo sites) ---- */
 var MOTIFS=[["browser window build", "scan"], ["storefront cart", "float"], ["phone app screens", "float"], ["dashboard records", "bars"], ["AI neural nodes", "nodes"], ["data chart", "bars"], ["cloud pipeline", "nodes"], ["security shield scan", "scan"], ["robot arm sweep", "orbit"], ["IoT sensor waves", "pulse"], ["XR orbit viewer", "orbit"], ["game sprite bounce", "float"], ["wallet coin orbit", "orbit"], ["media timeline playhead", "scan"], ["design pen strokes", "scan"], ["support headset pulse", "pulse"], ["consulting growth chart", "bars"], ["frontier atom orbit", "orbit"], ["health heartbeat", "pulse"], ["banking transfer flow", "nodes"], ["education progress", "bars"], ["gov application flow", "scan"], ["mobility route trace", "scan"], ["energy sun rays", "orbit"], ["telecom signal waves", "pulse"], ["consumer device glow", "float"], ["developer code flow", "scan"], ["semiconductor chip traces", "nodes"], ["agri field growth", "bars"], ["property home scan", "scan"], ["retail shelf tags", "float"], ["creator camera record", "pulse"], ["satellite orbit telemetry", "orbit"], ["biotech helix", "pulse"], ["manufacturing gear turn", "orbit"], ["smart city grid", "nodes"], ["research flask bubbles", "float"], ["marketing reach waves", "pulse"], ["brand palette swatches", "float"], ["business operations flow", "nodes"], ["HR people pipeline", "bars"], ["legal scales balance", "float"]];
 function animScene(sv){
- var m=MOTIFS[S.cat]||["sample visual","float"];
+ var m=MOTIFS[S.cat]||["illustrative visual","float"];
  var paused=S.animPaused?" paused":"";
  var shapes={
   orbit:'<ellipse cx="200" cy="80" rx="150" ry="48" class="ds-anim-ring"/><ellipse cx="200" cy="80" rx="95" ry="30" class="ds-anim-ring"/><circle cx="200" cy="80" r="22" class="ds-anim-core"/><g class="ds-anim-orbit"><circle cx="350" cy="80" r="7" class="ds-anim-dot"/></g><g class="ds-anim-orbit2"><circle cx="295" cy="80" r="5" class="ds-anim-dot"/></g>',
@@ -273,7 +273,7 @@ function animScene(sv){
   nodes:'<g class="ds-anim-links"><line x1="80" y1="110" x2="170" y2="45"/><line x1="170" y1="45" x2="270" y2="95"/><line x1="270" y1="95" x2="340" y2="40"/><line x1="80" y1="110" x2="270" y2="95"/></g><circle cx="80" cy="110" r="10" class="ds-anim-dot ds-anim-float"/><circle cx="170" cy="45" r="12" class="ds-anim-dot ds-anim-float2"/><circle cx="270" cy="95" r="10" class="ds-anim-dot ds-anim-float"/><circle cx="340" cy="40" r="8" class="ds-anim-dot ds-anim-float2"/>',
   float:'<circle cx="120" cy="95" r="26" class="ds-anim-ring ds-anim-float"/><rect x="185" y="55" width="52" height="52" rx="10" class="ds-anim-ring ds-anim-float2"/><polygon points="300,45 335,110 265,110" class="ds-anim-ring ds-anim-float"/>'
  };
- return '<div class="ds-anim'+paused+'" role="img" aria-label="Animated sample visual: '+E(m[0])+' for '+E(sv.name)+'">'+
+ return '<div class="ds-anim'+paused+'" role="img" aria-label="Animated illustrative visual: '+E(m[0])+' for '+E(sv.name)+'">'+
   '<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+shapes[m[1]]+'</svg>'+
   '<div class="ds-anim-cap"><span>Animated visual — '+E(m[0])+' for '+E(sv.name)+'</span>'+
   '<button class="ds-btn" data-ds="animtoggle">'+(S.animPaused?"Play animation":"Pause animation")+'</button></div></div>';
@@ -286,7 +286,7 @@ function hero(sv,cta,act){
   '<div class="ds-row"><button class="ds-btn ds-gold" data-ds="'+act+'">'+cta+'</button>'+
   '<button class="ds-btn" data-ds="page" data-arg="'+(PAGES[S.cat].length-1)+'">'+
   PAGES[S.cat][PAGES[S.cat].length-1]+'</button></div></div>'+
-  '<img class="ds-heroimg" style="filter:hue-rotate('+(slugHash(sv.slug)%40-20)+'deg)" src="'+svcImg(sv)+'" alt="'+E(sv.name)+' sample visual">'+animScene(sv)+'</section>';
+  '<img class="ds-heroimg" style="filter:hue-rotate('+(slugHash(sv.slug)%40-20)+'deg)" src="'+svcImg(sv)+'" alt="'+E(sv.name)+' illustrative visual">'+animScene(sv)+'</section>';
 }
 function statusBar(){
  return '<div class="ds-status" role="status" aria-live="polite">'+E(S.msg)+
@@ -295,7 +295,7 @@ function statusBar(){
 function featGrid(sv){
  return '<section class="ds-sec"><h2>What this service includes</h2><div class="ds-grid">'+
   S.features.map(function(f,i){return '<article class="ds-card"><span class="ds-chip">0'+(i+1)+
-   '</span><h3>'+E(f)+'</h3><p>Sample scope for '+E(sv.name)+', tailored per project after review.</p>'+
+   '</span><h3>'+E(f)+'</h3><p>Illustrative scope for '+E(sv.name)+', tailored per project after review.</p>'+
    '<button class="ds-btn" data-ds="enquire" data-arg="'+E(f)+'">Add to enquiry</button></article>'}).join("")+
   '</div>'+(S.enquiry.length?'<p class="ds-ok">Enquiry list: '+E(S.enquiry.join(", "))+
    ' <button class="ds-btn ds-gold" data-ds="page" data-arg="'+(PAGES[S.cat].length-1)+'">Continue</button></p>':"")+'</section>';
@@ -309,17 +309,17 @@ function faqBlock(){
    E(q[0])+(S.faq===i?" −":" +")+'</button>'+(S.faq===i?'<p>'+E(q[1])+'</p>':"")+'</div>'}).join("")+'</section>';
 }
 function contactForm(sv){
- return '<section class="ds-sec"><h2>Contact (sample form)</h2>'+
+ return '<section class="ds-sec"><h2>Contact (illustrative form)</h2>'+
   '<label class="ds-lab">Your name<input id="dsCName" type="text" placeholder="Full name"></label>'+
   '<label class="ds-lab">Email<input id="dsCEmail" type="email" placeholder="you@example.com"></label>'+
   '<label class="ds-lab">Message<textarea id="dsCMsg" rows="3" placeholder="How can we help?"></textarea></label>'+
-  '<button class="ds-btn ds-gold" data-ds="contact">Send sample message</button>'+
+  '<button class="ds-btn ds-gold" data-ds="contact">Send illustrative message</button>'+
   (S.contactRef?'<p class="ds-ok">Message recorded in this view. Reference: '+S.contactRef+
    ' (nothing was sent from this view).</p>':"")+'</section>';
 }
 function aboutPage(sv){
  var c=catOf(sv);
- return '<section class="ds-sec"><h2>About this sample</h2><p>'+E(sv.concept)+
+ return '<section class="ds-sec"><h2>About this service view</h2><p>'+E(sv.concept)+
   '. Built for: '+E(c.audience)+'.</p><h3>You receive</h3><ul>'+
   S.deliverables.map(function(d){return '<li>'+E(d)+'</li>'}).join("")+'</ul>'+
   '<button class="ds-btn ds-gold" data-ds="request">Request '+E(sv.name)+'</button></section>'+faqBlock();
@@ -349,7 +349,7 @@ function shopBody(sv){
   if(S.sort==="high")list=list.slice().sort(function(a,b){return b.price-a.price});
   if(S.sort==="rating")list=list.slice().sort(function(a,b){return b.rating-a.rating});
   return hero(sv,"View cart ("+cartCount()+")","page1")+
-   '<section class="ds-sec"><h2>Shop sample products</h2><div class="ds-row">'+
+   '<section class="ds-sec"><h2>Shop illustrative products</h2><div class="ds-row">'+
    ["All","Popular","New","Sale"].map(function(f){
     return '<button class="ds-btn'+(S.filter===f?" ds-gold":"")+'" data-ds="filter" data-arg="'+f+'">'+f+'</button>'}).join("")+
    '<label class="ds-lab ds-inline">Search<input id="dsSearch" type="search" value="'+E(S.search)+'" placeholder="Search products"></label>'+
@@ -362,7 +362,7 @@ function shopBody(sv){
      '<span class="ds-chip">'+x.cat+'</span><h3>'+E(x.name)+'</h3><p>'+money(x.price)+' · ★ '+x.rating+'</p>'+
      '<div class="ds-row"><button class="ds-btn ds-gold" data-ds="addcart" data-arg="'+x.id+'">Add to cart</button>'+
      '<button class="ds-btn" data-ds="wish" data-arg="'+x.id+'">'+(S.wish[x.id]?"♥ Saved":"♡ Wishlist")+'</button></div></article>'}).join("")
-    :'<p>No sample products match. <button class="ds-btn" data-ds="filter" data-arg="All">Show all</button></p>')+
+    :'<p>No illustrative products match. <button class="ds-btn" data-ds="filter" data-arg="All">Show all</button></p>')+
    '</div></section>';
  }
  if(S.page===1){
@@ -387,7 +387,7 @@ function shopBody(sv){
    '<label class="ds-lab">Address<input id="dsOAddr" type="text" placeholder="Delivery address"></label>'+
    '<label class="ds-lab">Payment method<select id="dsOPay"><option>Cash on delivery (example)</option>'+
    '<option>Card (example)</option><option>bKash / Nagad (details shared privately)</option></select></label>'+
-   '<button class="ds-btn ds-gold" data-ds="order">Place sample order</button>'+
+   '<button class="ds-btn ds-gold" data-ds="order">Place illustrative order</button>'+
    (S.order?'<p class="ds-ok">Order recorded in this view. Order reference: '+S.order+
     ' (no payment was taken in this view).</p>':"")+'</section>';
  }
@@ -445,7 +445,7 @@ function saasBody(sv){
   var list=S.records.filter(function(r){
    return (S.recFilter==="All"||r.status===S.recFilter)&&
     r.name.toLowerCase().indexOf(S.recSearch.toLowerCase())>-1});
-  return '<section class="ds-sec"><h2>Records (sample CRUD)</h2><div class="ds-row">'+
+  return '<section class="ds-sec"><h2>Records (illustrative CRUD)</h2><div class="ds-row">'+
    ["All","Active","Trial","Paused"].map(function(f){
     return '<button class="ds-btn'+(S.recFilter===f?" ds-gold":"")+'" data-ds="recfilter" data-arg="'+f+'">'+f+'</button>'}).join("")+
    '<label class="ds-lab ds-inline">Search<input id="dsRecSearch" type="search" value="'+E(S.recSearch)+'" placeholder="Search records"></label></div>'+
@@ -470,7 +470,7 @@ function saasBody(sv){
    return '<div class="ds-line"><span>'+k+'</span><button class="ds-btn" data-ds="toggle" data-arg="'+k+'">'+
     (S.toggles[k]?"On":"Off")+'</button></div>'}).join("")+
   '<label class="ds-lab">Invite teammate (example)<input id="dsInvite" type="email" placeholder="teammate@example.com"></label>'+
-  '<button class="ds-btn ds-gold" data-ds="invite">Send sample invite</button>'+
+  '<button class="ds-btn ds-gold" data-ds="invite">Send illustrative invite</button>'+
   (S.invited.length?'<p class="ds-ok">Invited (example): '+E(S.invited.join(", "))+'</p>':"")+'</section>';
 }
 function aiReply(q,sv){
@@ -480,7 +480,7 @@ function aiReply(q,sv){
  if(/support|help|maintain/.test(q))return "Support is available 24/7 for enquiries, with response within 24 hours. Project support terms are agreed per project.";
  if(/feature|include|what/.test(q))return sv.name+" includes: "+S.features.join(", ")+".";
  if(/hello|hi|hey/.test(q))return "Hello! Ask me about features, pricing, delivery or support for "+sv.name+".";
- return "Sample answer: "+sv.concept+". For a real project, AICSL reviews capability and fit before accepting — enquiry is not a contract.";
+ return "Illustrative answer: "+sv.concept+". For a real project, AICSL reviews capability and fit before accepting — enquiry is not a contract.";
 }
 function aiBody(sv){
  if(S.page===0){
@@ -497,7 +497,7 @@ function aiBody(sv){
  }
  if(S.page===1){
   return '<section class="ds-sec"><h2>AI tools (example)</h2>'+
-   '<label class="ds-lab">Text to summarise<textarea id="dsSumIn" rows="4" placeholder="Paste sample text here"></textarea></label>'+
+   '<label class="ds-lab">Text to summarise<textarea id="dsSumIn" rows="4" placeholder="Paste illustrative text here"></textarea></label>'+
    '<button class="ds-btn ds-gold" data-ds="summarise">Summarise</button>'+
    (S.summary?'<p class="ds-ok">Summary: '+E(S.summary)+'</p>':"")+
    '<label class="ds-lab">Topic for headline<input id="dsHeadIn" type="text" placeholder="e.g. online store for a grocery shop"></label>'+
@@ -515,7 +515,7 @@ function aiBody(sv){
   Object.keys(S.toggles).map(function(k){
    return '<div class="ds-line"><span>'+k+'</span><button class="ds-btn" data-ds="toggle" data-arg="'+k+'">'+
     (S.toggles[k]?"On":"Off")+'</button></div>'}).join("")+
-  '<p class="ds-muted">Responsible AI: sample replies only; human review before any real commitment.</p></section>';
+  '<p class="ds-muted">Responsible AI: illustrative replies only; human review before any real commitment.</p></section>';
 }
 function dataRows(){
  var base=[["Website",4200,310],["Online store",6800,540],["Mobile app",3900,275],
@@ -560,7 +560,7 @@ function dataBody(sv){
    '<button class="ds-btn ds-gold" data-ds="quality">Run quality checks</button>'+
    (S.quality?S.quality.map(function(q){
     return '<div class="ds-line"><span>'+(q[1]?"✓":"⚠")+' '+E(q[0])+'</span><b>'+E(q[2])+'</b></div>'}).join("")
-    :'<p>Checks have not run yet in this sample.</p>')+'</section>';
+    :'<p>Checks have not run yet in this service view.</p>')+'</section>';
  }
  return '<section class="ds-sec"><h2>Reports (example)</h2><p>Last '+S.range+
   ' days: revenue '+money(tot)+', orders '+ord+'.</p>'+
@@ -617,8 +617,8 @@ var SPEC={
 "nft-digital-collectible-platform":["Browse a sample collectible gallery",["Artwork one","Artwork two","Artwork three","Artwork four"]],
 "web3-wallet-integration":["Connect a sample wallet — never a seed phrase",["Wallet address (example)","Network choice","Signature request","Session"]],
 "token-loyalty-system":["Earn and redeem sample loyalty points",["Welcome points","Purchase points","Referral points","Reward catalogue"]],
-"fintech-app-prototype":["Sample wallet and transfer experience",["Main balance","Savings pocket","Bill payment","Card controls"]],
-"vfx-visual-technology":["Before/after sample visual effects grade",["Sky replacement","Clean-up plate","Glow effect","Final grade"]],
+"fintech-app-prototype":["Wallet and transfer experience design",["Main balance","Savings pocket","Bill payment","Card controls"]],
+"vfx-visual-technology":["Before/after illustrative visual effects grade",["Sky replacement","Clean-up plate","Glow effect","Final grade"]],
 "video-editing-post-production":["Cut a sample video on the timeline",["Opening clip","Interview clip","B-roll clip","Closing clip"]],
 "motion-graphics-animation":["Animate a sample title and logo",["Logo reveal","Title card","Lower third","End screen"]],
 "3d-modeling-product-visualization":["Present a sample product in 3D",["Front view","Side view","Detail view","Studio scene"]],
@@ -777,7 +777,7 @@ function cloudBody(sv){
    '<button class="ds-btn" data-ds="runall">Run all steps</button>'+
    '<button class="ds-btn" data-ds="resetpipe">Reset pipeline</button></div>'+
    (S.pipeLog.length?S.pipeLog.map(function(l){return '<div class="ds-line"><span>'+E(l)+'</span></div>'}).join("")
-    :'<p>No pipeline runs yet in this sample.</p>')+'</section>';
+    :'<p>No pipeline runs yet in this service view.</p>')+'</section>';
  }
  if(S.page===2){
   var list=it.filter(function(x){return x.toLowerCase().indexOf(S.search.toLowerCase())>-1});
@@ -1551,7 +1551,7 @@ function mediaCreatorBody(sv){
   '<button class="ds-btn" data-ds="export">Download CSV report</button></section>'+faqBlock();
 }
 function spaceBody(sv){
- var note='<p class="ds-ok">Simulated sample data — no real satellite, imagery or ground station.</p>';
+ var note='<p class="ds-ok">Illustrative data — no real satellite, imagery or ground station.</p>';
  if(S.page===0)return hero(sv,"Analyse sample imagery","page1")+scenarioBar(sv)+
   '<section class="ds-sec">'+indNote()+note+indMetrics([["Images / objects (example)",items(sv).length],
    ["Passes today",6],["Reports",S.indEntries.length],["Entries",S.indEntries.length]])+
@@ -1765,7 +1765,7 @@ function bespokePanel(sv){
  var b=BESPOKE[sv.slug];if(!b||S.page!==0)return "";
  if(S.bespOpt==null){S.bespOpt=b[2][0];S.bespRange=40;S.bespIn="";S.bespChk=true;S.bespOut=""}
  return '<section class="ds-sec" id="dsBespoke"><h2>'+E(b[0])+' (example)</h2>'+
- '<p class="ds-muted">Real functional view of '+E(sv.name)+' — try every control exactly as your delivered product will work, then request your own. Sample data only, nothing is sent.</p>'+
+ '<p class="ds-muted">Real functional view of '+E(sv.name)+' — try every control exactly as your delivered product will work, then request your own. Illustrative data only, nothing is sent.</p>'+
  '<label class="ds-lab">'+E(b[1])+'<select id="dsBespOpt">'+b[2].map(function(o){
    return '<option'+(S.bespOpt===o?" selected":"")+'>'+E(o)+'</option>'}).join("")+'</select></label>'+
  '<label class="ds-lab">'+E(b[3])+': <b id="dsBespRangeVal">'+S.bespRange+'</b>'+
@@ -1815,8 +1815,8 @@ function act(kind,arg){
   else{S.subscribed=true;say("Subscribed (example): "+em)}}
  else if(kind==="contact"){var n=val("dsCName"),e2=val("dsCEmail"),m=val("dsCMsg");
   if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e2)||!m)say("Please complete name, valid email and message.");
-  else{S.contactRef="SAMPLE-"+Math.floor(100000+Math.random()*900000);
-   say("Sample message recorded with reference "+S.contactRef)}}
+  else{S.contactRef="EXAMPLE-"+Math.floor(100000+Math.random()*900000);
+   say("Illustrative message recorded with reference "+S.contactRef)}}
  else if(kind==="filter"){S.filter=arg;say("Showing "+arg+" sample products.")}
  else if(kind==="addcart"){S.cart[arg]=(S.cart[arg]||0)+1;
   say("Added to cart. Cart now has "+cartCount()+" item(s), total "+money(cartTotal(sv))+".")}
@@ -1828,9 +1828,9 @@ function act(kind,arg){
  else if(kind==="remove"){delete S.cart[arg];say("Removed from cart. Total "+money(cartTotal(sv))+".")}
  else if(kind==="clearcart"){S.cart={};say("Cart cleared.")}
  else if(kind==="order"){if(!cartCount())say("Your cart is empty — add a sample product first.");
-  else if(!val("dsOName")||!val("dsOAddr"))say("Please enter name and delivery address for the sample order.");
-  else{S.order="SAMPLE-ORD-"+Math.floor(100000+Math.random()*900000);
-   say("Sample order placed: "+S.order);S.cart={}}}
+  else if(!val("dsOName")||!val("dsOAddr"))say("Please enter name and delivery address for the illustrative order.");
+  else{S.order="EXAMPLE-ORD-"+Math.floor(100000+Math.random()*900000);
+   say("Illustrative order placed: "+S.order);S.cart={}}}
  else if(kind==="fav"){S.favs[arg]=!S.favs[arg];
   say(S.favs[arg]?"Saved to favourites (example).":"Removed from favourites.")}
  else if(kind==="read"){S.notifs[+arg][1]=true;say("Notification marked read.")}
@@ -2043,12 +2043,12 @@ function act(kind,arg){
  else if(kind==="indadd"){var iv2=val("dsIndIn");var ik=val("dsIndKind");
   if(!iv2)say("Enter the details first.");
   else{S.indKind=ik;S.indName=iv2;S.indEntries.unshift(iv2+(ik?" · "+ik:""));
-   S.indRef="SAMPLE-"+Math.floor(100000+Math.random()*900000);
+   S.indRef="EXAMPLE-"+Math.floor(100000+Math.random()*900000);
    say("Recorded (example): "+iv2+" — reference "+S.indRef)}}
  else if(kind==="indfilter"){S.indFilter=arg;say("Filter set to "+arg+" (example).")}
  else if(kind==="indprog"){S.indProg=Math.min(100,S.indProg+25);
   say(arg+(S.indProg>=100?" complete (example).":" progress "+S.indProg+"% (example)."))}
- else if(kind==="indcode"){S.indCode="SAMPLE-"+Math.floor(100000+Math.random()*900000);
+ else if(kind==="indcode"){S.indCode="EXAMPLE-"+Math.floor(100000+Math.random()*900000);
   say(arg+" generated: "+S.indCode+" (sample only).")}
  else if(kind==="indstep"){S.indStep=(S.indStep+1)%5;
   say(arg+" status advanced to step "+S.indStep+" of 4 (example).")}
