@@ -166,7 +166,7 @@ var PAGES=[["Home","Services","About","Contact"],
  ["Devices","Control","Firmware","Support"],
  ["APIs","Logs","Pipeline","Docs"],
  ["Components","Design","Testing","Orders"],
- ["Farm","Irrigation","Alerts","Supply"],
+ ["Overview","Schedule","Alerts","Report"],
  ["Listings","Viewing","Maintenance","Documents"],
  ["Store","Orders","Loyalty","Reports"],
  ["Watch","Membership","Schedule","Assets"],
@@ -1476,19 +1476,24 @@ function semiBody(sv){
   '<button class="ds-btn" data-ds="export">Download CSV report</button></section>'+faqBlock();
 }
 function agriBody(sv){
- if(S.page===0)return hero(sv,"Plan irrigation","page1")+scenarioBar(sv)+
-  '<section class="ds-sec">'+indNote()+indMetrics([["Sensors / areas (example)",items(sv).length],
-   ["Soil moisture","58%"],["Alerts",2],["Entries",S.indEntries.length]])+
+ var slug=sv.slug||"";
+ var cfg=slug.indexOf("fish-pond")>=0?{cta:"Plan feeding",areas:"Ponds / areas (example)",metric:["Dissolved oxygen","6.4 mg/L"],sched:"Feeding & water-quality schedule (example)",level:"Feed level",form:["Pond name (example)","e.g. North pond","Save feeding schedule"],report:"Pond growth & harvest report"}
+ :slug.indexOf("crop-advisory")>=0?{cta:"Check alerts",areas:"Regions / areas (example)",metric:["Rain risk","40%"],sched:"Advisory & alert schedule (example)",level:"Alert threshold",form:["Region name (example)","e.g. Cumilla region","Save advisory schedule"],report:"Crop advisory report"}
+ :slug.indexOf("food-supply")>=0?{cta:"Track batches",areas:"Batches / routes (example)",metric:["Batches in transit","12"],sched:"Dispatch & tracking schedule (example)",level:"Load level",form:["Batch reference (example)","e.g. Batch 12","Save tracking schedule"],report:"Food supply-chain report"}
+ :{cta:"Plan irrigation",areas:"Sensors / areas (example)",metric:["Soil moisture","58%"],sched:"Irrigation schedule (example)",level:"Water level",form:["Plot name (example)","e.g. North plot","Save irrigation schedule"],report:"Harvest & supply report"};
+ if(S.page===0)return hero(sv,cfg.cta,"page1")+scenarioBar(sv)+
+  '<section class="ds-sec">'+indNote()+indMetrics([[cfg.areas,items(sv).length],
+   cfg.metric,["Alerts",2],["Entries",S.indEntries.length]])+
    indBars(sv,"%")+indItems(sv,"View","reading")+'</section>';
- if(S.page===1)return '<section class="ds-sec"><h2>Irrigation / feeding schedule (example)</h2>'+scenarioBar(sv)+
-  '<label class="ds-lab">Water / feed level: <b id="dsIndAmtVal">'+S.indAmt+'%</b>'+
+ if(S.page===1)return '<section class="ds-sec"><h2>'+cfg.sched+'</h2>'+scenarioBar(sv)+
+  '<label class="ds-lab">'+cfg.level+': <b id="dsIndAmtVal">'+S.indAmt+'%</b>'+
   '<input id="dsIndAmt" type="range" min="0" max="100" step="5" value="'+S.indAmt+'"></label>'+
-  indForm("Plot / pond name (example)","e.g. North plot","Save sample schedule",items(sv))+'</section>';
+  indForm(cfg.form[0],cfg.form[1],cfg.form[2],items(sv))+'</section>';
  if(S.page===2)return '<section class="ds-sec"><h2>Alerts (example)</h2>'+
-  items(sv).map(function(x){return '<div class="ds-line"><span>'+(S.acked[x]?"✓ ":"⚠ ")+'<b>'+E(x)+'</b> alert</span>'+
+  items(sv).map(function(x){return '<div class="ds-line"><span>'+(S.acked[x]?"\u2713 ":"\u26a0 ")+'<b>'+E(x)+'</b> alert</span>'+
    '<button class="ds-btn" data-ds="ack" data-arg="'+E(x)+'">'+(S.acked[x]?"Acknowledged":"Acknowledge")+'</button></div>'}).join("")+
   '<button class="ds-btn ds-gold" data-ds="ackall">Acknowledge all</button></section>';
- return indReport(sv,"Harvest & supply report");
+ return indReport(sv,cfg.report);
 }
 function propBody(sv){
  if(S.page===0)return hero(sv,"Book a viewing","page1")+scenarioBar(sv)+
