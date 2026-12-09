@@ -1,4 +1,4 @@
-/* AICSL V105: each service's own AI panel is a working chat, wired to the real
+/* AICSL V109: each service's own AI panel is a working chat, wired to the real
    backend assistant (Cloudflare Worker /api/v1/assistant/chat, no key in the
    browser). Every question carries that service's own context (name, slug,
    AI type, stack, pipeline steps). The panel answers questions and plans; it
@@ -91,12 +91,16 @@
       "Never start with a refusal such as I cannot / I am afraid, and never mention live payments, " +
       "transactions, sandbox, merchant accounts, photo measurement or any limit unrelated to the question " +
       "(viewing invoices, collecting leads or planning a portal is not payment processing). " +
-      "Answer only about this service, in the visitor's language, plain text no markdown, with concrete " +
-      "service-specific inputs, steps or choices. Never promise price/deadline (quotation after owner review); " +
-      "delivery locked until owner confirms payment/releases; never claim a capability not in the panel; " +
-      "if sensors, hardware, lab data, licences or human review are genuinely required for this question, say so plainly. " +
+      "Answer only about this service, in the visitor's language, plain text no markdown and no hyphen bullets. " +
+      "Always give BOTH concrete service-specific inputs needed AND the actual numbered steps in this same answer; " +
+      "never defer steps to later. Never promise price/deadline (quotation after owner review); delivery locked " +
+      "until owner confirms payment/releases; never claim a capability not in the panel; no absolute claims " +
+      "(never free of defects/errors, seamless, guaranteed or perfect); never say demo, prototype or sample. " +
+      "State the relevant limit plainly when it applies: account/server/data access and written permission, " +
+      "privacy/confidentiality, legal/medical/tax advice, hardware/sensors/lab data, licences or human review; " +
+      "publishing, sending or changing anything in the visitor's accounts needs their access and approval. " +
       (retry ? "Your previous answer wrongly refused or recited an unrelated limit; now give the direct helpful planning answer. " : "") +
-      "Panel: " + panelContext(panel).slice(0, 160) + " Visitor question: ";
+      "Panel: " + panelContext(panel).slice(0, 120) + " Visitor question: ";
     var q = clean(question, 320);
     var msg = ctx + q;
     if (msg.length > 980) msg = ctx.slice(0, 980 - q.length) + q;
@@ -220,7 +224,7 @@
           .replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>")
           .replace(/\*\*/g, "")
           .replace(/^#{1,6}\s+/gm, "")
-          .replace(/^\s*\*\s+/gm, "• ")
+          .replace(/^\s*[*\-]\s+/gm, "• ")
           .replace(/\s\*\s+(?=[A-Z])/g, "\n• ")
           .replace(/`/g, "")
           .replace(/\n/g, "<br>");
