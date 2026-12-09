@@ -17,7 +17,7 @@ function playbook(){
  sec.setAttribute("aria-label","Delivery playbook");
  sec.innerHTML='<p class="eyebrow">Delivery playbook \u00b7 '+esc39(cat.name)+'</p>'
  +"<h2>How this service is delivered</h2>"
- +'<p class="muted">Sample playbook for planning. Status stays <b>'+esc39(svc.status)
+ +'<p class="muted">Delivery playbook for planning. Status stays <b>'+esc39(svc.status)
  +'</b> \u2014 an inquiry is not a contract, and the owner reviews capability, scope and fit first. '
  +"Quotation only: price, advance, timeline, revision and support terms are agreed per project in writing before work starts.</p>"
  +'<div class="bar" role="progressbar" aria-label="Playbook checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pb39barwrap"><i id="pb39bar" style="width:0%"></i></div>'
@@ -62,7 +62,7 @@ function playbook(){
  document.getElementById("pb39copy").addEventListener("click",function(){
   var pct=update();
   var txt="AICSL delivery playbook \u2014 "+svc.name+" ("+cat.name+")\nStatus: "+svc.status
-   +" (sample playbook; inquiry is not a contract)\nScope: "+pb[0].join("; ")
+   +" (delivery playbook; inquiry is not a contract)\nScope: "+pb[0].join("; ")
    +"\nMilestones: "+pb[1].join(" \u2192 ")
    +"\nClient inputs: "+pb[2].join("; ")
    +"\nDeliverables: "+pb[3].join("; ")
