@@ -1,4 +1,6 @@
-/* AICSL V118 (V112 hygiene + service-specific step substance): panel context
+/* AICSL V120 (V118 + domain-unique steps): panel workflow is an archetype
+   pipeline, so steps must name subsystems/protocols/data/failure cases
+   unique to this service; panel boilerplate stripped to free budget. V118: panel context
    budget raised and prompt compressed so the panel's own AI type, stack and
    workflow steps actually reach the model; steps must name domain artefacts
    and acceptance checks, never generic phases alone. Base: each service's own AI panel is a working chat, wired to the real
@@ -44,7 +46,13 @@
     var clone = panel.cloneNode(true);
     var chat = clone.querySelector(".aicsl-svc-chat");
     if (chat) chat.remove();
-    return clean(clone.textContent, max || 420);
+    var text = clean(clone.textContent, 4000)
+      .replace(/This service's own AI\s*/i, "")
+      .replace(/Mode:[^.]*\.[^.]*\.[^.]*real, orderable service\./i, "")
+      .replace(/\(gate: [^)]+\)/g, "")
+      .replace(/Order with this AI.*$/i, "")
+      .replace(/\s+/g, " ").trim();
+    return clean(text, max || 420);
   }
   function guardrailAnswer(question) {
     /* Deterministic refuse-first for high-risk requests: live tests showed
@@ -94,10 +102,12 @@
        explicit budget that always fits; sanitizer/guardrails above still
        enforce absolutes, limits and delivery-lock deterministically. */
     var q = clean(question, 200);
-    var head = "[AICSL] " + serviceName(panel) + ". Visitor's language, plain text, no markdown, never refuse first. " +
-      "Inputs needed (data/format, users/roles, existing access, acceptance criteria) + numbered steps from the panel " +
-      "workflow/stack; each step = domain-specific artefact/action + how it is checked, never generic phases alone. " +
-      "No price/deadline, absolutes, demo/prototype/sample words; panel capability only; state the relevant limit. " +
+    var svc = serviceName(panel);
+    var head = "[AICSL] " + svc + ". Visitor language, plain text, no markdown, never refuse first. " +
+      "Inputs (data/format, users/roles, access, acceptance criteria) + numbered steps ONLY for " + svc + ": " +
+      "each step names a subsystem, protocol, data record or failure case unique to this service " +
+      "(unusable for another service) + how it is checked; generic discovery/design/build/test/deploy phases forbidden. " +
+      "No price/deadline/absolutes/demo/sample words; state the relevant limit. " +
       (retry ? "Previous answer wrongly refused; answer directly. " : "") + "Panel: ";
     var tail = " Question: " + q;
     var budget = Math.max(160, 980 - head.length - tail.length);
