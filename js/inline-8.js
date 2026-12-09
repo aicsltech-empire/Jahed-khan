@@ -175,6 +175,17 @@ var tkToken="";var tkWidget=null;var tkBusy=false;var tkIdem="";var tkIdemSig=""
 if(window.AICSL_BACKEND){AICSL_BACKEND.trackLive=true;AICSL_BACKEND.supportLive=true;}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function inject(){
+  /* V119: Support & FAQ page must carry the real ticket form (was only on workflow page). */
+  if(location.hash.indexOf("page=support")>=0&&!document.getElementById("tksubj")&&!document.getElementById("aicsl-support-ticket")){
+    var app=document.getElementById("app")||document.querySelector("main");
+    if(app){var sec=document.createElement("section");sec.className="wfcard";sec.id="aicsl-support-ticket";
+      sec.innerHTML='<h2>Support Ticket</h2><p class="muted">Create a ticket and it goes to the live AICSL backend. Support is available 24/7; response within 24 hours.</p>'+
+      '<label for="tksubj">Subject</label><input id="tksubj">'+
+      '<label for="tkprio">Priority</label><select id="tkprio"><option>Normal</option><option>High</option><option>Low</option></select>'+
+      '<label for="tkmsg">Message</label><textarea id="tkmsg" rows="4"></textarea>'+
+      '<p><button class="btn primary" onclick="ticket34()">Create ticket</button></p><div id="tkout"></div>';
+      app.appendChild(sec);}
+  }
   var tr=document.getElementById("trackref");
   if(tr&&!document.getElementById("trackemail")){
     var d=document.createElement("div");
@@ -191,7 +202,7 @@ function inject(){
       '<input id="tkinWebsite" name="inWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">'+
       '<label><input id="tkconsent" type="checkbox"> I agree to the privacy policy</label>'+
       '<div id="tkts" role="group" aria-label="Spam check"></div>'+
-      '<p class="muted">Tickets submit to the live AICSL backend (spam check applies).</p>';
+      '<p class="muted">Verify you are human using the spam check below. Tickets submit to the live AICSL backend.</p>';
     sj.parentNode.insertBefore(d2,sj);
     if(ALLOWED){
       var render=function(){var box=document.getElementById("tkts");
