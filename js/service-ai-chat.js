@@ -1,4 +1,4 @@
-/* AICSL V142 (live V141 fish-pond planning+photo question: photo guardrail pre-empted the whole multi-part planning question, returning only the canned cannot-measure refusal with no DO/pH/feeding/mortality/inputs. Photo/tracking guardrails now fire only for narrow requests, not when planning/threshold/feeding/mortality/inputs are also asked - those go to the AI plus deterministic specifics supplement. Feeding checks broadened to feed/how-often/how-much wording.) V141 (live V140 fish-pond planning retest: DO 5 mg/L, pH 6.5-8.5 and feeding 2-3% biomass now concrete, BUT photo-only limits not explicit - question said 'photos alone' plural which the photo regex missed and 'what cannot be inferred from photos' suppressed the supplement; mortality trigger had no numeric value; no explicit Inputs list. Plural photo regex, explicit cannot-measure check, numeric mortality starting example, deterministic Inputs supplement.) V135 (per-term specifics: live V134 fish-pond answer had pH/mortality numbers so the any-digit check passed while dissolved-oxygen numeric threshold, feeding schedule/amounts and photo-only cannot limits were still missing/deferred; badReply and deterministic supplement now check each asked term separately. V134 (specificity: live V133 fish-pond retest passed coverage words but steps were generic phases, thresholds/mortality/feeding deferred with no values, photo-only limits unstated; generic step titles + deferral phrases + threshold-without-digit + photo-limit-without-cannot now badReply/retry, prompt requires starting-example values to confirm, deterministic specifics supplement keyed to asked terms. V133 (full-word coverage + deterministic missing-item supplement: live V132 fish-pond retest still omitted mortality alerts and photo-only limits, feeding was only a reminder, and the still-bad retry was shown as-is. badReply now checks every significant word of each named item, the retry names the missing items, and if the retry still misses them a coverage-check sentence naming them and the decisions to confirm is appended - no values assumed. V132 empty-step + plan-list coverage: see badReply). V128 (coverage+testing: PARTIAL retests kept omitting items named in the question - school data migration, fish-pond feeding/aeration/calibration/field test - and lacked a dedicated testing step; prompt now requires covering every named module, adding none unasked, plus a dedicated testing/validation step, and badReply retries once when steps/testing/raw-markdown checks fail. V122 (live V121 Smart Device retest still returned Intake/working version-config/Simulate/Team-Handover with gate labels: V121 strip/forbid lists missed 'working version-config' and gate/draft-only, badReply missed Simulate, and a still-bad retry answer was shown anyway. V122 closes all three deterministically. V121 archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
+/* AICSL V145 (live V144 biotech LIS retest PARTIAL: steps jumped 3->6 after archetype sentences were stripped, 'Team Handover' space variant survived, 'working version version' duplication, inputs embedded in steps not a distinct checklist, privacy/regulatory specifics missing. Deterministic: renumber steps sequentially, team[- ]handover variants forbidden/stripped, duplicate working-version collapsed, distinct Inputs checklist + privacy/access/regulatory supplement when asked, coverage meta wording removed.) V142 (live V141 fish-pond planning+photo question: photo guardrail pre-empted the whole multi-part planning question, returning only the canned cannot-measure refusal with no DO/pH/feeding/mortality/inputs. Photo/tracking guardrails now fire only for narrow requests, not when planning/threshold/feeding/mortality/inputs are also asked - those go to the AI plus deterministic specifics supplement. Feeding checks broadened to feed/how-often/how-much wording.) V141 (live V140 fish-pond planning retest: DO 5 mg/L, pH 6.5-8.5 and feeding 2-3% biomass now concrete, BUT photo-only limits not explicit - question said 'photos alone' plural which the photo regex missed and 'what cannot be inferred from photos' suppressed the supplement; mortality trigger had no numeric value; no explicit Inputs list. Plural photo regex, explicit cannot-measure check, numeric mortality starting example, deterministic Inputs supplement.) V135 (per-term specifics: live V134 fish-pond answer had pH/mortality numbers so the any-digit check passed while dissolved-oxygen numeric threshold, feeding schedule/amounts and photo-only cannot limits were still missing/deferred; badReply and deterministic supplement now check each asked term separately. V134 (specificity: live V133 fish-pond retest passed coverage words but steps were generic phases, thresholds/mortality/feeding deferred with no values, photo-only limits unstated; generic step titles + deferral phrases + threshold-without-digit + photo-limit-without-cannot now badReply/retry, prompt requires starting-example values to confirm, deterministic specifics supplement keyed to asked terms. V133 (full-word coverage + deterministic missing-item supplement: live V132 fish-pond retest still omitted mortality alerts and photo-only limits, feeding was only a reminder, and the still-bad retry was shown as-is. badReply now checks every significant word of each named item, the retry names the missing items, and if the retry still misses them a coverage-check sentence naming them and the decisions to confirm is appended - no values assumed. V132 empty-step + plan-list coverage: see badReply). V128 (coverage+testing: PARTIAL retests kept omitting items named in the question - school data migration, fish-pond feeding/aeration/calibration/field test - and lacked a dedicated testing step; prompt now requires covering every named module, adding none unasked, plus a dedicated testing/validation step, and badReply retries once when steps/testing/raw-markdown checks fail. V122 (live V121 Smart Device retest still returned Intake/working version-config/Simulate/Team-Handover with gate labels: V121 strip/forbid lists missed 'working version-config' and gate/draft-only, badReply missed Simulate, and a still-bad retry answer was shown anyway. V122 closes all three deterministically. V121 archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
    pipeline, so steps must name subsystems/protocols/data/failure cases
    unique to this service; panel boilerplate stripped to free budget. V118: panel context
    budget raised and prompt compressed so the panel's own AI type, stack and
@@ -50,7 +50,7 @@
       .replace(/This service's own AI\s*/i, "")
       .replace(/Mode:[^.]*\.[^.]*\.[^.]*real, orderable service\./i, "")
       .replace(/\(gate: [^)]+\)/g, "")
-      .replace(/[^.]*\b(intake|prototype-config|working version-config|team-handover|simulate|draft-only|owner-release)\b[^.]*\.?/gi, "")
+      .replace(/[^.]*\b(intake|prototype-config|working version-config|team[- ]handover|simulate|draft-only|owner-release)\b[^.]*\.?/gi, "")
       .replace(/[\w][\w -]*(\u2192|->)[^.]*\.?/g, "")
       .replace(/Order with this AI.*$/i, "")
       .replace(/\s+/g, " ").trim();
@@ -150,7 +150,7 @@
     var r = String(reply || "").trim();
     if (unrelatedLimit(r, question)) return true;
     if (/^(i cannot|i can't|i am afraid|i'm afraid|no\b|sorry\b)/i.test(r) && r.length < 260) return true;
-    if (/\b(intake|simulate|team-handover|prototype-config|working version-config|draft-only)\b/i.test(r) || /\(gate:/i.test(r)) return true;
+    if (/\b(intake|simulate|team[- ]handover|prototype-config|working version-config|draft-only)\b/i.test(r) || /\(gate:/i.test(r)) return true;
     if (/\*\*|^#{1,3}\s/m.test(r)) return true;
     /* V128: a planning answer without 6 numbered steps or a dedicated
        testing/validation step is incomplete (school/fish-pond PARTIALs). */
@@ -162,6 +162,8 @@
        on covering/including phrasing. Empty step = bad; coverage list also
        parsed after plan/planning. */
     if (/(?:^|\s)[1-8][.)]\s*(?=[1-8][.)]\s)/.test(r)) return true;
+    var nums = (r.match(/(?:^|\s)([1-9])[.)]\s+(?=[A-Za-z])/g) || []).map(function (x) { return parseInt(x, 10); });
+    for (var ni = 0; ni < nums.length; ni++) { if (nums[ni] !== ni + 1) return true; }
     if (r.length > 400 && !/(testing|validation|field test|acceptance test|\bqa\b|পরীক্ষা|যাচাই)/i.test(r)) return true;
     /* V130: live V128 school retest still omitted parent communication,
        roles/permissions by name and spreadsheet data migration, had no
@@ -197,7 +199,7 @@
        pipeline steps; drop those sentences, keep inputs/limits. */
     var parts = String(reply || "").split(/(?<=[.!?])\s+/);
     var kept = parts.filter(function (part) {
-      return !/\b(intake|simulate|team-handover|prototype-config|working version-config|draft-only)\b/i.test(part) && !/\(gate:/i.test(part);
+      return !/\b(intake|simulate|team[- ]handover|prototype-config|working version-config|draft-only)\b/i.test(part) && !/\(gate:/i.test(part);
     });
     var out = kept.join(" ").trim();
     return out.length > 25 ? out : "";
@@ -232,10 +234,18 @@
       .replace(/\bdemo\b/gi, "service view")
       .replace(/\bmeets all (regulatory )?requirements\b/gi, "is designed around the applicable requirements, subject to human review");
     var prev; do { prev = r; r = r.replace(/(^|\s)[1-8][.)]\s+(?=[1-8][.)]\s)/g, "$1"); } while (r !== prev);
+    r = r.replace(/\bworking version version\b/gi, "working version");
     r = r.replace(/\s{2,}/g, " ");
+    /* V145: stripped archetype sentences left numbering gaps (3->6 live);
+       renumber the step list sequentially. */
+    var stepNums = r.match(/(?:^|\s)[1-9][.)]\s+(?=[A-Za-z])/g) || [];
+    if (stepNums.length >= 3) {
+      var sn = 0;
+      r = r.replace(/(^|\s)[1-9]([.)]\s+)(?=[A-Za-z])/g, function (m, pre, punct) { sn += 1; return pre + sn + punct; });
+    }
     var missing = missingItems(r, question);
     if (missing.length && r.length > 400) {
-      r += " Coverage check — also plan explicitly: " + missing.join("; ") +
+      r += " Also plan explicitly: " + missing.join("; ") +
         ". For each, confirm the inputs and thresholds, who receives alerts and escalation, schedule/amount rules, and what cannot be inferred from photos alone before build.";
     }
     /* V135 per-term deterministic specifics: each asked term checked on
@@ -249,7 +259,8 @@
       if (/mortality/.test(ql3) && !/(mortality[^.]{0,80}\d|\d[^.]{0,40}mortality)/i.test(r)) adds.push("mortality alert if staff-confirmed deaths reach 5 fish in one day or 1% of stock in one day as a starting example, with the exact trigger and recipients confirmed before build");
       if (/feed(ing)?/.test(ql3) && /(schedule|amount|ration|how often|how much)/.test(ql3) && !/(%\s*of\s*(estimated\s*)?biomass|ration[^.]{0,60}\d|\d\s*(times|feedings)\s*(a|per)\s*day)/i.test(r)) adds.push("feeding 2 times a day as a starting schedule, ration starting at 2-3% of estimated biomass per day and adjusted for temperature, fish size and uneaten feed");
       if (/photos?[- ]only|photos? alone|from an? (photo|image)/.test(ql3) && !/(photos? alone cannot|cannot (accurately )?(measure|establish|detect)|photo[^.]{0,40}cannot)/i.test(r)) adds.push("a photo alone cannot measure dissolved oxygen, pH, temperature or water chemistry, and cannot by itself establish disease or exact mortality - sensors, test kits and staff records are required");
-      if (!/\binputs?\b/i.test(r)) adds.push("inputs needed from you: your current records and data format, users and roles, authorised access, site/device details where relevant, and acceptance criteria for the finished system");
+      if (/\binputs?\b/.test(ql3) && !/^inputs:/im.test(r) && !/inputs needed from you/i.test(r)) adds.push("inputs needed from you: your current records and data format, users and roles, authorised access, site/device details where relevant, and acceptance criteria for the finished system");
+      if (/privacy|regulatory|access[- ]permission|permission/.test(ql3) && !/(encryption|audit trail|retention)/i.test(r)) adds.push("privacy/access/regulatory limits: only authorised users with least-privilege roles, encryption in transit and at rest, audit trails, agreed data retention/deletion, and licensed human review; the applicable law/standard for your country and sector is confirmed per project before build, with no guaranteed-compliance claim");
       if (adds.length) r += " Specifics (starting examples only, confirm for your species, pond and owner review before build): " + adds.join("; ") + ".";
     }
     var bn = /[\u0980-\u09FF]/.test(r);
