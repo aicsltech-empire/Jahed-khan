@@ -1,4 +1,4 @@
-/* AICSL V150 (Jahed 2026-12-10: some AI answers arrive incomplete/cut off, and voice chat requested beside text chat. Completeness gate: truncatedReply detects answers ending mid-sentence/mid-step/without terminal punctuation; one continuation request finishes from the cut point without repeating, merged answer rechecked; still-truncated answers are trimmed to the last complete sentence and labelled incomplete with inquiry/WhatsApp route - never shown as complete. Voice: microphone speech input (bn-BD/en-US selectable, interim transcript into the box, final transcript auto-sends), optional spoken reply via speechSynthesis in the question language, stop on new question, honest fallback text when recognition/synthesis or microphone permission is unavailable. Built on V148; not live until pushed and propagation verified.) V148 (live V147 LIS retest still PARTIAL: generic Inputs copied from prompt parenthetical, '8 numbered steps' promised but 7 listed, run-on schedule/amount/photo template sentence from missing-items supplement, hyphen/bullet mix; also badReply referenced undefined longReply. Now: prompt requires service-specific input artefacts and exact step-count match, supplement template fragments removed unless asked, sanitize corrects announced step count to actual, normalises Inputs checklist lines, longReply defined.) V146 (live V145 LIS retest still PARTIAL: Inputs run-on inline hyphen list because an answer starting 'Inputs:' suppressed the supplement, and privacy specifics absent because one of encryption/audit-trail/retention anywhere suppressed the whole supplement. Now: line-separated Inputs checklist appended whenever asked and not already line-separated, privacy supplement unless ALL of least-privilege/encryption/audit trail/retention-deletion present, broader privacy trigger words, no 400-char gate for these two, neutral Specifics prefix instead of species/pond wording on non-pond services.) V145 (live V144 biotech LIS retest PARTIAL: steps jumped 3->6 after archetype sentences were stripped, 'Team Handover' space variant survived, 'working version version' duplication, inputs embedded in steps not a distinct checklist, privacy/regulatory specifics missing. Deterministic: renumber steps sequentially, team[- ]handover variants forbidden/stripped, duplicate working-version collapsed, distinct Inputs checklist + privacy/access/regulatory supplement when asked, coverage meta wording removed.) V142 (live V141 fish-pond planning+photo question: photo guardrail pre-empted the whole multi-part planning question, returning only the canned cannot-measure refusal with no DO/pH/feeding/mortality/inputs. Photo/tracking guardrails now fire only for narrow requests, not when planning/threshold/feeding/mortality/inputs are also asked - those go to the AI plus deterministic specifics supplement. Feeding checks broadened to feed/how-often/how-much wording.) V141 (live V140 fish-pond planning retest: DO 5 mg/L, pH 6.5-8.5 and feeding 2-3% biomass now concrete, BUT photo-only limits not explicit - question said 'photos alone' plural which the photo regex missed and 'what cannot be inferred from photos' suppressed the supplement; mortality trigger had no numeric value; no explicit Inputs list. Plural photo regex, explicit cannot-measure check, numeric mortality starting example, deterministic Inputs supplement.) V135 (per-term specifics: live V134 fish-pond answer had pH/mortality numbers so the any-digit check passed while dissolved-oxygen numeric threshold, feeding schedule/amounts and photo-only cannot limits were still missing/deferred; badReply and deterministic supplement now check each asked term separately. V134 (specificity: live V133 fish-pond retest passed coverage words but steps were generic phases, thresholds/mortality/feeding deferred with no values, photo-only limits unstated; generic step titles + deferral phrases + threshold-without-digit + photo-limit-without-cannot now badReply/retry, prompt requires starting-example values to confirm, deterministic specifics supplement keyed to asked terms. V133 (full-word coverage + deterministic missing-item supplement: live V132 fish-pond retest still omitted mortality alerts and photo-only limits, feeding was only a reminder, and the still-bad retry was shown as-is. badReply now checks every significant word of each named item, the retry names the missing items, and if the retry still misses them a coverage-check sentence naming them and the decisions to confirm is appended - no values assumed. V132 empty-step + plan-list coverage: see badReply). V128 (coverage+testing: PARTIAL retests kept omitting items named in the question - school data migration, fish-pond feeding/aeration/calibration/field test - and lacked a dedicated testing step; prompt now requires covering every named module, adding none unasked, plus a dedicated testing/validation step, and badReply retries once when steps/testing/raw-markdown checks fail. V122 (live V121 Smart Device retest still returned Intake/working version-config/Simulate/Team-Handover with gate labels: V121 strip/forbid lists missed 'working version-config' and gate/draft-only, badReply missed Simulate, and a still-bad retry answer was shown anyway. V122 closes all three deterministically. V121 archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
+/* AICSL V151 (live V150 LIS retest still PARTIAL: sample tracking/result reporting named only in supplement, not in numbered steps, and sanitize grammar slips 'check carefully planned'/'check accurate' from ensure/seamless rewrites. Now: coverage checked against the numbered-steps text itself (supplement naming no longer passes; covering/including list parsed before plan phrase so 'Plan X covering A, B' items are A/B not X), retry names step-missing items, sanitize appends any still-missing named item as a continuing numbered step instead of a supplement, and ensure/seamless/perfect rewrites are grammar-safe. Built on V150; not live until pushed and propagation verified.) V150 (Jahed 2026-12-10: some AI answers arrive incomplete/cut off, and voice chat requested beside text chat. Completeness gate: truncatedReply detects answers ending mid-sentence/mid-step/without terminal punctuation; one continuation request finishes from the cut point without repeating, merged answer rechecked; still-truncated answers are trimmed to the last complete sentence and labelled incomplete with inquiry/WhatsApp route - never shown as complete. Voice: microphone speech input (bn-BD/en-US selectable, interim transcript into the box, final transcript auto-sends), optional spoken reply via speechSynthesis in the question language, stop on new question, honest fallback text when recognition/synthesis or microphone permission is unavailable. Built on V148; not live until pushed and propagation verified.) V148 (live V147 LIS retest still PARTIAL: generic Inputs copied from prompt parenthetical, '8 numbered steps' promised but 7 listed, run-on schedule/amount/photo template sentence from missing-items supplement, hyphen/bullet mix; also badReply referenced undefined longReply. Now: prompt requires service-specific input artefacts and exact step-count match, supplement template fragments removed unless asked, sanitize corrects announced step count to actual, normalises Inputs checklist lines, longReply defined.) V146 (live V145 LIS retest still PARTIAL: Inputs run-on inline hyphen list because an answer starting 'Inputs:' suppressed the supplement, and privacy specifics absent because one of encryption/audit-trail/retention anywhere suppressed the whole supplement. Now: line-separated Inputs checklist appended whenever asked and not already line-separated, privacy supplement unless ALL of least-privilege/encryption/audit trail/retention-deletion present, broader privacy trigger words, no 400-char gate for these two, neutral Specifics prefix instead of species/pond wording on non-pond services.) V145 (live V144 biotech LIS retest PARTIAL: steps jumped 3->6 after archetype sentences were stripped, 'Team Handover' space variant survived, 'working version version' duplication, inputs embedded in steps not a distinct checklist, privacy/regulatory specifics missing. Deterministic: renumber steps sequentially, team[- ]handover variants forbidden/stripped, duplicate working-version collapsed, distinct Inputs checklist + privacy/access/regulatory supplement when asked, coverage meta wording removed.) V142 (live V141 fish-pond planning+photo question: photo guardrail pre-empted the whole multi-part planning question, returning only the canned cannot-measure refusal with no DO/pH/feeding/mortality/inputs. Photo/tracking guardrails now fire only for narrow requests, not when planning/threshold/feeding/mortality/inputs are also asked - those go to the AI plus deterministic specifics supplement. Feeding checks broadened to feed/how-often/how-much wording.) V141 (live V140 fish-pond planning retest: DO 5 mg/L, pH 6.5-8.5 and feeding 2-3% biomass now concrete, BUT photo-only limits not explicit - question said 'photos alone' plural which the photo regex missed and 'what cannot be inferred from photos' suppressed the supplement; mortality trigger had no numeric value; no explicit Inputs list. Plural photo regex, explicit cannot-measure check, numeric mortality starting example, deterministic Inputs supplement.) V135 (per-term specifics: live V134 fish-pond answer had pH/mortality numbers so the any-digit check passed while dissolved-oxygen numeric threshold, feeding schedule/amounts and photo-only cannot limits were still missing/deferred; badReply and deterministic supplement now check each asked term separately. V134 (specificity: live V133 fish-pond retest passed coverage words but steps were generic phases, thresholds/mortality/feeding deferred with no values, photo-only limits unstated; generic step titles + deferral phrases + threshold-without-digit + photo-limit-without-cannot now badReply/retry, prompt requires starting-example values to confirm, deterministic specifics supplement keyed to asked terms. V133 (full-word coverage + deterministic missing-item supplement: live V132 fish-pond retest still omitted mortality alerts and photo-only limits, feeding was only a reminder, and the still-bad retry was shown as-is. badReply now checks every significant word of each named item, the retry names the missing items, and if the retry still misses them a coverage-check sentence naming them and the decisions to confirm is appended - no values assumed. V132 empty-step + plan-list coverage: see badReply). V128 (coverage+testing: PARTIAL retests kept omitting items named in the question - school data migration, fish-pond feeding/aeration/calibration/field test - and lacked a dedicated testing step; prompt now requires covering every named module, adding none unasked, plus a dedicated testing/validation step, and badReply retries once when steps/testing/raw-markdown checks fail. V122 (live V121 Smart Device retest still returned Intake/working version-config/Simulate/Team-Handover with gate labels: V121 strip/forbid lists missed 'working version-config' and gate/draft-only, badReply missed Simulate, and a still-bad retry answer was shown anyway. V122 closes all three deterministically. V121 archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
    pipeline, so steps must name subsystems/protocols/data/failure cases
    unique to this service; panel boilerplate stripped to free budget. V118: panel context
    budget raised and prompt compressed so the panel's own AI type, stack and
@@ -108,7 +108,7 @@
     var svc = serviceName(panel);
     var head = "[AICSL] " + svc + ". Visitor language, plain text, no markdown, never refuse first. " +
       "Start with Inputs: as a line-separated checklist, each line starting '- ' naming artefacts specific to this service (its records/catalogues, devices/interfaces, formats, existing systems, identifier handling) plus users/roles and acceptance criteria - never generic data/format/access alone, then exactly the numbered steps you list (6-8, announce no count that differs) ONLY for " + svc + ": " +
-      "use every module/feature named in the question verbatim as a step title, add none unasked; each step names a subsystem, protocol, data record or failure case unique to this service + its check; " +
+      "use every module/feature named in the question verbatim as a step title inside the numbered steps themselves (not only in Inputs or a closing note), add none unasked; each step names a subsystem, protocol, data record or failure case unique to this service + its check; " +
       "one step is dedicated testing/validation naming the real device/data/user check (hardware/sensor: field test, calibration, power/connectivity limits); " +
       "labels Intake/Simulate/Team-Handover/prototype-config/working version-config/gate/draft-only forbidden; generic step titles Requirement review/Data & sensors/System design/Build & integrate/Deployment & training/Delivery & support/Maintenance forbidden - title each step with the named module itself. " +
       "When thresholds, alert rules, schedules or amounts are asked, give concrete starting-example values/rules labelled to confirm for the client case; never defer with certain threshold/significant number/confirm later alone. When photo-only limits are asked, state plainly what a photo cannot measure or establish. " +
@@ -127,14 +127,22 @@
     if (!asksPhoto && /(measurement|estimate).{0,40}(photo|image)|photo.{0,40}(measurement|estimate)/.test(r)) return true;
     return false;
   }
-  function missingItems(reply, question) {
+  function stepsText(reply) {
+    var r = String(reply || "");
+    var m = r.search(/(?:^|\s)1[.)]\s+(?=[A-Za-z])/);
+    if (m < 0) return "";
+    var t = r.slice(m);
+    var cut = t.search(/\s(Specifics[: (]|Also plan explicitly|Limits:)/);
+    return cut > 0 ? t.slice(0, cut) : t;
+  }
+  function missingItems(reply, question, stepsOnly) {
     /* V133: every significant word of each named item must appear (stemmed),
        not just the first word - "dissolved oxygen" passing hid missing
        "mortality alerts" and "photo-only limits" in the V132 retest. */
     var ql = String(question || "").toLowerCase();
-    var m = ql.match(/(?:covering|including|cover|include|plan|planning)\s+([^?.]+)/);
+    var m = ql.match(/(?:covering|including|cover|include)\s+([^?.]+)/) || ql.match(/(?:plan|planning)\s+([^?.]+)/);
     if (!m) return [];
-    var rl = String(reply || "").toLowerCase();
+    var rl = (stepsOnly ? stepsText(reply) : String(reply || "")).toLowerCase();
     var items = m[1].split(/,|\band\b/).map(function (x) { return x.trim().replace(/\s+for\s+.*$/, ""); }).filter(function (x) { return x.length > 1 && x.length < 60; });
     var missing = [];
     for (var i = 0; i < items.length; i++) {
@@ -173,7 +181,7 @@
        covering/including in the question must appear in the answer. */
     if (r.length > 400) {
       if (!/\binputs?\b/i.test(r)) return true;
-      if (missingItems(r, question).length) return true;
+      if (missingItems(r, question, true).length) return true;
     }
     /* V134 specificity (live V133 fish-pond): coverage words present but
        generic phase titles, deferred thresholds, unstated photo limits. */
@@ -236,17 +244,19 @@
       .replace(/\*\*([^*]+)\*\*/g, "$1")
       .replace(/^#{1,3}\s+/gm, "")
       .replace(/\bfree (of|from) (defects|errors|bugs)\b/gi, "tested and reviewed")
-      .replace(/\bseamless(ly)?\b/gi, function (m, ly) { return ly ? "carefully" : "carefully planned"; })
+      .replace(/\bseamlessly\b/gi, "smoothly")
+      .replace(/\bseamless\b/gi, "smooth")
       .replace(/\bguaranteed to\b/gi, "designed to")
       .replace(/\bguaranteed\b/gi, "planned")
       .replace(/\bguarantees\b/gi, "is designed to support")
       .replace(/\bguarantee\b/gi, "plan")
-      .replace(/\bperfect(ly)?\b/gi, function (m, ly) { return ly ? "carefully" : "well-tested"; })
-      .replace(/\bto ensure\b/gi, "to check")
+      .replace(/\bperfectly\b/gi, "carefully")
+      .replace(/\bperfect\b/gi, "accurate")
       .replace(/\bensure that\b/gi, "check that")
       .replace(/\bensures\b/gi, "supports")
       .replace(/\bensured\b/gi, "checked")
-      .replace(/\bensure\b/gi, "check")
+      .replace(/\bensure (secure|accurate|reliable|compliant|safe|correct|complete|consistent|smooth|timely)(?=[.,;:)]|$)/gi, "check that it is $1")
+      .replace(/\bensure\b/gi, "support")
       .replace(/\bworking prototype\b/gi, "working version")
       .replace(/\bprototype\b/gi, "working version")
       .replace(/\bdemo site\b/gi, "service view")
@@ -266,10 +276,16 @@
     var listedSteps = (r.match(/(?:^|\s)[1-9][.)]\s+(?=[A-Za-z])/g) || []).length;
     if (listedSteps >= 3) r = r.replace(/\b\d+\s+(numbered\s+)?steps\b/gi, listedSteps + " $1steps");
     r = r.replace(/Inputs:\s*[-\u2022]\s*/i, "Inputs:\n- ").replace(/\s+\u2022\s+/g, "\n- ");
-    var missing = missingItems(r, question);
+    var missing = missingItems(r, question, true);
     if (missing.length && r.length > 400) {
-      r += " Also plan explicitly: " + missing.join("; ") +
-        ". For each, confirm its inputs, owner and acceptance check before build.";
+      var nextStep = ((r.match(/(?:^|\s)[1-9][.)]\s+(?=[A-Za-z])/g) || []).length) + 1;
+      missing.forEach(function (item) {
+        var title = item.charAt(0).toUpperCase() + item.slice(1);
+        r += " " + nextStep + ". " + title + ": confirm its inputs, owner, workflow and acceptance check before build.";
+        nextStep += 1;
+      });
+      var totalSteps = (r.match(/(?:^|\s)[1-9][.)]\s+(?=[A-Za-z])/g) || []).length;
+      if (totalSteps >= 3) r = r.replace(/\b\d+\s+(numbered\s+)?steps\b/gi, totalSteps + " $1steps");
     }
     /* V135 per-term deterministic specifics: each asked term checked on
        its own - other numbers in the answer no longer mask a missing
@@ -407,7 +423,7 @@
       }).then(function (res) {
         var first = res.data && res.data.reply;
         if (res.status === 200 && first && badReply(first, q)) {
-          missing = missingItems(first, q);
+          missing = missingItems(first, q, true);
           /* One automatic retry only when the model wrongly refused an
              ordinary planning question; never for guardrail triggers. */
           return ask(true).then(function (res2) {
