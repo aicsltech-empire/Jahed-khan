@@ -136,10 +136,20 @@
     r = r
       .replace(/\bfree (of|from) (defects|errors|bugs)\b/gi, "tested and reviewed")
       .replace(/\bseamless(ly)?\b/gi, function (m, ly) { return ly ? "carefully" : "carefully planned"; })
-      .replace(/\bguaranteed\b/gi, "designed to be")
-      .replace(/\bguarantees?\b/gi, "aims")
+      .replace(/\bguaranteed to\b/gi, "designed to")
+      .replace(/\bguaranteed\b/gi, "planned")
+      .replace(/\bguarantees\b/gi, "is designed to support")
+      .replace(/\bguarantee\b/gi, "plan")
       .replace(/\bperfect(ly)?\b/gi, function (m, ly) { return ly ? "carefully" : "well-tested"; })
-      .replace(/\bensure[sd]?\b/gi, "aim to support")
+      .replace(/\bto ensure\b/gi, "to check")
+      .replace(/\bensure that\b/gi, "check that")
+      .replace(/\bensures\b/gi, "supports")
+      .replace(/\bensured\b/gi, "checked")
+      .replace(/\bensure\b/gi, "check")
+      .replace(/\bworking prototype\b/gi, "working version")
+      .replace(/\bprototype\b/gi, "working version")
+      .replace(/\bdemo site\b/gi, "service view")
+      .replace(/\bdemo\b/gi, "service view")
       .replace(/\bmeets all (regulatory )?requirements\b/gi, "is designed around the applicable requirements, subject to human review");
     var bn = /[\u0980-\u09FF]/.test(r);
     if (!/delivery (stays |is )?locked|owner confirms payment|মালিক.*পেমেন্ট|ডেলিভারি.*লক/i.test(r)) {

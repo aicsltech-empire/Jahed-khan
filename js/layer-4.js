@@ -752,8 +752,8 @@ var SPEC={
 function spec(sv){return SPEC[sv.slug]||[sv.concept,S.features]}
 function items(sv){return spec(sv)[1]}
 function itemVal(sv,i){return 40+((slugHash(sv.slug)+i*17)%55)}
-function scenarioBar(sv){return '<p class="ds-muted ds-scenario">Sample scenario: '+E(spec(sv)[0])+
- ' · Sample / simulated data only.</p>'}
+function scenarioBar(sv){return '<p class="ds-muted ds-scenario">Workflow scenario: '+E(spec(sv)[0])+
+ ' · Interactive view with illustrative data; your project runs on your real data after owner review.</p>'}
 
 function cloudBody(sv){
  var it=items(sv);
@@ -1239,8 +1239,8 @@ function frontierBody(sv){
 }
 
 /* ---- V44 industry phase 1 bodies ---- */
-function indNote(){return '<p class="ds-muted">Planned service — sample / simulated data only. '+
- 'Scoped and built after individual assessment; an enquiry is not a contract.</p>'}
+function indNote(){return '<p class="ds-muted">Orderable now — scoped and built after individual assessment; an enquiry is not a contract. '+
+ 'Interactive view with illustrative data; your project runs on your real data after owner review.</p>'}
 function indMetrics(pairs){return '<div class="ds-grid">'+pairs.map(function(m){
  return '<article class="ds-card"><span class="ds-chip">'+m[0]+'</span><h3>'+m[1]+'</h3></article>'}).join("")+'</div>'}
 function indItems(sv,verb,unit){var it=items(sv);
@@ -2180,10 +2180,9 @@ function injectButton(){
   var app=document.getElementById("app");if(!app||!app.firstChild)return;
   var banner=document.createElement("section");
   banner.className="panel";banner.id="dsBanner";
-  banner.innerHTML='<span class="chip">Full demo site — '+
-   (sv.cat>=30?'industry phase 2 · Planned':sv.cat>=18?'industry phase 1 · Planned':sv.cat<6?'phase 1':sv.cat<12?'phase 2':'phase 3')+'</span> '+
-   '<b>See '+E(sv.name)+' as a complete working demo site</b> '+
-   '<button class="btn primary" id="dsOpenBtn">Open full demo site</button>';
+  banner.innerHTML='<span class="chip">Live service view — Orderable now</span> '+
+   '<b>See '+E(sv.name)+' as a complete working service view</b> '+
+   '<button class="btn primary" id="dsOpenBtn">Open full service view</button>';
   app.insertBefore(banner,app.children[1]||null);
   document.getElementById("dsOpenBtn").addEventListener("click",function(){
    location.hash="demosite="+slug});
