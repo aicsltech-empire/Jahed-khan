@@ -1,4 +1,4 @@
-/* AICSL V122 (live V121 Smart Device retest still returned Intake/working version-config/Simulate/Team-Handover with gate labels: V121 strip/forbid lists missed 'working version-config' and gate/draft-only, badReply missed Simulate, and a still-bad retry answer was shown anyway. V122 closes all three deterministically. V121 archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
+/* AICSL V128 (coverage+testing: PARTIAL retests kept omitting items named in the question - school data migration, fish-pond feeding/aeration/calibration/field test - and lacked a dedicated testing step; prompt now requires covering every named module, adding none unasked, plus a dedicated testing/validation step, and badReply retries once when steps/testing/raw-markdown checks fail. V122 (live V121 Smart Device retest still returned Intake/working version-config/Simulate/Team-Handover with gate labels: V121 strip/forbid lists missed 'working version-config' and gate/draft-only, badReply missed Simulate, and a still-bad retry answer was shown anyway. V122 closes all three deterministically. V121 archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
    pipeline, so steps must name subsystems/protocols/data/failure cases
    unique to this service; panel boilerplate stripped to free budget. V118: panel context
    budget raised and prompt compressed so the panel's own AI type, stack and
@@ -107,10 +107,11 @@
     var svc = serviceName(panel);
     var head = "[AICSL] " + svc + ". Visitor language, plain text, no markdown, never refuse first. " +
       "Inputs (data/format, users/roles, access, acceptance criteria) + 6-8 numbered steps ONLY for " + svc + ": " +
-      "each step names a subsystem, protocol, data record or failure case unique to this service " +
-      "(unusable for another service) + how it is checked; generic phases and labels Intake/Simulate/Team-Handover/prototype-config/working version-config/gate/draft-only forbidden anywhere. " +
+      "cover EVERY module/feature named in the question by name, add none unasked; each step names a subsystem, protocol, data record or failure case unique to this service + its check; " +
+      "one step is dedicated testing/validation naming the real device/data/user check (hardware/sensor: field test, calibration, power/connectivity limits); " +
+      "labels Intake/Simulate/Team-Handover/prototype-config/working version-config/gate/draft-only forbidden. " +
       "No price/deadline/absolutes/demo/sample words; state the relevant limit. " +
-      (retry ? "Previous answer used forbidden generic pipeline labels; rewrite with 6-8 steps named after actual subsystems/protocols/records of this service, none of those words anywhere. " : "") + "Panel: ";
+      (retry ? "Previous answer missed named items, the testing step, or used forbidden labels/markdown; rewrite covering every named item with 6-8 subsystem steps incl. dedicated testing, plain text. " : "") + "Panel: ";
     var tail = " Question: " + q;
     var budget = Math.max(160, 980 - head.length - tail.length);
     return head + panelContext(panel, budget) + tail;
@@ -129,6 +130,12 @@
     if (unrelatedLimit(r, question)) return true;
     if (/^(i cannot|i can't|i am afraid|i'm afraid|no\b|sorry\b)/i.test(r) && r.length < 260) return true;
     if (/\b(intake|simulate|team-handover|prototype-config|working version-config|draft-only)\b/i.test(r) || /\(gate:/i.test(r)) return true;
+    if (/\*\*|^#{1,3}\s/m.test(r)) return true;
+    /* V128: a planning answer without 6 numbered steps or a dedicated
+       testing/validation step is incomplete (school/fish-pond PARTIALs). */
+    var steps = (r.match(/(?:^|\s)[1-8\u09E7-\u09EE][.)]\s/g) || []).length;
+    if (r.length > 400 && steps < 6) return true;
+    if (r.length > 400 && !/(testing|validation|field test|acceptance test|\bqa\b|পরীক্ষা|যাচাই)/i.test(r)) return true;
     return false;
   }
   function stripUnrelated(reply, question) {
@@ -158,6 +165,8 @@
     var r = String(reply || "").trim();
     if (!r) return r;
     r = r
+      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/^#{1,3}\s+/gm, "")
       .replace(/\bfree (of|from) (defects|errors|bugs)\b/gi, "tested and reviewed")
       .replace(/\bseamless(ly)?\b/gi, function (m, ly) { return ly ? "carefully" : "carefully planned"; })
       .replace(/\bguaranteed to\b/gi, "designed to")
