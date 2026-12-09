@@ -1,4 +1,4 @@
-/* AICSL V121 (archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
+/* AICSL V122 (live V121 Smart Device retest still returned Intake/working version-config/Simulate/Team-Handover with gate labels: V121 strip/forbid lists missed 'working version-config' and gate/draft-only, badReply missed Simulate, and a still-bad retry answer was shown anyway. V122 closes all three deterministically. V121 archetype pipeline stripped from panel context: live V120 retest showed the model copying Intake/prototype-config/Simulate/Team-Handover as its steps; those labels are now removed from context, forbidden in answers, and trigger one retry. V120 domain-unique steps): panel workflow is an archetype
    pipeline, so steps must name subsystems/protocols/data/failure cases
    unique to this service; panel boilerplate stripped to free budget. V118: panel context
    budget raised and prompt compressed so the panel's own AI type, stack and
@@ -50,7 +50,7 @@
       .replace(/This service's own AI\s*/i, "")
       .replace(/Mode:[^.]*\.[^.]*\.[^.]*real, orderable service\./i, "")
       .replace(/\(gate: [^)]+\)/g, "")
-      .replace(/[^.]*\b(intake|prototype-config|team-handover|simulate)\b[^.]*\.?/gi, "")
+      .replace(/[^.]*\b(intake|prototype-config|working version-config|team-handover|simulate|draft-only|owner-release)\b[^.]*\.?/gi, "")
       .replace(/[\w][\w -]*(\u2192|->)[^.]*\.?/g, "")
       .replace(/Order with this AI.*$/i, "")
       .replace(/\s+/g, " ").trim();
@@ -108,9 +108,9 @@
     var head = "[AICSL] " + svc + ". Visitor language, plain text, no markdown, never refuse first. " +
       "Inputs (data/format, users/roles, access, acceptance criteria) + 6-8 numbered steps ONLY for " + svc + ": " +
       "each step names a subsystem, protocol, data record or failure case unique to this service " +
-      "(unusable for another service) + how it is checked; generic phases and labels Intake/Simulate/Team-Handover/prototype-config forbidden. " +
+      "(unusable for another service) + how it is checked; generic phases and labels Intake/Simulate/Team-Handover/prototype-config/working version-config/gate/draft-only forbidden anywhere. " +
       "No price/deadline/absolutes/demo/sample words; state the relevant limit. " +
-      (retry ? "Previous answer refused or used generic pipeline labels; answer directly with domain steps. " : "") + "Panel: ";
+      (retry ? "Previous answer used forbidden generic pipeline labels; rewrite with 6-8 steps named after actual subsystems/protocols/records of this service, none of those words anywhere. " : "") + "Panel: ";
     var tail = " Question: " + q;
     var budget = Math.max(160, 980 - head.length - tail.length);
     return head + panelContext(panel, budget) + tail;
@@ -128,12 +128,23 @@
     var r = String(reply || "").trim();
     if (unrelatedLimit(r, question)) return true;
     if (/^(i cannot|i can't|i am afraid|i'm afraid|no\b|sorry\b)/i.test(r) && r.length < 260) return true;
-    if (/\b(intake|team-handover|prototype-config|working version-config)\b/i.test(r)) return true;
+    if (/\b(intake|simulate|team-handover|prototype-config|working version-config|draft-only)\b/i.test(r) || /\(gate:/i.test(r)) return true;
     return false;
   }
   function stripUnrelated(reply, question) {
     var parts = String(reply || "").split(/(?<=[.!?])\s+/);
     var kept = parts.filter(function (part) { return !unrelatedLimit(part, question); });
+    var out = kept.join(" ").trim();
+    return out.length > 25 ? out : "";
+  }
+
+  function stripArchetype(reply) {
+    /* V122: a still-bad retry answer must never be shown with generic
+       pipeline steps; drop those sentences, keep inputs/limits. */
+    var parts = String(reply || "").split(/(?<=[.!?])\s+/);
+    var kept = parts.filter(function (part) {
+      return !/\b(intake|simulate|team-handover|prototype-config|working version-config|draft-only)\b/i.test(part) && !/\(gate:/i.test(part);
+    });
     var out = kept.join(" ").trim();
     return out.length > 25 ? out : "";
   }
@@ -242,11 +253,11 @@
           return ask(true).then(function (res2) {
             var second = res2.data && res2.data.reply;
             if (res2.status === 200 && second && !badReply(second, q)) return res2;
-            var cleaned = stripUnrelated(second || first, q) || stripUnrelated(first, q);
+            var cleaned = stripArchetype(stripUnrelated(second || first, q)) || stripArchetype(stripUnrelated(first, q));
             if (cleaned) return { status: 200, data: { reply: cleaned } };
             return res2.status === 200 && second ? res2 : res;
           }).catch(function () {
-            var cleaned = stripUnrelated(first, q);
+            var cleaned = stripArchetype(stripUnrelated(first, q));
             return cleaned ? { status: 200, data: { reply: cleaned } } : res;
           });
         }
