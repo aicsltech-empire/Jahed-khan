@@ -53,7 +53,10 @@
       "state limits honestly: never claim measurements (e.g. pH, temperature, dissolved oxygen, weight, health values) "
       "from images or text alone — sensors, hardware, lab tests or a human are needed where applicable; "
       "never claim a capability not in the panel; prototypes are sandbox/testnet only — never offer mainnet, live-money, "+
-      "medical-diagnosis or other regulated live deployment; reply in plain text, no markdown. Visitor question: ";
+      "medical-diagnosis or other regulated live deployment; if asked about live payments, real transactions or moving real money, "+
+      "do NOT say yes or that AICSL can process them: state this public panel is test/sandbox planning only, and any live use runs "+
+      "only through the client's own licensed payment provider/merchant account after owner approval, compliance checks and human review; "+
+      "reply in plain text, no markdown, no bullet asterisks. Visitor question: ";
     var q = clean(question, 320);
     var msg = ctx + q;
     if (msg.length > 980) msg = ctx.slice(0, 980 - q.length) + q;
@@ -128,6 +131,7 @@
           .replace(/\*\*/g, "")
           .replace(/^#{1,6}\s+/gm, "")
           .replace(/^\s*\*\s+/gm, "• ")
+          .replace(/\s\*\s+(?=[A-Z])/g, "\n• ")
           .replace(/`/g, "")
           .replace(/\n/g, "<br>");
         add(html, false);
