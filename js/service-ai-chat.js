@@ -1,3 +1,4 @@
+/* AICSL V196 (live V195 Fish Pond holdout retest 2026-12-10 20:45-20:46 Dhaka: homepage 221/42 Showing 221/221, exact search 1 match, own AI panel, 1 question no retry; 8 Inputs, Steps 1-9, pH/feeding/mortality/photo-limit/privacy/sign-off/quotation-lock covered; BUT PARTIAL regression: no numeric dissolved-oxygen threshold because question wrote dissolved-oxygen with a hyphen and the V135 trigger required a space, connectivity needs unstated, step 9 to-support-tasks-are-performed grammar after sign-off. Whole class: question hyphen/underscore normalised before per-term specifics and badReply checks, asked connectivity/power supplement added deterministically, support-noun-phrase-are-performed rewritten to so-that and flagged. Built on V194 chat + V195 index/sw; not live until pushed+propagation verified.) */
 /* AICSL V194 (live V193 Content Production System retest 2026-12-10 19:51-19:53 Dhaka: sw aicsl-pwa-v193 + JS V193 markers live, homepage 221/42, Showing 221/221, 0 unavailable images, no Planned/Demo/Simulated visible; one question without service name; 7 Inputs, Steps 1-8, no truncation/price-deadline promise, delivery lock stated; BUT PARTIAL: step 8 'to support the Content Production System meets' grammar (multi-word noun phrase escaped the single-word support rewrite, reproduced offline in V193 sanitize) and weak Limits 'can only be confirmed by the owner after assessment' without quotation-only in display. Whole class: support rewrites allow multi-word noun phrases, that Limits variant canonicalised in place, badReply flags both. WebGL wireframe panel still partial/clipped live - separate defect, not fixed here. Built on V193; not live until pushed+propagation verified.) */
 /* AICSL V193 (live V192 Content Production System retest 2026-12-10: sw v192 + JS V192 markers live, homepage 221/42, Showing 221/221, exact search 1 match, own AI panel + voice, one question without service name; 7 content Inputs, Steps 1-8, authentication/validation-rules/grammar-plagiarism/sign-off covered, no truncation/markdown/price-deadline promise/CTA/CMS-system; BUT PARTIAL: weak Limits 'price and deadline confirmed after review' with no quotation-only/delivery-lock reached display although offline sanitize of that exact answer appended both (a later strip stage can leave Limits last after the V185 guarantee), step title 'Roles and permissions' lowercase, awkward 'authentication and authorised and unauthorised access' from the V190 augment itself, and Content Validation Rules step 7 after quality-check/integration-testing steps 5-6. Whole class: final-last Limits guarantee canonicalises every weak confirmed-after-review variant and re-checks quotation+lock in the final Limits paragraph, Roles and Permissions Title Case, authentication phrase rewritten at source + final, validation-rules step moved before quality/integration testing steps and renumbered; badReply flags all. Built on V192; not live until pushed+propagation verified.) /* AICSL V192 (live V190/V191 Content Production System retest 2026-12-10: sw v191 + JS header V190 live, homepage 221/42, Showing 221/221, exact search 1 match, own AI panel + voice, one question without service name; 7 content Inputs, Steps 1-8, validation/grammar-plagiarism/sign-off covered, no truncation/markdown/price-deadline promise/CTA; BUT PARTIAL: authentication asked yet absent from steps (V190 augment only matched exact 'Roles and permissions:' title, live title was 'Develop User Roles and Permissions:'), weak Limits 'can only be confirmed after individual review, so no price or date is promised here' (offline sanitize left dangling ', so no price or date...' after canonical sentence and badReply passed it), CMS system redundancy, inconsistent canonical step-title capitalisation, supporting efficient identification. Whole class: authentication augment matches any roles-and-permissions step title + badReply flags asked-but-absent authentication, weak-Limits date/deadline variants canonicalised whole with dangling-clause strip + flag, CMS system redundancy removed + flag, canonical content step titles Title Case + flag. Built on V190; not live until pushed+propagation verified.) */
 /* AICSL V190 (live V189 Content Production System retest 2026-12-10: sw v189 live, homepage 221/42, Showing 221/221, exact search 1 match, own AI panel + voice, one question without service name asking user roles/authentication, content validation rules, grammar/spelling/plagiarism, final sign-off; BUT PARTIAL: component Inputs, validation/grammar/plagiarism/sign-off missing, field/calibration/power clause inside test step. Root cause: content signature required brand-guidelines+content-types, facets split by and/comma into generic items whose bodies were never appended, sign-off guarantee required the word acceptance. Whole class: those facets canonicalised with substantive bodies, content signature broadened, field clause stripped in place, sign-off asked = sign-off guaranteed. Built on V189; not live until pushed+propagation verified.) */
@@ -143,7 +144,7 @@
     /* V133: every significant word of each named item must appear (stemmed),
        not just the first word - "dissolved oxygen" passing hid missing
        "mortality alerts" and "photo-only limits" in the V132 retest. */
-    var ql = String(question || "").toLowerCase();
+    var ql = String(question || "").toLowerCase().replace(/_+/g, "-");
     var m = ql.match(/(?:covering|including|cover|include)\s*:?\s+([^?.]+)/) || ql.match(/(?:covering|including|cover|include):\s*([^?.]+)/) || ql.match(/(?:plan|planning)\s+([^?.]+)/) || ql.match(/\bfor\s+([a-z][a-z\- ]{3,80}?)(?:,?\s+and what\b|,?\s+what inputs\b|\?|$)/);
     var rl = (stepsOnly ? stepsText(reply) : String(reply || "")).toLowerCase();
     /* V160: trailing request clauses ("with the inputs you need and
@@ -171,7 +172,7 @@
          delivery is released') are covered by roles/Limits/delivery-lock
          sections, not build steps - parsing them as missing modules
          forced a needless retry live on V193. */
-      .filter(function (x) { return x.length > 1 && x.length < 60 && !/\b(inputs?|step[- ]by[- ]step|build steps?|needed from|photos?|images?|pictures?|alone)\b/.test(x) && !/^(who does what|limits|how delivery is released|delivery release|approvals?)$/.test(x); })
+      .filter(function (x) { return x.length > 1 && x.length < 60 && !/\b(inputs?|step[- ]by[- ]step|build steps?|needed from|photos?|images?|pictures?|alone)\b/.test(x) && !/^(who does what|limits|how delivery is released|delivery release|approvals?)$/.test(x) && !/\b(thresholds?|alert level|feeding|mortality|connectivity|quotation|amounts?|dissolved[- ]oxygen|ph alert)\b/.test(x) && !/^your limits\b/.test(x); })
       .map(function (x) {
         x = x.replace(/^a\s+/, "").replace(/\s+(from|to)\s+.*$/, "").trim();
         if (/^sample tracking\b/.test(x)) return "sample tracking";
@@ -341,6 +342,7 @@
        grammar and confirmed-by-owner-after-assessment weak Limits. */
     if (/\bto support (?:the|this|it) (?:\w+ ){0,5}?(?:remains|stays|operates|works|runs|meets|passes|functions)\b/i.test(r)) return true;
     if (/price and deadline can only be confirmed by the owner after (?:assessment|review)/i.test(r)) return true;
+    if (/\bto support (?:\w+ ){1,6}?(?:are|is) (?:performed|completed|done|carried out)\b/i.test(r)) return true;
     if (/^\d+[.)]\s+Roles and permissions:/m.test(r)) return true;
     if (/authentication and authorised and unauthorised access/i.test(r)) return true;
     if (/^\d+[.)]\s+(?:Content Validation and Quality Check|System Integration and Testing):[^\n]*\n(?:\d+[.)]\s+[^\n]*\n)*?\d+[.)]\s+Content Validation Rules:/m.test(r)) return true;
@@ -384,15 +386,16 @@
     }
     /* V134 specificity (live V133 fish-pond): coverage words present but
        generic phase titles, deferred thresholds, unstated photo limits. */
-    var genericTitles = (r.match(/\b(requirement review|data & sensors|system design|build & integrate|deployment & training|delivery & support|maintenance)\b/gi) || []).length;
+    var genericTitles = (r.match(/(?:^|\n)\d+[.)]\s+(requirement review|data & sensors|system design|build & integrate|deployment & training|delivery & support|maintenance)\b/gi) || []).length;
     if (r.length > 400 && genericTitles >= 2) return true;
     if (/\b(certain threshold|significant number|no values are assumed|confirm the exact[^.]*before anything is fixed)\b/i.test(r)) return true;
-    var ql2 = String(question || "").toLowerCase();
+    var ql2 = String(question || "").toLowerCase().replace(/[-_]+/g, " ");
     var longReply = r.length > 400;
     if (/threshold|alert rule/.test(ql2) && r.length > 400 && !/\d/.test(r.replace(/(?:^|\s)[1-8][.)]\s/g, " "))) return true;
     if (longReply && /photos?[- ]only|photos? alone|from an? (photo|image)/.test(ql2) && r.length > 400 && !/(photos? alone cannot|cannot (accurately )?(measure|establish|detect)|photo[^.]{0,40}cannot)/i.test(r)) return true;
     if (longReply && /dissolved oxygen/.test(ql2) && /threshold|alert/.test(ql2) && r.length > 400 && !/\d+(\.\d+)?\s*mg\/l/i.test(r)) return true;
     if (longReply && /feed(ing)?/.test(ql2) && /(schedule|amount|ration|how often|how much)/.test(ql2) && r.length > 400 && !/(%\s*of\s*(estimated\s*)?biomass|ration[^.]{0,60}\d|\d\s*(times|feedings)\s*(a|per)\s*day)/i.test(r)) return true;
+    if (longReply && /connectivity/.test(ql2) && !/(connectivity|internet|mobile[- ]data|wi[- ]?fi|network link|data link|offline logging)/i.test(r)) return true;
     if (longReply && /mortality/.test(ql2) && /alert|threshold/.test(ql2) && r.length > 400 && !/(mortality[^.]{0,80}\d|\d[^.]{0,40}mortality)/i.test(r)) return true;
     return false;
   }
@@ -730,7 +733,7 @@
     /* V135 per-term deterministic specifics: each asked term checked on
        its own - other numbers in the answer no longer mask a missing
        dissolved-oxygen threshold, feeding amount or photo limit. */
-    var ql3 = String(question || "").toLowerCase();
+    var ql3 = String(question || "").toLowerCase().replace(/[-_]+/g, " ");
     {
       var adds = [];
       var longReply = r.length > 400;
@@ -744,6 +747,7 @@
       var stepCountNow = (r.match(/(?:^|\s)[1-9]\d*[.)]\s+(?=[A-Za-z])/g) || []).length;
       if (stepCountNow < 3 && /\binputs?\b/.test(ql3) && /laboratory|\blis\b|sample tracking/.test(ql3) && !(/sample types/i.test(r) && /test catalogue/i.test(r)) && (r.match(/\n\s*[-\u2022]\s/g) || []).length < 5) adds.push("service-specific inputs needed from you:\n- sample types and daily volumes\n- test catalogue and reference ranges\n- instruments, barcode scanners and interfaces\n- result formats and reporting recipients\n- patient/sample identifier rules\n- users, roles and authorised access\n- acceptance criteria for the finished system");
       else if (stepCountNow < 3 && /\binputs?\b/.test(ql3) && !/\n\s*[-\u2022]\s/.test(r)) adds.push("inputs needed from you:\n- your current records, catalogue and data format for this service\n- devices, interfaces and existing systems where relevant\n- users and roles\n- authorised access\n- acceptance criteria for the finished system");
+      if (/connectivity|internet|network|data link|power supply/.test(ql3) && !/(connectivity|internet|mobile[- ]data|wi[- ]?fi|network link|data link|offline logging)/i.test(r)) adds.push("connectivity and power needs are confirmed per site: a reliable internet or mobile-data link for alerts and records, backup power for sensors and aeration where relevant, and offline logging with later sync if the link drops");
       if (/privacy|regulatory|permission|access|security|compliance|hipaa|data protection|consent/.test(ql3) && !(/least[- ]privilege/i.test(r) && /encrypt/i.test(r) && /audit trail/i.test(r) && /retention/i.test(r))) adds.push("Privacy/access/regulatory limits: only authorised users with least-privilege roles, encryption in transit and at rest, audit trails, agreed data retention/deletion, and licensed human review; the applicable law/standard for your country and sector is confirmed per project before build, with no compliance guarantee");
       if (adds.length) r += " Specifics (starting examples only, confirm for your case and owner review before the build starts): " + adds.join("; ") + ".";
     }
@@ -957,6 +961,7 @@
     });
     r = r.replace(/\bto support (the|this|it) ((?:\w+ ){0,5}?)(remains|stays)\b/gi, function (m, a, b, c) { return "so " + a + " " + (b || "") + c; })
          .replace(/\bto support (the|this|it) ((?:\w+ ){0,5}?)(operates|works|runs|meets|passes|functions)\b/gi, function (m, a, b, c) { return "to check that " + a + " " + (b || "") + c; })
+         .replace(/\bto support ((?:\w+ ){1,6}?)(are|is) (performed|completed|done|carried out)\b/gi, "so that $1$2 $3")
          .replace(/\bto support (smooth|accurate|reliable|secure|safe|timely|consistent)\b/gi, "for $1")
          .replace(/\bsupport (smooth|accurate|reliable|secure|safe|timely|consistent) (data|operation|exchange|flow|reporting|tracking)\b/gi, "enable $1 $2");
     /* V174: 'support the database is scalable' (ensure->support rewrite)
