@@ -1,4 +1,4 @@
-/* AICSL V167 (panel unchanged from V166; cache-bust so plain-English labels propagate). V166 panel wording: workflow parenthetical gate/arrow notation stripped, tools label plain English, card chips humanised. V165 panel wording: visitor-facing specialist/mode/workflow labels in plain English, no internal archetype codes (ai-builds-draft-human-gate etc). V93: every service visibly carries its own AI pipeline in its own view.
+/* AICSL V168 (live V167 panel still showed internal 'AI stack: LLM codegen' + gate/arrow workflow from another renderer and oversized voice checkbox: REPL now humanises those labels/notation in every text node outside own panel, checkbox sized with !important CSS). V167 (panel unchanged from V166; cache-bust so plain-English labels propagate). V166 panel wording: workflow parenthetical gate/arrow notation stripped, tools label plain English, card chips humanised. V165 panel wording: visitor-facing specialist/mode/workflow labels in plain English, no internal archetype codes (ai-builds-draft-human-gate etc). V93: every service visibly carries its own AI pipeline in its own view.
    Honest presentation: orderable real service, AI builds a draft, delivery stays
    locked until the owner confirms payment and releases it. No invented clients. */
 (function(){
@@ -11,7 +11,13 @@ var REPL=[[/\bOpen Live Demo\b/g,"Open real service"],[/\bLive Demo\b/g,"Real se
 [/sample demo/gi,"real service view"],[/\bPlanned\b/g,"Orderable now"],
 [/\bPrototype\b/g,"Orderable now"],[/\bplanned\b/g,"orderable"],
 [/sample data/gi,"example records you can replace with your own"],
-[/working sample/gi,"working service view"],[/\(Sample\)/g,""]];
+[/working sample/gi,"working service view"],[/\(Sample\)/g,""],
+[/\s*\([^)]*(?:gate:|->)[^)]*\)/g,""],[/\bAI stack:/g,"Tools used:"],
+[/\bAI type:/g,"Specialist AI:"],[/\bLLM codegen\b/gi,"AI code generation"],
+[/\bLLM\b/g,"AI language model"],[/\bcodegen\b/gi,"code generation"],
+[/\bhuman-gate\b/gi,"expert review"],[/\bdraft-only\b/gi,"draft"],
+[/\bowner-release\b/gi,"owner release"],[/\bai-builds-draft-human-gate\b/g,"AI builds a draft, licensed human review before delivery"],
+[/\bai-builds-draft\b/g,"AI builds a draft for owner review"],[/\bMode:/g,"How it works:"]];
 function cleanText(root){
   if(!root)return;
   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
@@ -72,6 +78,7 @@ function cardChips(){
 }
 var busy=false;
 function run(){if(busy)return;busy=true;requestAnimationFrame(function(){busy=false;
+  if(!document.getElementById("aicsl-v168-css")){var st=document.createElement("style");st.id="aicsl-v168-css";st.textContent=".aicsl-svc-tts{width:16px!important;height:16px!important;flex:none!important;margin:0!important}";document.head.appendChild(st);}
   cleanText(document.body);inject();cardChips();});}
 window.addEventListener("hashchange",run);
 new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
