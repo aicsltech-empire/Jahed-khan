@@ -1,3 +1,4 @@
+/* AICSL V199 (live V198 Fish Pond retest 2026-12-11 00:48-00:50 Dhaka: sw v198 + JS V198 live, homepage 221/42 Showing 221/221, exact search 1 match, 1 question no retry without repeating service name; 10 Inputs once, Steps 1-10, DO 5 mg/L, photos/connectivity/privacy/sign-off/quotation-lock covered; BUT PARTIAL: no numeric pH range because V198 fishCtx gated on question words only and panel question need not repeat fish/pond, mortality/feeding specifics generic for same reason, Specifics lead-in grammar 'confirm for your case and owner review', redundant 'alone cannot by itself'. Whole class: fish context from question OR answer signature (pond/fish/aquaculture in reply, content answers stay generic), pH check requires numeric range/threshold not any digit near pH, Specifics lead-in grammar fixed everywhere, alone/by-itself redundancy removed, badReply flags all. Built on V198; not live until pushed+propagation verified.) */
 /* AICSL V198 (offline archetype-leak audit of V197 before live propagation, 2026-12-11 Dhaka: V197 plain-photos supplement was pond-specific yet fired for ANY service question mentioning photos/images/pictures - reproduced with a content-system question, which gained pond/dissolved-oxygen wording. Whole class: fish/pond specifics (pH range, fish mortality, biomass feeding, pond photo limits) now gated on fish/pond/aquaculture context, non-fish photo questions get generic photo handling/limits, connectivity supplement no longer mentions aeration. Built on V197; not live until pushed+propagation verified.) */
 /* AICSL V197 (live V196 Fish Pond retest 2026-12-10 22:36-22:39 Dhaka: sw v196 + JS header V196 live, homepage 221/42 Showing 221/221, exact search 1 match, own AI panel, 1 question no retry; 9 Inputs, Steps 1-9 sequential, numeric dissolved-oxygen 5 mg/L, pH 6.5-8.5, mortality/feeding/connectivity-power/privacy/sign-off/quotation-lock covered, prior grammar gone; BUT PARTIAL: asked photos facet absent entirely because photo supplement/badReply only fired for photo-only/alone/from-photo wording, not a plain photos item in a planning list. Whole class: plain photos/images/pictures asked in a long planning answer now deterministically adds photo handling + cannot-measure limits and badReply flags its absence. Built on V196; not live until pushed+propagation verified.) */
 /* AICSL V196 (live V195 Fish Pond holdout retest 2026-12-10 20:45-20:46 Dhaka: homepage 221/42 Showing 221/221, exact search 1 match, own AI panel, 1 question no retry; 8 Inputs, Steps 1-9, pH/feeding/mortality/photo-limit/privacy/sign-off/quotation-lock covered; BUT PARTIAL regression: no numeric dissolved-oxygen threshold because question wrote dissolved-oxygen with a hyphen and the V135 trigger required a space, connectivity needs unstated, step 9 to-support-tasks-are-performed grammar after sign-off. Whole class: question hyphen/underscore normalised before per-term specifics and badReply checks, asked connectivity/power supplement added deterministically, support-noun-phrase-are-performed rewritten to so-that and flagged. Built on V194 chat + V195 index/sw; not live until pushed+propagation verified.) */
@@ -400,6 +401,11 @@
     if (longReply && /feed(ing)?/.test(ql2) && /(schedule|amount|ration|how often|how much)/.test(ql2) && r.length > 400 && !/(%\s*of\s*(estimated\s*)?biomass|ration[^.]{0,60}\d|\d\s*(times|feedings)\s*(a|per)\s*day)/i.test(r)) return true;
     if (longReply && /connectivity/.test(ql2) && !/(connectivity|internet|mobile[- ]data|wi[- ]?fi|network link|data link|offline logging)/i.test(r)) return true;
     if (longReply && /mortality/.test(ql2) && /alert|threshold/.test(ql2) && r.length > 400 && !/(mortality[^.]{0,80}\d|\d[^.]{0,40}mortality)/i.test(r)) return true;
+    /* V199: pH asked in a fish/pond answer (question or answer signature)
+       needs a numeric range/threshold, not merely pH records mentioned. */
+    if (longReply && /\bph\b/.test(ql2) && /\b(fish|pond|aquaculture|hatchery|fingerling)\b/i.test(ql2 + " " + r) && !/ph[^.]{0,50}\d+(\.\d+)?\s*[-\u2013]\s*\d|ph[^.]{0,40}(below|above|outside|between)[^.]{0,20}\d/i.test(r)) return true;
+    if (/confirm for your case and owner review/i.test(r)) return true;
+    if (/\balone cannot by itself\b/i.test(r)) return true;
     return false;
   }
   function truncatedReply(reply) {
@@ -447,6 +453,9 @@
        hold, so these are corrected in code, never left to the model. */
     var r = String(reply || "").trim();
     if (!r) return r;
+    /* V199: Specifics lead-in grammar + alone/by-itself redundancy, wherever they appear. */
+    r = r.replace(/confirm for your case and owner review before the build starts/gi, "confirm them for your case during owner review before the build starts")
+      .replace(/\balone cannot by itself\b/gi, "cannot by itself");
     /* V176: clean heading variants normalised before any Inputs
        prepend/replace logic, so a good answer is never duplicated. */
     r = r.replace(/^Here are the inputs and build steps for[^:\n]*:\s*\n+/i, "")
@@ -740,12 +749,12 @@
     {
       var adds = [];
       var longReply = r.length > 400;
-      var fishCtx = /\b(fish|pond|aquaculture|hatchery|shrimp|prawn|fingerling)/.test(ql3);
+      var fishCtx = /\b(fish|pond|aquaculture|hatchery|shrimp|prawn|fingerling)/.test(ql3) || /\b(fish|pond|aquaculture|hatchery|fingerling)\b/i.test(r); /* V199: panel questions need not repeat the service name; answer signature counts, non-fish answers stay generic */
       if (/dissolved oxygen/.test(ql3) && !/\d+(\.\d+)?\s*mg\/l/i.test(r)) adds.push("alert if dissolved oxygen falls below 5 mg/L for an agreed sustained period and escalate if unacknowledged");
-      if (longReply && fishCtx && /\bph\b/.test(ql3) && !/ph[^.]{0,60}\d/i.test(r)) adds.push("alert if pH moves outside 6.5-8.5");
+      if (longReply && fishCtx && /\bph\b/.test(ql3) && !/ph[^.]{0,50}\d+(\.\d+)?\s*[-\u2013]\s*\d|ph[^.]{0,40}(below|above|outside|between)[^.]{0,20}\d/i.test(r)) adds.push("alert if pH moves outside 6.5-8.5");
       if (/mortality/.test(ql3) && !/(mortality[^.]{0,80}\d|\d[^.]{0,40}mortality)/i.test(r)) adds.push(fishCtx ? "mortality alert if staff-confirmed deaths reach 5 fish in one day or 1% of stock in one day as a starting example, with the exact trigger and recipients confirmed before the build starts" : "mortality alert threshold and recipients are confirmed for your case before the build starts, with staff-confirmed records required before any alert is treated as final");
       if (fishCtx && /feed(ing)?/.test(ql3) && /(schedule|amount|ration|how often|how much)/.test(ql3) && !/(%\s*of\s*(estimated\s*)?biomass|ration[^.]{0,60}\d|\d\s*(times|feedings)\s*(a|per)\s*day)/i.test(r)) adds.push("feeding 2 times a day as a starting schedule, ration starting at 2-3% of estimated biomass per day and adjusted for temperature, fish size and uneaten feed");
-      if (/\b(photos?|images?|pictures?)\b/.test(ql3) && !/(photos? alone cannot|cannot (accurately )?(measure|establish|detect)|photo[^.]{0,40}cannot)/i.test(r)) adds.push(fishCtx ? "photos are stored with time, pond and uploader records for staff review, and a photo alone cannot measure dissolved oxygen, pH, temperature or water chemistry, and cannot by itself establish disease or exact mortality - sensors, test kits and staff records are required" : "photos and images are stored with time, source and uploader records for staff review, with usage rights checked before publication, and a photo alone cannot by itself establish identity, condition or measurement - supporting records and human review are required");
+      if (/\b(photos?|images?|pictures?)\b/.test(ql3) && !/(photos? alone cannot|cannot (accurately )?(measure|establish|detect)|photo[^.]{0,40}cannot)/i.test(r)) adds.push(fishCtx ? "photos are stored with time, pond and uploader records for staff review, and a photo alone cannot measure dissolved oxygen, pH, temperature or water chemistry, and cannot by itself establish disease or exact mortality - sensors, test kits and staff records are required" : "photos and images are stored with time, source and uploader records for staff review, with usage rights checked before publication, and a photo cannot by itself establish identity, condition or measurement - supporting records and human review are required");
       /* V160: final Inputs guarantee adds the checklist at top for step
          answers; the Specifics supplement must not duplicate it below. */
       var stepCountNow = (r.match(/(?:^|\s)[1-9]\d*[.)]\s+(?=[A-Za-z])/g) || []).length;
@@ -753,7 +762,11 @@
       else if (stepCountNow < 3 && /\binputs?\b/.test(ql3) && !/\n\s*[-\u2022]\s/.test(r)) adds.push("inputs needed from you:\n- your current records, catalogue and data format for this service\n- devices, interfaces and existing systems where relevant\n- users and roles\n- authorised access\n- acceptance criteria for the finished system");
       if (/connectivity|internet|network|data link|power supply/.test(ql3) && !/(connectivity|internet|mobile[- ]data|wi[- ]?fi|network link|data link|offline logging)/i.test(r)) adds.push("connectivity and power needs are confirmed per site: a reliable internet or mobile-data link for alerts and records, backup power for sensors and equipment where relevant, and offline logging with later sync if the link drops");
       if (/privacy|regulatory|permission|access|security|compliance|hipaa|data protection|consent/.test(ql3) && !(/least[- ]privilege/i.test(r) && /encrypt/i.test(r) && /audit trail/i.test(r) && /retention/i.test(r))) adds.push("Privacy/access/regulatory limits: only authorised users with least-privilege roles, encryption in transit and at rest, audit trails, agreed data retention/deletion, and licensed human review; the applicable law/standard for your country and sector is confirmed per project before build, with no compliance guarantee");
-      if (adds.length) r += " Specifics (starting examples only, confirm for your case and owner review before the build starts): " + adds.join("; ") + ".";
+      if (adds.length) { /* V199: Specifics before the final Limits paragraph, never appended after it */
+        var specAdd = "Specifics (starting examples only, confirm them for your case during owner review before the build starts): " + adds.join("; ") + ".";
+        var limAt2 = r.search(/\n+Limits:/);
+        r = limAt2 >= 0 ? r.slice(0, limAt2) + "\n\n" + specAdd + r.slice(limAt2) : r + "\n\n" + specAdd;
+      }
     }
     /* V159: long step answers always carry an Inputs checklist, even when
        the question never used the word inputs (live V158 LIS had none). */
@@ -1169,7 +1182,7 @@
        paragraph always carries quotation-only + delivery lock. */
     (function () {
       r = r.replace(/\bsupporting ((?:all|the|this|each|every) [^.;:]{1,60}? (?:work|works|operate|operates|run|runs|meet|meets|function|functions)(?: correctly| properly| as expected)?)\b/gi, "checking that $1");
-      var specParts = r.split(/\n+Specifics \(starting examples only, confirm for your case and owner review before the build starts\):\s*/);
+      var specParts = r.split(/\n+Specifics \(starting examples only, confirm them for your case during owner review before the build starts\):\s*/);
       if (specParts.length > 2) {
         var head = specParts[0], tail = specParts[specParts.length - 1];
         var limAt = tail.search(/\n+Limits:/);
@@ -1178,7 +1191,7 @@
         var bodies = specParts.slice(1, -1).concat([lastBody]).map(function (s) { return s.trim().replace(/\.$/, ""); }).filter(Boolean);
         var seenS = {}, uniq = [];
         bodies.forEach(function (b) { b.split(/;\s+/).forEach(function (item) { var k = item.trim().toLowerCase(); if (k && !seenS[k]) { seenS[k] = 1; uniq.push(item.trim()); } }); });
-        r = head.replace(/\s+$/, "") + "\n\nSpecifics (starting examples only, confirm for your case and owner review before the build starts): " + uniq.join("; ") + "." + rest;
+        r = head.replace(/\s+$/, "") + "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + uniq.join("; ") + "." + rest;
       }
       r = r.replace(/price and deadline can only be confirmed after (?:individual|owner) review(?:, so no price or (?:deadline|date) is promised here)?\.?/gi,
         "price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.");
