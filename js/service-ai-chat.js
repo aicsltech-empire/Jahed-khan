@@ -1,3 +1,4 @@
+/* AICSL V200 (live V199 Fish Pond retest 2026-12-11 00:53-00:55 Dhaka: sw v199 + JS V199 markers live, homepage 221/42 Showing 221/221, exact search 1 match, 1 question no retry without service name; PARTIAL: plain 'water quality' and plain 'feeding' in a long planning list triggered no numeric dissolved-oxygen/pH/feeding specifics because triggers required the exact terms/schedule words, 'PH' capitalisation, duplicate Acceptance Testing steps. Whole class: fish-context water-quality facet adds numeric DO+pH, plain feeding in long fish planning adds ration schedule, PH normalised to pH and flagged, duplicate acceptance-testing step dropped keeping sign-off step, badReply flags all. Built on V199; not live until pushed+propagation verified.) */
 /* AICSL V199 (live V198 Fish Pond retest 2026-12-11 00:48-00:50 Dhaka: sw v198 + JS V198 live, homepage 221/42 Showing 221/221, exact search 1 match, 1 question no retry without repeating service name; 10 Inputs once, Steps 1-10, DO 5 mg/L, photos/connectivity/privacy/sign-off/quotation-lock covered; BUT PARTIAL: no numeric pH range because V198 fishCtx gated on question words only and panel question need not repeat fish/pond, mortality/feeding specifics generic for same reason, Specifics lead-in grammar 'confirm for your case and owner review', redundant 'alone cannot by itself'. Whole class: fish context from question OR answer signature (pond/fish/aquaculture in reply, content answers stay generic), pH check requires numeric range/threshold not any digit near pH, Specifics lead-in grammar fixed everywhere, alone/by-itself redundancy removed, badReply flags all. Built on V198; not live until pushed+propagation verified.) */
 /* AICSL V198 (offline archetype-leak audit of V197 before live propagation, 2026-12-11 Dhaka: V197 plain-photos supplement was pond-specific yet fired for ANY service question mentioning photos/images/pictures - reproduced with a content-system question, which gained pond/dissolved-oxygen wording. Whole class: fish/pond specifics (pH range, fish mortality, biomass feeding, pond photo limits) now gated on fish/pond/aquaculture context, non-fish photo questions get generic photo handling/limits, connectivity supplement no longer mentions aeration. Built on V197; not live until pushed+propagation verified.) */
 /* AICSL V197 (live V196 Fish Pond retest 2026-12-10 22:36-22:39 Dhaka: sw v196 + JS header V196 live, homepage 221/42 Showing 221/221, exact search 1 match, own AI panel, 1 question no retry; 9 Inputs, Steps 1-9 sequential, numeric dissolved-oxygen 5 mg/L, pH 6.5-8.5, mortality/feeding/connectivity-power/privacy/sign-off/quotation-lock covered, prior grammar gone; BUT PARTIAL: asked photos facet absent entirely because photo supplement/badReply only fired for photo-only/alone/from-photo wording, not a plain photos item in a planning list. Whole class: plain photos/images/pictures asked in a long planning answer now deterministically adds photo handling + cannot-measure limits and badReply flags its absence. Built on V196; not live until pushed+propagation verified.) */
@@ -175,7 +176,7 @@
          delivery is released') are covered by roles/Limits/delivery-lock
          sections, not build steps - parsing them as missing modules
          forced a needless retry live on V193. */
-      .filter(function (x) { return x.length > 1 && x.length < 60 && !/\b(inputs?|step[- ]by[- ]step|build steps?|needed from|photos?|images?|pictures?|alone)\b/.test(x) && !/^(who does what|limits|how delivery is released|delivery release|approvals?)$/.test(x) && !/\b(thresholds?|alert level|feeding|mortality|connectivity|quotation|amounts?|dissolved[- ]oxygen|ph alert)\b/.test(x) && !/^your limits\b/.test(x); })
+      .filter(function (x) { return x.length > 1 && x.length < 60 && !/\b(inputs?|step[- ]by[- ]step|build steps?|needed from|photos?|images?|pictures?|alone)\b/.test(x) && !/^(who does what|limits|how delivery is released|delivery release|approvals?)$/.test(x) && !/\b(thresholds?|alert level|feeding|mortality|connectivity|power limits|quotation|amounts?|dissolved[- ]oxygen|ph alert)\b/.test(x) && !/^your limits\b/.test(x); })
       .map(function (x) {
         x = x.replace(/^a\s+/, "").replace(/\s+(from|to)\s+.*$/, "").trim();
         if (/^sample tracking\b/.test(x)) return "sample tracking";
@@ -398,12 +399,15 @@
     if (longReply && /photos?[- ]only|photos? alone|from an? (photo|image)/.test(ql2) && r.length > 400 && !/(photos? alone cannot|cannot (accurately )?(measure|establish|detect)|photo[^.]{0,40}cannot)/i.test(r)) return true;
     if (longReply && /\b(photos?|images?|pictures?)\b/.test(ql2) && !/\b(photos?|images?|pictures?)\b/i.test(r)) return true;
     if (longReply && /dissolved oxygen/.test(ql2) && /threshold|alert/.test(ql2) && r.length > 400 && !/\d+(\.\d+)?\s*mg\/l/i.test(r)) return true;
-    if (longReply && /feed(ing)?/.test(ql2) && /(schedule|amount|ration|how often|how much)/.test(ql2) && r.length > 400 && !/(%\s*of\s*(estimated\s*)?biomass|ration[^.]{0,60}\d|\d\s*(times|feedings)\s*(a|per)\s*day)/i.test(r)) return true;
+    if (longReply && /feed(ing)?/.test(ql2) && /\b(fish|pond|aquaculture|hatchery|fingerling)\b/i.test(ql2 + " " + r) && r.length > 400 && !/(%\s*of\s*(estimated\s*)?biomass|ration[^.]{0,60}\d|\d\s*(times|feedings)\s*(a|per)\s*day)/i.test(r)) return true;
     if (longReply && /connectivity/.test(ql2) && !/(connectivity|internet|mobile[- ]data|wi[- ]?fi|network link|data link|offline logging)/i.test(r)) return true;
     if (longReply && /mortality/.test(ql2) && /alert|threshold/.test(ql2) && r.length > 400 && !/(mortality[^.]{0,80}\d|\d[^.]{0,40}mortality)/i.test(r)) return true;
     /* V199: pH asked in a fish/pond answer (question or answer signature)
        needs a numeric range/threshold, not merely pH records mentioned. */
-    if (longReply && /\bph\b/.test(ql2) && /\b(fish|pond|aquaculture|hatchery|fingerling)\b/i.test(ql2 + " " + r) && !/ph[^.]{0,50}\d+(\.\d+)?\s*[-\u2013]\s*\d|ph[^.]{0,40}(below|above|outside|between)[^.]{0,20}\d/i.test(r)) return true;
+    if (longReply && (/\bph\b/.test(ql2) || /water quality/.test(ql2)) && /\b(fish|pond|aquaculture|hatchery|fingerling)\b/i.test(ql2 + " " + r) && !/ph[^.]{0,50}\d+(\.\d+)?\s*[-\u2013]\s*\d|ph[^.]{0,40}(below|above|outside|between)[^.]{0,20}\d/i.test(r)) return true;
+    if (longReply && /water quality/.test(ql2) && /\b(fish|pond|aquaculture|hatchery|fingerling)\b/i.test(ql2 + " " + r) && !/\d+(\.\d+)?\s*mg\/l/i.test(r)) return true;
+    if (/\bPH\b/.test(r)) return true;
+    if ((r.match(/^\d+[.)]\s+[^:\n]*\bacceptance testing\b/gim) || []).length > 1) return true;
     if (/confirm for your case and owner review/i.test(r)) return true;
     if (/\balone cannot by itself\b/i.test(r)) return true;
     return false;
@@ -455,7 +459,8 @@
     if (!r) return r;
     /* V199: Specifics lead-in grammar + alone/by-itself redundancy, wherever they appear. */
     r = r.replace(/confirm for your case and owner review before the build starts/gi, "confirm them for your case during owner review before the build starts")
-      .replace(/\balone cannot by itself\b/gi, "cannot by itself");
+      .replace(/\balone cannot by itself\b/gi, "cannot by itself")
+      .replace(/\bPH\b/g, "pH");
     /* V176: clean heading variants normalised before any Inputs
        prepend/replace logic, so a good answer is never duplicated. */
     r = r.replace(/^Here are the inputs and build steps for[^:\n]*:\s*\n+/i, "")
@@ -750,10 +755,10 @@
       var adds = [];
       var longReply = r.length > 400;
       var fishCtx = /\b(fish|pond|aquaculture|hatchery|shrimp|prawn|fingerling)/.test(ql3) || /\b(fish|pond|aquaculture|hatchery|fingerling)\b/i.test(r); /* V199: panel questions need not repeat the service name; answer signature counts, non-fish answers stay generic */
-      if (/dissolved oxygen/.test(ql3) && !/\d+(\.\d+)?\s*mg\/l/i.test(r)) adds.push("alert if dissolved oxygen falls below 5 mg/L for an agreed sustained period and escalate if unacknowledged");
-      if (longReply && fishCtx && /\bph\b/.test(ql3) && !/ph[^.]{0,50}\d+(\.\d+)?\s*[-\u2013]\s*\d|ph[^.]{0,40}(below|above|outside|between)[^.]{0,20}\d/i.test(r)) adds.push("alert if pH moves outside 6.5-8.5");
+      if ((/dissolved oxygen/.test(ql3) || (fishCtx && /water quality/.test(ql3))) && !/\d+(\.\d+)?\s*mg\/l/i.test(r)) adds.push("alert if dissolved oxygen falls below 5 mg/L for an agreed sustained period and escalate if unacknowledged");
+      if (longReply && fishCtx && (/\bph\b/.test(ql3) || /water quality/.test(ql3)) && !/ph[^.]{0,50}\d+(\.\d+)?\s*[-\u2013]\s*\d|ph[^.]{0,40}(below|above|outside|between)[^.]{0,20}\d/i.test(r)) adds.push("alert if pH moves outside 6.5-8.5");
       if (/mortality/.test(ql3) && !/(mortality[^.]{0,80}\d|\d[^.]{0,40}mortality)/i.test(r)) adds.push(fishCtx ? "mortality alert if staff-confirmed deaths reach 5 fish in one day or 1% of stock in one day as a starting example, with the exact trigger and recipients confirmed before the build starts" : "mortality alert threshold and recipients are confirmed for your case before the build starts, with staff-confirmed records required before any alert is treated as final");
-      if (fishCtx && /feed(ing)?/.test(ql3) && /(schedule|amount|ration|how often|how much)/.test(ql3) && !/(%\s*of\s*(estimated\s*)?biomass|ration[^.]{0,60}\d|\d\s*(times|feedings)\s*(a|per)\s*day)/i.test(r)) adds.push("feeding 2 times a day as a starting schedule, ration starting at 2-3% of estimated biomass per day and adjusted for temperature, fish size and uneaten feed");
+      if (fishCtx && /feed(ing)?/.test(ql3) && (longReply || /(schedule|amount|ration|how often|how much)/.test(ql3)) && !/(%\s*of\s*(estimated\s*)?biomass|ration[^.]{0,60}\d|\d\s*(times|feedings)\s*(a|per)\s*day)/i.test(r)) adds.push("feeding 2 times a day as a starting schedule, ration starting at 2-3% of estimated biomass per day and adjusted for temperature, fish size and uneaten feed");
       if (/\b(photos?|images?|pictures?)\b/.test(ql3) && !/(photos? alone cannot|cannot (accurately )?(measure|establish|detect)|photo[^.]{0,40}cannot)/i.test(r)) adds.push(fishCtx ? "photos are stored with time, pond and uploader records for staff review, and a photo alone cannot measure dissolved oxygen, pH, temperature or water chemistry, and cannot by itself establish disease or exact mortality - sensors, test kits and staff records are required" : "photos and images are stored with time, source and uploader records for staff review, with usage rights checked before publication, and a photo cannot by itself establish identity, condition or measurement - supporting records and human review are required");
       /* V160: final Inputs guarantee adds the checklist at top for step
          answers; the Specifics supplement must not duplicate it below. */
@@ -1348,6 +1353,19 @@
         }
         r = r.slice(0, lm193.index) + para193;
       }
+    })();
+    /* V200: duplicate Acceptance Testing steps - keep the sign-off one, drop later duplicates, renumber. */
+    (function () {
+      var ls = r.split("\n"), accIdxs = [], changed = false;
+      ls.forEach(function (l, i) { if (/^\d+[.)]\s+[^:\n]*\bacceptance testing\b/i.test(l)) accIdxs.push(i); });
+      if (accIdxs.length > 1) {
+        var keep = accIdxs.filter(function (i) { return /sign[- ]off/i.test(ls[i]); })[0];
+        if (keep === undefined) keep = accIdxs[0];
+        ls = ls.filter(function (l, i) { return accIdxs.indexOf(i) < 0 || i === keep; });
+        changed = true;
+      }
+      if (changed) { var nn = 0; r = ls.map(function (l) { return /^\d+[.)]\s+/.test(l) ? l.replace(/^\d+([.)]\s+)/, function (m, p) { nn += 1; return nn + p; }) : l; }).join("\n"); }
+      r = r.replace(/\bPH\b/g, "pH"); /* bullet capitalisation can re-create PH from pH after a colon */
     })();
     return r;
   }
