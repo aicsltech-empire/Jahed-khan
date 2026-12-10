@@ -1,4 +1,4 @@
-/* AICSL V166 panel wording: workflow parenthetical gate/arrow notation stripped, tools label plain English, card chips humanised. V165 panel wording: visitor-facing specialist/mode/workflow labels in plain English, no internal archetype codes (ai-builds-draft-human-gate etc). V93: every service visibly carries its own AI pipeline in its own view.
+/* AICSL V167 (panel unchanged from V166; cache-bust so plain-English labels propagate). V166 panel wording: workflow parenthetical gate/arrow notation stripped, tools label plain English, card chips humanised. V165 panel wording: visitor-facing specialist/mode/workflow labels in plain English, no internal archetype codes (ai-builds-draft-human-gate etc). V93: every service visibly carries its own AI pipeline in its own view.
    Honest presentation: orderable real service, AI builds a draft, delivery stays
    locked until the owner confirms payment and releases it. No invented clients. */
 (function(){
