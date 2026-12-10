@@ -1,3 +1,4 @@
+/* AICSL V201 (live V200 Blockchain Prototype retest 2026-12-11 03:11-03:12 Dhaka: 1 question no retry; PARTIAL: no testnet/mainnet or wallet/key wording despite being asked, CTA with contact details inside step 8, 'Orderable now' badge mangled into the service title, Inputs were build artefacts not client-supplied supply-chain items, irrelevant field testing/calibration. Whole class: badge stripped from service name and replies, contact CTA sentences stripped and flagged, asked testnet/mainnet and wallet/key facets get deterministic Specifics and badReply flags, blockchain supply-chain Inputs replaced with client-supplied list. Built on V200; not live until pushed+propagation verified.) */
 /* AICSL V200 (live V199 Fish Pond retest 2026-12-11 00:53-00:55 Dhaka: sw v199 + JS V199 markers live, homepage 221/42 Showing 221/221, exact search 1 match, 1 question no retry without service name; PARTIAL: plain 'water quality' and plain 'feeding' in a long planning list triggered no numeric dissolved-oxygen/pH/feeding specifics because triggers required the exact terms/schedule words, 'PH' capitalisation, duplicate Acceptance Testing steps. Whole class: fish-context water-quality facet adds numeric DO+pH, plain feeding in long fish planning adds ration schedule, PH normalised to pH and flagged, duplicate acceptance-testing step dropped keeping sign-off step, badReply flags all. Built on V199; not live until pushed+propagation verified.) */
 /* AICSL V199 (live V198 Fish Pond retest 2026-12-11 00:48-00:50 Dhaka: sw v198 + JS V198 live, homepage 221/42 Showing 221/221, exact search 1 match, 1 question no retry without repeating service name; 10 Inputs once, Steps 1-10, DO 5 mg/L, photos/connectivity/privacy/sign-off/quotation-lock covered; BUT PARTIAL: no numeric pH range because V198 fishCtx gated on question words only and panel question need not repeat fish/pond, mortality/feeding specifics generic for same reason, Specifics lead-in grammar 'confirm for your case and owner review', redundant 'alone cannot by itself'. Whole class: fish context from question OR answer signature (pond/fish/aquaculture in reply, content answers stay generic), pH check requires numeric range/threshold not any digit near pH, Specifics lead-in grammar fixed everywhere, alone/by-itself redundancy removed, badReply flags all. Built on V198; not live until pushed+propagation verified.) */
 /* AICSL V198 (offline archetype-leak audit of V197 before live propagation, 2026-12-11 Dhaka: V197 plain-photos supplement was pond-specific yet fired for ANY service question mentioning photos/images/pictures - reproduced with a content-system question, which gained pond/dissolved-oxygen wording. Whole class: fish/pond specifics (pH range, fish mortality, biomass feeding, pond photo limits) now gated on fish/pond/aquaculture context, non-fish photo questions get generic photo handling/limits, connectivity supplement no longer mentions aeration. Built on V197; not live until pushed+propagation verified.) */
@@ -42,7 +43,7 @@
   }
   function serviceName(panel) {
     var h1 = document.querySelector("h1");
-    var name = h1 ? clean(h1.textContent, 90) : "";
+    var name = h1 ? clean(h1.textContent, 90).replace(/\borderable now\b/gi, "").replace(/\s+/g, " ").trim() : "";
     if (!name || /aicsl/i.test(name) && name.length < 30) {
       var slug = slugFromPath();
       name = slug ? slug.replace(/-/g, " ") : "this service";
@@ -129,7 +130,7 @@
   }
   function unrelatedLimit(reply, question) {
     var q = String(question || "").toLowerCase();
-    var asksMoney = /(payment|pay |transaction|checkout|merchant|money|invoice pay)/.test(q);
+    var asksMoney = /(payment|pay |transaction|checkout|merchant|money|invoice pay|blockchain|testnet|mainnet|smart contract|wallet)/.test(q); /* V201: testnet/sandbox is the asked blockchain limit, not an unrelated payment recital */
     var asksPhoto = /(photo|image|picture)/.test(q);
     var r = String(reply || "").toLowerCase();
     if (!asksMoney && /(live payment|live transaction|real transaction|sandbox|merchant account|payment processing)/.test(r)) return true;
@@ -176,7 +177,7 @@
          delivery is released') are covered by roles/Limits/delivery-lock
          sections, not build steps - parsing them as missing modules
          forced a needless retry live on V193. */
-      .filter(function (x) { return x.length > 1 && x.length < 60 && !/\b(inputs?|step[- ]by[- ]step|build steps?|needed from|photos?|images?|pictures?|alone)\b/.test(x) && !/^(who does what|limits|how delivery is released|delivery release|approvals?)$/.test(x) && !/\b(thresholds?|alert level|feeding|mortality|connectivity|power limits|quotation|amounts?|dissolved[- ]oxygen|ph alert)\b/.test(x) && !/^your limits\b/.test(x); })
+      .filter(function (x) { return x.length > 1 && x.length < 60 && !/\b(inputs?|step[- ]by[- ]step|build steps?|needed from|photos?|images?|pictures?|alone)\b/.test(x) && !/^(who does what|limits|how delivery is released|delivery release|approvals?|testnet versus mainnet limits|wallet|key security|how ordering|delivery work|ordering and delivery)$/.test(x) && !/\b(thresholds?|alert level|feeding|mortality|connectivity|power limits|quotation|amounts?|dissolved[- ]oxygen|ph alert)\b/.test(x) && !/^your limits\b/.test(x); })
       .map(function (x) {
         x = x.replace(/^a\s+/, "").replace(/\s+(from|to)\s+.*$/, "").trim();
         if (/^sample tracking\b/.test(x)) return "sample tracking";
@@ -224,6 +225,12 @@
   function badReply(reply, question) {
     var r = String(reply || "").trim();
     if (unrelatedLimit(r, question)) return true;
+    /* V201: badge-in-title, in-answer contact CTA, asked testnet/wallet absent. */
+    if (/\borderable now\b/i.test(r)) return true;
+    if (/let me know if you(?:'d| would) like to proceed|contacting us at|whatsapp \+?\d/i.test(r)) return true;
+    var q201 = String(question || "").toLowerCase();
+    if (/testnet|mainnet/.test(q201) && !(/testnet/i.test(r) && /mainnet/i.test(r))) return true;
+    if (/wallet|private key|seed phrase/.test(q201) && !(/wallet/i.test(r) && /(private key|seed phrase)/i.test(r))) return true;
     if (truncatedReply(r)) return true;
     if (/^(i cannot|i can't|i am afraid|i'm afraid|no\b|sorry\b)/i.test(r) && r.length < 260) return true;
     if (/\b(intake|simulate|team[- ]handover|prototype[- ]config|working version|draft-only)\b/i.test(r) || /\(gate:/i.test(r)) return true;
@@ -450,6 +457,12 @@
   }
 
   function sanitizeReply(reply, question) {
+    /* V201: strip catalogue badge mangled into titles and contact CTA sentences inside answers (contact path lives in panel text). */
+    reply = String(reply || "").replace(/\bBlockchain\s+Orderable now\s*\/\s*Proof of Concept\b/gi, "Blockchain Proof of Concept")
+      .replace(/\borderable now\b/gi, "").replace(/[ \t]{2,}/g, " ").replace(/\s+:/g, ":")
+      .replace(/\s*Please let me know if you(?:'d| would) like to proceed[\s\S]*?(?:WhatsApp\s*\+?[\d ]+\.|inquiry\.)/gi, "")
+      .replace(/\s*\/\s*WhatsApp\s*\+?[\d ]+\.?/gi, "")
+      .replace(/\s*Here are the inputs(?: and steps)?\s*:\s*/gi, "\n");
     /* V112 deterministic hygiene: live retests of the 31 PARTIAL services kept
        failing on the same class despite the prompt — absolute claims
        ("free of defects", "seamless", "ensure secure") and no limits or
@@ -766,6 +779,10 @@
       if (stepCountNow < 3 && /\binputs?\b/.test(ql3) && /laboratory|\blis\b|sample tracking/.test(ql3) && !(/sample types/i.test(r) && /test catalogue/i.test(r)) && (r.match(/\n\s*[-\u2022]\s/g) || []).length < 5) adds.push("service-specific inputs needed from you:\n- sample types and daily volumes\n- test catalogue and reference ranges\n- instruments, barcode scanners and interfaces\n- result formats and reporting recipients\n- patient/sample identifier rules\n- users, roles and authorised access\n- acceptance criteria for the finished system");
       else if (stepCountNow < 3 && /\binputs?\b/.test(ql3) && !/\n\s*[-\u2022]\s/.test(r)) adds.push("inputs needed from you:\n- your current records, catalogue and data format for this service\n- devices, interfaces and existing systems where relevant\n- users and roles\n- authorised access\n- acceptance criteria for the finished system");
       if (/connectivity|internet|network|data link|power supply/.test(ql3) && !/(connectivity|internet|mobile[- ]data|wi[- ]?fi|network link|data link|offline logging)/i.test(r)) adds.push("connectivity and power needs are confirmed per site: a reliable internet or mobile-data link for alerts and records, backup power for sensors and equipment where relevant, and offline logging with later sync if the link drops");
+            /* V201: asked blockchain limits are deterministic, never left to the model. */
+      if (/testnet|mainnet|blockchain|smart contract/.test(ql3) && !(/testnet/i.test(r) && /mainnet/i.test(r) && /real funds/i.test(r))) adds.push("testnet and sandbox only for this pilot: no mainnet deployment and no real funds or live assets are handled in this public panel, and any later live deployment needs owner approval, an independent security review and your own authorised accounts");
+      if (/wallet|private key|seed phrase|key security/.test(ql3) && !(/wallet/i.test(r) && /(private key|seed phrase)/i.test(r))) adds.push("wallet and key security: never share a seed phrase or private key with anyone including AICSL, use test wallets with no real funds for the pilot, keep signing keys in your own authorised custody, and use least-privilege signer roles with an audit record of every signed action");
+      if (/supply chain|supply-chain/.test(ql3) && !(/shipment/i.test(r) && /supplier/i.test(r))) adds.push("supply-chain tracking records each shipment event with supplier, location, timestamp and product or batch identifier from your own data sources, with handover checks so a missing or duplicate event is flagged for human review");
       if (/privacy|regulatory|permission|access|security|compliance|hipaa|data protection|consent/.test(ql3) && !(/least[- ]privilege/i.test(r) && /encrypt/i.test(r) && /audit trail/i.test(r) && /retention/i.test(r))) adds.push("Privacy/access/regulatory limits: only authorised users with least-privilege roles, encryption in transit and at rest, audit trails, agreed data retention/deletion, and licensed human review; the applicable law/standard for your country and sector is confirmed per project before build, with no compliance guarantee");
       if (adds.length) { /* V199: Specifics before the final Limits paragraph, never appended after it */
         var specAdd = "Specifics (starting examples only, confirm them for your case during owner review before the build starts): " + adds.join("; ") + ".";
@@ -850,6 +867,12 @@
     if ((/content production|content management system|\bcms\b/i.test(String(question || "")) || ((/brand guidelines/i.test(String(question || "") + " " + r) && /content types/i.test(String(question || "") + " " + r)) || /content validation|grammar[^.]{0,60}plagiarism|content templates/i.test(String(question || "") + " " + r))) && /(^|\n)Inputs:/.test(r) && !(/brand guidelines/i.test(r.split(/\nSteps:|\n1[.)]\s/)[0]) && /content types/i.test(r.split(/\nSteps:|\n1[.)]\s/)[0]))) {
       var cinSec = r.match(/(^|\n)Inputs:[\s\S]*?(?=\nSteps:|\n1[.)]\s)/);
       if (cinSec) r = r.replace(cinSec[0], cinSec[1] + "Inputs:\n- Brand guidelines, tone of voice and approved wording\n- Content types, channels and publishing cadence\n- Existing content and asset library files with usage rights\n- Drafting, review and approval roles and approvers\n- Publishing schedule, calendar and deadline rules\n- Users, roles and authorised access\n- Acceptance criteria for the finished system\n");
+    }
+        /* V201: blockchain Inputs listing build artefacts (smart contract code,
+       payment gateway integration) are replaced with what the client supplies. */
+    if (/blockchain|smart contract|testnet|mainnet|wallet/i.test(String(question || "") + " " + r) && /(^|\n)Inputs:/.test(r) && !(/shipment events/i.test(r.split(/\nSteps:|\n1[.)]\s/)[0]) && /suppliers/i.test(r.split(/\nSteps:|\n1[.)]\s/)[0]))) {
+      var binSec = r.match(/(^|\n)Inputs:[\s\S]*?(?=\nSteps:|\n1[.)]\s)/);
+      if (binSec) r = r.replace(binSec[0], binSec[1] + "Inputs:\n- shipment events, suppliers, locations and handover points to track\n- product, batch and shipment identifier rules from your records\n- your current tracking records, data format and data sources\n- test wallet addresses only, never a seed phrase or private key\n- users, roles and authorised access\n- privacy and data-retention rules for shared records\n- acceptance criteria for the finished system\n");
     }
     /* V166: one Inputs checklist only. A deterministic checklist ends at
        its acceptance-criteria bullet; any second (model) list merged after
