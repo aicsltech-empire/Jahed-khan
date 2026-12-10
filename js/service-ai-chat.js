@@ -1,3 +1,4 @@
+/* AICSL V202 (live V201 markers verified 2026-12-11 03:16-03:18 Dhaka, Blockchain retest 1 question no retry still PARTIAL in displayed answer: badge in title, no testnet/mainnet/wallet wording, artefact Inputs, field testing - displayed answer matches pre-V201 code, likely cached JS/index during propagation; offline V201 sanitize of exact answer adds testnet/wallet/supply-chain Inputs but prototype->system rename breaks service name/missingItems and field-testing step survives. Whole class: Blockchain Prototype / Proof of Concept name preserved, irrelevant field-testing/calibration step dropped+flagged for blockchain answers, dangling we-need-the-following intro removed. Built on V201; not live until pushed+propagation verified.) */
 /* AICSL V201 (live V200 Blockchain Prototype retest 2026-12-11 03:11-03:12 Dhaka: 1 question no retry; PARTIAL: no testnet/mainnet or wallet/key wording despite being asked, CTA with contact details inside step 8, 'Orderable now' badge mangled into the service title, Inputs were build artefacts not client-supplied supply-chain items, irrelevant field testing/calibration. Whole class: badge stripped from service name and replies, contact CTA sentences stripped and flagged, asked testnet/mainnet and wallet/key facets get deterministic Specifics and badReply flags, blockchain supply-chain Inputs replaced with client-supplied list. Built on V200; not live until pushed+propagation verified.) */
 /* AICSL V200 (live V199 Fish Pond retest 2026-12-11 00:53-00:55 Dhaka: sw v199 + JS V199 markers live, homepage 221/42 Showing 221/221, exact search 1 match, 1 question no retry without service name; PARTIAL: plain 'water quality' and plain 'feeding' in a long planning list triggered no numeric dissolved-oxygen/pH/feeding specifics because triggers required the exact terms/schedule words, 'PH' capitalisation, duplicate Acceptance Testing steps. Whole class: fish-context water-quality facet adds numeric DO+pH, plain feeding in long fish planning adds ration schedule, PH normalised to pH and flagged, duplicate acceptance-testing step dropped keeping sign-off step, badReply flags all. Built on V199; not live until pushed+propagation verified.) */
 /* AICSL V199 (live V198 Fish Pond retest 2026-12-11 00:48-00:50 Dhaka: sw v198 + JS V198 live, homepage 221/42 Showing 221/221, exact search 1 match, 1 question no retry without repeating service name; 10 Inputs once, Steps 1-10, DO 5 mg/L, photos/connectivity/privacy/sign-off/quotation-lock covered; BUT PARTIAL: no numeric pH range because V198 fishCtx gated on question words only and panel question need not repeat fish/pond, mortality/feeding specifics generic for same reason, Specifics lead-in grammar 'confirm for your case and owner review', redundant 'alone cannot by itself'. Whole class: fish context from question OR answer signature (pond/fish/aquaculture in reply, content answers stay generic), pH check requires numeric range/threshold not any digit near pH, Specifics lead-in grammar fixed everywhere, alone/by-itself redundancy removed, badReply flags all. Built on V198; not live until pushed+propagation verified.) */
@@ -177,7 +178,7 @@
          delivery is released') are covered by roles/Limits/delivery-lock
          sections, not build steps - parsing them as missing modules
          forced a needless retry live on V193. */
-      .filter(function (x) { return x.length > 1 && x.length < 60 && !/\b(inputs?|step[- ]by[- ]step|build steps?|needed from|photos?|images?|pictures?|alone)\b/.test(x) && !/^(who does what|limits|how delivery is released|delivery release|approvals?|testnet versus mainnet limits|wallet|key security|how ordering|delivery work|ordering and delivery)$/.test(x) && !/\b(thresholds?|alert level|feeding|mortality|connectivity|power limits|quotation|amounts?|dissolved[- ]oxygen|ph alert)\b/.test(x) && !/^your limits\b/.test(x); })
+      .filter(function (x) { return x.length > 1 && x.length < 60 && !/\b(inputs?|step[- ]by[- ]step|build steps?|needed from|photos?|images?|pictures?|alone)\b/.test(x) && !/^(who does what|limits|how delivery is released|delivery release|approvals?|testnet versus mainnet limits|wallet|key security|how ordering|delivery work|ordering and delivery|blockchain prototype|a blockchain prototype)$/.test(x) && !/\b(thresholds?|alert level|feeding|mortality|connectivity|power limits|quotation|amounts?|dissolved[- ]oxygen|ph alert)\b/.test(x) && !/^your limits\b/.test(x); })
       .map(function (x) {
         x = x.replace(/^a\s+/, "").replace(/\s+(from|to)\s+.*$/, "").trim();
         if (/^sample tracking\b/.test(x)) return "sample tracking";
@@ -231,6 +232,7 @@
     var q201 = String(question || "").toLowerCase();
     if (/testnet|mainnet/.test(q201) && !(/testnet/i.test(r) && /mainnet/i.test(r))) return true;
     if (/wallet|private key|seed phrase/.test(q201) && !(/wallet/i.test(r) && /(private key|seed phrase)/i.test(r))) return true;
+    if (/blockchain|smart contract|testnet|mainnet/.test(q201) && !/field|hardware|device|sensor|calibration/.test(q201) && /\b(field testing|field test|calibration)\b/i.test(r)) return true; /* V202 */
     if (truncatedReply(r)) return true;
     if (/^(i cannot|i can't|i am afraid|i'm afraid|no\b|sorry\b)/i.test(r) && r.length < 260) return true;
     if (/\b(intake|simulate|team[- ]handover|prototype[- ]config|working version|draft-only)\b/i.test(r) || /\(gate:/i.test(r)) return true;
@@ -458,7 +460,7 @@
 
   function sanitizeReply(reply, question) {
     /* V201: strip catalogue badge mangled into titles and contact CTA sentences inside answers (contact path lives in panel text). */
-    reply = String(reply || "").replace(/\bBlockchain\s+Orderable now\s*\/\s*Proof of Concept\b/gi, "Blockchain Proof of Concept")
+    reply = String(reply || "").replace(/\bBlockchain\s+Orderable now\s*\/\s*Proof of Concept\b/gi, "Blockchain Prototype / Proof of Concept").replace(/\bBlockchain\s+Proof of Concept\b/gi, "Blockchain Prototype / Proof of Concept")
       .replace(/\borderable now\b/gi, "").replace(/[ \t]{2,}/g, " ").replace(/\s+:/g, ":")
       .replace(/\s*Please let me know if you(?:'d| would) like to proceed[\s\S]*?(?:WhatsApp\s*\+?[\d ]+\.|inquiry\.)/gi, "")
       .replace(/\s*\/\s*WhatsApp\s*\+?[\d ]+\.?/gi, "")
@@ -513,8 +515,10 @@
       .replace(/\bensuring ((?:all|the|this|each|every) [^.;:]{1,60}? (?:work|works|operate|operates|run|runs|meet|meets|function|functions)(?: correctly| properly| as expected)?)\b/gi, "checking that $1")
       .replace(/\bsupporting ((?:all|the|this|each|every) [^.;:]{1,60}? (?:work|works|operate|operates|run|runs|meet|meets|function|functions)(?: correctly| properly| as expected)?)\b/gi, "checking that $1")
       .replace(/\bensuring\b/gi, "supporting")
+      .replace(/\bBlockchain Prototype \/ Proof of Concept\b/g, "Blockchain \u0001 / Proof of Concept")
       .replace(/\bworking prototype\b/gi, "system")
       .replace(/\bprototype\b/gi, "system")
+      .replace(/\u0001/g, "Prototype")
       .replace(/\bdemo site\b/gi, "service view")
       .replace(/\bdemo\b/gi, "service view")
       .replace(/\bmeets all (regulatory )?requirements\b/gi, "is designed around the applicable requirements, subject to human review")
@@ -1233,6 +1237,15 @@
         r = r.replace(/\s*$/, "") + "\n\nLimits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
       }
     })();
+    /* V202: dangling inputs intro and irrelevant field-testing step in
+       blockchain (digital) answers never reach display. */
+    r = r.replace(/^To start working on the ([^\n]{3,80}?), we need the following\s*\nInputs:/i, "For the $1, the inputs needed from you are:\nInputs:")
+         .replace(/, we need the following\s*\nInputs:/gi, ":\nInputs:");
+    if (/blockchain|smart contract|testnet|mainnet/i.test(String(question || "") + " " + r) && !/field|hardware|device|sensor|calibration/i.test(String(question || ""))) {
+      var lines202 = r.split("\n").filter(function (l) { return !(/^\d+[.)]\s+/.test(l) && /\b(field testing|field test|calibration)\b/i.test(l)); });
+      var n202 = 0;
+      r = lines202.map(function (line) { return /^\d+[.)]\s+/.test(line) ? line.replace(/^\d+([.)]\s+)/, function (m, p) { n202 += 1; return n202 + p; }) : line; }).join("\n");
+    }
     /* V188 final guarantee (live V187): irrelevant field/calibration/
        power step and duplicate final-validation step never reach display
        in a content-signature answer; weak quotation-approval Limits
