@@ -1,4 +1,4 @@
-/* AICSL V165 panel wording: visitor-facing specialist/mode/workflow labels in plain English, no internal archetype codes (ai-builds-draft-human-gate etc). V93: every service visibly carries its own AI pipeline in its own view.
+/* AICSL V166 panel wording: workflow parenthetical gate/arrow notation stripped, tools label plain English, card chips humanised. V165 panel wording: visitor-facing specialist/mode/workflow labels in plain English, no internal archetype codes (ai-builds-draft-human-gate etc). V93: every service visibly carries its own AI pipeline in its own view.
    Honest presentation: orderable real service, AI builds a draft, delivery stays
    locked until the owner confirms payment and releases it. No invented clients. */
 (function(){
@@ -31,7 +31,8 @@ function slugFromHash(){
 }
 function humanType(x){var m={"codegen":"Code generation","ops":"Operations","consult":"Consulting","regulated":"Regulated service","data-bi":"Data and business intelligence","design":"Design","iot-edge":"IoT and edge devices","security":"Cybersecurity","gis":"Maps and location data","image-gen":"Image generation","arvr-3d":"AR, VR and 3D","robotics-sim":"Robotics simulation","vision":"Computer vision","doc-ai":"Document AI","ml-tabular":"Machine learning on structured data","game":"Game development","blockchain":"Blockchain","automation":"Automation","speech":"Speech","chat-rag":"Chat with document search"};return m[x]||String(x||"").replace(/-/g," ");}
 function humanMode(x){var m={"ai-builds-draft":"AI builds a draft for owner review","ai-drafts-owner-reviews":"AI drafts, owner reviews","ai-builds-draft-human-gate":"AI builds a draft, licensed human review before delivery","ai-plans-simulates-team-delivers":"AI plans, the AICSL team delivers","ai-assisted-authorized-only":"AI-assisted, authorised systems only"};return m[x]||String(x||"").replace(/-/g," ");}
-function humanSteps(x){return String(x||"").replace(/\s*\(gate:[^)]*\)/gi,"").replace(/\bintake\b/gi,"brief").replace(/\bdraft-only\b/gi,"draft").replace(/\bowner-release\b/gi,"owner release").replace(/\s+/g," ").trim();}
+function humanSteps(x){return String(x||"").replace(/\s*\([^)]*(?:gate:|->)[^)]*\)/gi,"").replace(/\bintake\b/gi,"brief").replace(/\bhuman-gate\b/gi,"expert review").replace(/\bdraft-only\b/gi,"draft").replace(/\bowner-release\b/gi,"owner release").replace(/\s+/g," ").trim();}
+function humanStack(x){return String(x||"").replace(/\bLLM codegen\b/gi,"AI code generation").replace(/\bLLM\b/g,"AI language model").replace(/\bcodegen\b/gi,"code generation");}
 function panel(slug){
   var a=AI[slug]; if(!a)return null;
   var d=document.createElement("section");
@@ -39,7 +40,7 @@ function panel(slug){
   d.style.cssText="margin:18px auto;max-width:1100px;padding:18px;border:1px solid rgba(245,214,123,.45);border-radius:16px;background:rgba(20,16,8,.72);color:#f7f1e0;line-height:1.6";
   d.innerHTML="<h2 style='margin:0 0 8px'>This service's own AI</h2>"+
    "<p style='margin:0 0 8px'><b>Specialist AI:</b> "+esc(humanType(a[0]))+" &middot; <b>How it works:</b> "+esc(humanMode(a[2]))+"</p>"+
-   "<p style='margin:0 0 8px'><b>AI stack:</b> "+esc(a[1])+"</p>"+
+   "<p style='margin:0 0 8px'><b>Tools used:</b> "+esc(humanStack(a[1]))+"</p>"+
    "<p style='margin:0 0 8px'><b>Workflow:</b> "+esc(humanSteps(a[3]))+"</p>"+
    "<p style='margin:0 0 12px'>Order path: send an inquiry or WhatsApp message, get a reference number after owner approval, then guide this AI step by step — or choose done-for-you and the AICSL team builds it. The AI builds a draft; delivery stays locked until the owner confirms payment and releases it. Where a delivered product needs a team, lab or licence, that is confirmed honestly before any commitment.</p>"+
    "<p style='margin:0;display:flex;gap:10px;flex-wrap:wrap'>"+
@@ -66,7 +67,7 @@ function cardChips(){
     var m=(btn.getAttribute("onclick")||"").match(/go\("([a-z0-9-]+)"/)||(btn.getAttribute("onclick")||"").match(/go\('([a-z0-9-]+)'/);
     if(!m||!AI[m[1]])return;
     var chip=document.createElement("span");chip.className="chip aicsl-ai-chip";
-    chip.textContent="AI: "+AI[m[1]][0]; card.insertBefore(chip,card.querySelector("h3"));
+    chip.textContent="AI: "+humanType(AI[m[1]][0]); card.insertBefore(chip,card.querySelector("h3"));
   });
 }
 var busy=false;
