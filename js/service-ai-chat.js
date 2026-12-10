@@ -1,3 +1,4 @@
+/* AICSL V194 (live V193 Content Production System retest 2026-12-10 19:51-19:53 Dhaka: sw aicsl-pwa-v193 + JS V193 markers live, homepage 221/42, Showing 221/221, 0 unavailable images, no Planned/Demo/Simulated visible; one question without service name; 7 Inputs, Steps 1-8, no truncation/price-deadline promise, delivery lock stated; BUT PARTIAL: step 8 'to support the Content Production System meets' grammar (multi-word noun phrase escaped the single-word support rewrite, reproduced offline in V193 sanitize) and weak Limits 'can only be confirmed by the owner after assessment' without quotation-only in display. Whole class: support rewrites allow multi-word noun phrases, that Limits variant canonicalised in place, badReply flags both. WebGL wireframe panel still partial/clipped live - separate defect, not fixed here. Built on V193; not live until pushed+propagation verified.) */
 /* AICSL V193 (live V192 Content Production System retest 2026-12-10: sw v192 + JS V192 markers live, homepage 221/42, Showing 221/221, exact search 1 match, own AI panel + voice, one question without service name; 7 content Inputs, Steps 1-8, authentication/validation-rules/grammar-plagiarism/sign-off covered, no truncation/markdown/price-deadline promise/CTA/CMS-system; BUT PARTIAL: weak Limits 'price and deadline confirmed after review' with no quotation-only/delivery-lock reached display although offline sanitize of that exact answer appended both (a later strip stage can leave Limits last after the V185 guarantee), step title 'Roles and permissions' lowercase, awkward 'authentication and authorised and unauthorised access' from the V190 augment itself, and Content Validation Rules step 7 after quality-check/integration-testing steps 5-6. Whole class: final-last Limits guarantee canonicalises every weak confirmed-after-review variant and re-checks quotation+lock in the final Limits paragraph, Roles and Permissions Title Case, authentication phrase rewritten at source + final, validation-rules step moved before quality/integration testing steps and renumbered; badReply flags all. Built on V192; not live until pushed+propagation verified.) /* AICSL V192 (live V190/V191 Content Production System retest 2026-12-10: sw v191 + JS header V190 live, homepage 221/42, Showing 221/221, exact search 1 match, own AI panel + voice, one question without service name; 7 content Inputs, Steps 1-8, validation/grammar-plagiarism/sign-off covered, no truncation/markdown/price-deadline promise/CTA; BUT PARTIAL: authentication asked yet absent from steps (V190 augment only matched exact 'Roles and permissions:' title, live title was 'Develop User Roles and Permissions:'), weak Limits 'can only be confirmed after individual review, so no price or date is promised here' (offline sanitize left dangling ', so no price or date...' after canonical sentence and badReply passed it), CMS system redundancy, inconsistent canonical step-title capitalisation, supporting efficient identification. Whole class: authentication augment matches any roles-and-permissions step title + badReply flags asked-but-absent authentication, weak-Limits date/deadline variants canonicalised whole with dangling-clause strip + flag, CMS system redundancy removed + flag, canonical content step titles Title Case + flag. Built on V190; not live until pushed+propagation verified.) */
 /* AICSL V190 (live V189 Content Production System retest 2026-12-10: sw v189 live, homepage 221/42, Showing 221/221, exact search 1 match, own AI panel + voice, one question without service name asking user roles/authentication, content validation rules, grammar/spelling/plagiarism, final sign-off; BUT PARTIAL: component Inputs, validation/grammar/plagiarism/sign-off missing, field/calibration/power clause inside test step. Root cause: content signature required brand-guidelines+content-types, facets split by and/comma into generic items whose bodies were never appended, sign-off guarantee required the word acceptance. Whole class: those facets canonicalised with substantive bodies, content signature broadened, field clause stripped in place, sign-off asked = sign-off guaranteed. Built on V189; not live until pushed+propagation verified.) */
 /* AICSL V189 (live V188 Content Production System retest 2026-12-10: sw v188 + JS header V188 live, homepage 221/42, Showing 221/221, exact search 1 match, own AI panel + voice, one question without service name; 7 content-specific Inputs, Steps 1-8 sequential, all asked facets + sign-off covered, no field/calibration/power step, no duplicate final validation, Limits quotation-only + delivery locked until owner confirms payment, no truncation/markdown/price-deadline promise/CTA/US spelling/unasked SEO; BUT PARTIAL on wording: step 7 'support grammatical, spelling, and plagiarism accuracy' and inconsistent title capitalisation 'User Roles and Authentication system' / 'Content Validation Rules'. Whole class: plagiarism-accuracy/support-grammatical phrasing rewritten to check grammar and spelling and flag possible plagiarism + flagged in badReply; those title-capitalised noun phrases lowercased after 'the' + flagged. Built on V188; not live until pushed+propagation verified.) */
@@ -166,7 +167,11 @@
       .replace(/\bgrammar[ ,]+spelling and plagiarism(?: checking)?\b/g, "grammar spelling and plagiarism checking")
       .replace(/\bfinal sign-off\b/g, "acceptance testing");
     var items = listText.split(/,|\band\b/).map(function (x) { return x.trim().replace(/\s+for\s+.*$/, ""); })
-      .filter(function (x) { return x.length > 1 && x.length < 60 && !/\b(inputs?|step[- ]by[- ]step|build steps?|needed from|photos?|images?|pictures?|alone)\b/.test(x); })
+      /* V194: meta facets ('who does what', bare 'limits', 'how
+         delivery is released') are covered by roles/Limits/delivery-lock
+         sections, not build steps - parsing them as missing modules
+         forced a needless retry live on V193. */
+      .filter(function (x) { return x.length > 1 && x.length < 60 && !/\b(inputs?|step[- ]by[- ]step|build steps?|needed from|photos?|images?|pictures?|alone)\b/.test(x) && !/^(who does what|limits|how delivery is released|delivery release|approvals?)$/.test(x); })
       .map(function (x) {
         x = x.replace(/^a\s+/, "").replace(/\s+(from|to)\s+.*$/, "").trim();
         if (/^sample tracking\b/.test(x)) return "sample tracking";
@@ -332,6 +337,10 @@
        and permissions lowercase title, awkward authentication phrase,
        validation-rules step after quality/integration testing. */
     if (/price and deadline (?:are )?confirmed (?:after|following) (?:individual |owner )?review/i.test(r)) return true;
+    /* V194 validator class: multi-word support-<noun phrase>-<verb>
+       grammar and confirmed-by-owner-after-assessment weak Limits. */
+    if (/\bto support (?:the|this|it) (?:\w+ ){0,5}?(?:remains|stays|operates|works|runs|meets|passes|functions)\b/i.test(r)) return true;
+    if (/price and deadline can only be confirmed by the owner after (?:assessment|review)/i.test(r)) return true;
     if (/^\d+[.)]\s+Roles and permissions:/m.test(r)) return true;
     if (/authentication and authorised and unauthorised access/i.test(r)) return true;
     if (/^\d+[.)]\s+(?:Content Validation and Quality Check|System Integration and Testing):[^\n]*\n(?:\d+[.)]\s+[^\n]*\n)*?\d+[.)]\s+Content Validation Rules:/m.test(r)) return true;
@@ -946,15 +955,15 @@
       var v = map[m.toLowerCase()] || m;
       return m[0] === m[0].toUpperCase() ? v[0].toUpperCase() + v.slice(1) : v;
     });
-    r = r.replace(/\bto support (the|this|it) (\w+ )?(remains|stays)\b/gi, function (m, a, b, c) { return "so " + a + " " + (b || "") + c; })
-         .replace(/\bto support (the|this|it) (\w+ )?(operates|works|runs|meets|passes|functions)\b/gi, function (m, a, b, c) { return "to check that " + a + " " + (b || "") + c; })
+    r = r.replace(/\bto support (the|this|it) ((?:\w+ ){0,5}?)(remains|stays)\b/gi, function (m, a, b, c) { return "so " + a + " " + (b || "") + c; })
+         .replace(/\bto support (the|this|it) ((?:\w+ ){0,5}?)(operates|works|runs|meets|passes|functions)\b/gi, function (m, a, b, c) { return "to check that " + a + " " + (b || "") + c; })
          .replace(/\bto support (smooth|accurate|reliable|secure|safe|timely|consistent)\b/gi, "for $1")
          .replace(/\bsupport (smooth|accurate|reliable|secure|safe|timely|consistent) (data|operation|exchange|flow|reporting|tracking)\b/gi, "enable $1 $2");
     /* V174: 'support the database is scalable' (ensure->support rewrite)
        and lowercase sentence-start verbs never reach display; coverage
        acceptance checks happen before release, not before the build. */
-    r = r.replace(/\bSupport (the|this) (\w+) (is|are)\b/g, "Make sure $1 $2 $3")
-         .replace(/\bsupport (the|this) (\w+) (is|are)\b/g, "make sure $1 $2 $3")
+    r = r.replace(/\bSupport (the|this) ((?:\w+ ){0,5}?)(is|are)\b/g, "Make sure $1 $2$3")
+         .replace(/\bsupport (the|this) ((?:\w+ ){0,5}?)(is|are)\b/g, "make sure $1 $2$3")
          .replace(/\bsupport (it) (is|are)\b/g, "make sure $1 $2")
          .replace(/([.!?]\s+)(support|ensure|check|validate|test|run|perform|conduct|define|build|develop|implement|configure|integrate|make|enable)\b/g, function (m, pre, v) { return pre + v.charAt(0).toUpperCase() + v.slice(1); })
          .replace(/\bcheck the full chain of custody with real sample records before the build starts\b/gi, "check the full chain of custody with real sample records before release")
@@ -1297,11 +1306,19 @@
       }
       r = r.replace(/price and deadline (?:are )?confirmed (?:after|following) (?:individual |owner )?review\.?/gi,
         "price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.");
+      r = r.replace(/price and deadline can only be confirmed by the owner after (?:assessment|review)\.?/gi,
+        "price and deadline come only by quotation after owner review.");
       var lm193 = r.match(/\nLimits:[^\n]*(?:\n(?!\d+[.)]\s)[^\n]*)*\s*$/);
       if (lm193 && r.length > 400) {
         var para193 = lm193[0];
         if (!/only (?:by|in a written) quotation/i.test(para193)) para193 = para193.replace(/\.?\s*$/, "") + ". Price and deadline come only by quotation after owner review.";
         if (!/delivery stays locked/i.test(para193)) para193 = para193.replace(/\.?\s*$/, "") + ". Final delivery stays locked until the owner confirms payment and releases it.";
+        /* V194: an earlier stage may have appended the quotation
+           sentence before the weak variant was canonicalised in place;
+           keep exactly one standalone quotation sentence. */
+        if ((para193.match(/only by quotation after owner review/gi) || []).length > 1) {
+          para193 = para193.replace(/\s*Price and deadline come only by quotation after owner review\./g, "");
+        }
         /* Dedupe beside the canonical combined sentence. */
         if (/only by quotation after owner review, and final delivery stays locked/i.test(para193)) {
           para193 = para193.replace(/\s*Price and deadline come only by quotation after owner review\./g, "")
