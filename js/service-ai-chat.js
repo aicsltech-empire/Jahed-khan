@@ -1,4 +1,4 @@
-/* AICSL V206 (live V205 Multilingual Localisation retest 2026-12-11 19:27-19:29 Dhaka, 1 question no retry: PARTIAL - Inputs/glossary-before-translate/native/RTL/quotation/lock present, BUT 12 steps with generic dev steps 1-6 (language database, translation-memory config, client/server validation, browser/device testing) before glossary, terminology-system step 12 after written sign-off in step 11, accuracy limits and privacy absent despite being asked. Whole class: canonical localisation flow supersedes generic dev/device/browser/terminology-system steps, acceptance/sign-off moved last, accuracy+privacy sentences guaranteed inside Specifics, badReply flags device/browser testing, sign-off-not-last, asked-but-absent privacy/accuracy. Built on V205; not live until pushed+propagation verified.) V205 (live V204 Multilingual Localisation retest 2026-12-11 15:40-15:42 Dhaka, 1 question no retry: PARTIAL - Inputs/glossary/native/RTL/accuracy/privacy/quotation/lock all present, BUT 13 steps with duplicated translate (6/10), review (8/11) and terminology (3/9), glossary agreed at step 9 after translation at step 6, inconsistent title casing, capitalised Reviewer, sign-off not stated as written. Whole class: canonical glossary/translate/native/layout steps supersede generic duplicate translate/review/term-base/device-test steps, step list capped by dedupe, written sign-off wording, Title Case canonical titles, badReply flags >10 steps / duplicate translate-review / glossary-after-translate. Built on V204; not live until pushed+propagation verified.) V204 (live V203 Multilingual Localisation retest 2026-12-11 09:00-09:01 Dhaka, 1 question no retry: PARTIAL - generic component Inputs with no source content/target languages/glossary, no translation production step, no glossary, no native review, RTL only as field testing/calibration, ill-fitting device-interface keyboard/mouse step, licensed human review wording, no accuracy limit. Whole class: localisation Inputs replaced with client-supplied source/target/glossary list naming asked languages, device/field-calibration steps dropped+flagged, glossary/translate/native-review/layout-RTL-QA steps inserted before acceptance when missing, accuracy no-error-free-guarantee Specifics, badReply flags the class. Built on V203; not live until pushed+propagation verified.) */
+/* AICSL V207 (live V206 Multilingual Localisation retest 2026-12-11 23:56-23:58 Dhaka, 1 question no retry: PARTIAL - V206 live both markers, Inputs/glossary/native/RTL-QA/accuracy/privacy/quotation/lock present, no truncation/duplicate Inputs/irrelevant step, BUT duplicate translation steps (generic Translation + Translate and Localise), generic Define Input Languages / Source Text Pre-processing removing formatting / Translated Text Post-processing / Build Terminology Glossary / Terminology Consistency Check steps, no numbered publish/acceptance/written-sign-off final step, RTL only as QA not implementation. Whole class: canonical localisation flow supersedes those generic duplicate steps, glossary-approval wording, RTL implementation in layout step, publish+acceptance+written sign-off guaranteed last, badReply flags the class. Built on V206; not live until pushed+propagation verified.) V206 (live V205 Multilingual Localisation retest 2026-12-11 19:27-19:29 Dhaka, 1 question no retry: PARTIAL - Inputs/glossary-before-translate/native/RTL/quotation/lock present, BUT 12 steps with generic dev steps 1-6 (language database, translation-memory config, client/server validation, browser/device testing) before glossary, terminology-system step 12 after written sign-off in step 11, accuracy limits and privacy absent despite being asked. Whole class: canonical localisation flow supersedes generic dev/device/browser/terminology-system steps, acceptance/sign-off moved last, accuracy+privacy sentences guaranteed inside Specifics, badReply flags device/browser testing, sign-off-not-last, asked-but-absent privacy/accuracy. Built on V205; not live until pushed+propagation verified.) V205 (live V204 Multilingual Localisation retest 2026-12-11 15:40-15:42 Dhaka, 1 question no retry: PARTIAL - Inputs/glossary/native/RTL/accuracy/privacy/quotation/lock all present, BUT 13 steps with duplicated translate (6/10), review (8/11) and terminology (3/9), glossary agreed at step 9 after translation at step 6, inconsistent title casing, capitalised Reviewer, sign-off not stated as written. Whole class: canonical glossary/translate/native/layout steps supersede generic duplicate translate/review/term-base/device-test steps, step list capped by dedupe, written sign-off wording, Title Case canonical titles, badReply flags >10 steps / duplicate translate-review / glossary-after-translate. Built on V204; not live until pushed+propagation verified.) V204 (live V203 Multilingual Localisation retest 2026-12-11 09:00-09:01 Dhaka, 1 question no retry: PARTIAL - generic component Inputs with no source content/target languages/glossary, no translation production step, no glossary, no native review, RTL only as field testing/calibration, ill-fitting device-interface keyboard/mouse step, licensed human review wording, no accuracy limit. Whole class: localisation Inputs replaced with client-supplied source/target/glossary list naming asked languages, device/field-calibration steps dropped+flagged, glossary/translate/native-review/layout-RTL-QA steps inserted before acceptance when missing, accuracy no-error-free-guarantee Specifics, badReply flags the class. Built on V203; not live until pushed+propagation verified.) */
 /* AICSL V203 (live V202 verified 2026-12-11 03:21-03:22 Dhaka, Blockchain retest 1 question no retry: Inputs/Specifics/testnet/wallet/privacy/sign-off/delivery-lock now correct, field-testing step gone; still PARTIAL: card/H1 title 'Blockchain Orderable now / Proof of Concept' and panel intro dropped Prototype because the v93 wording layer replaces every 'Prototype' with 'Orderable now', and steps illogical - validation/review/acceptance before build/deploy nodes and develop/deploy smart contracts. Whole class: v93 protects/restores the legitimate Prototype / Proof of Concept service name, serviceName restores it, sanitize moves validation/review/acceptance steps after build/develop/deploy steps and renumbers, badReply flags acceptance-before-build. Built on V202; not live until pushed+propagation verified.) */
 /* AICSL V202 (live V201 markers verified 2026-12-11 03:16-03:18 Dhaka, Blockchain retest 1 question no retry still PARTIAL in displayed answer: badge in title, no testnet/mainnet/wallet wording, artefact Inputs, field testing - displayed answer matches pre-V201 code, likely cached JS/index during propagation; offline V201 sanitize of exact answer adds testnet/wallet/supply-chain Inputs but prototype->system rename breaks service name/missingItems and field-testing step survives. Whole class: Blockchain Prototype / Proof of Concept name preserved, irrelevant field-testing/calibration step dropped+flagged for blockchain answers, dangling we-need-the-following intro removed. Built on V201; not live until pushed+propagation verified.) */
 /* AICSL V201 (live V200 Blockchain Prototype retest 2026-12-11 03:11-03:12 Dhaka: 1 question no retry; PARTIAL: no testnet/mainnet or wallet/key wording despite being asked, CTA with contact details inside step 8, 'Orderable now' badge mangled into the service title, Inputs were build artefacts not client-supplied supply-chain items, irrelevant field testing/calibration. Whole class: badge stripped from service name and replies, contact CTA sentences stripped and flagged, asked testnet/mainnet and wallet/key facets get deterministic Specifics and badReply flags, blockchain supply-chain Inputs replaced with client-supplied list. Built on V200; not live until pushed+propagation verified.) */
@@ -242,7 +242,7 @@
     if (acc203 >= 0 && build203 > acc203) return true;
     /* V204: localisation answers without glossary/native review or with
        device/field-calibration steps are not displayable as-is. */
-    if (/multilingual|localisation|localization|translation memory/.test(q201)) {
+    if (/multilingual|localisation|localization|localise|localize|translation memory|right-to-left/.test(q201)) {
       if (!/glossary/i.test(r) || !/native/i.test(r)) return true;
       if (!/field|hardware|sensor|calibration/.test(q201) && /\b(field testing|calibration|device interface \(keyboard)/i.test(r)) return true;
       if (/licensed human review/i.test(r)) return true;
@@ -262,6 +262,9 @@
       if (sign206 >= 0 && sign206 !== locSteps205.length - 1) return true;
       if (/privacy/.test(q201) && !/privacy|least-privilege|encryption/i.test(r)) return true;
       if (/accuracy/.test(q201) && !/accuracy is not promised to be error-free|accuracy limits/i.test(r)) return true;
+      /* V207: generic duplicate localisation steps / no final sign-off step. */
+      if (locSteps205.some(function (l) { return /^\d+[.)]\s+(define input languages|build terminology glossary|source text pre-processing|translation:|translated text post-processing|terminology consistency check)/i.test(l); })) return true;
+      if (!locSteps205.some(function (l) { return /written sign-off/i.test(l); })) return true;
     }
     if (truncatedReply(r)) return true;
     if (/^(i cannot|i can't|i am afraid|i'm afraid|no\b|sorry\b)/i.test(r) && r.length < 260) return true;
@@ -1483,10 +1486,10 @@
       });
       var steps204 = ls204.filter(function (l) { return /^\d+[.)]\s+/.test(l); }).join("\n");
       var insert204 = [];
-      if (!/glossary/i.test(steps204)) insert204.push("Glossary and Style Guide: Agree the glossary, do-not-translate terms, brand voice and formatting rules for dates, numbers and currency in each target language.");
+      if (!/glossary and style guide/i.test(steps204)) insert204.push("Glossary and Style Guide: Agree and approve the glossary, do-not-translate terms, brand voice and formatting rules for dates, numbers and currency in each target language.");
       if (!/translate and localise|translation and localisation|localise the (?:website|product|content)/i.test(steps204)) insert204.push("Translate and Localise the Content: Translate and localise the website and product content using the agreed glossary and translation memory, keeping placeholders, links and metadata intact.");
       if (!/native/i.test(steps204)) insert204.push("Native Human Review: A native human reviewer (native-speaker review) checks each target language for meaning, tone, grammar and cultural fit before approval.");
-      if (!/layout/i.test(steps204) || !/overflow/i.test(steps204)) insert204.push("Layout and RTL QA Checks: Check layout, text expansion and overflow, fonts and character sets, and right-to-left (RTL) direction, links and placeholders in the real pages as linguistic QA.");
+      if (!/layout/i.test(steps204) || !/overflow/i.test(steps204)) insert204.push("Layout and RTL QA Checks: Implement right-to-left (RTL) layout where a target language needs it, then check layout, text expansion and overflow, fonts and character sets, direction, links and placeholders in the real pages as linguistic QA.");
       if (insert204.length) {
         var lastStep204 = -1, uat204 = -1;
         ls204.forEach(function (l, i) { if (/^\d+[.)]\s+/.test(l)) { lastStep204 = i; if (uat204 < 0 && /(user acceptance testing|\bUAT\b|acceptance testing)/i.test(l)) uat204 = i; } });
@@ -1505,6 +1508,8 @@
           /* V206: generic dev steps superseded by canonical flow. */
           if (/^\d+[.)]\s+(define the language database|define language catalogue|define the language catalogue|configure the translation memory|configure translation memory|develop client-side validation|develop server-side validation|conduct browser compatibility testing|conduct device testing|set up the terminology management system|set up terminology management)/i.test(l)) return false;
           if (/\b(device testing|browser compatibility testing|terminology management system)\b/i.test(l) && !/device|browser/i.test(q204)) return false;
+          /* V207: generic duplicate localisation steps superseded. */
+          if (/^\d+[.)]\s+(define input languages|build terminology glossary|source text pre-processing|translation:|translated text post-processing|terminology consistency check)/i.test(l)) return false;
           return true;
         });
       }
@@ -1524,7 +1529,9 @@
                 .replace(/\bthe Reviewer\b/g, "the reviewer")
                 .replace(/\bobtain sign-off\b/gi, "obtain written sign-off")
                 .replace(/A native human reviewer checks/g, "A native human reviewer (native-speaker review) checks")
-                .replace(/\bneeds your review and sign-off\b/gi, "needs your review and written sign-off");
+                .replace(/\bneeds your review and sign-off\b/gi, "needs your review and written sign-off")
+                .replace(/^(\d+[.)]\s+Layout and RTL QA Checks:) Check layout,/i, "$1 Implement right-to-left (RTL) layout where a target language needs it, then check layout,")
+                .replace(/^(\d+[.)]\s+Glossary and Style Guide:) Agree the glossary,/i, "$1 Agree and approve the glossary,");
       });
       /* V205 order: glossary -> translate -> native review -> layout/RTL QA. */
       (function () {
@@ -1537,6 +1544,17 @@
       })();
       var n204 = 0;
       r = ls204.map(function (line) { return /^\d+[.)]\s+/.test(line) ? line.replace(/^\d+([.)]\s+)/, function (m, p) { n204 += 1; return n204 + p; }) : line; }).join("\n");
+      /* V207: publish + acceptance + written sign-off guaranteed as final step. */
+      (function () {
+        var ls207 = r.split("\n");
+        var has207 = ls207.some(function (l) { return /^\d+[.)]\s+/.test(l) && /written sign-off/i.test(l); });
+        if (has207) return;
+        var last207 = -1, count207 = 0;
+        ls207.forEach(function (l, i) { if (/^\d+[.)]\s+/.test(l)) { last207 = i; count207 += 1; } });
+        if (last207 < 0) return;
+        ls207.splice(last207 + 1, 0, (count207 + 1) + ". Publish, Acceptance and Written Sign-Off: Publish the localised pages to the agreed environment, run acceptance checks against the agreed criteria in each target language, and release only after your written sign-off for that language.");
+        r = ls207.join("\n");
+      })();
       /* V206: acceptance/written sign-off is the last step. */
       (function () {
         var ls206 = r.split("\n");
