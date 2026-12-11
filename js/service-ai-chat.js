@@ -1,3 +1,4 @@
+/* AICSL V203 (live V202 verified 2026-12-11 03:21-03:22 Dhaka, Blockchain retest 1 question no retry: Inputs/Specifics/testnet/wallet/privacy/sign-off/delivery-lock now correct, field-testing step gone; still PARTIAL: card/H1 title 'Blockchain Orderable now / Proof of Concept' and panel intro dropped Prototype because the v93 wording layer replaces every 'Prototype' with 'Orderable now', and steps illogical - validation/review/acceptance before build/deploy nodes and develop/deploy smart contracts. Whole class: v93 protects/restores the legitimate Prototype / Proof of Concept service name, serviceName restores it, sanitize moves validation/review/acceptance steps after build/develop/deploy steps and renumbers, badReply flags acceptance-before-build. Built on V202; not live until pushed+propagation verified.) */
 /* AICSL V202 (live V201 markers verified 2026-12-11 03:16-03:18 Dhaka, Blockchain retest 1 question no retry still PARTIAL in displayed answer: badge in title, no testnet/mainnet/wallet wording, artefact Inputs, field testing - displayed answer matches pre-V201 code, likely cached JS/index during propagation; offline V201 sanitize of exact answer adds testnet/wallet/supply-chain Inputs but prototype->system rename breaks service name/missingItems and field-testing step survives. Whole class: Blockchain Prototype / Proof of Concept name preserved, irrelevant field-testing/calibration step dropped+flagged for blockchain answers, dangling we-need-the-following intro removed. Built on V201; not live until pushed+propagation verified.) */
 /* AICSL V201 (live V200 Blockchain Prototype retest 2026-12-11 03:11-03:12 Dhaka: 1 question no retry; PARTIAL: no testnet/mainnet or wallet/key wording despite being asked, CTA with contact details inside step 8, 'Orderable now' badge mangled into the service title, Inputs were build artefacts not client-supplied supply-chain items, irrelevant field testing/calibration. Whole class: badge stripped from service name and replies, contact CTA sentences stripped and flagged, asked testnet/mainnet and wallet/key facets get deterministic Specifics and badReply flags, blockchain supply-chain Inputs replaced with client-supplied list. Built on V200; not live until pushed+propagation verified.) */
 /* AICSL V200 (live V199 Fish Pond retest 2026-12-11 00:53-00:55 Dhaka: sw v199 + JS V199 markers live, homepage 221/42 Showing 221/221, exact search 1 match, 1 question no retry without service name; PARTIAL: plain 'water quality' and plain 'feeding' in a long planning list triggered no numeric dissolved-oxygen/pH/feeding specifics because triggers required the exact terms/schedule words, 'PH' capitalisation, duplicate Acceptance Testing steps. Whole class: fish-context water-quality facet adds numeric DO+pH, plain feeding in long fish planning adds ration schedule, PH normalised to pH and flagged, duplicate acceptance-testing step dropped keeping sign-off step, badReply flags all. Built on V199; not live until pushed+propagation verified.) */
@@ -44,7 +45,7 @@
   }
   function serviceName(panel) {
     var h1 = document.querySelector("h1");
-    var name = h1 ? clean(h1.textContent, 90).replace(/\borderable now\b/gi, "").replace(/\s+/g, " ").trim() : "";
+    var name = h1 ? clean(h1.textContent, 90).replace(/\bBlockchain\s+Orderable now\s*\/\s*Proof of Concept\b/gi, "Blockchain Prototype / Proof of Concept").replace(/\bBlockchain\s*\/\s*Proof of Concept\b/gi, "Blockchain Prototype / Proof of Concept").replace(/\borderable now\b/gi, "").replace(/\s+/g, " ").trim() : "";
     if (!name || /aicsl/i.test(name) && name.length < 30) {
       var slug = slugFromPath();
       name = slug ? slug.replace(/-/g, " ") : "this service";
@@ -233,6 +234,11 @@
     if (/testnet|mainnet/.test(q201) && !(/testnet/i.test(r) && /mainnet/i.test(r))) return true;
     if (/wallet|private key|seed phrase/.test(q201) && !(/wallet/i.test(r) && /(private key|seed phrase)/i.test(r))) return true;
     if (/blockchain|smart contract|testnet|mainnet/.test(q201) && !/field|hardware|device|sensor|calibration/.test(q201) && /\b(field testing|field test|calibration)\b/i.test(r)) return true; /* V202 */
+    /* V203: acceptance/review before build/develop/deploy = illogical order. */
+    var stepLines203 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+    var acc203 = stepLines203.findIndex(function (l) { return /acceptance testing|finali[sz]e the acceptance|thorough review|ready for deployment/i.test(l); });
+    var build203 = -1; stepLines203.forEach(function (l, i) { if (/\b(build|develop|deploy|implement)\b/i.test(l)) build203 = i; });
+    if (acc203 >= 0 && build203 > acc203) return true;
     if (truncatedReply(r)) return true;
     if (/^(i cannot|i can't|i am afraid|i'm afraid|no\b|sorry\b)/i.test(r) && r.length < 260) return true;
     if (/\b(intake|simulate|team[- ]handover|prototype[- ]config|working version|draft-only)\b/i.test(r) || /\(gate:/i.test(r)) return true;
@@ -1402,6 +1408,29 @@
       }
       if (changed) { var nn = 0; r = ls.map(function (l) { return /^\d+[.)]\s+/.test(l) ? l.replace(/^\d+([.)]\s+)/, function (m, p) { nn += 1; return nn + p; }) : l; }).join("\n"); }
       r = r.replace(/\bPH\b/g, "pH"); /* bullet capitalisation can re-create PH from pH after a colon */
+    })();
+    /* V203: validation/review/acceptance steps must not precede the
+       build/develop/deploy steps they validate; move them after the last
+       build step (stable order) and renumber. */
+    (function () {
+      var ls = r.split("\n");
+      var stepIdx = [];
+      ls.forEach(function (l, i) { if (/^\d+[.)]\s+/.test(l)) stepIdx.push(i); });
+      if (stepIdx.length < 3) return;
+      var lateRe = /acceptance testing|finali[sz]e the acceptance|thorough review|ready for deployment|validate the [^\n]*functionality/i;
+      var buildRe = /\b(build|develop|deploy|implement)\b/i;
+      var lastBuildPos = -1;
+      stepIdx.forEach(function (li, pos) { if (buildRe.test(ls[li]) && !lateRe.test(ls[li])) lastBuildPos = pos; });
+      if (lastBuildPos < 0) return;
+      var latePos = stepIdx.map(function (li, pos) { return lateRe.test(ls[li]) ? pos : -1; }).filter(function (p) { return p >= 0 && p < lastBuildPos; });
+      if (!latePos.length) return;
+      var steps = stepIdx.map(function (li) { return ls[li].replace(/^\d+[.)]\s+/, ""); });
+      var late = latePos.map(function (p) { return steps[p]; });
+      var rest = steps.filter(function (_, p) { return latePos.indexOf(p) < 0; });
+      var insertAt = lastBuildPos - latePos.length + 1;
+      var ordered = rest.slice(0, insertAt).concat(late, rest.slice(insertAt));
+      stepIdx.forEach(function (li, pos) { ls[li] = (pos + 1) + ". " + ordered[pos]; });
+      r = ls.join("\n");
     })();
     return r;
   }

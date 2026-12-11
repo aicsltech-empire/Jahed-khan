@@ -1,3 +1,4 @@
+/* AICSL V203: wording layer must not mangle the legitimate service name Blockchain Prototype / Proof of Concept (Prototype there is part of the name, not a status badge); protect and restore it. */
 /* AICSL V168 (live V167 panel still showed internal 'AI stack: LLM codegen' + gate/arrow workflow from another renderer and oversized voice checkbox: REPL now humanises those labels/notation in every text node outside own panel, checkbox sized with !important CSS). V167 (panel unchanged from V166; cache-bust so plain-English labels propagate). V166 panel wording: workflow parenthetical gate/arrow notation stripped, tools label plain English, card chips humanised. V165 panel wording: visitor-facing specialist/mode/workflow labels in plain English, no internal archetype codes (ai-builds-draft-human-gate etc). V93: every service visibly carries its own AI pipeline in its own view.
    Honest presentation: orderable real service, AI builds a draft, delivery stays
    locked until the owner confirms payment and releases it. No invented clients. */
@@ -26,9 +27,9 @@ function cleanText(root){
     if(p.closest&&p.closest("#aicsl-service-ai-v93"))return NodeFilter.FILTER_REJECT;
     return NodeFilter.FILTER_ACCEPT}});
   var nodes=[]; while(w.nextNode())nodes.push(w.currentNode);
-  nodes.forEach(function(n){var v=n.nodeValue,o=v;REPL.forEach(function(r){v=v.replace(r[0],r[1])});
+  nodes.forEach(function(n){var v=n.nodeValue,o=v;v=v.replace(/\bBlockchain\s+Orderable now\s*\/\s*Proof of Concept\b/gi,"Blockchain \u0001 / Proof of Concept").replace(/\bPrototype(?=\s*\/\s*Proof of Concept)/g,"\u0001");REPL.forEach(function(r){v=v.replace(r[0],r[1])});v=v.replace(/\u0001/g,"Prototype");
     if(v!==o)n.nodeValue=v;});
-  if(document.title){var t=document.title;REPL.forEach(function(r){t=t.replace(r[0],r[1])});
+  if(document.title){var t=document.title;t=t.replace(/\bBlockchain\s+Orderable now\s*\/\s*Proof of Concept\b/gi,"Blockchain \u0001 / Proof of Concept").replace(/\bPrototype(?=\s*\/\s*Proof of Concept)/g,"\u0001");REPL.forEach(function(r){t=t.replace(r[0],r[1])});t=t.replace(/\u0001/g,"Prototype");
     t=t.replace(/\s+— AICSL Real service\s*$/," — AICSL"); if(t!==document.title)document.title=t;}
 }
 function slugFromHash(){
