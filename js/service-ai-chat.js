@@ -1,4 +1,4 @@
-/* AICSL V204 (live V203 Multilingual Localisation retest 2026-12-11 09:00-09:01 Dhaka, 1 question no retry: PARTIAL - generic component Inputs with no source content/target languages/glossary, no translation production step, no glossary, no native review, RTL only as field testing/calibration, ill-fitting device-interface keyboard/mouse step, licensed human review wording, no accuracy limit. Whole class: localisation Inputs replaced with client-supplied source/target/glossary list naming asked languages, device/field-calibration steps dropped+flagged, glossary/translate/native-review/layout-RTL-QA steps inserted before acceptance when missing, accuracy no-error-free-guarantee Specifics, badReply flags the class. Built on V203; not live until pushed+propagation verified.) */
+/* AICSL V205 (live V204 Multilingual Localisation retest 2026-12-11 15:40-15:42 Dhaka, 1 question no retry: PARTIAL - Inputs/glossary/native/RTL/accuracy/privacy/quotation/lock all present, BUT 13 steps with duplicated translate (6/10), review (8/11) and terminology (3/9), glossary agreed at step 9 after translation at step 6, inconsistent title casing, capitalised Reviewer, sign-off not stated as written. Whole class: canonical glossary/translate/native/layout steps supersede generic duplicate translate/review/term-base/device-test steps, step list capped by dedupe, written sign-off wording, Title Case canonical titles, badReply flags >10 steps / duplicate translate-review / glossary-after-translate. Built on V204; not live until pushed+propagation verified.) V204 (live V203 Multilingual Localisation retest 2026-12-11 09:00-09:01 Dhaka, 1 question no retry: PARTIAL - generic component Inputs with no source content/target languages/glossary, no translation production step, no glossary, no native review, RTL only as field testing/calibration, ill-fitting device-interface keyboard/mouse step, licensed human review wording, no accuracy limit. Whole class: localisation Inputs replaced with client-supplied source/target/glossary list naming asked languages, device/field-calibration steps dropped+flagged, glossary/translate/native-review/layout-RTL-QA steps inserted before acceptance when missing, accuracy no-error-free-guarantee Specifics, badReply flags the class. Built on V203; not live until pushed+propagation verified.) */
 /* AICSL V203 (live V202 verified 2026-12-11 03:21-03:22 Dhaka, Blockchain retest 1 question no retry: Inputs/Specifics/testnet/wallet/privacy/sign-off/delivery-lock now correct, field-testing step gone; still PARTIAL: card/H1 title 'Blockchain Orderable now / Proof of Concept' and panel intro dropped Prototype because the v93 wording layer replaces every 'Prototype' with 'Orderable now', and steps illogical - validation/review/acceptance before build/deploy nodes and develop/deploy smart contracts. Whole class: v93 protects/restores the legitimate Prototype / Proof of Concept service name, serviceName restores it, sanitize moves validation/review/acceptance steps after build/develop/deploy steps and renumbers, badReply flags acceptance-before-build. Built on V202; not live until pushed+propagation verified.) */
 /* AICSL V202 (live V201 markers verified 2026-12-11 03:16-03:18 Dhaka, Blockchain retest 1 question no retry still PARTIAL in displayed answer: badge in title, no testnet/mainnet/wallet wording, artefact Inputs, field testing - displayed answer matches pre-V201 code, likely cached JS/index during propagation; offline V201 sanitize of exact answer adds testnet/wallet/supply-chain Inputs but prototype->system rename breaks service name/missingItems and field-testing step survives. Whole class: Blockchain Prototype / Proof of Concept name preserved, irrelevant field-testing/calibration step dropped+flagged for blockchain answers, dangling we-need-the-following intro removed. Built on V201; not live until pushed+propagation verified.) */
 /* AICSL V201 (live V200 Blockchain Prototype retest 2026-12-11 03:11-03:12 Dhaka: 1 question no retry; PARTIAL: no testnet/mainnet or wallet/key wording despite being asked, CTA with contact details inside step 8, 'Orderable now' badge mangled into the service title, Inputs were build artefacts not client-supplied supply-chain items, irrelevant field testing/calibration. Whole class: badge stripped from service name and replies, contact CTA sentences stripped and flagged, asked testnet/mainnet and wallet/key facets get deterministic Specifics and badReply flags, blockchain supply-chain Inputs replaced with client-supplied list. Built on V200; not live until pushed+propagation verified.) */
@@ -180,7 +180,7 @@
          delivery is released') are covered by roles/Limits/delivery-lock
          sections, not build steps - parsing them as missing modules
          forced a needless retry live on V193. */
-      .filter(function (x) { return x.length > 1 && x.length < 60 && !/\b(inputs?|step[- ]by[- ]step|build steps?|needed from|photos?|images?|pictures?|alone)\b/.test(x) && !/^(who does what|limits|how delivery is released|delivery release|approvals?|testnet versus mainnet limits|wallet|key security|how ordering|delivery work|ordering and delivery|blockchain prototype|a blockchain prototype|access\/privacy|ordering|delivery|accuracy|sign-off|privacy|access)$/.test(x) && !/^what are the limits\b/.test(x) && !/\b(thresholds?|alert level|feeding|mortality|connectivity|power limits|quotation|amounts?|dissolved[- ]oxygen|ph alert)\b/.test(x) && !/^your limits\b/.test(x); })
+      .filter(function (x) { return x.length > 1 && x.length < 60 && !/\b(inputs?|step[- ]by[- ]step|build steps?|needed from|photos?|images?|pictures?|alone)\b/.test(x) && !/^(who does what|limits|how delivery is released|delivery release|approvals?|testnet versus mainnet limits|wallet|key security|how ordering|delivery work|ordering and delivery|blockchain prototype|a blockchain prototype|access\/privacy|ordering|delivery|accuracy|accuracy limits|written sign-off|sign-off|privacy|access)$/.test(x) && !/^what are the limits\b/.test(x) && !/\b(thresholds?|alert level|feeding|mortality|connectivity|power limits|quotation|amounts?|dissolved[- ]oxygen|ph alert)\b/.test(x) && !/^your limits\b/.test(x); })
       .map(function (x) {
         x = x.replace(/^a\s+/, "").replace(/\s+(from|to)\s+.*$/, "").trim();
         if (/^sample tracking\b/.test(x)) return "sample tracking";
@@ -246,6 +246,15 @@
       if (!/glossary/i.test(r) || !/native/i.test(r)) return true;
       if (!/field|hardware|sensor|calibration/.test(q201) && /\b(field testing|calibration|device interface \(keyboard)/i.test(r)) return true;
       if (/licensed human review/i.test(r)) return true;
+      /* V205: duplicated/overlong localisation step lists, glossary after translate. */
+      var locSteps205 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (locSteps205.length > 10) return true;
+      var tr205 = locSteps205.filter(function (l) { return /^\d+[.)]\s+(translate content|translate and localise)/i.test(l); });
+      var rv205 = locSteps205.filter(function (l) { return /^\d+[.)]\s+(review and validate|native human review)/i.test(l); });
+      if (tr205.length > 1 || rv205.length > 1) return true;
+      var g205 = locSteps205.findIndex(function (l) { return /glossary and style guide/i.test(l); });
+      var t205 = locSteps205.findIndex(function (l) { return /^\d+[.)]\s+translate/i.test(l); });
+      if (g205 >= 0 && t205 >= 0 && g205 > t205) return true;
     }
     if (truncatedReply(r)) return true;
     if (/^(i cannot|i can't|i am afraid|i'm afraid|no\b|sorry\b)/i.test(r) && r.length < 260) return true;
@@ -1467,20 +1476,52 @@
       });
       var steps204 = ls204.filter(function (l) { return /^\d+[.)]\s+/.test(l); }).join("\n");
       var insert204 = [];
-      if (!/glossary/i.test(steps204)) insert204.push("Glossary and style guide: Agree the glossary, do-not-translate terms, brand voice and formatting rules for dates, numbers and currency in each target language.");
-      if (!/translate and localise|translation and localisation|localise the (?:website|product|content)/i.test(steps204)) insert204.push("Translate and localise the content: Translate and localise the website and product content using the agreed glossary and translation memory, keeping placeholders, links and metadata intact.");
-      if (!/native/i.test(steps204)) insert204.push("Native human review: A native human reviewer checks each target language for meaning, tone, grammar and cultural fit before approval.");
-      if (!/layout/i.test(steps204) || !/overflow/i.test(steps204)) insert204.push("Layout and RTL QA checks: Check layout, text expansion and overflow, fonts and character sets, and right-to-left (RTL) direction, links and placeholders in the real pages as linguistic QA.");
+      if (!/glossary/i.test(steps204)) insert204.push("Glossary and Style Guide: Agree the glossary, do-not-translate terms, brand voice and formatting rules for dates, numbers and currency in each target language.");
+      if (!/translate and localise|translation and localisation|localise the (?:website|product|content)/i.test(steps204)) insert204.push("Translate and Localise the Content: Translate and localise the website and product content using the agreed glossary and translation memory, keeping placeholders, links and metadata intact.");
+      if (!/native/i.test(steps204)) insert204.push("Native Human Review: A native human reviewer (native-speaker review) checks each target language for meaning, tone, grammar and cultural fit before approval.");
+      if (!/layout/i.test(steps204) || !/overflow/i.test(steps204)) insert204.push("Layout and RTL QA Checks: Check layout, text expansion and overflow, fonts and character sets, and right-to-left (RTL) direction, links and placeholders in the real pages as linguistic QA.");
       if (insert204.length) {
         var lastStep204 = -1, uat204 = -1;
         ls204.forEach(function (l, i) { if (/^\d+[.)]\s+/.test(l)) { lastStep204 = i; if (uat204 < 0 && /(user acceptance testing|\bUAT\b|acceptance testing)/i.test(l)) uat204 = i; } });
         var at204 = uat204 >= 0 ? uat204 : lastStep204;
         if (at204 >= 0) ls204 = ls204.slice(0, at204).concat(insert204.map(function (t) { return "1. " + t; }), ls204.slice(at204));
       }
+      /* V205 dedupe: canonical steps supersede generic duplicates. */
+      var hasCanon205 = ls204.some(function (l) { return /translate and localise/i.test(l); }) && ls204.some(function (l) { return /native human review/i.test(l); });
+      if (hasCanon205) {
+        ls204 = ls204.filter(function (l) {
+          if (!/^\d+[.)]\s+/.test(l)) return true;
+          if (/^\d+[.)]\s+translate content:/i.test(l)) return false;
+          if (/^\d+[.)]\s+review and validate/i.test(l)) return false;
+          if (/^\d+[.)]\s+build term base:/i.test(l)) return false;
+          if (/^\d+[.)]\s+test localised content:/i.test(l) && /devices and browsers/i.test(l) && ls204.some(function (x) { return /layout and rtl qa/i.test(x); })) return false;
+          return true;
+        });
+      }
+      ls204 = ls204.map(function (l) {
+        return l.replace(/^(\d+[.)]\s+)Glossary and style guide:/i, "$1Glossary and Style Guide:")
+                .replace(/^(\d+[.)]\s+)Translate and localise the content:/i, "$1Translate and Localise the Content:")
+                .replace(/^(\d+[.)]\s+)Native human review:/i, "$1Native Human Review:")
+                .replace(/^(\d+[.)]\s+)Layout and RTL QA checks:/i, "$1Layout and RTL QA Checks:")
+                .replace(/\bthe Reviewer\b/g, "the reviewer")
+                .replace(/\bobtain sign-off\b/gi, "obtain written sign-off")
+                .replace(/A native human reviewer checks/g, "A native human reviewer (native-speaker review) checks")
+                .replace(/\bneeds your review and sign-off\b/gi, "needs your review and written sign-off");
+      });
+      /* V205 order: glossary -> translate -> native review -> layout/RTL QA. */
+      (function () {
+        var canon205 = [/glossary and style guide/i, /translate and localise/i, /native human review/i, /layout and rtl qa/i];
+        var idx205 = [];
+        ls204.forEach(function (l, i) { if (/^\d+[.)]\s+/.test(l) && canon205.some(function (re) { return re.test(l); })) idx205.push(i); });
+        if (idx205.length < 2) return;
+        var ordered205 = canon205.map(function (re) { return ls204.find(function (l) { return /^\d+[.)]\s+/.test(l) && re.test(l); }); }).filter(Boolean);
+        idx205.forEach(function (li, pos) { if (ordered205[pos]) ls204[li] = ordered205[pos]; });
+      })();
       var n204 = 0;
       r = ls204.map(function (line) { return /^\d+[.)]\s+/.test(line) ? line.replace(/^\d+([.)]\s+)/, function (m, p) { n204 += 1; return n204 + p; }) : line; }).join("\n");
+      r = r.replace(/Localisation accuracy limit:/g, "Localisation accuracy limits:");
       if (!/accuracy is not promised to be error-free/i.test(r)) {
-        var spec204 = "Localisation accuracy limit: native human review and QA reduce errors, but accuracy is not promised to be error-free; final wording in each language needs your review and sign-off before release.";
+        var spec204 = "Localisation accuracy limits: native human review and QA reduce errors, but accuracy is not promised to be error-free; final wording in each language needs your review and written sign-off before release.";
         if (/\nSpecifics \(/.test(r)) r = r.replace(/(\nSpecifics \([^\n]*?)(\n+Limits:)/, "$1 " + spec204 + "$2");
         else { var lim204 = r.search(/\n+Limits:/); r = lim204 >= 0 ? r.slice(0, lim204) + "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + spec204 + r.slice(lim204) : r + "\n\n" + spec204; }
       }
