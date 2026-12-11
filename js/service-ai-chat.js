@@ -1,4 +1,4 @@
-/* AICSL V205 (live V204 Multilingual Localisation retest 2026-12-11 15:40-15:42 Dhaka, 1 question no retry: PARTIAL - Inputs/glossary/native/RTL/accuracy/privacy/quotation/lock all present, BUT 13 steps with duplicated translate (6/10), review (8/11) and terminology (3/9), glossary agreed at step 9 after translation at step 6, inconsistent title casing, capitalised Reviewer, sign-off not stated as written. Whole class: canonical glossary/translate/native/layout steps supersede generic duplicate translate/review/term-base/device-test steps, step list capped by dedupe, written sign-off wording, Title Case canonical titles, badReply flags >10 steps / duplicate translate-review / glossary-after-translate. Built on V204; not live until pushed+propagation verified.) V204 (live V203 Multilingual Localisation retest 2026-12-11 09:00-09:01 Dhaka, 1 question no retry: PARTIAL - generic component Inputs with no source content/target languages/glossary, no translation production step, no glossary, no native review, RTL only as field testing/calibration, ill-fitting device-interface keyboard/mouse step, licensed human review wording, no accuracy limit. Whole class: localisation Inputs replaced with client-supplied source/target/glossary list naming asked languages, device/field-calibration steps dropped+flagged, glossary/translate/native-review/layout-RTL-QA steps inserted before acceptance when missing, accuracy no-error-free-guarantee Specifics, badReply flags the class. Built on V203; not live until pushed+propagation verified.) */
+/* AICSL V206 (live V205 Multilingual Localisation retest 2026-12-11 19:27-19:29 Dhaka, 1 question no retry: PARTIAL - Inputs/glossary-before-translate/native/RTL/quotation/lock present, BUT 12 steps with generic dev steps 1-6 (language database, translation-memory config, client/server validation, browser/device testing) before glossary, terminology-system step 12 after written sign-off in step 11, accuracy limits and privacy absent despite being asked. Whole class: canonical localisation flow supersedes generic dev/device/browser/terminology-system steps, acceptance/sign-off moved last, accuracy+privacy sentences guaranteed inside Specifics, badReply flags device/browser testing, sign-off-not-last, asked-but-absent privacy/accuracy. Built on V205; not live until pushed+propagation verified.) V205 (live V204 Multilingual Localisation retest 2026-12-11 15:40-15:42 Dhaka, 1 question no retry: PARTIAL - Inputs/glossary/native/RTL/accuracy/privacy/quotation/lock all present, BUT 13 steps with duplicated translate (6/10), review (8/11) and terminology (3/9), glossary agreed at step 9 after translation at step 6, inconsistent title casing, capitalised Reviewer, sign-off not stated as written. Whole class: canonical glossary/translate/native/layout steps supersede generic duplicate translate/review/term-base/device-test steps, step list capped by dedupe, written sign-off wording, Title Case canonical titles, badReply flags >10 steps / duplicate translate-review / glossary-after-translate. Built on V204; not live until pushed+propagation verified.) V204 (live V203 Multilingual Localisation retest 2026-12-11 09:00-09:01 Dhaka, 1 question no retry: PARTIAL - generic component Inputs with no source content/target languages/glossary, no translation production step, no glossary, no native review, RTL only as field testing/calibration, ill-fitting device-interface keyboard/mouse step, licensed human review wording, no accuracy limit. Whole class: localisation Inputs replaced with client-supplied source/target/glossary list naming asked languages, device/field-calibration steps dropped+flagged, glossary/translate/native-review/layout-RTL-QA steps inserted before acceptance when missing, accuracy no-error-free-guarantee Specifics, badReply flags the class. Built on V203; not live until pushed+propagation verified.) */
 /* AICSL V203 (live V202 verified 2026-12-11 03:21-03:22 Dhaka, Blockchain retest 1 question no retry: Inputs/Specifics/testnet/wallet/privacy/sign-off/delivery-lock now correct, field-testing step gone; still PARTIAL: card/H1 title 'Blockchain Orderable now / Proof of Concept' and panel intro dropped Prototype because the v93 wording layer replaces every 'Prototype' with 'Orderable now', and steps illogical - validation/review/acceptance before build/deploy nodes and develop/deploy smart contracts. Whole class: v93 protects/restores the legitimate Prototype / Proof of Concept service name, serviceName restores it, sanitize moves validation/review/acceptance steps after build/develop/deploy steps and renumbers, badReply flags acceptance-before-build. Built on V202; not live until pushed+propagation verified.) */
 /* AICSL V202 (live V201 markers verified 2026-12-11 03:16-03:18 Dhaka, Blockchain retest 1 question no retry still PARTIAL in displayed answer: badge in title, no testnet/mainnet/wallet wording, artefact Inputs, field testing - displayed answer matches pre-V201 code, likely cached JS/index during propagation; offline V201 sanitize of exact answer adds testnet/wallet/supply-chain Inputs but prototype->system rename breaks service name/missingItems and field-testing step survives. Whole class: Blockchain Prototype / Proof of Concept name preserved, irrelevant field-testing/calibration step dropped+flagged for blockchain answers, dangling we-need-the-following intro removed. Built on V201; not live until pushed+propagation verified.) */
 /* AICSL V201 (live V200 Blockchain Prototype retest 2026-12-11 03:11-03:12 Dhaka: 1 question no retry; PARTIAL: no testnet/mainnet or wallet/key wording despite being asked, CTA with contact details inside step 8, 'Orderable now' badge mangled into the service title, Inputs were build artefacts not client-supplied supply-chain items, irrelevant field testing/calibration. Whole class: badge stripped from service name and replies, contact CTA sentences stripped and flagged, asked testnet/mainnet and wallet/key facets get deterministic Specifics and badReply flags, blockchain supply-chain Inputs replaced with client-supplied list. Built on V200; not live until pushed+propagation verified.) */
@@ -255,6 +255,13 @@
       var g205 = locSteps205.findIndex(function (l) { return /glossary and style guide/i.test(l); });
       var t205 = locSteps205.findIndex(function (l) { return /^\d+[.)]\s+translate/i.test(l); });
       if (g205 >= 0 && t205 >= 0 && g205 > t205) return true;
+      /* V206: generic dev/device/browser steps, sign-off not last,
+         asked privacy/accuracy absent. */
+      if (!/device|browser/.test(q201) && locSteps205.some(function (l) { return /\b(device testing|browser compatibility testing|client-side validation for language|server-side validation for language|terminology management system)\b/i.test(l); })) return true;
+      var sign206 = locSteps205.findIndex(function (l) { return /written sign-off|obtain sign-off/i.test(l); });
+      if (sign206 >= 0 && sign206 !== locSteps205.length - 1) return true;
+      if (/privacy/.test(q201) && !/privacy|least-privilege|encryption/i.test(r)) return true;
+      if (/accuracy/.test(q201) && !/accuracy is not promised to be error-free|accuracy limits/i.test(r)) return true;
     }
     if (truncatedReply(r)) return true;
     if (/^(i cannot|i can't|i am afraid|i'm afraid|no\b|sorry\b)/i.test(r) && r.length < 260) return true;
@@ -1495,9 +1502,20 @@
           if (/^\d+[.)]\s+review and validate/i.test(l)) return false;
           if (/^\d+[.)]\s+build term base:/i.test(l)) return false;
           if (/^\d+[.)]\s+test localised content:/i.test(l) && /devices and browsers/i.test(l) && ls204.some(function (x) { return /layout and rtl qa/i.test(x); })) return false;
+          /* V206: generic dev steps superseded by canonical flow. */
+          if (/^\d+[.)]\s+(define the language database|define language catalogue|define the language catalogue|configure the translation memory|configure translation memory|develop client-side validation|develop server-side validation|conduct browser compatibility testing|conduct device testing|set up the terminology management system|set up terminology management)/i.test(l)) return false;
+          if (/\b(device testing|browser compatibility testing|terminology management system)\b/i.test(l) && !/device|browser/i.test(q204)) return false;
           return true;
         });
       }
+      /* V206: canonical flow keeps at least 6 substantive steps. */
+      (function () {
+        var stepCount206 = ls204.filter(function (l) { return /^\d+[.)]\s+/.test(l); }).length;
+        if (stepCount206 >= 6 || stepCount206 === 0) return;
+        if (ls204.some(function (l) { return /prepare source content/i.test(l); })) return;
+        var first206 = ls204.findIndex(function (l) { return /^\d+[.)]\s+/.test(l); });
+        if (first206 >= 0) ls204.splice(first206, 0, "1. Prepare Source Content and Files: Extract the source website and app content, freeze the source version, and prepare the files with placeholders, links and metadata preserved for translation.");
+      })();
       ls204 = ls204.map(function (l) {
         return l.replace(/^(\d+[.)]\s+)Glossary and style guide:/i, "$1Glossary and Style Guide:")
                 .replace(/^(\d+[.)]\s+)Translate and localise the content:/i, "$1Translate and Localise the Content:")
@@ -1519,12 +1537,32 @@
       })();
       var n204 = 0;
       r = ls204.map(function (line) { return /^\d+[.)]\s+/.test(line) ? line.replace(/^\d+([.)]\s+)/, function (m, p) { n204 += 1; return n204 + p; }) : line; }).join("\n");
+      /* V206: acceptance/written sign-off is the last step. */
+      (function () {
+        var ls206 = r.split("\n");
+        var stepIdx206 = [];
+        ls206.forEach(function (l, i) { if (/^\d+[.)]\s+/.test(l)) stepIdx206.push(i); });
+        if (stepIdx206.length < 2) return;
+        var accPos206 = -1;
+        stepIdx206.forEach(function (li, pos) { if (/acceptance testing|written sign-off/i.test(ls206[li])) accPos206 = pos; });
+        if (accPos206 < 0 || accPos206 === stepIdx206.length - 1) return;
+        var steps206 = stepIdx206.map(function (li) { return ls206[li].replace(/^\d+[.)]\s+/, ""); });
+        var acc206 = steps206.splice(accPos206, 1)[0];
+        steps206.push(acc206);
+        stepIdx206.forEach(function (li, pos) { ls206[li] = (pos + 1) + ". " + steps206[pos]; });
+        r = ls206.join("\n");
+      })();
       r = r.replace(/Localisation accuracy limit:/g, "Localisation accuracy limits:");
-      if (!/accuracy is not promised to be error-free/i.test(r)) {
-        var spec204 = "Localisation accuracy limits: native human review and QA reduce errors, but accuracy is not promised to be error-free; final wording in each language needs your review and written sign-off before release.";
-        if (/\nSpecifics \(/.test(r)) r = r.replace(/(\nSpecifics \([^\n]*?)(\n+Limits:)/, "$1 " + spec204 + "$2");
-        else { var lim204 = r.search(/\n+Limits:/); r = lim204 >= 0 ? r.slice(0, lim204) + "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + spec204 + r.slice(lim204) : r + "\n\n" + spec204; }
+      var adds206 = [];
+      if (!/accuracy is not promised to be error-free/i.test(r)) adds206.push("Localisation accuracy limits: native human review and QA reduce errors, but accuracy is not promised to be error-free; final wording in each language needs your review and written sign-off before release.");
+      if (!/privacy|least-privilege/i.test(r)) adds206.push("Privacy: source content and translations are handled only by authorised users with least-privilege access, encryption in transit and at rest, audit trails and agreed data retention and deletion.");
+      if (adds206.length) {
+        var spec206 = adds206.join(" ");
+        if (/\nSpecifics /.test(r)) r = r.replace(/(\nSpecifics [^\n]*)/, "$1 " + spec206);
+        else { var lim206 = r.search(/\n+Limits:/); r = lim206 >= 0 ? r.slice(0, lim206) + "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + spec206 + r.slice(lim206) : r + "\n\n" + spec206; }
       }
+      r = r.replace(/no fixed price or deadline is promised here, quotation only\./gi, "price and deadline come only by quotation after owner review; no fixed price or deadline is promised here.");
+      if ((r.match(/price and deadline come only by quotation after owner review/gi) || []).length > 1) r = r.replace(/ Price and deadline come only by quotation after owner review\.(?=\s*$)/, "");
     })();
     return r;
   }
