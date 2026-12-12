@@ -1,3 +1,4 @@
+/* AICSL V232: cleanText traverses same-origin iframes so Demo/Sample badge inside live section is cleaned too. */
 /* AICSL V231: Demo/Sample/Concept whole-class variants + duplicate-workflow collapse + alt/aria/title cleaning; Proof of Concept protected. */
 /* AICSL V230: Concept heading -> Service overview; illustrative -> example (disclosure kept honest); Proof of Concept name protected. */
 /* AICSL V228: official full form Artificial Intelligence And Control Systems Lab (Jahed 2026-12-12, with And) enforced in rendered text incl hero eyebrow; founder/404 static pages corrected in same push. */
@@ -36,6 +37,7 @@ function cleanText(root){
   if(document.title){var t=document.title;t=t.replace(/\bBlockchain\s+Orderable now\s*\/\s*Proof of Concept\b/gi,"Blockchain \u0001 / Proof of Concept").replace(/Proof of Concept/g,"Proof of \u0002").replace(/\bPrototype(?=\s*\/\s*Proof of \u0002)/g,"\u0001");REPL.forEach(function(r){t=t.replace(r[0],r[1])});t=t.replace(/\u0001/g,"Prototype").replace(/\u0002/g,"Concept");
     t=t.replace(/\s+— AICSL Real service\s*$/," — AICSL"); if(t!==document.title)document.title=t;}
   if(root.querySelectorAll){root.querySelectorAll("[alt],[aria-label],[title]").forEach(function(el){["alt","aria-label","title"].forEach(function(a){var v=el.getAttribute(a);if(!v)return;var o=v;v=v.replace(/Proof of Concept/g,"Proof of \u0002");REPL.forEach(function(r){v=v.replace(r[0],r[1])});v=v.replace(/\u0002/g,"Concept");if(v!==o)el.setAttribute(a,v)})})}
+  if(root.querySelectorAll&&!root.__aicslIframePass){root.querySelectorAll("iframe").forEach(function(fr){function cleanFr(){try{var d=fr.contentDocument;if(d&&d.body){d.body.__aicslIframePass=1;cleanText(d.body)}}catch(e){}}cleanFr();if(!fr.__aicslHook){fr.__aicslHook=1;fr.addEventListener("load",function(){cleanFr();try{var d2=fr.contentDocument;if(d2&&d2.body)new MutationObserver(function(){cleanText(d2.body)}).observe(d2.body,{childList:true,subtree:true})}catch(e){}})}})}
 }
 function slugFromHash(){
   var h=location.hash.replace(/^#/,""),m=h.match(/(?:service|industry)=([a-z0-9-]+)/);
