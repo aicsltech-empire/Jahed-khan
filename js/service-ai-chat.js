@@ -1,3 +1,4 @@
+/* AICSL V250 (live V249 Inclusive Accessible Design retest 2026-12-12 17:35-17:42 Dhaka: substantive ~618-word answer, 6 Inputs, Steps 1-8 sequential, all asked facets covered, quotation+delivery-lock, no truncation/promise; BUT PARTIAL: repeated boilerplate 'as a starting example to confirm for the client case' in steps 2/5/6/8, fragment 'For a quotation after requirement review,.', unlabeled/unlabelled spelling mix. Whole class: boilerplate phrase stripped, quotation fragment completed, labelled-family UK-normalised in sanitize + flagged in badReply. Cache-bust v250. Not live until pushed+propagated verified.) */
 /* AICSL V249 - capitalisation-preserving REPL variants in service-ai-v93; cache-bust v249. */
 /* AICSL V247 - hero image swaps + simulate-traffic wording in service-ai-v93; cache-bust v247. */
 /* AICSL V247 (loader cache-bust: inline-6 loaded layer-4.js?v=195 hardcoded, so V245 POOL fix never reached browsers with cached layer-4; loader now ?v=246 + demosite.css?v=246. Cache-bust v246; not live until pushed+propagated verified.) */
@@ -266,6 +267,10 @@
         (!/only by quotation/i.test(r) || !/final delivery stays locked/i.test(r) || /specifics/i.test(r))) return true;
     /* V201: badge-in-title, in-answer contact CTA, asked testnet/wallet absent. */
     if (/\borderable now\b/i.test(r)) return true;
+    /* V250: repeated starting-example boilerplate, quotation fragment, US labelled spelling. */
+    if (/as a starting example to confirm for the client case/i.test(r)) return true;
+    if (/for a quotation after requirement review,\s*\./i.test(r)) return true;
+    if (/\b(un)?labeled\b/i.test(r)) return true;
     if (/let me know if you(?:'d| would) like to proceed|contacting us at|whatsapp \+?\d/i.test(r)) return true;
     var q201 = String(question || "").toLowerCase();
     if (/testnet|mainnet/.test(q201) && !(/testnet/i.test(r) && /mainnet/i.test(r))) return true;
@@ -813,6 +818,13 @@
     r = r.replace(/confirm for your case and owner review before the build starts/gi, "confirm them for your case during owner review before the build starts")
       .replace(/\balone cannot by itself\b/gi, "cannot by itself")
       .replace(/\bPH\b/g, "pH");
+    /* V250: strip repeated starting-example boilerplate, complete quotation fragment, UK labelled spelling. */
+    r = r.replace(/\s*,?\s*as a starting example to confirm for the client case\b/gi, "")
+      .replace(/\s*For a quotation after requirement review,\s*\./gi, " Price and deadline come only by quotation after requirement review.")
+      .replace(/\bUnlabeled\b/g, "Unlabelled")
+      .replace(/\bLabeled\b/g, "Labelled")
+      .replace(/\bunlabeled\b/gi, "unlabelled")
+      .replace(/\blabeled\b/gi, "labelled");
     /* V176: clean heading variants normalised before any Inputs
        prepend/replace logic, so a good answer is never duplicated. */
     r = r.replace(/^Here are the inputs and build steps for[^:\n]*:\s*\n+/i, "")
