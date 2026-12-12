@@ -1,3 +1,4 @@
+/* AICSL V239 (detail URL demo=1 rewritten to view=1 after routing settles; cache-bust v239; not live until pushed+propagated verified.) */
 /* AICSL V238 (founder photo + og:image + Person image/alternateName on founder page and homepage schema; cache-bust v238; not live until pushed+propagated verified.) */
 /* AICSL V237 (Service overview heading match widened: step heading may carry numbering prefix, V236 startswith missed it live 2026-12-12 15:12-15:13; cache-bust v237; not live until pushed+propagated verified.) */
 /* AICSL V236 (toast count sync + missing Service overview heading whole-class fix, live defects found 2026-12-12 15:07-15:10 Dhaka; cache-bust v236; not live until pushed+propagated verified.) */
