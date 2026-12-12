@@ -1,3 +1,4 @@
+/* AICSL V230: Concept heading -> Service overview; illustrative -> example (disclosure kept honest); Proof of Concept name protected. */
 /* AICSL V228: official full form Artificial Intelligence And Control Systems Lab (Jahed 2026-12-12, with And) enforced in rendered text incl hero eyebrow; founder/404 static pages corrected in same push. */
 /* AICSL V203: wording layer must not mangle the legitimate service name Blockchain Prototype / Proof of Concept (Prototype there is part of the name, not a status badge); protect and restore it. */
 /* AICSL V168 (live V167 panel still showed internal 'AI stack: LLM codegen' + gate/arrow workflow from another renderer and oversized voice checkbox: REPL now humanises those labels/notation in every text node outside own panel, checkbox sized with !important CSS). V167 (panel unchanged from V166; cache-bust so plain-English labels propagate). V166 panel wording: workflow parenthetical gate/arrow notation stripped, tools label plain English, card chips humanised. V165 panel wording: visitor-facing specialist/mode/workflow labels in plain English, no internal archetype codes (ai-builds-draft-human-gate etc). V93: every service visibly carries its own AI pipeline in its own view.
@@ -19,7 +20,8 @@ var REPL=[[/\bOpen Live Demo\b/g,"Open real service"],[/\bLive Demo\b/g,"Real se
 [/\bLLM\b/g,"AI language model"],[/\bcodegen\b/gi,"code generation"],
 [/\bhuman-gate\b/gi,"expert review"],[/\bdraft-only\b/gi,"draft"],
 [/\bowner-release\b/gi,"owner release"],[/\bai-builds-draft-human-gate\b/g,"AI builds a draft, licensed human review before delivery"],
-[/\bai-builds-draft\b/g,"AI builds a draft for owner review"],[/\bMode:/g,"How it works:"],[/ARTIFICIAL INTELLIGENCE & CONTROL SYSTEMS LAB/g,"ARTIFICIAL INTELLIGENCE AND CONTROL SYSTEMS LAB"],[/Artificial Intelligence & Control Systems Lab/g,"Artificial Intelligence And Control Systems Lab"]];
+[/\bai-builds-draft\b/g,"AI builds a draft for owner review"],[/\bMode:/g,"How it works:"],[/ARTIFICIAL INTELLIGENCE & CONTROL SYSTEMS LAB/g,"ARTIFICIAL INTELLIGENCE AND CONTROL SYSTEMS LAB"],[/Artificial Intelligence & Control Systems Lab/g,"Artificial Intelligence And Control Systems Lab"],
+[/illustrative example data/gi,"example data"],[/Illustrative data/g,"Example data"],[/illustrative data/gi,"example data"],[/Illustrative visual/g,"Example visual"],[/illustrative visual/gi,"example visual"],[/\billustrative\b/gi,"example"],[/^\s*Concept\s*$/g,"Service overview"]];
 function cleanText(root){
   if(!root)return;
   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
@@ -28,9 +30,9 @@ function cleanText(root){
     if(p.closest&&p.closest("#aicsl-service-ai-v93"))return NodeFilter.FILTER_REJECT;
     return NodeFilter.FILTER_ACCEPT}});
   var nodes=[]; while(w.nextNode())nodes.push(w.currentNode);
-  nodes.forEach(function(n){var v=n.nodeValue,o=v;v=v.replace(/\bBlockchain\s+Orderable now\s*\/\s*Proof of Concept\b/gi,"Blockchain \u0001 / Proof of Concept").replace(/\bPrototype(?=\s*\/\s*Proof of Concept)/g,"\u0001");REPL.forEach(function(r){v=v.replace(r[0],r[1])});v=v.replace(/\u0001/g,"Prototype");
+  nodes.forEach(function(n){var v=n.nodeValue,o=v;v=v.replace(/\bBlockchain\s+Orderable now\s*\/\s*Proof of Concept\b/gi,"Blockchain \u0001 / Proof of Concept").replace(/Proof of Concept/g,"Proof of \u0002").replace(/\bPrototype(?=\s*\/\s*Proof of \u0002)/g,"\u0001");REPL.forEach(function(r){v=v.replace(r[0],r[1])});v=v.replace(/\u0001/g,"Prototype").replace(/\u0002/g,"Concept");
     if(v!==o)n.nodeValue=v;});
-  if(document.title){var t=document.title;t=t.replace(/\bBlockchain\s+Orderable now\s*\/\s*Proof of Concept\b/gi,"Blockchain \u0001 / Proof of Concept").replace(/\bPrototype(?=\s*\/\s*Proof of Concept)/g,"\u0001");REPL.forEach(function(r){t=t.replace(r[0],r[1])});t=t.replace(/\u0001/g,"Prototype");
+  if(document.title){var t=document.title;t=t.replace(/\bBlockchain\s+Orderable now\s*\/\s*Proof of Concept\b/gi,"Blockchain \u0001 / Proof of Concept").replace(/Proof of Concept/g,"Proof of \u0002").replace(/\bPrototype(?=\s*\/\s*Proof of \u0002)/g,"\u0001");REPL.forEach(function(r){t=t.replace(r[0],r[1])});t=t.replace(/\u0001/g,"Prototype").replace(/\u0002/g,"Concept");
     t=t.replace(/\s+— AICSL Real service\s*$/," — AICSL"); if(t!==document.title)document.title=t;}
 }
 function slugFromHash(){
