@@ -1,3 +1,4 @@
+/* AICSL V224 (live V223 Social Media Management retest 2026-12-12 07:57-07:59 Dhaka, 1 question no retry: PARTIAL - both markers live V223, homepage Browse 221/42 Showing 221/221, search Showing 1 of 221 exact slug digital-marketing-social-media-management, own AI panel/order/WhatsApp/delivery lock, quotation x1, no truncation/price-deadline/rate-limit, BUT duplicate generic+category Inputs with dash-chained sub-items and run-on heading, invented platforms/storage/retention examples, asks for account credentials login/password, delivery lock x2, licensed human review, irrelevant field testing/calibration/power and connectivity limits, sign-off not written, no training. Whole-class fix: social media management answers rebuilt to canonical 8 Inputs / 8 steps Scope -> Authorised Account Access -> Content Calendar -> Approvals -> Scheduling/Publishing -> Engagement/Moderation -> Privacy Limits/Permissions/Audit -> Acceptance/Training/Written Sign-Off, with privacy, secrets and platform limits; badReply flags non-canonical social answers. Cache-bust v224. Built on V223; not live until pushed+propagation verified.) */
 /* AICSL V223 (live V222 Ads Campaign Dashboard retest 2026-12-12 07:46-07:48 Dhaka, 1 question no retry: PARTIAL - both markers live V222, homepage Browse 221/42 Showing 221/221, search Showing 1 of 221 exact slug digital-marketing-ads-campaign-dashboard, own AI panel/order/WhatsApp/delivery lock, quotation x1 delivery lock x1, no truncation/price-deadline/rate-limit/invented platform, BUT generic 4 Inputs, one-line steps, metric definition after dashboard visualisation, duplicate data-validation steps 6/7, no authorised platform-connection or never-send-passwords/tokens detail, no training, sign-off not written, irrelevant licensed-human-review specifics. Whole-class fix: ads campaign dashboard answers rebuilt to canonical 8 Inputs / 8 steps Metric Definitions -> Platform Connections -> UTM/Attribution -> Data Refresh/Validation -> Dashboard Views -> Alerts/Exports -> Roles/Privacy -> Acceptance/Training/Written Sign-Off, with privacy, secrets and platform-data limits; badReply flags non-canonical ads answers. Cache-bust v223. Built on V222; not live until pushed+propagation verified.) */
 /* AICSL V222 (live V221 Smart Device Companion App retest 2026-12-12 07:38-07:40 Dhaka, 1 question no retry: PARTIAL - both markers live V221, homepage Browse 221/42 Showing 221/221, search Showing 1 of 221 exact slug, own AI panel/order/WhatsApp/delivery lock, quotation x1 delivery lock x1, no truncation/price-deadline/rate-limit, BUT displayed answer generic 10 Inputs/8 steps with invented sensor types, 30C threshold, admin/user/guest, MQTT/ESP32 assumption, no device-control step, no never-send-passwords, sharing/revoke, Wi-Fi credential handling, offline behaviour, signed OTA/rollback or written sign-off. Root cause offline: sanitize of that exact answer DOES rebuild canonical, but badReply still flags canonical because missingItems parses the question phrase BLE/Wi-Fi setup and canonical said BLE and Wi-Fi Setup, causing wasteful retry; displayed generic answer may also have come from cached prior JS - not claimed certain. Whole-class fix: canonical companion input/step/acceptance now carry the exact BLE/Wi-Fi setup phrase so sanitised canonical passes badReply with no retry. Cache-bust v222. Built on V221; not live until pushed+propagation verified.) */
 /* AICSL V221 (live V220 Smart Device Companion App retest 2026-12-12 07:34-07:36 Dhaka, 1 question no retry: PARTIAL - homepage Browse 221/42, Showing 221/221, search Showing 1 of 221, exact slug consumer-products-smart-device-companion-app, own AI panel, quotation/single delivery-lock, no rate-limit/price-deadline promise, BUT generic component Inputs (Devices/Interfaces/Formats), invented SmartThings/HomeKit integration and ESP32/TensorFlow Lite Micro assumptions, run-on acceptance-criteria hyphen list, grammar defect in pairing step, truncated fragment at end of step 7, no privacy or never-send-passwords wording, no account sharing/revoke, Wi-Fi credential handling, offline behaviour or signed OTA/rollback detail, sign-off not written. Whole-class deterministic fix: smart device companion answers rebuilt to canonical Inputs + 8-step flow Scope -> Pairing/Provisioning -> BLE/Wi-Fi Setup -> Direct Control -> Notifications -> Firmware/OTA -> Roles/Sharing/Privacy -> Real-Hardware Acceptance/Written Sign-Off, with privacy, secrets and hardware limits; badReply flags non-canonical companion answers. Cache-bust v221. Built on V220; not live until pushed+propagation verified.) */
@@ -360,6 +361,29 @@
         if (/^[-\u2022]\s*(devices|interfaces|formats):/im.test(r)) return true;
         var dv223 = adsSteps223.filter(function (l) { return /data validation and testing/i.test(l); });
         if (dv223.length > 1) return true;
+      }
+    }
+
+
+    /* V224: social media management answers must carry content
+       calendar, approvals, authorised account access, scheduling/
+       publishing, privacy limits, training and written sign-off;
+       asking for credentials, invented examples, duplicate Inputs
+       and field-testing boilerplate are not displayable. */
+    if (/social media management/.test(q201) || /social media management service/i.test(r)) {
+      var socSteps224 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (socSteps224.length >= 3) {
+        if (!socSteps224.some(function (l) { return /content calendar/i.test(l); })) return true;
+        if (!socSteps224.some(function (l) { return /approval/i.test(l); })) return true;
+        if (!socSteps224.some(function (l) { return /account access/i.test(l); })) return true;
+        if (!socSteps224.some(function (l) { return /scheduling/i.test(l) && /publishing/i.test(l); })) return true;
+        if (!socSteps224.some(function (l) { return /privacy limits/i.test(l); })) return true;
+        if (!socSteps224.some(function (l) { return /training/i.test(l) && /written sign-off/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|token|api key)/i.test(r)) return true;
+        if (/licensed human review|field testing|calibration|power and connectivity limits/i.test(r)) return true;
+        if (/account credentials|sign-off from authorised users|inputs for social media management/i.test(r)) return true;
+        if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
+        if (/^[-•]\s*(devices|interfaces|formats):/im.test(r)) return true;
       }
     }
 
@@ -2124,6 +2148,48 @@
         "\n\nSteps:\n" + steps223.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics223 +
         "\n\n" + limits223;
+    })();
+
+    /* V224 deterministic canonical social-media-management flow:
+       backend gave duplicate generic/category inputs, invented
+       examples, asked for account credentials and added irrelevant
+       field-testing boilerplate, so rebuild Inputs and Steps for
+       social media management answers, preserving Limits. */
+    (function () {
+      var q224 = String(question || "");
+      var isSoc224 = /social media management/i.test(q224) || /social media management service/i.test(r);
+      if (!isSoc224) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 3) return;
+      var inputs224 = [
+        "Platforms and accounts in scope: each social platform, account, page or channel you want managed, who owns each account, and who can grant authorised account access (no platform is assumed for you; never send passwords, tokens or API keys in this chat)",
+        "Brand and audience rules: brand guidelines, tone of voice, languages, target audiences, approved wording, and claims or topics that must never be published without your specific approval",
+        "Content calendar needs: content types and formats, posting cadence you confirm, campaigns and key dates, time zones, and how far ahead the content calendar must be planned",
+        "Assets and rights: existing photos, videos, designs and copy, where they are stored, who owns the usage rights, and any consent needed before a person's image or words are published",
+        "Approvals and roles: who drafts, who reviews, who gives final approvals, escalation rules for urgent or sensitive posts, and what happens when an approver does not respond",
+        "Scheduling and publishing rules: scheduling windows, link and hashtag conventions you confirm, duplicate-post handling, and how a failed or rejected post must be reported and retried",
+        "Engagement and moderation rules: which comments and messages are in scope, reply templates you approve, moderation and escalation rules, and topics that must always go to a human on your team",
+        "Privacy limits and acceptance criteria: personal-data, consent and retention rules, reporting metrics you define, pilot accounts and period for checking, and who gives written sign-off"
+      ];
+      var steps224 = [
+        "Define Platforms, Accounts and Content Scope: Confirm the platforms, accounts, audiences, languages, content types and brand rules in scope before any build starts, so nothing is published outside what you approve.",
+        "Build Authorised Account Access and Roles: Set up account access through each platform's authorised access flow granted by the account owner, with least-privilege roles for drafting, reviewing, publishing and administering, immediate revoke handling, and no passwords shared with AICSL.",
+        "Build the Content Calendar and Asset Library: Build the content calendar with campaigns, key dates, time zones, draft states and an asset library that records usage rights and consent, so every planned post shows its owner, status and scheduled time.",
+        "Build Drafting, Approvals and Review Workflow: Build drafting and approvals with reviewer assignment, change requests, version history and escalation for sensitive posts, so no post can be scheduled or published before the approvals you require are recorded.",
+        "Build Scheduling, Publishing and Failure Handling: Build scheduling and publishing only for approved posts, with time-zone checks, duplicate-post protection, platform rejection and failure alerts, and a clear retry or manual-publish path that never posts the same content twice by accident.",
+        "Build Engagement, Inbox and Moderation Rules: Build engagement handling for the comments and messages you confirm, with approved reply templates, moderation queues and human escalation, so sensitive conversations are never answered automatically without your rules.",
+        "Configure Privacy Limits, Permissions and Audit Trails: Configure privacy limits, least-privilege permissions, consent and retention rules, and audit trails for account access, approvals, publishing and moderation actions; each user creates their own login.",
+        "Acceptance Testing, Training and Written Sign-Off: Test account access, the content calendar, approvals, scheduling and publishing, engagement rules and privacy limits on your pilot accounts, including revoked-access, rejected-post and unapproved-post cases, fix defects found and retest, train your team, and release only after your written sign-off."
+      ];
+      var specifics224 = "Privacy: account, audience and message data are restricted to authorised users with least-privilege access, encryption in transit and at rest, and the consent and retention rules you agree. Security: never send passwords, tokens, API keys or secrets in this chat; account access is granted by the account owner through each platform's authorised flow after owner review and can be revoked by you at any time. Platform limits: each platform decides its API access, publishing rules and account restrictions, reach and engagement are decided by the platform and its audience and are not promised, and sensitive claims, legal questions and crisis replies need human review on your team before publishing.";
+      var lim224 = r.search(/\n+Limits:/);
+      var limits224 = lim224 >= 0 ? r.slice(lim224).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      if (!/only by quotation/i.test(limits224)) limits224 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked/i.test(limits224)) limits224 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      r = "For AICSL's Social Media Management service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs224.map(function (t) { return "- " + t; }).join("\n") +
+        "\n\nSteps:\n" + steps224.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics224 +
+        "\n\n" + limits224;
     })();
     return r;
   }
