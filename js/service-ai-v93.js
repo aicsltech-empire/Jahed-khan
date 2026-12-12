@@ -1,3 +1,4 @@
+/* AICSL V237: overview step-heading match uses includes (numbering prefix); V236 toast fix live-verified visible-clean. */
 /* AICSL V236: stale toast "0 of 221 services shown" contradicted Showing 1/221 and 221/221 on 4 detail views (live 2026-12-12 15:07-15:10); toast now syncs to the real Showing count and is removed on detail views. technical-training-workshops lacked a standalone Service overview heading (only the step heading); insert it whole-class wherever a detail view has the step heading but no standalone heading. */
 /* AICSL V235: V234 live retest fixed demosite Sample + industry ID search, but mangled legitimate service name Sample & Specimen Tracking -> Example & Specimen Tracking; protect Sample & Specimen and control sample. */
 /* AICSL V234: demosite Sample wording whole class (See payroll sample, Sample payroll run, Sample only, sample deductions/payslip/entries/items/deals/documents/jobs etc -> example; legitimate sample tracking/ID/collection/catalogue/types/test/records/rate/size protected); placeholder attributes cleaned too. Industry-list exact-ID search augmentation in inline-2. */
@@ -91,8 +92,8 @@ function fixToastOverview(){
   });
   if(!slug||document.getElementById("aicsl-overview-heading"))return;
   var heads=document.querySelectorAll("h1,h2,h3,h4"),has=false,step=null;
-  heads.forEach(function(h){var t=(h.textContent||"").trim();if(t==="Service overview")has=true;if(!step&&t.indexOf("Service overview / live service review")===0)step=h;});
-  if(!has&&step&&step.parentNode){var h2=document.createElement("h2");h2.id="aicsl-overview-heading";h2.textContent="Service overview";step.parentNode.insertBefore(h2,step);}
+  heads.forEach(function(h){var t=(h.textContent||"").trim();if(t==="Service overview")has=true;if(!step&&t.indexOf("Service overview / live service review")>=0)step=h;});
+  if(!has){var anchor=step||document.getElementById("aicsl-service-ai-v93");if(anchor&&anchor.parentNode){var h2=document.createElement("h2");h2.id="aicsl-overview-heading";h2.textContent="Service overview";anchor.parentNode.insertBefore(h2,anchor);}}
 }
 function cardChips(){
   document.querySelectorAll("article.card").forEach(function(card){
