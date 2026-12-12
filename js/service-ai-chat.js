@@ -1,3 +1,4 @@
+/* AICSL V243 (Street Lighting hero image fix in service-ai-v93; cache-bust v243; not live until pushed+propagated verified.) */
 /* AICSL V242 (full-service-view URL demosite= rewritten to site= after routing settles, site= alias converts back on load for router; cache-bust v242; not live until pushed+propagated verified.) */
 /* AICSL V239 (detail URL demo=1 rewritten to view=1 after routing settles; cache-bust v239; not live until pushed+propagated verified.) */
 /* AICSL V238 (founder photo + og:image + Person image/alternateName on founder page and homepage schema; cache-bust v238; not live until pushed+propagated verified.) */
