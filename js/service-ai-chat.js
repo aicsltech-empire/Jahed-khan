@@ -1,4 +1,4 @@
-/* AICSL V241 (full-service-view URL demosite= rewritten to site= after routing settles, site= alias converts back on load for router; cache-bust v240; not live until pushed+propagated verified.) */
+/* AICSL V242 (full-service-view URL demosite= rewritten to site= after routing settles, site= alias converts back on load for router; cache-bust v242; not live until pushed+propagated verified.) */
 /* AICSL V239 (detail URL demo=1 rewritten to view=1 after routing settles; cache-bust v239; not live until pushed+propagated verified.) */
 /* AICSL V238 (founder photo + og:image + Person image/alternateName on founder page and homepage schema; cache-bust v238; not live until pushed+propagated verified.) */
 /* AICSL V237 (Service overview heading match widened: step heading may carry numbering prefix, V236 startswith missed it live 2026-12-12 15:12-15:13; cache-bust v237; not live until pushed+propagated verified.) */
