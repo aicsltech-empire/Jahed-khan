@@ -1,3 +1,4 @@
+/* AICSL V228 (live V227 HR & Payroll Management retest 2026-12-12 08:28-08:30 Dhaka, 1 question no retry: PARTIAL - both markers live V227, homepage Browse 221/42 Showing 221/221, search Showing 1 of 221 exact slug hrtech-hr-payroll-management, own AI panel/order/WhatsApp/delivery lock, quotation x1, delivery lock x1, no truncation/price-deadline/rate-limit, BUT generic 4 Inputs, templated catalogue/format/identifier steps 1-7, invented deduction example 50,000 BDT/10%, mid-plan provide-inputs sentence, licensed human review, no training, sign-off not written, never-send-passwords absent. Hero eyebrow, founder and 404 still read full form with & instead of And. Whole-class fix: HR/payroll answers rebuilt to canonical 8 Inputs / 8 steps Employee Records -> Attendance -> Leave -> Payroll Calculation -> Payslips -> Reports/Approvals/Locking -> Roles/Privacy/Audit -> Acceptance/Training/Written Sign-Off, with salary-data privacy and tax/labour limits; badReply flags non-canonical HR answers. Full form And enforced in wording layer, founder and 404. Cache-bust v228. Built on V227; not live until pushed+propagation verified.) */
 /* AICSL V227 (live V226 ESG retest 2026-12-12 08:18-08:20 Dhaka, 1 question: displayed answer was generic 4-Inputs archetype with Data & sensors, invented 10% threshold, field test, grammar defects, no privacy/written sign-off - canonical V226 did not trigger on the loaded page, and uppercase tagline still read ARTIFICIAL INTELLIGENCE & CONTROL SYSTEMS LAB. Whole-class fix: ESG trigger broadened to any esg+carbon mention in question or answer and steps threshold lowered, uppercase tagline corrected to AND. Cache-bust v227. Built on V226; not live until pushed+propagation verified.) */
 /* AICSL V226 (live V225 ESG & Carbon Reporting retest 2026-12-12 08:14-08:16 Dhaka, 1 question no retry: PARTIAL - both markers live V225, homepage Browse 221/42 Showing 221/221, title search Showing 1 of 221 exact slug energy-climate-esg-carbon-reporting, own AI panel/order/WhatsApp/delivery lock, quotation x1, delivery lock x1, no truncation/price-deadline/rate-limit, BUT 10 access-heavy Inputs, no organisational boundary/base year/reporting framework choice/emission-factor source/data-quality/audit-trail rules, sensors and water steps with no matching inputs, no privacy step despite employee/supply-chain data, generic acceptance, no training ownership or written sign-off. Whole-class fix: ESG/carbon answers rebuilt to canonical 8 Inputs / 8 steps Boundary/Framework -> Data Inventory/Collection -> Emission Factors/Calculation -> Data Quality/Controls -> Reporting/Disclosure -> Targets/Reduction Tracking -> Roles/Privacy/Audit -> Acceptance/Training/Written Sign-Off, with assurance limits; badReply flags non-canonical ESG answers. Also index full form corrected to Artificial Intelligence And Control Systems Lab per Jahed 2026-12-12. Cache-bust v226. Built on V225; not live until pushed+propagation verified.) */
 /* AICSL V225 (live V224 School Management System retest 2026-12-12 08:08-08:09 Dhaka, 1 question no retry: PARTIAL - both markers live V224, homepage Browse 221/42 Showing 221/221, search Showing 2 of 221 exact slug edtech-school-management-system, own AI panel/order/WhatsApp/delivery lock, quotation x1, delivery lock x1, no truncation/price-deadline/rate-limit, BUT 9 component-style Inputs with assumed payment gateway and email/SMS/mobile-app channels, login credentials listed as a parent input, run-on acceptance-criteria transition, licensed human review, no data-migration, privacy only generic in Specifics with no privacy step, no training, sign-off not written. Whole-class fix: school management answers rebuilt to canonical 8 Inputs / 8 steps Student Records/Admissions -> Admissions/Data Migration -> Attendance -> Timetables -> Fees -> Parent Communication -> Roles/Permissions/Privacy/Audit -> Acceptance/Training/Written Sign-Off, with child-data privacy, secrets and safeguarding limits; badReply flags non-canonical school answers. Cache-bust v225. Built on V224; not live until pushed+propagation verified.) */
@@ -390,6 +391,30 @@
         if (/licensed human review|field testing|calibration|power and connectivity limits|data & sensors/i.test(r)) return true;
         if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
         if (/^[-•]\s*(devices|interfaces|formats):/im.test(r)) return true;
+      }
+    }
+
+
+    /* V228: HR/payroll answers must carry employee records,
+       attendance, leave, payroll calculation, payslips, reports/
+       approvals, roles/privacy step, training and written sign-off;
+       generic inputs, templated catalogue steps and invented
+       deduction thresholds are not displayable. */
+    if (!/\berp\b|business management/.test(q201) && (((/\bhr\b/.test(q201) && /payroll/.test(q201))) || /hr & payroll management|hr and payroll management system/i.test(r))) {
+      var hrSteps228 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (hrSteps228.length >= 3) {
+        if (!hrSteps228.some(function (l) { return /employee records/i.test(l); })) return true;
+        if (!hrSteps228.some(function (l) { return /attendance/i.test(l); })) return true;
+        if (!hrSteps228.some(function (l) { return /leave/i.test(l); })) return true;
+        if (!hrSteps228.some(function (l) { return /payroll calculation/i.test(l); })) return true;
+        if (!hrSteps228.some(function (l) { return /payslip/i.test(l); })) return true;
+        if (!hrSteps228.some(function (l) { return /reports/i.test(l) && /approvals/i.test(l); })) return true;
+        if (!hrSteps228.some(function (l) { return /roles/i.test(l) && /privacy/i.test(l); })) return true;
+        if (!hrSteps228.some(function (l) { return /training/i.test(l) && /written sign-off/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|bank)/i.test(r)) return true;
+        if (/licensed human review|catalogue, including fields|identifier handling|devices, interfaces and existing systems|please provide the necessary inputs/i.test(r)) return true;
+        if (/\d[\d,]*\s*(bdt|taka)[^\n]*\d+\s*%|deductions for gross salary above/i.test(r)) return true;
+        if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
       }
     }
 
@@ -2325,6 +2350,47 @@
         "\n\nSteps:\n" + steps226.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics226 +
         "\n\n" + limits226;
+    })();
+
+    /* V228 deterministic canonical HR/payroll flow: backend gave
+       generic inputs, templated catalogue steps and an invented
+       deduction threshold, so rebuild Inputs and Steps,
+       preserving Limits. */
+    (function () {
+      var q228 = String(question || "");
+      var isHr228 = !/\berp\b|business management/i.test(q228) && ((/\bhr\b/i.test(q228) && /payroll/i.test(q228)) || /hr & payroll management|hr and payroll management system/i.test(r));
+      if (!isHr228) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 1) return;
+      var inputs228 = [
+        "Employee records and organisation structure: employee fields you require, departments, branches, designations, managers, employment types and joining or leaving rules, supplied as agreed templates or exports (never send passwords or sensitive employee records in this chat)",
+        "Attendance rules and sources: shifts, working days, grace and overtime rules you confirm, attendance devices or manual entry you use, and how corrections are requested and approved",
+        "Leave policies: leave types, entitlements, accrual, carry-forward, holiday calendar and approval chain you confirm (no entitlement is assumed for you)",
+        "Payroll calculation rules: pay cycle, salary components, allowances, deductions, tax and provident or pension treatment, overtime and unpaid-leave rules, all confirmed by you and your accountant (no rate, threshold or tax rule is invented for you)",
+        "Payslips and payment outputs: payslip format and language, payment method and bank-file format your bank requires, and who may view or download payslips (bank details are arranged through a secure channel, never sent in this chat)",
+        "Existing data and migration needs: current employee, attendance, leave-balance and payroll records, their format and quality, opening balances, and the parallel-run period you want before go-live",
+        "Roles, permissions and approvals: who may view salary data, prepare, check and approve payroll, manage leave and attendance, and how accounts are created and revoked when staff leave (each user creates their own login)",
+        "Privacy, retention and acceptance criteria: confidentiality, retention and deletion rules for employee and salary data, audit reports you require, pilot department or pay cycle for checking, and who gives written sign-off"
+      ];
+      var steps228 = [
+        "Build Employee Records and Organisation Structure: Build employee records with your confirmed fields, departments, branches, designations and manager hierarchy, unique employee identifiers, joining, transfer and leaving workflows, and import templates with validation for the records you supply.",
+        "Build Attendance Capture, Corrections and Approval: Build attendance capture from your confirmed sources, shift and working-day rules, late, absence and overtime calculation from the rules you approved, and correction requests with manager approval and a change history.",
+        "Configure Leave Policies, Balances and Approvals: Configure your confirmed leave types, entitlements, accrual and carry-forward rules, holiday calendar, balance tracking, leave requests and the approval chain, with balances checked against your migrated opening balances.",
+        "Configure Payroll Calculation and Payslips: Configure payroll calculation from your confirmed salary components, allowances, deductions, tax treatment, overtime and unpaid-leave rules, generate payslips in your format and language, and show every figure traceable to its rule and attendance or leave record; no deduction rate or threshold is assumed.",
+        "Build Payroll Reports, Approvals and Period Locking: Build payroll registers, department and branch summaries, deduction and tax reports you require, preparer-checker-approver workflow, period locking after approval, and controlled corrections with reasons instead of silent edits to a locked period.",
+        "Build Employee Self-Service and Notifications: Build employee access to their own payslips, leave balances and requests, manager approval views, and notifications for leave decisions, payslip availability and payroll deadlines through the channels you confirm.",
+        "Configure Roles, Permissions, Privacy and Audit Trails: Configure roles and permissions so salary data is visible only to authorised users, with privacy limits for employee records, least-privilege access, encryption in transit and at rest, and audit trails for record changes, payroll preparation, approvals, exports and payslip downloads; each user creates their own login.",
+        "Acceptance Testing, Training and Written Sign-Off: Run acceptance testing and a parallel payroll run on your pilot department or pay cycle, compare calculated payslips against your expected results, test attendance and leave edge cases, wrong-role salary access and locked-period correction cases, fix defects found and retest, train your HR and payroll users, and release only after your written sign-off."
+      ];
+      var specifics228 = "Privacy: employee and salary records are restricted to authorised users with least-privilege access, encryption in transit and at rest, and the retention and deletion rules you agree; employees see only their own payslips and leave data. Security: never send passwords, bank details or sensitive employee records in this chat; each user creates their own login after owner review, and access is revoked when staff leave. Payroll limits: calculations are only as accurate as the rules and data you confirm, tax and labour-law treatment for your country is confirmed with your accountant before go-live, and no tax, compliance or error-free payroll outcome is promised; a parallel run is used to check results before the system becomes the record.";
+      var lim228 = r.search(/\n+Limits:/);
+      var limits228 = lim228 >= 0 ? r.slice(lim228).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      if (!/only by quotation/i.test(limits228)) limits228 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked/i.test(limits228)) limits228 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      r = "For AICSL's HR & Payroll Management service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs228.map(function (t) { return "- " + t; }).join("\n") +
+        "\n\nSteps:\n" + steps228.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics228 +
+        "\n\n" + limits228;
     })();
     return r;
   }

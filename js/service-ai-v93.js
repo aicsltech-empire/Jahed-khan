@@ -1,3 +1,4 @@
+/* AICSL V228: official full form Artificial Intelligence And Control Systems Lab (Jahed 2026-12-12, with And) enforced in rendered text incl hero eyebrow; founder/404 static pages corrected in same push. */
 /* AICSL V203: wording layer must not mangle the legitimate service name Blockchain Prototype / Proof of Concept (Prototype there is part of the name, not a status badge); protect and restore it. */
 /* AICSL V168 (live V167 panel still showed internal 'AI stack: LLM codegen' + gate/arrow workflow from another renderer and oversized voice checkbox: REPL now humanises those labels/notation in every text node outside own panel, checkbox sized with !important CSS). V167 (panel unchanged from V166; cache-bust so plain-English labels propagate). V166 panel wording: workflow parenthetical gate/arrow notation stripped, tools label plain English, card chips humanised. V165 panel wording: visitor-facing specialist/mode/workflow labels in plain English, no internal archetype codes (ai-builds-draft-human-gate etc). V93: every service visibly carries its own AI pipeline in its own view.
    Honest presentation: orderable real service, AI builds a draft, delivery stays
@@ -18,7 +19,7 @@ var REPL=[[/\bOpen Live Demo\b/g,"Open real service"],[/\bLive Demo\b/g,"Real se
 [/\bLLM\b/g,"AI language model"],[/\bcodegen\b/gi,"code generation"],
 [/\bhuman-gate\b/gi,"expert review"],[/\bdraft-only\b/gi,"draft"],
 [/\bowner-release\b/gi,"owner release"],[/\bai-builds-draft-human-gate\b/g,"AI builds a draft, licensed human review before delivery"],
-[/\bai-builds-draft\b/g,"AI builds a draft for owner review"],[/\bMode:/g,"How it works:"]];
+[/\bai-builds-draft\b/g,"AI builds a draft for owner review"],[/\bMode:/g,"How it works:"],[/ARTIFICIAL INTELLIGENCE & CONTROL SYSTEMS LAB/g,"ARTIFICIAL INTELLIGENCE AND CONTROL SYSTEMS LAB"],[/Artificial Intelligence & Control Systems Lab/g,"Artificial Intelligence And Control Systems Lab"]];
 function cleanText(root){
   if(!root)return;
   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
