@@ -1,3 +1,4 @@
+/* AICSL V226 (live V225 ESG & Carbon Reporting retest 2026-12-12 08:14-08:16 Dhaka, 1 question no retry: PARTIAL - both markers live V225, homepage Browse 221/42 Showing 221/221, title search Showing 1 of 221 exact slug energy-climate-esg-carbon-reporting, own AI panel/order/WhatsApp/delivery lock, quotation x1, delivery lock x1, no truncation/price-deadline/rate-limit, BUT 10 access-heavy Inputs, no organisational boundary/base year/reporting framework choice/emission-factor source/data-quality/audit-trail rules, sensors and water steps with no matching inputs, no privacy step despite employee/supply-chain data, generic acceptance, no training ownership or written sign-off. Whole-class fix: ESG/carbon answers rebuilt to canonical 8 Inputs / 8 steps Boundary/Framework -> Data Inventory/Collection -> Emission Factors/Calculation -> Data Quality/Controls -> Reporting/Disclosure -> Targets/Reduction Tracking -> Roles/Privacy/Audit -> Acceptance/Training/Written Sign-Off, with assurance limits; badReply flags non-canonical ESG answers. Also index full form corrected to Artificial Intelligence And Control Systems Lab per Jahed 2026-12-12. Cache-bust v226. Built on V225; not live until pushed+propagation verified.) */
 /* AICSL V225 (live V224 School Management System retest 2026-12-12 08:08-08:09 Dhaka, 1 question no retry: PARTIAL - both markers live V224, homepage Browse 221/42 Showing 221/221, search Showing 2 of 221 exact slug edtech-school-management-system, own AI panel/order/WhatsApp/delivery lock, quotation x1, delivery lock x1, no truncation/price-deadline/rate-limit, BUT 9 component-style Inputs with assumed payment gateway and email/SMS/mobile-app channels, login credentials listed as a parent input, run-on acceptance-criteria transition, licensed human review, no data-migration, privacy only generic in Specifics with no privacy step, no training, sign-off not written. Whole-class fix: school management answers rebuilt to canonical 8 Inputs / 8 steps Student Records/Admissions -> Admissions/Data Migration -> Attendance -> Timetables -> Fees -> Parent Communication -> Roles/Permissions/Privacy/Audit -> Acceptance/Training/Written Sign-Off, with child-data privacy, secrets and safeguarding limits; badReply flags non-canonical school answers. Cache-bust v225. Built on V224; not live until pushed+propagation verified.) */
 /* AICSL V224 (live V223 Social Media Management retest 2026-12-12 07:57-07:59 Dhaka, 1 question no retry: PARTIAL - both markers live V223, homepage Browse 221/42 Showing 221/221, search Showing 1 of 221 exact slug digital-marketing-social-media-management, own AI panel/order/WhatsApp/delivery lock, quotation x1, no truncation/price-deadline/rate-limit, BUT duplicate generic+category Inputs with dash-chained sub-items and run-on heading, invented platforms/storage/retention examples, asks for account credentials login/password, delivery lock x2, licensed human review, irrelevant field testing/calibration/power and connectivity limits, sign-off not written, no training. Whole-class fix: social media management answers rebuilt to canonical 8 Inputs / 8 steps Scope -> Authorised Account Access -> Content Calendar -> Approvals -> Scheduling/Publishing -> Engagement/Moderation -> Privacy Limits/Permissions/Audit -> Acceptance/Training/Written Sign-Off, with privacy, secrets and platform limits; badReply flags non-canonical social answers. Cache-bust v224. Built on V223; not live until pushed+propagation verified.) */
 /* AICSL V223 (live V222 Ads Campaign Dashboard retest 2026-12-12 07:46-07:48 Dhaka, 1 question no retry: PARTIAL - both markers live V222, homepage Browse 221/42 Showing 221/221, search Showing 1 of 221 exact slug digital-marketing-ads-campaign-dashboard, own AI panel/order/WhatsApp/delivery lock, quotation x1 delivery lock x1, no truncation/price-deadline/rate-limit/invented platform, BUT generic 4 Inputs, one-line steps, metric definition after dashboard visualisation, duplicate data-validation steps 6/7, no authorised platform-connection or never-send-passwords/tokens detail, no training, sign-off not written, irrelevant licensed-human-review specifics. Whole-class fix: ads campaign dashboard answers rebuilt to canonical 8 Inputs / 8 steps Metric Definitions -> Platform Connections -> UTM/Attribution -> Data Refresh/Validation -> Dashboard Views -> Alerts/Exports -> Roles/Privacy -> Acceptance/Training/Written Sign-Off, with privacy, secrets and platform-data limits; badReply flags non-canonical ads answers. Cache-bust v223. Built on V222; not live until pushed+propagation verified.) */
@@ -366,6 +367,30 @@
     }
 
 
+
+
+    /* V226: ESG/carbon answers must carry boundary/framework,
+       data inventory, emission factors, data quality, reporting,
+       targets, roles/privacy step, training and written sign-off;
+       access-heavy inputs, unmatched sensors/water steps and
+       generic limits are not displayable. */
+    if (/esg (and|&) carbon reporting/.test(q201) || /esg & carbon reporting service/i.test(r)) {
+      var esgSteps226 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (esgSteps226.length >= 3) {
+        if (!esgSteps226.some(function (l) { return /boundary/i.test(l) && /framework/i.test(l); })) return true;
+        if (!esgSteps226.some(function (l) { return /data inventory/i.test(l) || /data collection/i.test(l); })) return true;
+        if (!esgSteps226.some(function (l) { return /emission factors/i.test(l) && /calculation/i.test(l); })) return true;
+        if (!esgSteps226.some(function (l) { return /data quality/i.test(l); })) return true;
+        if (!esgSteps226.some(function (l) { return /reporting/i.test(l) && /disclosure/i.test(l); })) return true;
+        if (!esgSteps226.some(function (l) { return /targets/i.test(l) && /reduction/i.test(l); })) return true;
+        if (!esgSteps226.some(function (l) { return /roles/i.test(l) && /privacy/i.test(l); })) return true;
+        if (!esgSteps226.some(function (l) { return /training/i.test(l) && /written sign-off/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|token|api key)/i.test(r)) return true;
+        if (/licensed human review|field testing|calibration|power and connectivity limits|data & sensors/i.test(r)) return true;
+        if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
+        if (/^[-•]\s*(devices|interfaces|formats):/im.test(r)) return true;
+      }
+    }
 
     /* V225: school management answers must carry admissions with
        data migration, attendance, timetables, fees, parent
@@ -2258,6 +2283,47 @@
         "\n\nSteps:\n" + steps225.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics225 +
         "\n\n" + limits225;
+    })();
+
+    /* V226 deterministic canonical ESG/carbon flow: backend gave
+       access-heavy inputs, unmatched sensors/water steps and omitted
+       boundary, factors, data quality, privacy step and written
+       sign-off, so rebuild Inputs and Steps, preserving Limits. */
+    (function () {
+      var q226 = String(question || "");
+      var isEsg226 = /esg (and|&) carbon reporting/i.test(q226) || /esg & carbon reporting service/i.test(r);
+      if (!isEsg226) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 3) return;
+      var inputs226 = [
+        "Organisational boundary and reporting scope: legal entities, sites, operations and value-chain activities in scope, the reporting period and base year you confirm, and which emission scopes and ESG topics are in or out (no boundary is assumed for you)",
+        "Reporting framework and disclosure needs: the framework, standard, customer questionnaire or regulatory disclosure you must report against, its version, required metrics and report format, confirmed by you (no framework or compliance claim is assumed for you)",
+        "Activity data inventory: energy, fuel, fleet, travel, purchased goods, waste, water and other activity records you hold, their sources, owners, periods, units and formats, and known gaps (never send passwords, tokens or API keys in this chat)",
+        "Emission factors and calculation rules: the factor sources and versions you approve, global-warming-potential basis, market-based or location-based electricity treatment, estimation and extrapolation rules, and how factor updates are approved",
+        "Social and governance metrics: workforce, health and safety, training, ethics and governance data you require, their definitions and owners, collected only in aggregate where individual records are not needed",
+        "Targets and reduction initiatives: baseline, target years and values you set, planned reduction projects, expected savings basis, owners and milestones (no target or saving is invented for you)",
+        "Roles, permissions and data owners: who collects, reviews, approves and publishes each metric, who may view site-level or supplier-level detail, and how accounts are created and revoked (each user creates their own login)",
+        "Privacy, assurance and acceptance criteria: confidentiality, retention and deletion rules for employee and supplier data, evidence an external assurer would need, pilot period and sites for checking, and who gives written sign-off"
+      ];
+      var steps226 = [
+        "Define Organisational Boundary, Reporting Framework and Metric Definitions: Confirm entities, sites, scopes, period, base year, framework version and every metric definition before any build starts, so the report matches the disclosure you actually owe.",
+        "Build the Data Inventory and Collection Workflow: Catalogue every activity and ESG data source with its owner, period, unit and format, build collection templates or authorised imports, and track missing, late and estimated data instead of hiding gaps.",
+        "Configure Emission Factors and Carbon Calculation: Configure your approved emission-factor sources and versions, scope calculations, electricity treatment and estimation rules, with every result traceable to its activity data, factor and calculation version.",
+        "Build Data Quality Checks, Controls and Restatement Rules: Build completeness, unit, outlier and period-overlap checks, reviewer approval for estimates and corrections, and restatement rules with a change log when a published figure must be revised.",
+        "Build ESG Reporting, Disclosure Outputs and Evidence Packs: Build reports and disclosure outputs in the formats your framework or customers require, with charts, methodology notes, factor references and an evidence pack linking each disclosed figure to its source records.",
+        "Build Targets, Reduction Initiative and Progress Tracking: Track your baseline, targets and reduction initiatives with owners and milestones, show progress against the base year on a like-for-like boundary, and flag boundary or method changes that break comparability.",
+        "Configure Roles, Permissions, Privacy and Audit Trails: Configure roles and permissions so collectors, reviewers, approvers and publishers see only what their role allows, with privacy and confidentiality controls for employee and supplier data, least-privilege access, and audit trails for data entry, factor changes, approvals and exports; each user creates their own login.",
+        "Acceptance Testing, Training and Written Sign-Off: Test boundary and framework setup, data collection, factor calculations, quality checks, disclosure outputs, target tracking and roles and privacy on your pilot sites and period, including missing-data, wrong-unit, restatement and wrong-role access cases, fix defects found and retest, train your data owners and reviewers, and release only after your written sign-off."
+      ];
+      var specifics226 = "Privacy: employee, supplier and site-level records are restricted to authorised users with least-privilege access, encryption in transit and at rest, and the confidentiality, retention and deletion rules you agree; social metrics are aggregated where individual records are not needed. Security: never send passwords, tokens, API keys or secrets in this chat; each user creates their own login after owner review, and access is revoked when a data owner or reviewer leaves. Assurance limits: calculated emissions depend on the activity data and emission factors you approve, estimates stay labelled as estimates, and this system does not by itself guarantee framework compliance, audit assurance or regulatory acceptance; the applicable framework and assurance level are confirmed per project before the build starts.";
+      var lim226 = r.search(/\n+Limits:/);
+      var limits226 = lim226 >= 0 ? r.slice(lim226).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      if (!/only by quotation/i.test(limits226)) limits226 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked/i.test(limits226)) limits226 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      r = "For AICSL's ESG & Carbon Reporting service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs226.map(function (t) { return "- " + t; }).join("\n") +
+        "\n\nSteps:\n" + steps226.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics226 +
+        "\n\n" + limits226;
     })();
     return r;
   }
