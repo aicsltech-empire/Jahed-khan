@@ -1,3 +1,4 @@
+/* AICSL V223 (live V222 Ads Campaign Dashboard retest 2026-12-12 07:46-07:48 Dhaka, 1 question no retry: PARTIAL - both markers live V222, homepage Browse 221/42 Showing 221/221, search Showing 1 of 221 exact slug digital-marketing-ads-campaign-dashboard, own AI panel/order/WhatsApp/delivery lock, quotation x1 delivery lock x1, no truncation/price-deadline/rate-limit/invented platform, BUT generic 4 Inputs, one-line steps, metric definition after dashboard visualisation, duplicate data-validation steps 6/7, no authorised platform-connection or never-send-passwords/tokens detail, no training, sign-off not written, irrelevant licensed-human-review specifics. Whole-class fix: ads campaign dashboard answers rebuilt to canonical 8 Inputs / 8 steps Metric Definitions -> Platform Connections -> UTM/Attribution -> Data Refresh/Validation -> Dashboard Views -> Alerts/Exports -> Roles/Privacy -> Acceptance/Training/Written Sign-Off, with privacy, secrets and platform-data limits; badReply flags non-canonical ads answers. Cache-bust v223. Built on V222; not live until pushed+propagation verified.) */
 /* AICSL V222 (live V221 Smart Device Companion App retest 2026-12-12 07:38-07:40 Dhaka, 1 question no retry: PARTIAL - both markers live V221, homepage Browse 221/42 Showing 221/221, search Showing 1 of 221 exact slug, own AI panel/order/WhatsApp/delivery lock, quotation x1 delivery lock x1, no truncation/price-deadline/rate-limit, BUT displayed answer generic 10 Inputs/8 steps with invented sensor types, 30C threshold, admin/user/guest, MQTT/ESP32 assumption, no device-control step, no never-send-passwords, sharing/revoke, Wi-Fi credential handling, offline behaviour, signed OTA/rollback or written sign-off. Root cause offline: sanitize of that exact answer DOES rebuild canonical, but badReply still flags canonical because missingItems parses the question phrase BLE/Wi-Fi setup and canonical said BLE and Wi-Fi Setup, causing wasteful retry; displayed generic answer may also have come from cached prior JS - not claimed certain. Whole-class fix: canonical companion input/step/acceptance now carry the exact BLE/Wi-Fi setup phrase so sanitised canonical passes badReply with no retry. Cache-bust v222. Built on V221; not live until pushed+propagation verified.) */
 /* AICSL V221 (live V220 Smart Device Companion App retest 2026-12-12 07:34-07:36 Dhaka, 1 question no retry: PARTIAL - homepage Browse 221/42, Showing 221/221, search Showing 1 of 221, exact slug consumer-products-smart-device-companion-app, own AI panel, quotation/single delivery-lock, no rate-limit/price-deadline promise, BUT generic component Inputs (Devices/Interfaces/Formats), invented SmartThings/HomeKit integration and ESP32/TensorFlow Lite Micro assumptions, run-on acceptance-criteria hyphen list, grammar defect in pairing step, truncated fragment at end of step 7, no privacy or never-send-passwords wording, no account sharing/revoke, Wi-Fi credential handling, offline behaviour or signed OTA/rollback detail, sign-off not written. Whole-class deterministic fix: smart device companion answers rebuilt to canonical Inputs + 8-step flow Scope -> Pairing/Provisioning -> BLE/Wi-Fi Setup -> Direct Control -> Notifications -> Firmware/OTA -> Roles/Sharing/Privacy -> Real-Hardware Acceptance/Written Sign-Off, with privacy, secrets and hardware limits; badReply flags non-canonical companion answers. Cache-bust v221. Built on V220; not live until pushed+propagation verified.) */
 /* AICSL V220 (live V219 Product Support & Warranty Portal retest 2026-12-12 07:28-07:29 Dhaka, 1 question no retry: PARTIAL - displayed answer still generic 4 Inputs + 10 feature artefacts, notifications absent despite being asked, no never-send-passwords warning, invented claim thresholds, claim-payment scope, sign-off from customers; offline sanitize of that exact answer DOES rebuild canonical, but badReply still flags the canonical answer because the question phrase roles and privacy is parsed as roles and permissions and canonical step 7 lacked the word permissions, causing a wasteful retry. Whole-class fix: canonical step 7 is Roles, Permissions, Privacy and Audit Trails with roles and permissions in body; badReply warranty gate also flags artefacts lists, invented claims-within thresholds, claim payment and generic devices/interfaces Inputs. Cache-bust v220. Built on V219; not live until pushed+propagation verified.) */
@@ -335,6 +336,30 @@
         if (!/smartthings|homekit/.test(q201) && /smartthings|homekit/i.test(r)) return true;
         if (/to support devices are|companion app,\\.|sign-off from authorised users/i.test(r)) return true;
         if (/^[-\\u2022]\\s*(devices|interfaces|formats):/im.test(r)) return true;
+      }
+    }
+
+
+    /* V223: ads campaign dashboard answers must carry metric
+       definitions, authorised platform connections, UTM/attribution,
+       data refresh, dashboard views, roles/privacy, training and
+       written sign-off; generic inputs and duplicate validation
+       steps are not displayable. */
+    if (/ads campaign dashboard|ad accounts?|campaign dashboard/.test(q201) || /ads campaign dashboard service/i.test(r)) {
+      var adsSteps223 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (adsSteps223.length >= 3) {
+        if (!adsSteps223.some(function (l) { return /metric definitions/i.test(l); })) return true;
+        if (!adsSteps223.some(function (l) { return /platform connections/i.test(l); })) return true;
+        if (!adsSteps223.some(function (l) { return /utm/i.test(l) && /attribution/i.test(l); })) return true;
+        if (!adsSteps223.some(function (l) { return /data refresh/i.test(l); })) return true;
+        if (!adsSteps223.some(function (l) { return /dashboard views/i.test(l); })) return true;
+        if (!adsSteps223.some(function (l) { return /roles.*privacy|privacy.*audit/i.test(l); })) return true;
+        if (!adsSteps223.some(function (l) { return /training/i.test(l) && /written sign-off/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|token|api key)/i.test(r)) return true;
+        if (/licensed human review/i.test(r)) return true;
+        if (/^[-\u2022]\s*(devices|interfaces|formats):/im.test(r)) return true;
+        var dv223 = adsSteps223.filter(function (l) { return /data validation and testing/i.test(l); });
+        if (dv223.length > 1) return true;
       }
     }
 
@@ -2057,6 +2082,48 @@
         "\n\nSteps:\n" + steps221.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics221 +
         "\n\n" + limits221;
+    })();
+
+    /* V223 deterministic canonical ads-campaign-dashboard flow:
+       backend gave generic inputs, one-line steps, metric definition
+       after visualisation, duplicate validation steps and no training
+       or written sign-off, so rebuild Inputs and Steps for ads
+       campaign dashboard answers, preserving Limits. */
+    (function () {
+      var q223 = String(question || "");
+      var isAds223 = /ads campaign dashboard|campaign dashboard/i.test(q223) || /ads campaign dashboard service/i.test(r);
+      if (!isAds223) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 3) return;
+      var inputs223 = [
+        "Ad platforms and accounts in scope: each platform, account and campaign you want included, who owns each account, and who can grant authorised access (no platform is assumed for you; never send passwords, tokens or API keys in this chat)",
+        "Campaign scope and reporting rules: objectives, countries, currencies, time zones, date ranges and how campaigns, ad sets and ads must be grouped in the dashboard",
+        "Metric definitions: the exact metrics you want, such as spend, impressions, clicks, conversions and revenue where you confirm them, each formula, and which source is the truth when platforms disagree",
+        "UTM and attribution rules: your UTM naming convention, click and view attribution windows, deduplication rules, and how offline or CRM conversions are matched, only where you confirm those sources exist",
+        "Conversion and analytics sources: website, app or offline conversion data to connect, event names, consent requirements, and known gaps or delays in that data",
+        "Data refresh needs: how often data must refresh, how much history to load at the start, backfill rules when a platform restates data, and any platform API limits on your accounts",
+        "Dashboard views and outputs: the dashboard views, filters, comparisons and drill-downs each audience needs, scheduled reports, exports and alert rules with their recipients",
+        "Roles, privacy and acceptance criteria: who may view, edit and export, personal-data and retention rules, pilot accounts and date range for checking totals, and who gives written sign-off"
+      ];
+      var steps223 = [
+        "Define Accounts, Campaigns and Metric Definitions: Confirm the ad platforms, accounts, campaigns, currencies, time zones and metric definitions with their formulas before any build starts, so every number on the dashboard has one agreed meaning.",
+        "Build Authorised Platform Connections: Build platform connections through each platform's authorised access flow granted by the account owner, with least-privilege read access where the platform allows it, secure token storage, connection health checks and immediate revoke handling; no passwords are shared with AICSL.",
+        "Configure UTM and Attribution Rules: Configure UTM naming checks and attribution rules with the click and view windows, deduplication and offline matching you confirm, and flag campaigns whose UTM tags are missing or inconsistent instead of silently guessing.",
+        "Build Data Refresh and Reconciliation: Build scheduled data refresh with history backfill, time-zone and currency handling, duplicate and missing-data checks, reconciliation of dashboard totals against each platform, failed-sync alerts and clear last-updated times on every view.",
+        "Build Dashboard Views and Reports: Build dashboard views for the audiences you confirm, with date, platform, campaign and audience filters, period comparisons, drill-down from summary to campaign detail, and exports that match the numbers on screen.",
+        "Build Alerts and Scheduled Reports: Build alerts and scheduled reports only for the rules and recipients you confirm, such as spend or conversion changes you define, with a pause and unsubscribe path so alerts never become spam.",
+        "Configure Roles, Permissions, Privacy and Audit Trails: Set up least-privilege roles and permissions for viewing, editing and exporting, consent and retention rules for any personal or conversion data, and audit trails for connection, rule and export changes; each user creates their own login.",
+        "Acceptance Testing, Training and Written Sign-Off: Test platform connections, metric definitions, UTM and attribution rules, data refresh, dashboard views, alerts and roles against your pilot accounts and date range, reconcile totals with each platform, fix defects found and retest, train your team, and release only after your written sign-off."
+      ];
+      var specifics223 = "Privacy: ad-account, campaign and conversion data are restricted to authorised users with least-privilege access, encryption in transit and at rest, and the consent and retention rules you agree. Security: never send passwords, tokens, API keys or secrets in this chat; platform access is granted by the account owner through each platform's authorised flow after owner review and can be revoked by you at any time. Platform-data limits: each platform decides what data its API returns, attribution can be modelled, delayed or restated by the platform, totals can differ between platforms, and the dashboard reports performance without promising sales, return on ad spend or platform approval.";
+      var lim223 = r.search(/\n+Limits:/);
+      var limits223 = lim223 >= 0 ? r.slice(lim223).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      if (!/only by quotation/i.test(limits223)) limits223 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked/i.test(limits223)) limits223 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      r = "For AICSL's Ads Campaign Dashboard service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs223.map(function (t) { return "- " + t; }).join("\n") +
+        "\n\nSteps:\n" + steps223.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics223 +
+        "\n\n" + limits223;
     })();
     return r;
   }
