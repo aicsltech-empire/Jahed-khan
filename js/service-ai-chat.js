@@ -1,3 +1,4 @@
+/* AICSL V221 (live V220 Smart Device Companion App retest 2026-12-12 07:34-07:36 Dhaka, 1 question no retry: PARTIAL - homepage Browse 221/42, Showing 221/221, search Showing 1 of 221, exact slug consumer-products-smart-device-companion-app, own AI panel, quotation/single delivery-lock, no rate-limit/price-deadline promise, BUT generic component Inputs (Devices/Interfaces/Formats), invented SmartThings/HomeKit integration and ESP32/TensorFlow Lite Micro assumptions, run-on acceptance-criteria hyphen list, grammar defect in pairing step, truncated fragment at end of step 7, no privacy or never-send-passwords wording, no account sharing/revoke, Wi-Fi credential handling, offline behaviour or signed OTA/rollback detail, sign-off not written. Whole-class deterministic fix: smart device companion answers rebuilt to canonical Inputs + 8-step flow Scope -> Pairing/Provisioning -> BLE/Wi-Fi Setup -> Direct Control -> Notifications -> Firmware/OTA -> Roles/Sharing/Privacy -> Real-Hardware Acceptance/Written Sign-Off, with privacy, secrets and hardware limits; badReply flags non-canonical companion answers. Cache-bust v221. Built on V220; not live until pushed+propagation verified.) */
 /* AICSL V220 (live V219 Product Support & Warranty Portal retest 2026-12-12 07:28-07:29 Dhaka, 1 question no retry: PARTIAL - displayed answer still generic 4 Inputs + 10 feature artefacts, notifications absent despite being asked, no never-send-passwords warning, invented claim thresholds, claim-payment scope, sign-off from customers; offline sanitize of that exact answer DOES rebuild canonical, but badReply still flags the canonical answer because the question phrase roles and privacy is parsed as roles and permissions and canonical step 7 lacked the word permissions, causing a wasteful retry. Whole-class fix: canonical step 7 is Roles, Permissions, Privacy and Audit Trails with roles and permissions in body; badReply warranty gate also flags artefacts lists, invented claims-within thresholds, claim payment and generic devices/interfaces Inputs. Cache-bust v220. Built on V219; not live until pushed+propagation verified.) */
 /* AICSL V219 (live V218 Product Support & Warranty Portal retest 2026-12-12 07:22-07:24 Dhaka, 1 question no retry: PARTIAL - homepage Browse 221/42, Showing 221/221, search Showing 1 of 221, exact slug consumer-products-product-support-warranty-portal, own AI panel, quotation/single delivery-lock, no truncation/rate-limit/price-deadline promise, BUT feature-style Inputs instead of client-supplied items, missing proof of purchase/warranty exclusions/service centres/notification channels/privacy-consent, no customer account/authentication or duplicate-registration handling, no customer notifications, customer role not configured, generic CRM/inventory integration assumed, generic field-testing final step, invented 1-year warranty example, run-on acceptance criteria, no written sign-off. Whole-class deterministic fix: warranty-portal answers rebuilt to canonical Inputs + 8-step flow Catalogue/Warranty Rules -> Registration/Verification -> Warranty Status -> Repair Tickets -> Claim Approval -> Notifications/Tracking -> Roles/Privacy/Audit -> Acceptance/Training/Written Sign-Off, with privacy, secrets and eligibility limits; badReply flags non-canonical warranty answers. Built on V218; not live until pushed+propagation verified.) */
 /* AICSL V218 (live V217 IoT Device Management Platform retest 2026-12-12 07:12-07:14 Dhaka, 1 question no retry: PARTIAL - homepage Browse 221/42, search Showing 1 of 221, exact slug consumer-products-iot-device-management-platform, own AI panel, quotation/single delivery-lock, no truncation/rate-limit/price-deadline promise, BUT answer hijacked by V217 firmware canonical because the question mentioned firmware updates as one feature: it framed itself as Firmware Update System and omitted provisioning, telemetry ingestion, alerts and remote control for the 500-sensor platform. Whole-class fix: IoT device-management answers rebuilt to canonical Inputs + 8-step flow Provisioning/Identity -> Telemetry Ingestion -> Dashboard/Alerts -> Remote Control -> Roles/Audit -> Firmware Campaigns -> Acceptance/Written Sign-Off, and the firmware canonical/badReply triggers are gated off when IoT-platform context is present so a feature mention cannot hijack another service. Built on V217; not live until pushed+propagation verified.) */
@@ -312,6 +313,30 @@
         if (!warSteps219.some(function (l) { return /training/i.test(l); })) return true;
       }
     }
+
+    /* V221: smart device companion answers must carry pairing,
+       BLE/Wi-Fi setup, direct control, notifications, OTA, roles/
+       sharing/privacy and written sign-off; invented ecosystems,
+       ML-runtime-for-OTA claims and truncated fragments are not
+       displayable. */
+    if (/smart device companion|companion app/.test(q201) || /smart device companion app/i.test(r)) {
+      var cmpSteps221 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (cmpSteps221.length >= 3) {
+        if (!cmpSteps221.some(function (l) { return /pairing/i.test(l) && /provisioning/i.test(l); })) return true;
+        if (!cmpSteps221.some(function (l) { return /ble/i.test(l) && /wi-?fi/i.test(l); })) return true;
+        if (!cmpSteps221.some(function (l) { return /direct device control|direct control/i.test(l); })) return true;
+        if (!cmpSteps221.some(function (l) { return /notification/i.test(l); })) return true;
+        if (!cmpSteps221.some(function (l) { return /ota/i.test(l); })) return true;
+        if (!cmpSteps221.some(function (l) { return /roles.*permissions|permissions.*privacy/i.test(l); })) return true;
+        if (!cmpSteps221.some(function (l) { return /written sign-off/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\\n]*password/i.test(r)) return true;
+        if (/tensorflow lite micro[^\\n]*(update|ota)/i.test(r)) return true;
+        if (!/smartthings|homekit/.test(q201) && /smartthings|homekit/i.test(r)) return true;
+        if (/to support devices are|companion app,\\.|sign-off from authorised users/i.test(r)) return true;
+        if (/^[-\\u2022]\\s*(devices|interfaces|formats):/im.test(r)) return true;
+      }
+    }
+
     /* V218: IoT device-management answers must carry provisioning,
        telemetry, alerts, remote control, roles and written sign-off;
        a firmware-only answer in this panel is not displayable. */
@@ -1989,6 +2014,48 @@
         "\n\nSteps:\n" + steps219.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics219 +
         "\n\n" + limits219;
+    })();
+
+    /* V221 deterministic canonical smart-device-companion flow:
+       backend gave generic component inputs, invented ecosystem
+       integration, an ML runtime as the OTA mechanism, a truncated
+       step fragment and no privacy/secrets wording, so rebuild
+       Inputs and Steps for companion-app answers, preserving Limits. */
+    (function () {
+      var q221 = String(question || "");
+      var isCmp221 = /smart device companion|companion app/i.test(q221) || /smart device companion app/i.test(r);
+      if (!isCmp221) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 3) return;
+      var inputs221 = [
+        "Device models and hardware revisions in scope, how many of each, current firmware versions, and the protocol or SDK documents for each device (no chipset or protocol is assumed for you)",
+        "Pairing and provisioning rules: QR code, claim code, Bluetooth discovery or another method, who owns a paired device, and the transfer, unpair and factory-reset rules",
+        "BLE and Wi-Fi setup details: radio bands and security modes supported, how Wi-Fi credentials reach the device securely, and router or network constraints your users commonly have",
+        "Direct control scope: the exact commands and state each device exposes, safety limits and confirmations for risky commands, and what must work locally when the internet is down",
+        "Account and sharing rules: owner, household member and guest roles, invite and revoke handling, and what a removed user must immediately lose access to",
+        "Notification events and channels: which device events notify which users, push, email or in-app delivery, languages, quiet hours and per-user preferences",
+        "Firmware and OTA policy: who builds and signs firmware, release groups, battery or power conditions for updating, and rollback rules (never send signing keys, passwords or secrets in this chat)",
+        "Privacy, pilot and acceptance criteria: personal and device data collected and how long it is kept, phone models and operating-system versions for the pilot, real devices available for testing, and who gives written sign-off"
+      ];
+      var steps221 = [
+        "Define Device, App and Account Scope: Confirm the device models, hardware revisions, firmware versions, protocols, control commands, account roles and phone platforms in scope before any build starts.",
+        "Build Device Pairing and Provisioning: Build pairing by the method you confirm, with device identity and ownership checks, clear progress and failure messages, duplicate-pairing handling, and unpair, transfer and factory-reset re-pairing rules.",
+        "Build BLE and Wi-Fi Setup: Build Bluetooth discovery and Wi-Fi setup with operating-system permission requests explained in plain language, secure transfer of Wi-Fi credentials to the device, wrong-password and unsupported-band recovery, and a connection test that confirms the device is online before setup is called complete.",
+        "Build Direct Device Control: Build direct device control for the commands you approve, with live device state, confirmation for risky commands, timeout and offline handling that never shows a command as done before the device confirms it, and local control where the hardware supports it.",
+        "Build Notifications and Alerts: Build notifications for the events you confirm, with push permission handling, per-user preferences and quiet hours, delivery through the channels you choose, and an in-app history so a missed push is not lost.",
+        "Build Firmware and OTA Updates: Build firmware and OTA updates with signed packages verified before installation, version and model checks, battery or power checks, progress and interruption recovery, staged release to agreed groups, and rollback to the previous working firmware where the hardware supports it.",
+        "Configure Roles, Permissions, Sharing and Privacy: Set up least-privilege owner, household and guest roles and permissions, invite and immediate revoke handling, privacy consent and retention rules, and audit records for pairing, sharing and risky commands; each user creates their own login and no passwords are shared with AICSL.",
+        "Real-Hardware Testing, Acceptance and Written Sign-Off: Test pairing, BLE and Wi-Fi setup, direct control, notifications, sharing and an OTA update on real hardware with your agreed pilot devices and phones, including wrong-password, offline, interrupted-update and revoked-user cases, fix defects found and retest, train your support team, and release only after your written sign-off."
+      ];
+      var specifics221 = "Privacy: account details, device identifiers, Wi-Fi network names and usage history are restricted to authorised users with least-privilege access, encryption in transit and at rest, and the consent and retention rules you agree. Security: never send passwords, Wi-Fi passwords, signing keys or secrets in this chat; Wi-Fi credentials are entered by the user in the app and passed to the device through the secure setup flow, never stored in plain text. Hardware limits: pairing and control depend on the real device, its firmware, radio range and phone operating-system permissions, app-store review is decided by each store and is not promised, and no app can control a device that is powered off or out of reach.";
+      var lim221 = r.search(/\n+Limits:/);
+      var limits221 = lim221 >= 0 ? r.slice(lim221).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      if (!/only by quotation/i.test(limits221)) limits221 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked/i.test(limits221)) limits221 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      r = "For AICSL's Smart Device Companion App service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs221.map(function (t) { return "- " + t; }).join("\n") +
+        "\n\nSteps:\n" + steps221.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics221 +
+        "\n\n" + limits221;
     })();
     return r;
   }
