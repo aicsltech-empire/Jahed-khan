@@ -1,3 +1,4 @@
+/* AICSL V225 (live V224 School Management System retest 2026-12-12 08:08-08:09 Dhaka, 1 question no retry: PARTIAL - both markers live V224, homepage Browse 221/42 Showing 221/221, search Showing 2 of 221 exact slug edtech-school-management-system, own AI panel/order/WhatsApp/delivery lock, quotation x1, delivery lock x1, no truncation/price-deadline/rate-limit, BUT 9 component-style Inputs with assumed payment gateway and email/SMS/mobile-app channels, login credentials listed as a parent input, run-on acceptance-criteria transition, licensed human review, no data-migration, privacy only generic in Specifics with no privacy step, no training, sign-off not written. Whole-class fix: school management answers rebuilt to canonical 8 Inputs / 8 steps Student Records/Admissions -> Admissions/Data Migration -> Attendance -> Timetables -> Fees -> Parent Communication -> Roles/Permissions/Privacy/Audit -> Acceptance/Training/Written Sign-Off, with child-data privacy, secrets and safeguarding limits; badReply flags non-canonical school answers. Cache-bust v225. Built on V224; not live until pushed+propagation verified.) */
 /* AICSL V224 (live V223 Social Media Management retest 2026-12-12 07:57-07:59 Dhaka, 1 question no retry: PARTIAL - both markers live V223, homepage Browse 221/42 Showing 221/221, search Showing 1 of 221 exact slug digital-marketing-social-media-management, own AI panel/order/WhatsApp/delivery lock, quotation x1, no truncation/price-deadline/rate-limit, BUT duplicate generic+category Inputs with dash-chained sub-items and run-on heading, invented platforms/storage/retention examples, asks for account credentials login/password, delivery lock x2, licensed human review, irrelevant field testing/calibration/power and connectivity limits, sign-off not written, no training. Whole-class fix: social media management answers rebuilt to canonical 8 Inputs / 8 steps Scope -> Authorised Account Access -> Content Calendar -> Approvals -> Scheduling/Publishing -> Engagement/Moderation -> Privacy Limits/Permissions/Audit -> Acceptance/Training/Written Sign-Off, with privacy, secrets and platform limits; badReply flags non-canonical social answers. Cache-bust v224. Built on V223; not live until pushed+propagation verified.) */
 /* AICSL V223 (live V222 Ads Campaign Dashboard retest 2026-12-12 07:46-07:48 Dhaka, 1 question no retry: PARTIAL - both markers live V222, homepage Browse 221/42 Showing 221/221, search Showing 1 of 221 exact slug digital-marketing-ads-campaign-dashboard, own AI panel/order/WhatsApp/delivery lock, quotation x1 delivery lock x1, no truncation/price-deadline/rate-limit/invented platform, BUT generic 4 Inputs, one-line steps, metric definition after dashboard visualisation, duplicate data-validation steps 6/7, no authorised platform-connection or never-send-passwords/tokens detail, no training, sign-off not written, irrelevant licensed-human-review specifics. Whole-class fix: ads campaign dashboard answers rebuilt to canonical 8 Inputs / 8 steps Metric Definitions -> Platform Connections -> UTM/Attribution -> Data Refresh/Validation -> Dashboard Views -> Alerts/Exports -> Roles/Privacy -> Acceptance/Training/Written Sign-Off, with privacy, secrets and platform-data limits; badReply flags non-canonical ads answers. Cache-bust v223. Built on V222; not live until pushed+propagation verified.) */
 /* AICSL V222 (live V221 Smart Device Companion App retest 2026-12-12 07:38-07:40 Dhaka, 1 question no retry: PARTIAL - both markers live V221, homepage Browse 221/42 Showing 221/221, search Showing 1 of 221 exact slug, own AI panel/order/WhatsApp/delivery lock, quotation x1 delivery lock x1, no truncation/price-deadline/rate-limit, BUT displayed answer generic 10 Inputs/8 steps with invented sensor types, 30C threshold, admin/user/guest, MQTT/ESP32 assumption, no device-control step, no never-send-passwords, sharing/revoke, Wi-Fi credential handling, offline behaviour, signed OTA/rollback or written sign-off. Root cause offline: sanitize of that exact answer DOES rebuild canonical, but badReply still flags canonical because missingItems parses the question phrase BLE/Wi-Fi setup and canonical said BLE and Wi-Fi Setup, causing wasteful retry; displayed generic answer may also have come from cached prior JS - not claimed certain. Whole-class fix: canonical companion input/step/acceptance now carry the exact BLE/Wi-Fi setup phrase so sanitised canonical passes badReply with no retry. Cache-bust v222. Built on V221; not live until pushed+propagation verified.) */
@@ -364,6 +365,31 @@
       }
     }
 
+
+
+    /* V225: school management answers must carry admissions with
+       data migration, attendance, timetables, fees, parent
+       communication, roles/privacy step, training and written
+       sign-off; login credentials as an input, assumed channels/
+       gateway, run-on transitions and licensed-review boilerplate
+       are not displayable. */
+    if (/school management system/.test(q201) || /school management system service/i.test(r)) {
+      var schSteps225 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (schSteps225.length >= 3) {
+        if (!schSteps225.some(function (l) { return /admissions/i.test(l) && /migration/i.test(l); })) return true;
+        if (!schSteps225.some(function (l) { return /attendance/i.test(l); })) return true;
+        if (!schSteps225.some(function (l) { return /timetables/i.test(l); })) return true;
+        if (!schSteps225.some(function (l) { return /fees/i.test(l); })) return true;
+        if (!schSteps225.some(function (l) { return /parent communication/i.test(l); })) return true;
+        if (!schSteps225.some(function (l) { return /roles/i.test(l) && /privacy/i.test(l); })) return true;
+        if (!schSteps225.some(function (l) { return /training/i.test(l) && /written sign-off/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|token|api key)/i.test(r)) return true;
+        if (/licensed human review|field testing|calibration|power and connectivity limits/i.test(r)) return true;
+        if (/login credentials|sign-off from authorised users|usability Here are/i.test(r)) return true;
+        if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
+        if (/^[-•]\s*(devices|interfaces|formats):/im.test(r)) return true;
+      }
+    }
 
     /* V224: social media management answers must carry content
        calendar, approvals, authorised account access, scheduling/
@@ -2190,6 +2216,48 @@
         "\n\nSteps:\n" + steps224.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics224 +
         "\n\n" + limits224;
+    })();
+
+    /* V225 deterministic canonical school-management flow: backend
+       gave component-style inputs, assumed channels/gateway, listed
+       login credentials as an input and omitted migration, privacy
+       step, training and written sign-off, so rebuild Inputs and
+       Steps for school management answers, preserving Limits. */
+    (function () {
+      var q225 = String(question || "");
+      var isSch225 = /school management system/i.test(q225) || /school management system service/i.test(r);
+      if (!isSch225) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 3) return;
+      var inputs225 = [
+        "School structure: campuses or branches in scope, academic year and terms, classes, sections, subjects and class-teacher assignments you confirm",
+        "Student records and admissions rules: student and guardian fields you require, admission criteria, required documents, application and approval stages, and the existing student records to migrate, in what format and from which current system or files (never send passwords, tokens or API keys in this chat)",
+        "Attendance rules: who marks attendance, for which classes or subjects, present/absent/late categories you define, correction and approval rules, and how absence alerts must work",
+        "Timetables constraints: school days and period times, teacher availability, room or lab limits, subject period counts, and clash rules the timetables must respect (no schedule pattern is assumed for you)",
+        "Fees rules: fee heads and amounts you set, due dates, instalments, discounts, waivers and late-fee rules you confirm, receipt format, and which payment methods you actually accept (no payment gateway is assumed for you)",
+        "Parent communication needs: which notices, results and alerts go to parents, through which channels you confirm and have consent for, languages needed, and who may send or approve each message type",
+        "Roles and permissions: admin, principal, teacher, office, parent and student roles you need, what each role may view, create, approve or export, and how accounts are created and revoked (each user creates their own login)",
+        "Privacy, safeguarding and acceptance criteria: child-data, guardian-consent, retention and deletion rules, who may see sensitive student records, pilot classes and period for checking, and who gives written sign-off"
+      ];
+      var steps225 = [
+        "Define School Structure, Student Records and Admissions Rules: Confirm campuses, academic year, classes, sections, subjects, student and guardian record fields, admission criteria and document rules before any build starts, so records match how your school actually runs.",
+        "Build Admissions, Student Records and Data Migration: Build the admissions workflow from application through document check and approval to enrolment, create the student records, and migrate your existing records with duplicate checks, error reports and a verified backup before the old records are retired.",
+        "Build Attendance Marking, Corrections and Absence Alerts: Build attendance marking by class or subject with your present, absent and late categories, correction requests with approval, daily summaries, and absence alerts to guardians under the rules you confirm.",
+        "Build Timetables with Clash Checks: Build timetables from your period times, teacher availability, room limits and subject counts, with automatic teacher, room and class clash checks and a controlled change process when a published timetable must change.",
+        "Build Fees, Invoices, Receipts and Payment Tracking: Build fee structures, invoices, instalments, discounts and waivers under your rules, record payments through the methods you confirm, issue receipts, and show due, paid and overdue balances with reminders you approve; money is never collected by this AI panel.",
+        "Build Parent Communication, Notices and Consent: Build parent communication for notices, attendance alerts, fee reminders and results through only the channels you confirm and have consent for, with sender roles, message templates you approve, delivery records and opt-out handling.",
+        "Configure Roles, Permissions, Privacy and Audit Trails: Configure roles and permissions so staff, parents and students see only what their role allows, with privacy and safeguarding controls for child data, guardian-consent and retention rules, least-privilege access, and audit trails for record views, changes, exports and fee actions; each user creates their own login.",
+        "Acceptance Testing, Training and Written Sign-Off: Test admissions and migration, attendance, timetables, fees, parent communication and roles and privacy on your pilot classes, including duplicate-record, timetable-clash, overdue-fee and wrong-role access cases, fix defects found and retest, train your staff, and release only after your written sign-off."
+      ];
+      var specifics225 = "Privacy: student, guardian and fee records are restricted to authorised users with least-privilege access, encryption in transit and at rest, and the child-data consent, retention and deletion rules you agree; sensitive records are visible only to the roles you name. Security: never send passwords, tokens, API keys or secrets in this chat; each user creates their own login after owner review, and access is revoked when a staff member leaves or a student withdraws. Safeguarding limits: admission, discipline, medical and safeguarding decisions stay with your authorised school staff, fee amounts and waivers are set by you and are not decided by the system, and message delivery depends on the channels and consent you confirm.";
+      var lim225 = r.search(/\n+Limits:/);
+      var limits225 = lim225 >= 0 ? r.slice(lim225).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      if (!/only by quotation/i.test(limits225)) limits225 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked/i.test(limits225)) limits225 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      r = "For AICSL's School Management System service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs225.map(function (t) { return "- " + t; }).join("\n") +
+        "\n\nSteps:\n" + steps225.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics225 +
+        "\n\n" + limits225;
     })();
     return r;
   }
