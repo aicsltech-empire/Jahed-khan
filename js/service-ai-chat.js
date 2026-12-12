@@ -1,3 +1,4 @@
+/* AICSL V229 (live V228 HR & Payroll retest 2026-12-12 10:00-10:02 Dhaka, 1 question no retry: RATE-LIMITED - backend reply was honest unavailable fallback but carried generic specifics bullets, quotation x1, delivery-lock x0 in the answer, canonical 8 Inputs/8 steps absent because canonical rebuild requires numbered steps. Whole-class fix: unavailable/rate-limited/backend-error replies with no numbered steps are normalised in sanitizeReply to one honest fallback (try again shortly, no guessing, no generic specifics, quotation-only + delivery-lock exactly once); badReply flags raw unavailable replies missing lock/quotation or carrying specifics, and because the sanitised form passes badReply no automatic retry burns another backend call; panel fallback() messages (429/backend/connection/incomplete) now also carry quotation-only + delivery-lock. Cache-bust v229. Built on V228; not live until pushed+propagation verified.) */
 /* AICSL V228 (live V227 HR & Payroll Management retest 2026-12-12 08:28-08:30 Dhaka, 1 question no retry: PARTIAL - both markers live V227, homepage Browse 221/42 Showing 221/221, search Showing 1 of 221 exact slug hrtech-hr-payroll-management, own AI panel/order/WhatsApp/delivery lock, quotation x1, delivery lock x1, no truncation/price-deadline/rate-limit, BUT generic 4 Inputs, templated catalogue/format/identifier steps 1-7, invented deduction example 50,000 BDT/10%, mid-plan provide-inputs sentence, licensed human review, no training, sign-off not written, never-send-passwords absent. Hero eyebrow, founder and 404 still read full form with & instead of And. Whole-class fix: HR/payroll answers rebuilt to canonical 8 Inputs / 8 steps Employee Records -> Attendance -> Leave -> Payroll Calculation -> Payslips -> Reports/Approvals/Locking -> Roles/Privacy/Audit -> Acceptance/Training/Written Sign-Off, with salary-data privacy and tax/labour limits; badReply flags non-canonical HR answers. Full form And enforced in wording layer, founder and 404. Cache-bust v228. Built on V227; not live until pushed+propagation verified.) */
 /* AICSL V227 (live V226 ESG retest 2026-12-12 08:18-08:20 Dhaka, 1 question: displayed answer was generic 4-Inputs archetype with Data & sensors, invented 10% threshold, field test, grammar defects, no privacy/written sign-off - canonical V226 did not trigger on the loaded page, and uppercase tagline still read ARTIFICIAL INTELLIGENCE & CONTROL SYSTEMS LAB. Whole-class fix: ESG trigger broadened to any esg+carbon mention in question or answer and steps threshold lowered, uppercase tagline corrected to AND. Cache-bust v227. Built on V226; not live until pushed+propagation verified.) */
 /* AICSL V226 (live V225 ESG & Carbon Reporting retest 2026-12-12 08:14-08:16 Dhaka, 1 question no retry: PARTIAL - both markers live V225, homepage Browse 221/42 Showing 221/221, title search Showing 1 of 221 exact slug energy-climate-esg-carbon-reporting, own AI panel/order/WhatsApp/delivery lock, quotation x1, delivery lock x1, no truncation/price-deadline/rate-limit, BUT 10 access-heavy Inputs, no organisational boundary/base year/reporting framework choice/emission-factor source/data-quality/audit-trail rules, sensors and water steps with no matching inputs, no privacy step despite employee/supply-chain data, generic acceptance, no training ownership or written sign-off. Whole-class fix: ESG/carbon answers rebuilt to canonical 8 Inputs / 8 steps Boundary/Framework -> Data Inventory/Collection -> Emission Factors/Calculation -> Data Quality/Controls -> Reporting/Disclosure -> Targets/Reduction Tracking -> Roles/Privacy/Audit -> Acceptance/Training/Written Sign-Off, with assurance limits; badReply flags non-canonical ESG answers. Also index full form corrected to Artificial Intelligence And Control Systems Lab per Jahed 2026-12-12. Cache-bust v226. Built on V225; not live until pushed+propagation verified.) */
@@ -242,6 +243,11 @@
   function badReply(reply, question) {
     var r = String(reply || "").trim();
     if (unrelatedLimit(r, question)) return true;
+    /* V229: raw unavailable/rate-limit fallback must not carry generic
+       specifics or omit quotation-only/delivery-lock (live V228). */
+    if (/(ai assistant is temporarily unavailable|temporarily unavailable|rate[- ]limited|backend error|could not answer just now|connection problem reaching)/i.test(r) &&
+        ((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length < 1) &&
+        (!/only by quotation/i.test(r) || !/final delivery stays locked/i.test(r) || /specifics/i.test(r))) return true;
     /* V201: badge-in-title, in-answer contact CTA, asked testnet/wallet absent. */
     if (/\borderable now\b/i.test(r)) return true;
     if (/let me know if you(?:'d| would) like to proceed|contacting us at|whatsapp \+?\d/i.test(r)) return true;
@@ -780,6 +786,13 @@
        hold, so these are corrected in code, never left to the model. */
     var r = String(reply || "").trim();
     if (!r) return r;
+    /* V229: honest unavailable fallback, whole class - never dress a
+       rate-limit/backend failure up with generic specifics bullets, and
+       never omit quotation-only + delivery-lock. No invented plan. */
+    if (/(ai assistant is temporarily unavailable|temporarily unavailable|rate[- ]limited|backend error|could not answer just now|connection problem reaching)/i.test(r) &&
+        ((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length < 1)) {
+      return "The AI Assistant is temporarily unavailable, so I cannot give a complete answer right now and I will not guess. Please try again shortly. Price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+    }
     /* V199: Specifics lead-in grammar + alone/by-itself redundancy, wherever they appear. */
     r = r.replace(/confirm for your case and owner review before the build starts/gi, "confirm them for your case during owner review before the build starts")
       .replace(/\balone cannot by itself\b/gi, "cannot by itself")
@@ -2447,7 +2460,7 @@
       return d;
     }
     function fallback(text) {
-      add(esc(text) + " Please send an inquiry above or <a href='" + WA +
+      add(esc(text) + " Price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it. Please send an inquiry above or <a href='" + WA +
         "' target='_blank' rel='noopener'>message on WhatsApp</a> and a human will reply.", false);
     }
     function send() {
