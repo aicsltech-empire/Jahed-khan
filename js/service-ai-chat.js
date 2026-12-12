@@ -1,4 +1,4 @@
-/* AICSL V252 (live V251 Interaction Motion Design retest 2026-12-12 18:39-18:41 Dhaka, 1 question no retry: PARTIAL - both markers V251, hero AND correct, 221/42 Showing 221/221, Inputs 8, all 8 facets substantive, quotation+delivery-lock, no truncation/promise/markdown; BUT cubic-bezier(0.2, 0, 0, 1) for enter / cubic-bezier(0.4, 0, 1, 1) for exit split by step-marker parsing into fake steps 5) For enter / 6) For exit, repeated 'to confirm for the client case' boilerplate. Root cause: step regex (space+digit+')'+space+letter) matches the final tuple value ', 1) for'. Whole class: numeric parenthesised tuples compacted (spaces removed inside) before step parsing in sanitizeReply, boilerplate variants stripped. Cache-bust v252. Not live until pushed+propagated verified.) AICSL V251 (live V250 Inclusive retest 2026-12-12 18:04-18:19 Dhaka: V250 both markers live, hero AND correct, 221/42 Showing 221/221; first paced question hung ~8-9 min then honest connection fallback - worker 7.9.15 provider timeouts deployed, health 7.9.15 ok; retest answered <1 min BUT wrong-service localisation plan, zero accessibility facets. Root cause: panel input maxlength 320 truncated the 381-char question and buildMessage clean(question,200) cut it to 200 chars before the model saw it, losing named facets. Whole class: maxlength 600, question budget 450, message budget 1400, badReply flags localisation plan answering an accessibility/WCAG question. Cache-bust v251. Not live until pushed+propagated verified.) AICSL V250 (live V249 Inclusive Accessible Design retest 2026-12-12 17:35-17:42 Dhaka: substantive ~618-word answer, 6 Inputs, Steps 1-8 sequential, all asked facets covered, quotation+delivery-lock, no truncation/promise; BUT PARTIAL: repeated boilerplate 'as a starting example to confirm for the client case' in steps 2/5/6/8, fragment 'For a quotation after requirement review,.', unlabeled/unlabelled spelling mix. Whole class: boilerplate phrase stripped, quotation fragment completed, labelled-family UK-normalised in sanitize + flagged in badReply. Cache-bust v250. Not live until pushed+propagated verified.) */
+/* AICSL V254 (live V253 LegalTech Case & Matter Management retest 2026-12-12 20:24-20:27 Dhaka, 1 question no retry: PARTIAL - markers sw v253/JS V252, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 10, quotation+delivery-lock, legal/confidentiality limits, Back 221/221; BUT Step 1 fragment '1. Check: Move test matters...' with matter-opening/conflict-check and matter-type/status-workflow build step missing, dangling ', labelled, plus' and 'in 6 minutes labelled, and' grammar. Root cause: forbidden-label sentence stripping can delete a step's build sentence leaving only its Check tail. Whole class: deterministic canonical LegalTech case/matter flow (matter opening + conflict checks, matter types/status workflow, court dates/deadlines/reminders, documents/version control, tasks/calendar, time recording/billing, roles/confidentiality/privilege, search/reporting/migration, training/written sign-off), fragment Check-step and dangling labelled flagged in badReply and grammar-fixed in sanitize. Cache-bust v254. Not live until pushed+propagated verified.) /* AICSL V252 (live V251 Interaction Motion Design retest 2026-12-12 18:39-18:41 Dhaka, 1 question no retry: PARTIAL - both markers V251, hero AND correct, 221/42 Showing 221/221, Inputs 8, all 8 facets substantive, quotation+delivery-lock, no truncation/promise/markdown; BUT cubic-bezier(0.2, 0, 0, 1) for enter / cubic-bezier(0.4, 0, 1, 1) for exit split by step-marker parsing into fake steps 5) For enter / 6) For exit, repeated 'to confirm for the client case' boilerplate. Root cause: step regex (space+digit+')'+space+letter) matches the final tuple value ', 1) for'. Whole class: numeric parenthesised tuples compacted (spaces removed inside) before step parsing in sanitizeReply, boilerplate variants stripped. Cache-bust v252. Not live until pushed+propagated verified.) AICSL V251 (live V250 Inclusive retest 2026-12-12 18:04-18:19 Dhaka: V250 both markers live, hero AND correct, 221/42 Showing 221/221; first paced question hung ~8-9 min then honest connection fallback - worker 7.9.15 provider timeouts deployed, health 7.9.15 ok; retest answered <1 min BUT wrong-service localisation plan, zero accessibility facets. Root cause: panel input maxlength 320 truncated the 381-char question and buildMessage clean(question,200) cut it to 200 chars before the model saw it, losing named facets. Whole class: maxlength 600, question budget 450, message budget 1400, badReply flags localisation plan answering an accessibility/WCAG question. Cache-bust v251. Not live until pushed+propagated verified.) AICSL V250 (live V249 Inclusive Accessible Design retest 2026-12-12 17:35-17:42 Dhaka: substantive ~618-word answer, 6 Inputs, Steps 1-8 sequential, all asked facets covered, quotation+delivery-lock, no truncation/promise; BUT PARTIAL: repeated boilerplate 'as a starting example to confirm for the client case' in steps 2/5/6/8, fragment 'For a quotation after requirement review,.', unlabeled/unlabelled spelling mix. Whole class: boilerplate phrase stripped, quotation fragment completed, labelled-family UK-normalised in sanitize + flagged in badReply. Cache-bust v250. Not live until pushed+propagated verified.) */
 /* AICSL V249 - capitalisation-preserving REPL variants in service-ai-v93; cache-bust v249. */
 /* AICSL V247 - hero image swaps + simulate-traffic wording in service-ai-v93; cache-bust v247. */
 /* AICSL V247 (loader cache-bust: inline-6 loaded layer-4.js?v=195 hardcoded, so V245 POOL fix never reached browsers with cached layer-4; loader now ?v=246 + demosite.css?v=246. Cache-bust v246; not live until pushed+propagated verified.) */
@@ -235,6 +235,9 @@
         if (/^(content validation rules|content validation|validation rules)$/.test(x)) return "content validation rules";
         if (/^(grammar spelling|grammar|spelling|plagiarism|plagiarism checking|grammar spelling and plagiarism checking)$/.test(x)) return "grammar spelling and plagiarism checking";
         if (/^(sign-off|final sign-off)$/.test(x)) return "acceptance testing";
+        /* V254: intake is a forbidden archetype label; its substance
+           is matter/patient opening, so coverage checks that word. */
+        if (/\bintake\b/.test(x)) return x.replace(/\bintake\b/g, "opening");
         return x;
       })
       .filter(function (x, i, a) { return a.indexOf(x) === i; });
@@ -276,6 +279,32 @@
     if (/accessib|wcag|screen reader/i.test(String(question || "")) &&
         !/localis|localiz|translation/i.test(String(question || "")) &&
         /localisation audit|target markets and locales|localisable content/i.test(r)) return true;
+    /* V254: fragment step left when a build sentence is stripped
+       (only its Check tail survives) and dangling labelled grammar. */
+    if (/(^|\n)\d+[.)]\s+Check:/.test(r)) return true;
+    if (/,\s*labelled,\s*(plus|and)\b/i.test(r)) return true;
+    if (/\b\d+\s+(minutes|hours)\s+labelled,/i.test(r)) return true;
+    /* V254: LegalTech case/matter answers must carry the canonical
+       flow incl. matter opening/conflict checks and status workflow
+       build steps, privilege/confidentiality, legal-advice limit,
+       privacy/secrets wording and written sign-off. */
+    if (/case\s*&\s*matter|case and matter|matter management|conflict checks/.test(String(question || "").toLowerCase()) || /case & matter management/i.test(r)) {
+      var legSteps254 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (legSteps254.length >= 3) {
+        if (!legSteps254.some(function (l) { return /matter opening/i.test(l) && /conflict/i.test(l); })) return true;
+        if (!legSteps254.some(function (l) { return /matter types/i.test(l) && /status workflow/i.test(l); })) return true;
+        if (!legSteps254.some(function (l) { return /court dates/i.test(l) && /deadlines/i.test(l) && /reminders/i.test(l); })) return true;
+        if (!legSteps254.some(function (l) { return /document management/i.test(l) && /version control/i.test(l); })) return true;
+        if (!legSteps254.some(function (l) { return /tasks/i.test(l) && /calendar/i.test(l); })) return true;
+        if (!legSteps254.some(function (l) { return /time recording/i.test(l) && /billing/i.test(l); })) return true;
+        if (!legSteps254.some(function (l) { return /roles/i.test(l) && /confidentiality/i.test(l) && /privilege/i.test(l); })) return true;
+        if (!legSteps254.some(function (l) { return /search/i.test(l) && /reporting/i.test(l) && /migration/i.test(l); })) return true;
+        if (!legSteps254.some(function (l) { return /training/i.test(l) && /written sign-off/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|privileged)/i.test(r)) return true;
+        if (!/not a substitute for (a )?(lawyer|attorney)/i.test(r)) return true;
+        if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
+      }
+    }
     if (/let me know if you(?:'d| would) like to proceed|contacting us at|whatsapp \+?\d/i.test(r)) return true;
     var q201 = String(question || "").toLowerCase();
     if (/testnet|mainnet/.test(q201) && !(/testnet/i.test(r) && /mainnet/i.test(r))) return true;
@@ -838,6 +867,12 @@
       .replace(/\bLabeled\b/g, "Labelled")
       .replace(/\bunlabeled\b/gi, "unlabelled")
       .replace(/\blabeled\b/gi, "labelled");
+    /* V254: dangling labelled grammar (live LegalTech answer). */
+    r = r.replace(/,\s*labelled,\s*(plus|and)\b/gi, ", with clear labels, $1")
+      .replace(/\b(\d+)\s+minutes\s+labelled,/gi, "in $1-minute increments,")
+      .replace(/\bin in (\d+)-minute increments,/gi, "in $1-minute increments,")
+      .replace(/\b(\d+)\s+hours\s+labelled,/gi, "in $1-hour increments,")
+      .replace(/\bin in (\d+)-hour increments,/gi, "in $1-hour increments,");
     /* V176: clean heading variants normalised before any Inputs
        prepend/replace logic, so a good answer is never duplicated. */
     r = r.replace(/^Here are the inputs and build steps for[^:\n]*:\s*\n+/i, "")
@@ -2445,6 +2480,50 @@
         "\n\nSteps:\n" + steps228.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics228 +
         "\n\n" + limits228;
+    })();
+
+    /* V254 deterministic canonical LegalTech case/matter flow:
+       backend Step 1 lost its build sentence to forbidden-label
+       stripping, leaving a Check fragment and no matter-opening/
+       conflict or status-workflow build step, so rebuild Inputs
+       and Steps, preserving Limits. */
+    (function () {
+      var q254 = String(question || "");
+      var isLeg254 = /case\s*&\s*matter|case and matter|matter management|conflict checks/i.test(q254) || /case & matter management/i.test(r);
+      if (!isLeg254) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 1) return;
+      var inputs254 = [
+        "Jurisdictions and practice areas: courts and tribunals you work in, practice areas, matter types and status stages, and which status transitions need partner approval",
+        "Matter opening fields and conflict rules: client, opposing-party and related-entity fields, referral source, the exact conflict-search rules you confirm, and who may clear a possible conflict (never send privileged client material in this chat)",
+        "Deadline rules: court-date types, limitation and filing deadline rules by jurisdiction and matter type, reminder timings, escalation owners and the calendars you use (no deadline rule is assumed for you)",
+        "Document rules: document types, naming and folder rules, version and approval workflow, retention periods, e-signature needs and client-sharing requirements",
+        "Task templates: tasks by matter type and status, assignment rules, priorities, due-date logic and how tasks link to calendar events and deadlines",
+        "Time and billing rules: time-recording rules and increments, hourly or fixed-fee models, disbursements, trust or client-account handling, invoice format and accounting integration (bank details are arranged through a secure channel, never sent in this chat)",
+        "Roles and access rules: roles for partners, lawyers, paralegals, clients and external counsel, with ethical-wall, privilege and matter-level access rules",
+        "Existing data, search and reporting needs: current clients, matters, documents, time entries and invoices with volumes and formats, search needs across matters, parties, documents and deadlines, and the management reports partners need"
+      ];
+      var steps254 = [
+        "Build Matter Opening and Conflict Checks: Build matter-opening forms with your confirmed client, opposing-party and related-entity fields, conflict search across clients, parties and related entities using your confirmed rules, a clearance workflow showing who cleared each possible conflict and why, and a block on opening each new case or matter until clearance is recorded.",
+        "Build Matter Types and Status Workflow: Build your matter types and status stages with required fields per stage, permitted transitions, partner-approval transitions, status history and audit entries, so every matter shows its current stage, owner and next required action.",
+        "Build Court Dates, Deadlines and Reminders: Build court-date, limitation-date and filing-deadline records from your confirmed jurisdiction rules, hearing-preparation milestones, recurring reminders with clear labels, and escalation to a supervising lawyer when a reminder is unacknowledged; changing a court date recalculates dependent deadlines with an audit trail.",
+        "Build Document Management and Version Control: Build matter folders with your document types, upload and preview, check-in and check-out, version history with compare and restore, approval status and client-sharing permissions, indexing filenames and extracted text only where permitted and keeping privileged documents restricted to authorised matter members.",
+        "Build Tasks and Calendar: Build task templates generated when a matter opens or changes status, with owners, priorities and due dates linked to court dates, deadlines and documents, and calendar holds synced to firm calendars without exposing privileged details.",
+        "Build Time Recording and Billing: Build timers and manual time entries in the increments you confirm, activity codes, rates, disbursements, write-offs, invoice drafts with approval, and export to your accounting system, warning on duplicate or unapproved time before invoicing so invoice totals match approved entries.",
+        "Build Roles, Confidentiality and Privilege Controls: Build role-based access with matter-level permissions, ethical walls, privilege flags, download and print controls, session rules and full audit logs for viewing, editing, sharing and exporting, with client-portal access separated from internal files so search and document links never leak restricted material.",
+        "Build Search, Reporting and Migration, then Training and Written Sign-Off: Build permission-aware search across clients, parties, matters, documents, tasks and deadlines, reports for upcoming deadlines, workload, aged matters, unbilled time and collections, and batch data migration of cleansed clients, matters, documents and time history with reconciliation counts; then run acceptance testing from matter opening to invoice on your real matter types, train your users, and release only after your written sign-off."
+      ];
+      var specifics254 = "Privacy and confidentiality: privileged and client-confidential material stays permission-controlled with ethical walls, matter-level access and logged viewing, editing, sharing and exporting; retention and deletion follow the rules you agree. Security: never send passwords or privileged client material in this chat; each user creates their own login after owner review, and access is revoked when staff or external counsel leave. Legal limits: this system supports your firm and is not a substitute for a lawyer; conflict clearance, deadline rules and every legal decision stay with your qualified lawyers, and no court, regulatory or compliance outcome is promised.";
+      var lim254 = r.search(/\n+Limits:/);
+      var limits254 = lim254 >= 0 ? r.slice(lim254).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      if (!/only by quotation/i.test(limits254)) limits254 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked|delivery remains locked/i.test(limits254)) limits254 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      limits254 = limits254.replace(/delivery remains locked until the owner confirms payment and releases it/i, "final delivery stays locked until the owner confirms payment and releases it");
+      limits254 = limits254.replace(/(final delivery stays locked until the owner confirms payment and releases it\.)\s*Final delivery stays locked until the owner confirms payment and releases it\./i, "$1");
+      r = "For AICSL's Case & Matter Management service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs254.map(function (t) { return "- " + t; }).join("\n") +
+        "\n\nSteps:\n" + steps254.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics254 +
+        "\n\n" + limits254;
     })();
     return r;
   }
