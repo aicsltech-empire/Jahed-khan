@@ -1,3 +1,4 @@
+/* AICSL V238 (founder photo/schema V238; no service wording change.) */
 /* AICSL V237: overview step-heading match uses includes (numbering prefix); V236 toast fix live-verified visible-clean. */
 /* AICSL V236: stale toast "0 of 221 services shown" contradicted Showing 1/221 and 221/221 on 4 detail views (live 2026-12-12 15:07-15:10); toast now syncs to the real Showing count and is removed on detail views. technical-training-workshops lacked a standalone Service overview heading (only the step heading); insert it whole-class wherever a detail view has the step heading but no standalone heading. */
 /* AICSL V235: V234 live retest fixed demosite Sample + industry ID search, but mangled legitimate service name Sample & Specimen Tracking -> Example & Specimen Tracking; protect Sample & Specimen and control sample. */
