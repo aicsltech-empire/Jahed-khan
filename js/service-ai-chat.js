@@ -1,3 +1,4 @@
+/* AICSL V219 (live V218 Product Support & Warranty Portal retest 2026-12-12 07:22-07:24 Dhaka, 1 question no retry: PARTIAL - homepage Browse 221/42, Showing 221/221, search Showing 1 of 221, exact slug consumer-products-product-support-warranty-portal, own AI panel, quotation/single delivery-lock, no truncation/rate-limit/price-deadline promise, BUT feature-style Inputs instead of client-supplied items, missing proof of purchase/warranty exclusions/service centres/notification channels/privacy-consent, no customer account/authentication or duplicate-registration handling, no customer notifications, customer role not configured, generic CRM/inventory integration assumed, generic field-testing final step, invented 1-year warranty example, run-on acceptance criteria, no written sign-off. Whole-class deterministic fix: warranty-portal answers rebuilt to canonical Inputs + 8-step flow Catalogue/Warranty Rules -> Registration/Verification -> Warranty Status -> Repair Tickets -> Claim Approval -> Notifications/Tracking -> Roles/Privacy/Audit -> Acceptance/Training/Written Sign-Off, with privacy, secrets and eligibility limits; badReply flags non-canonical warranty answers. Built on V218; not live until pushed+propagation verified.) */
 /* AICSL V218 (live V217 IoT Device Management Platform retest 2026-12-12 07:12-07:14 Dhaka, 1 question no retry: PARTIAL - homepage Browse 221/42, search Showing 1 of 221, exact slug consumer-products-iot-device-management-platform, own AI panel, quotation/single delivery-lock, no truncation/rate-limit/price-deadline promise, BUT answer hijacked by V217 firmware canonical because the question mentioned firmware updates as one feature: it framed itself as Firmware Update System and omitted provisioning, telemetry ingestion, alerts and remote control for the 500-sensor platform. Whole-class fix: IoT device-management answers rebuilt to canonical Inputs + 8-step flow Provisioning/Identity -> Telemetry Ingestion -> Dashboard/Alerts -> Remote Control -> Roles/Audit -> Firmware Campaigns -> Acceptance/Written Sign-Off, and the firmware canonical/badReply triggers are gated off when IoT-platform context is present so a feature mention cannot hijack another service. Built on V217; not live until pushed+propagation verified.) */
 /* AICSL V217 (live V215 Document Digitisation & Archive retest 2026-12-12 06:42-06:44 Dhaka PASS canonical 8 Inputs/7 steps, count 197 PASS / 24 PARTIAL; ERP & Business Management Suite retest 06:44-06:46, 1 question no retry: PARTIAL - search ERP Showing 5 of 221, own AI panel, quotation/single delivery-lock, no truncation/rate-limit, BUT vague etc./e.g. Inputs missing processes/branches/migration/opening balances/approval/payroll/report definitions, sales and purchase reduced to untitled alert fragments with invented thresholds, no roles/permissions, data-migration, dashboard or backup build step, no privacy or never-send-passwords wording despite HR details requested, absolute overclaim no errors or bugs, sign-off not written, duplicate low-stock alerts. Whole-class deterministic fix: ERP/business-management answers rebuilt to canonical Inputs + 8-step flow Map Processes -> Roles/Permissions/Approvals -> Inventory/Sales/Purchase -> Accounts/HR -> Reports/Dashboard/Alerts -> Import/Migrate -> Backup/Restore/Audit -> Acceptance/Training/Written Sign-Off, with privacy, secrets and data-accuracy limits; badReply flags non-canonical ERP answers. Built on V215; not live until pushed+propagation verified.) */
 /* AICSL V215 (live Document Digitisation & Archive retest 2026-12-12 06:34-06:36 Dhaka, 1 question no retry: PARTIAL - homepage Browse 221/42, exact search Showing 1 of 221, own AI panel, Inputs 10, steps 1-8, privacy/quotation/single delivery-lock present, no truncation/duplicate sections/price-deadline promise/contact CTA, BUT component-style Inputs (DMS, scanner interfaces, barcode readers) instead of client-supplied items, one merged bullet inside the acceptance-criteria input, duplicate user-roles/access-levels inputs, no backup or retention build step despite being asked, no human-review quality-control step, OCR framed as metadata extraction only with no OCR accuracy/language/handwriting/poor-scan limit, generic Field Testing final step claiming regulatory standards, no written sign-off. Whole-class deterministic fix: document digitisation/archive answers are rebuilt to canonical Inputs + 7-step flow Survey/Classification/Retention -> Scanning Setup and Physical Handling -> Archive/Indexing/Search -> OCR and Metadata -> Human Review/QC -> Access Control/Backup/Retention -> Acceptance/Training/Written Sign-Off, with OCR accuracy and originals-handling limits; badReply flags non-canonical digitisation answers. Built on V214; not live until pushed+propagation verified.) */
@@ -288,6 +289,24 @@
         if (!/privacy/i.test(r) || !/never (send|share)[^\n]*password/i.test(r)) return true;
         if (/no errors or bugs|free (from|of) (errors|defects)/i.test(r)) return true;
         if (erpSteps216.some(function (l) { return /^\d+[.)]\s+we will set up (sales|purchase) alerts/i.test(l); })) return true;
+      }
+    }
+    /* V219: warranty-portal answers must carry registration,
+       warranty status, repair tickets, claim approval, customer
+       notifications, roles/privacy and written sign-off; invented
+       warranty periods are not displayable. */
+    if (/product support|warranty portal|warranty status|repair ticket|claim approval/.test(q201) || /product support & warranty portal/i.test(r)) {
+      var warSteps219 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (warSteps219.length >= 3) {
+        if (!warSteps219.some(function (l) { return /registration/i.test(l); })) return true;
+        if (!warSteps219.some(function (l) { return /warranty status/i.test(l); })) return true;
+        if (!warSteps219.some(function (l) { return /repair ticket/i.test(l); })) return true;
+        if (!warSteps219.some(function (l) { return /claim approval/i.test(l); })) return true;
+        if (!warSteps219.some(function (l) { return /notification/i.test(l); })) return true;
+        if (!warSteps219.some(function (l) { return /roles.*privacy|privacy.*audit/i.test(l); })) return true;
+        if (!warSteps219.some(function (l) { return /written sign-off/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\n]*password/i.test(r)) return true;
+        if (/1 year from purchase|field testing with real devices/i.test(r)) return true;
       }
     }
     /* V218: IoT device-management answers must carry provisioning,
@@ -1926,6 +1945,47 @@
         "\n\nSteps:\n" + steps218.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics218 +
         "\n\n" + limits218;
+    })();
+    /* V219 deterministic canonical warranty-portal flow: backend gave
+       feature-style inputs, assumed CRM/inventory integration, invented
+       a 1-year warranty example and omitted customer notifications,
+       privacy and written sign-off, so rebuild Inputs and Steps for
+       product support and warranty portal answers, preserving Limits. */
+    (function () {
+      var q219 = String(question || "");
+      var isWar219 = /product support|warranty portal|warranty status|repair ticket|claim approval/i.test(q219) || /product support & warranty portal/i.test(r);
+      if (!isWar219) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 3) return;
+      var inputs219 = [
+        "Product catalogue in scope: models, serial-number format, manuals and specifications, and which products and countries the portal must support",
+        "Warranty rules for each product: warranty period and type, start-date rule, exclusions, extended-warranty options and who decides borderline eligibility (no period is assumed for you)",
+        "Proof of purchase and registration rules: receipt or invoice details required, retailer or channel checks, duplicate-registration handling and how a transferred or second-hand product is treated",
+        "Repair and claim rules: fault categories, photo or evidence requirements, service-centre locations, drop-off or shipping arrangements, parts and labour coverage, and rejection or appeal handling",
+        "Claim approval workflow: who reviews, who approves or rejects, escalation rules, ticket and claim statuses, and the response targets you want to publish (targets are confirmed with you, never invented)",
+        "Customer notification channels and languages (for example email, SMS, WhatsApp or in-portal messages) and the exact events that must notify the customer",
+        "User roles and permissions for customers, support agents, technicians and administrators, plus existing systems or data to connect, such as CRM or inventory, only where you confirm they exist (roles only; never send passwords in this chat)",
+        "Privacy and acceptance criteria: personal data collected, consent wording, retention rules, pilot products and users, and who gives written sign-off"
+      ];
+      var steps219 = [
+        "Define Product Catalogue and Warranty Rules: Confirm the product models, serial-number format, manuals, warranty period and type per product, start-date rule, exclusions and extended-warranty options before any build starts.",
+        "Build Customer Accounts and Product Registration: Build customer account creation and login, product registration with serial-number and proof-of-purchase checks, duplicate-registration handling and clear messages when a product cannot be registered.",
+        "Build Warranty Status Checking: Build warranty status checking from the registered product, purchase date and your confirmed warranty rules, showing covered, expired or needs-review states with the reason, without assuming any warranty period.",
+        "Build Repair Ticket Submission: Build repair ticket submission so customers can open repair tickets with fault category, description, photo or evidence upload, service-centre selection or drop-off and shipping instructions, and a ticket reference the customer can track.",
+        "Build Claim Approval Workflow: Build the claim workflow with defined ticket and claim statuses, technician review, administrator approval or rejection with reasons, escalation rules and an appeal or re-check path you confirm.",
+        "Build Customer Notifications and Status Tracking: Build customer status tracking in the portal and notifications through the channels and languages you confirm for registration, ticket received, approval decision, repair progress and ready-for-collection events.",
+        "Configure Roles, Privacy and Audit Trails: Set up least-privilege roles for customers, support agents, technicians and administrators, consent and retention rules for personal data and uploaded evidence, and audit trails for every claim decision; each user creates their own login and no passwords are shared with AICSL.",
+        "Acceptance Testing, Training and Written Sign-Off: Test registration, warranty status, repair tickets, claim approval, notifications and roles with your agreed pilot products and users, fix defects found and retest, train your support team, and release only after your written sign-off."
+      ];
+      var specifics219 = "Privacy: customer contact details, serial numbers, proof of purchase and repair evidence are restricted to authorised users with least-privilege access, encryption in transit and at rest, and the consent and retention rules you agree. Security: never send passwords or secrets in this chat; any system access is arranged through a secure channel after owner review. Eligibility limits: warranty status is only as accurate as the serial-number, purchase and warranty-rule data supplied, borderline or disputed claims need human review, and the portal does not promise that any individual claim will be approved.";
+      var lim219 = r.search(/\n+Limits:/);
+      var limits219 = lim219 >= 0 ? r.slice(lim219).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      if (!/only by quotation/i.test(limits219)) limits219 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked/i.test(limits219)) limits219 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      r = "For AICSL's Product Support & Warranty Portal service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs219.map(function (t) { return "- " + t; }).join("\n") +
+        "\n\nSteps:\n" + steps219.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics219 +
+        "\n\n" + limits219;
     })();
     return r;
   }
