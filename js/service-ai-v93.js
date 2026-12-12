@@ -1,3 +1,4 @@
+/* AICSL V233: badge is .app:before CSS pseudo-element (css/rest.css); injected style overrides its content. */
 /* AICSL V232: cleanText traverses same-origin iframes so Demo/Sample badge inside live section is cleaned too. */
 /* AICSL V231: Demo/Sample/Concept whole-class variants + duplicate-workflow collapse + alt/aria/title cleaning; Proof of Concept protected. */
 /* AICSL V230: Concept heading -> Service overview; illustrative -> example (disclosure kept honest); Proof of Concept name protected. */
@@ -86,7 +87,7 @@ function cardChips(){
 }
 var busy=false;
 function run(){if(busy)return;busy=true;requestAnimationFrame(function(){busy=false;
-  if(!document.getElementById("aicsl-v168-css")){var st=document.createElement("style");st.id="aicsl-v168-css";st.textContent=".aicsl-svc-tts{width:16px!important;height:16px!important;flex:none!important;margin:0!important}";document.head.appendChild(st);}
+  if(!document.getElementById("aicsl-v168-css")){var st=document.createElement("style");st.id="aicsl-v168-css";st.textContent=".aicsl-svc-tts{width:16px!important;height:16px!important;flex:none!important;margin:0!important}.app:before{content:\"●  ●  ●    AICSL Live service view ·  Example data\"!important}";document.head.appendChild(st);}
   cleanText(document.body);inject();cardChips();});}
 window.addEventListener("hashchange",run);
 new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
