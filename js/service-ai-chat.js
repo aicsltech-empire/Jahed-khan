@@ -1,4 +1,4 @@
-/* AICSL V250 (live V249 Inclusive Accessible Design retest 2026-12-12 17:35-17:42 Dhaka: substantive ~618-word answer, 6 Inputs, Steps 1-8 sequential, all asked facets covered, quotation+delivery-lock, no truncation/promise; BUT PARTIAL: repeated boilerplate 'as a starting example to confirm for the client case' in steps 2/5/6/8, fragment 'For a quotation after requirement review,.', unlabeled/unlabelled spelling mix. Whole class: boilerplate phrase stripped, quotation fragment completed, labelled-family UK-normalised in sanitize + flagged in badReply. Cache-bust v250. Not live until pushed+propagated verified.) */
+/* AICSL V251 (live V250 Inclusive retest 2026-12-12 18:04-18:19 Dhaka: V250 both markers live, hero AND correct, 221/42 Showing 221/221; first paced question hung ~8-9 min then honest connection fallback - worker 7.9.15 provider timeouts deployed, health 7.9.15 ok; retest answered <1 min BUT wrong-service localisation plan, zero accessibility facets. Root cause: panel input maxlength 320 truncated the 381-char question and buildMessage clean(question,200) cut it to 200 chars before the model saw it, losing named facets. Whole class: maxlength 600, question budget 450, message budget 1400, badReply flags localisation plan answering an accessibility/WCAG question. Cache-bust v251. Not live until pushed+propagated verified.) AICSL V250 (live V249 Inclusive Accessible Design retest 2026-12-12 17:35-17:42 Dhaka: substantive ~618-word answer, 6 Inputs, Steps 1-8 sequential, all asked facets covered, quotation+delivery-lock, no truncation/promise; BUT PARTIAL: repeated boilerplate 'as a starting example to confirm for the client case' in steps 2/5/6/8, fragment 'For a quotation after requirement review,.', unlabeled/unlabelled spelling mix. Whole class: boilerplate phrase stripped, quotation fragment completed, labelled-family UK-normalised in sanitize + flagged in badReply. Cache-bust v250. Not live until pushed+propagated verified.) */
 /* AICSL V249 - capitalisation-preserving REPL variants in service-ai-v93; cache-bust v249. */
 /* AICSL V247 - hero image swaps + simulate-traffic wording in service-ai-v93; cache-bust v247. */
 /* AICSL V247 (loader cache-bust: inline-6 loaded layer-4.js?v=195 hardcoded, so V245 POOL fix never reached browsers with cached layer-4; loader now ?v=246 + demosite.css?v=246. Cache-bust v246; not live until pushed+propagated verified.) */
@@ -149,7 +149,7 @@
        generic phases. Instructions are compressed and the panel gets an
        explicit budget that always fits; sanitizer/guardrails above still
        enforce absolutes, limits and delivery-lock deterministically. */
-    var q = clean(question, 200);
+    var q = clean(question, 450);
     var svc = serviceName(panel);
     var head = "[AICSL] " + svc + ". Visitor language, plain text, no markdown, never refuse first. " +
       "Start with Inputs: as a line-separated checklist, each line starting '- ' naming artefacts specific to this service (its records/catalogues, devices/interfaces, formats, existing systems, identifier handling) plus users/roles and acceptance criteria - never generic data/format/access alone, then exactly the numbered steps you list (6-8, announce no count that differs) ONLY for " + svc + ": " +
@@ -160,7 +160,7 @@
       "No price/deadline/absolutes/demo/sample words; state the relevant limit. " +
       (retry ? "Previous answer missed " + (missing && missing.length ? missing.join("; ") : "named items") + ", the testing step, or used forbidden labels/markdown; rewrite covering every named item verbatim as step titles with thresholds/inputs, alert rules and limits where asked, 6-8 subsystem steps incl. dedicated testing, plain text. " : "") + "Panel: ";
     var tail = " Question: " + q;
-    var budget = Math.max(160, 980 - head.length - tail.length);
+    var budget = Math.max(160, 1400 - head.length - tail.length);
     return head + panelContext(panel, budget) + tail;
   }
   function unrelatedLimit(reply, question) {
@@ -271,6 +271,11 @@
     if (/as a starting example to confirm for the client case/i.test(r)) return true;
     if (/for a quotation after requirement review,\s*\./i.test(r)) return true;
     if (/\b(un)?labeled\b/i.test(r)) return true;
+    /* V251: wrong-service localisation plan answering an accessibility
+       question (live V250 Inclusive retest) must retry, never display. */
+    if (/accessib|wcag|screen reader/i.test(String(question || "")) &&
+        !/localis|localiz|translation/i.test(String(question || "")) &&
+        /localisation audit|target markets and locales|localisable content/i.test(r)) return true;
     if (/let me know if you(?:'d| would) like to proceed|contacting us at|whatsapp \+?\d/i.test(r)) return true;
     var q201 = String(question || "").toLowerCase();
     if (/testnet|mainnet/.test(q201) && !(/testnet/i.test(r) && /mainnet/i.test(r))) return true;
@@ -2447,7 +2452,7 @@
       ", its steps and how to order. It plans and explains; final delivery stays locked until the owner confirms payment and releases it.</p>" +
       "<div class='aicsl-svc-log' aria-live='polite' style='display:flex;flex-direction:column;gap:8px;margin-bottom:10px'></div>" +
       "<div style='display:flex;gap:8px;flex-wrap:wrap'>" +
-      "<input class='aicsl-svc-in' type='text' maxlength='320' aria-label='Ask this service AI a question' " +
+      "<input class='aicsl-svc-in' type='text' maxlength='600' aria-label='Ask this service AI a question' " +
       "placeholder='e.g. What do you need from me to start?' style='flex:1;min-width:220px;padding:11px;border-radius:12px;border:1px solid #5a4a24;background:#12100b;color:#f7f1e0'>" +
       "<button type='button' class='btn primary aicsl-svc-send'>Ask AI</button>" +
       "<button type='button' class='btn aicsl-svc-mic' aria-label='Speak your question'>Speak</button>" +
