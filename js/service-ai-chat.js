@@ -1,3 +1,4 @@
+/* AICSL V218 (live V217 IoT Device Management Platform retest 2026-12-12 07:12-07:14 Dhaka, 1 question no retry: PARTIAL - homepage Browse 221/42, search Showing 1 of 221, exact slug consumer-products-iot-device-management-platform, own AI panel, quotation/single delivery-lock, no truncation/rate-limit/price-deadline promise, BUT answer hijacked by V217 firmware canonical because the question mentioned firmware updates as one feature: it framed itself as Firmware Update System and omitted provisioning, telemetry ingestion, alerts and remote control for the 500-sensor platform. Whole-class fix: IoT device-management answers rebuilt to canonical Inputs + 8-step flow Provisioning/Identity -> Telemetry Ingestion -> Dashboard/Alerts -> Remote Control -> Roles/Audit -> Firmware Campaigns -> Acceptance/Written Sign-Off, and the firmware canonical/badReply triggers are gated off when IoT-platform context is present so a feature mention cannot hijack another service. Built on V217; not live until pushed+propagation verified.) */
 /* AICSL V217 (live V215 Document Digitisation & Archive retest 2026-12-12 06:42-06:44 Dhaka PASS canonical 8 Inputs/7 steps, count 197 PASS / 24 PARTIAL; ERP & Business Management Suite retest 06:44-06:46, 1 question no retry: PARTIAL - search ERP Showing 5 of 221, own AI panel, quotation/single delivery-lock, no truncation/rate-limit, BUT vague etc./e.g. Inputs missing processes/branches/migration/opening balances/approval/payroll/report definitions, sales and purchase reduced to untitled alert fragments with invented thresholds, no roles/permissions, data-migration, dashboard or backup build step, no privacy or never-send-passwords wording despite HR details requested, absolute overclaim no errors or bugs, sign-off not written, duplicate low-stock alerts. Whole-class deterministic fix: ERP/business-management answers rebuilt to canonical Inputs + 8-step flow Map Processes -> Roles/Permissions/Approvals -> Inventory/Sales/Purchase -> Accounts/HR -> Reports/Dashboard/Alerts -> Import/Migrate -> Backup/Restore/Audit -> Acceptance/Training/Written Sign-Off, with privacy, secrets and data-accuracy limits; badReply flags non-canonical ERP answers. Built on V215; not live until pushed+propagation verified.) */
 /* AICSL V215 (live Document Digitisation & Archive retest 2026-12-12 06:34-06:36 Dhaka, 1 question no retry: PARTIAL - homepage Browse 221/42, exact search Showing 1 of 221, own AI panel, Inputs 10, steps 1-8, privacy/quotation/single delivery-lock present, no truncation/duplicate sections/price-deadline promise/contact CTA, BUT component-style Inputs (DMS, scanner interfaces, barcode readers) instead of client-supplied items, one merged bullet inside the acceptance-criteria input, duplicate user-roles/access-levels inputs, no backup or retention build step despite being asked, no human-review quality-control step, OCR framed as metadata extraction only with no OCR accuracy/language/handwriting/poor-scan limit, generic Field Testing final step claiming regulatory standards, no written sign-off. Whole-class deterministic fix: document digitisation/archive answers are rebuilt to canonical Inputs + 7-step flow Survey/Classification/Retention -> Scanning Setup and Physical Handling -> Archive/Indexing/Search -> OCR and Metadata -> Human Review/QC -> Access Control/Backup/Retention -> Acceptance/Training/Written Sign-Off, with OCR accuracy and originals-handling limits; badReply flags non-canonical digitisation answers. Built on V214; not live until pushed+propagation verified.) */
 /* AICSL V214 (whole-class stale-cache fix 2026-12-12 Dhaka: 230 SEO/main service pages still referenced service-ai-chat.js?v=98, so browsers could run the cached V98 AI code on those pages and miss every later fix; all 230 references bumped to ?v=214, homepage refs ?v=213 -> ?v=214, SW cache aicsl-pwa-v214. No AI logic change. Built on V213; not live until pushed+propagation verified.) */
@@ -289,11 +290,28 @@
         if (erpSteps216.some(function (l) { return /^\d+[.)]\s+we will set up (sales|purchase) alerts/i.test(l); })) return true;
       }
     }
+    /* V218: IoT device-management answers must carry provisioning,
+       telemetry, alerts, remote control, roles and written sign-off;
+       a firmware-only answer in this panel is not displayable. */
+    var iotCtx218 = /iot device management|device management platform/.test(q201) || (/provisioning/.test(q201) && /telemetry/.test(q201) && /remote control/.test(q201));
+    if (iotCtx218) {
+      var iotSteps218 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (iotSteps218.length >= 3) {
+        if (!iotSteps218.some(function (l) { return /provisioning/i.test(l); })) return true;
+        if (!iotSteps218.some(function (l) { return /telemetry/i.test(l); })) return true;
+        if (!iotSteps218.some(function (l) { return /alert/i.test(l); })) return true;
+        if (!iotSteps218.some(function (l) { return /remote control/i.test(l); })) return true;
+        if (!iotSteps218.some(function (l) { return /roles.*permissions|permissions.*audit/i.test(l); })) return true;
+        if (!iotSteps218.some(function (l) { return /written sign-off/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(private[^\n]*key|password|secret)/i.test(r)) return true;
+        if (/for aicsl's firmware update system service/i.test(r)) return true;
+      }
+    }
     /* V217: firmware-update answers must carry signed-package
        verification, key management, rollback, staged rollout with
        halt rules, privacy/secrets wording and written sign-off;
        assumed hardware and irrelevant photo notes are not displayable. */
-    if (/firmware update/.test(q201) || /firmware update system/i.test(r)) {
+    if (!iotCtx218 && (/firmware update/.test(q201) || /firmware update system/i.test(r))) {
       var fwSteps217 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
       if (fwSteps217.length >= 3) {
         if (!/sign(ed|ing|ature)/i.test(r) || !/verif/i.test(r)) return true;
@@ -1833,7 +1851,8 @@
        firmware-update answers, preserving Limits. */
     (function () {
       var q217 = String(question || "");
-      var isFw217 = /firmware update/i.test(q217) || /firmware update system/i.test(r);
+      var iotCtx217 = /iot device management|device management platform/i.test(q217) || (/provisioning/i.test(q217) && /telemetry/i.test(q217) && /remote control/i.test(q217));
+      var isFw217 = !iotCtx217 && (/firmware update/i.test(q217) || /firmware update system/i.test(r));
       if (!isFw217) return;
       if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 3) return;
       var inputs217 = [
@@ -1866,6 +1885,47 @@
         "\n\nSteps:\n" + steps217.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics217 +
         "\n\n" + limits217;
+    })();
+    /* V218 deterministic canonical IoT device-management flow:
+       firmware updates are one feature of this platform, so the V217
+       firmware canonical must not hijack it; rebuild Inputs and
+       Steps around provisioning, telemetry, alerts, remote control,
+       roles and firmware campaigns, preserving Limits. */
+    (function () {
+      var q218 = String(question || "");
+      var isIot218 = /iot device management|device management platform/i.test(q218) || (/provisioning/i.test(q218) && /telemetry/i.test(q218) && /remote control/i.test(q218));
+      if (!isIot218) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 3) return;
+      var inputs218 = [
+        "Device and sensor types in scope, how many of each, where they are installed, and their hardware or module and current firmware versions",
+        "Connectivity each device uses (for example Wi-Fi, mobile data, LoRaWAN, Bluetooth gateway or wired), the protocols it speaks, and typical bandwidth, data-cost and power constraints",
+        "Provisioning and identity rules: how a new device is registered and authenticated, who may enrol or retire a device, and certificate or key custody (never send private keys, passwords or secrets in this chat)",
+        "Telemetry fields each device sends, how often, the units and accuracy expected, and how long raw and summarised data must be kept",
+        "Alert rules: the exact thresholds, offline or fault conditions, who is notified, through which channel, and who acknowledges and closes an alert",
+        "Remote control commands allowed for each device type, who may send them, and the safety limits, confirmations and audit records each command needs",
+        "User roles and permissions for viewing devices, changing settings, sending commands, managing users and approving firmware campaigns (roles only; never send passwords in this chat)",
+        "Firmware update policy and acceptance criteria: target versions, rollout groups, halt and rollback rules, pilot devices, and who gives written sign-off"
+      ];
+      var steps218 = [
+        "Define Devices, Sensors and Connectivity: Confirm the device and sensor types, counts, locations, connectivity, protocols, telemetry fields and power constraints before any build starts.",
+        "Build Device Provisioning and Identity: Build device registration and enrolment with a unique identity per device, authenticated connection, and retire or replace-device rules, so only your authorised devices can join the platform.",
+        "Build Telemetry Ingestion and Storage: Build telemetry ingestion with timestamp, unit and range validation, duplicate and out-of-order handling, storage with the retention rules you agree, and a device registry showing last-seen and health status.",
+        "Build Dashboard and Alerts: Build the device dashboard and map or list views you confirm, and alerts at the thresholds and offline conditions you agree in writing, with acknowledgement and escalation to the named recipients.",
+        "Build Remote Control and Commands: Build remote control only for the commands you approve per device type, with confirmation for risky commands, command status and timeout handling, safety limits, and an audit record of who sent each command.",
+        "Configure Roles, Permissions and Audit Trails: Set up least-privilege roles for viewing, configuring, commanding, user management and firmware approval, with audit trails for sensitive changes; each user creates their own login and no passwords are shared with AICSL.",
+        "Configure Firmware Update Campaigns: Configure signed firmware packages with signature verification, staged rollout to agreed device groups, halt rules at failure thresholds you agree, and rollback to the previous working firmware where the hardware supports it.",
+        "Acceptance Testing, Training and Written Sign-Off: Run a pilot on your agreed devices covering provisioning, telemetry, alerts, remote control, roles and a firmware campaign, fix defects found and retest, train your team, and release only after your written sign-off."
+      ];
+      var specifics218 = "Privacy: device identifiers, location and telemetry are restricted to authorised users with least-privilege access, encryption in transit and at rest, and retention rules you agree. Security: never send private keys, passwords or secrets in this chat; key custody and any access are arranged through a secure channel after owner review. Platform limits: monitoring and remote control depend on each device having power and connectivity, sensor readings are only as accurate as the installed and calibrated hardware, and no platform can promise that every device stays online or that a command reaches a device that is offline.";
+      var lim218 = r.search(/\n+Limits:/);
+      var limits218 = lim218 >= 0 ? r.slice(lim218).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      if (!/only by quotation/i.test(limits218)) limits218 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked/i.test(limits218)) limits218 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      r = "For AICSL's IoT Device Management Platform service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs218.map(function (t) { return "- " + t; }).join("\n") +
+        "\n\nSteps:\n" + steps218.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics218 +
+        "\n\n" + limits218;
     })();
     return r;
   }
