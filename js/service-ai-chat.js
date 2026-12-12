@@ -1,3 +1,4 @@
+/* AICSL V246 (loader cache-bust: inline-6 loaded layer-4.js?v=195 hardcoded, so V245 POOL fix never reached browsers with cached layer-4; loader now ?v=246 + demosite.css?v=246. Cache-bust v246; not live until pushed+propagated verified.) */
 /* AICSL V245 (POOL image-category audit: agri harvester image removed from storefront/mobility/energy/smart-city pools, health image removed from IoT/frontier pools in js/layer-4.js POOL; agri remains only in AgriTech pool + generic product cards. Cache-bust v245; not live until pushed+propagated verified.) */
 /* AICSL V243 (Street Lighting hero image fix in service-ai-v93; cache-bust v243; not live until pushed+propagated verified.) */
 /* AICSL V242 (full-service-view URL demosite= rewritten to site= after routing settles, site= alias converts back on load for router; cache-bust v242; not live until pushed+propagated verified.) */
