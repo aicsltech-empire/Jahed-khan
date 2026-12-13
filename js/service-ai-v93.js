@@ -1,3 +1,4 @@
+/* AICSL V268 (page word-spacing so rendered spaces cannot collapse visually; see service-ai-chat.js V268.) */
 /* AICSL V267 (split-node glued with/for spacing regardless of leading whitespace; see service-ai-chat.js V267.) */
 /* AICSL V266 (split-node glued with-example/for spacing in wording layer; see service-ai-chat.js V266.) */
 /* AICSL V265 (detail-view glued words forSample/Trackingwith un-glued in wording layer; see service-ai-chat.js V265.) */
@@ -121,7 +122,7 @@ function cardChips(){
 }
 var busy=false;
 function run(){if(busy)return;busy=true;requestAnimationFrame(function(){busy=false;
-  if(!document.getElementById("aicsl-v168-css")){var st=document.createElement("style");st.id="aicsl-v168-css";st.textContent=".aicsl-svc-tts{width:16px!important;height:16px!important;flex:none!important;margin:0!important}.app:before{content:\"●  ●  ●    AICSL Live service view ·  Example data\"!important}";document.head.appendChild(st);}
+  if(!document.getElementById("aicsl-v168-css")){var st=document.createElement("style");st.id="aicsl-v168-css";st.textContent="body{word-spacing:.07em}.aicsl-svc-chat,.aicsl-svc-chat *{word-spacing:.14em!important;letter-spacing:normal!important}.aicsl-svc-tts{width:16px!important;height:16px!important;flex:none!important;margin:0!important}.app:before{content:\"●  ●  ●    AICSL Live service view ·  Example data\"!important}";document.head.appendChild(st);}
   cleanText(document.body);inject();cardChips();fixToastOverview();});}
 window.addEventListener("hashchange",function(){run();setTimeout(run,900);setTimeout(run,2200)});
 new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
