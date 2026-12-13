@@ -1,3 +1,4 @@
+/* AICSL V275 (live V274 Retail POS generic retest 2026-12-14: 'What we will build...' summary run-on glued to last Inputs bullet after Inputs, step 1 title repeats service name and POS within itself. Whole class: build-summary sentence moved before Inputs with clean separation, long step title with repeated significant word loses leading service-name phrase; cache-bust v275. Not live until pushed+propagated verified.) */
 /* AICSL V274 (live V273 Citizen Service generic retest 2026-12-14: single-word 'Portal' prefix repeated in all 7 step titles, validation step with no training/written sign-off ending. Whole class: single-word repeated prefix stripped, validation-titled final step gains sign-off ending; cache-bust v274. Not live until pushed+propagated verified.) */
 /* AICSL V273 (live V272 Telemedicine generic retest 2026-12-14: 'To proceed, send your requirements through the inquiry form...' contact sentence still inside Step 7 - V272 patterns missed send-your-requirements/to-proceed variants. Whole class in sanitize step bodies + badReply; cache-bust v273. Not live until pushed+propagated verified.) */
 /* AICSL V272 (live V271 Telemedicine generic retest 2026-12-14: closing/contact/pricing sentences inside a mid-list step, field testing before a later build step, dangling with-phrase, service name repeated in every step title, field testing without sign-off. Whole class in sanitize final guarantee + badReply; cache-bust v272. Not live until pushed+propagated verified.) */
@@ -327,6 +328,16 @@
     if (/send your details through an (?:inquiry|enquiry)/i.test(r)) return true;
     if (/pricing is by quotation/i.test(r)) return true;
     if (/to proceed,?\s+send|send your (?:details|requirements) through|inquiry form on this website/i.test(r)) return true;
+    if (/[^.\n] What we will build\b/.test(r)) return true;
+    (function(){ var ls=r.split("\n").filter(function(l){return /^\d+[.)]\s+/.test(l);});
+      var badTitle=ls.some(function(l){ var m=l.match(/^\d+[.)]\s+([^:\n]{2,90}):/); if(!m) return false;
+        var words=m[1].trim().split(/\s+/); if(words.length<6) return false;
+        var cut=-1; words.forEach(function(w,i){ if(/^(system|platform|portal|dashboard|suite|hub|console|panel|app|website|service)$/i.test(w.replace(/[^A-Za-z]/g,""))) cut=i; });
+        if(cut<1 || words.length-cut-1<2) return false;
+        var before=words.slice(0,cut).map(function(w){return w.toLowerCase().replace(/[^a-z0-9]/g,"");});
+        return words.slice(cut+1).some(function(w){ var k=w.toLowerCase().replace(/[^a-z0-9]/g,""); return k.length>=3 && before.indexOf(k)>=0; }); });
+      if(badTitle) r="\u0002V275TITLE"; })();
+    if (r.indexOf("\u0002V275")===0) return true;
     (function(){ var ls=r.split("\n").filter(function(l){return /^\d+[.)]\s+/.test(l);});
       var ti=-1;
       ls.forEach(function(l,i){ if(ti<0 && /^\d+[.)]\s+[^:\n]{0,90}\b(field testing|acceptance testing|user acceptance testing|UAT|validation with|final validation)\b/i.test(l)) ti=i; });
@@ -3280,6 +3291,19 @@
       var warn265 = "Never send passwords, API keys or one-time codes; each user creates their own login through the authorised sign-in route.";
       r = r.replace(/\s+$/, "") + " " + warn265;
     }
+    /* V275: build-summary sentence belongs before Inputs, never run-on
+       glued to the last Inputs bullet. */
+    (function () {
+      var m = r.match(/\s*(What we will build[^.\n]*\.)/);
+      if (m && /(^|\n)Inputs:/.test(r) && r.indexOf(m[1]) > r.indexOf("Inputs:")) {
+        r = r.replace(m[0], "");
+        r = m[1].trim() + "\n" + r.replace(/^\s+/, "");
+        /* match earlier-stage normalisation so sanitize stays idempotent */
+        r = r.replace(/\s*,?\s*to confirm for your case\b(?=[.,;])/gi, "")
+             .replace(/^(- Acceptance criteria:[^\n]*[^.\n])$/m, "$1.");
+      }
+      r = r.replace(/([^.\n])\s+(What we will build\b)/g, "$1.\n\n$2");
+    })();
     /* V272 final guarantee (live V271 Telemedicine generic): closing/
        contact/pricing sentences never sit inside a step, field/acceptance
        testing never precedes a later build step, a repeated service-name
@@ -3320,6 +3344,22 @@
           }
         });
       }
+      bodies = bodies.map(function (b) {
+        var tm = b.match(/^([^:\n]{2,90}):/);
+        if (tm) {
+          var tWords = tm[1].trim().split(/\s+/);
+          if (tWords.length >= 6) {
+            var cut = -1;
+            tWords.forEach(function (w, i) { if (/^(system|platform|portal|dashboard|suite|hub|console|panel|app|website|service)$/i.test(w.replace(/[^A-Za-z]/g, ""))) cut = i; });
+            if (cut >= 1 && tWords.length - cut - 1 >= 2) {
+              var beforeW = tWords.slice(0, cut).map(function (w) { return w.toLowerCase().replace(/[^a-z0-9]/g, ""); });
+              var dupW = tWords.slice(cut + 1).some(function (w) { var k = w.toLowerCase().replace(/[^a-z0-9]/g, ""); return k.length >= 3 && beforeW.indexOf(k) >= 0; });
+              if (dupW) b = tWords.slice(cut + 1).join(" ") + b.slice(tm[1].length);
+            }
+          }
+        }
+        return b;
+      });
       bodies = bodies.map(function (b) {
         b = b.replace(/\s*To proceed,?[\s\S]*$/i, function (m) { return /inquiry|enquiry|contact|WhatsApp|@/i.test(m) ? "" : m; })
              .replace(/\s*Send your (?:details|requirements)[\s\S]*$/i, "")
