@@ -1,3 +1,4 @@
+/* AICSL V263 (live V262 Tower & Site Asset Tracking retest 2026-12-13 15:38-15:40 Dhaka, 1 question no retry: PARTIAL - V262 live markers sw v262/JS V262, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, delivery-lock x2, broken image 0; answer Inputs 8, Steps 1-9 logical order, quotation+owner lock, never-send-passwords/API keys/one-time codes x2, no assumed thresholds/truncation/promise/markdown/wrong-service; BUT Limits duplicated word 'final final delivery' grammar defect, root cause V262 limits normalisation matching the space before 'delivery' even when 'final' already precedes it. Whole class: badReply flags final-final, sanitize dedupes it, canonical normalisation only when final absent. Cache-bust v263. Not live until pushed+propagated verified.) */
 /* AICSL V262 (live V261 Tower & Site Asset Tracking retest 2026-12-13 14:22-14:26 Dhaka, 1 question no retry: PARTIAL - markers sw v261/JS V261, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, delivery-lock x2, broken image 0; answer ~760 words, Inputs 10, Steps 1-8, quotation+owner lock, no truncation/promise/markdown/wrong-service; BUT no never-send-passwords/API keys/one-time codes warning, starting-example alert thresholds with assumed values, illogical step order (Alerts/Roles/Testing before Location/Maintenance), Step 4 fragment 'for the rules in step.', lowercase step bodies after title periods, acceptance criteria referenced but not listed. Whole class: deterministic canonical Tower & Site Asset Tracking flow + badReply flags fragment/assumed-threshold/no-secrets-warning answers. Cache-bust v262. Not live until pushed+propagated verified.) */
 /* AICSL V261 (live V260 Technical Training / Workshops retest 2026-12-13 14:09-14:13 Dhaka, 1 question no retry: PARTIAL - markers sw v260/JS V260, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, delivery-lock x2, broken image 0; BUT answer ~214 words, Inputs 8, only Steps 1-2, Step 2 generic archetype 'for deliver it' fragment, starting-example cohort size and pass mark assumed, no curriculum/trainer/materials-delivery/session/assessment-feedback steps, no privacy, no never-send-passwords, no written sign-off/launch/support. Whole class: deterministic canonical Technical Training flow + badReply flags collapsed/generic/assumed-value answers. Cache-bust v261. Not live until pushed+propagated verified.) */
 /* AICSL V260 (live V259 Waste Collection Management retest 2026-12-13 11:53-11:57 Dhaka, 1 question no retry: PARTIAL - exact-ID 1/221, own AI panel, Inputs 10, Steps 1-7 all facets substantive, quotation+owner lock, no truncation/promise/markdown/overclaim; BUT no never-send-passwords line, starting-example fill thresholds and re-collection rule with assumed values, simulated missed-pickup wording, no training/written sign-off/launch/support step. Whole class: deterministic canonical Waste Collection flow. Cache-bust v260. Not live until pushed+propagated verified.) */
@@ -453,6 +454,8 @@
       }
     }
 
+    /* V263: duplicated final-final grammar defect. */
+    if (/\bfinal final\b/i.test(r)) return true;
     /* V262: Tower & Site Asset Tracking assumed alert thresholds,
        illogical step order, fragment cross-reference, no secrets warning. */
     if (/tower site asset|tower & site asset/i.test(String(question || "")) || /tower & site asset tracking/i.test(r)) {
@@ -3031,7 +3034,8 @@
       var specifics262 = "Privacy and confidentiality: site coordinates, asset, alert and work-order records stay permission-controlled by role and region, with logged viewing, exporting and deleting, and retention following the rules you agree. Security: never send passwords, API keys, one-time codes or confidential network records in this chat; each user creates their own login after owner review, and access is revoked when staff or contractors leave. Confirm the alert thresholds and delays, status list, update source, priority rules and acceptance criteria during owner review; no threshold, response target or live-tracking capability is assumed or promised for you, and live location or status depends on the hardware or data source you confirm.";
       var lim262 = r.search(/\n+Limits:/);
       var limits262 = lim262 >= 0 ? r.slice(lim262).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
-      limits262 = limits262.replace(/(^|[^a-z])delivery stays locked until the owner confirms payment and releases it/i, "$1final delivery stays locked until the owner confirms payment and releases it");
+      if (!/final delivery stays locked/i.test(limits262)) limits262 = limits262.replace(/delivery stays locked until the owner confirms payment and releases it/i, "final delivery stays locked until the owner confirms payment and releases it");
+      limits262 = limits262.replace(/\bfinal final delivery\b/gi, "final delivery");
       if (!/only by quotation/i.test(limits262)) limits262 += " Price and deadline come only by quotation after owner review.";
       if (!/final delivery stays locked|delivery remains locked/i.test(limits262)) limits262 += " Final delivery stays locked until the owner confirms payment and releases it.";
       limits262 = limits262.replace(/delivery remains locked until the owner confirms payment and releases it/i, "final delivery stays locked until the owner confirms payment and releases it");
@@ -3044,6 +3048,8 @@
         "\n\n" + limits262;
     })();
 
+    /* V263 whole-class dedupe. */
+    r = r.replace(/\bfinal final delivery\b/gi, "final delivery");
     return r;
   }
 
