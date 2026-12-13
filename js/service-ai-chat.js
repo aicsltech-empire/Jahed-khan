@@ -1,3 +1,4 @@
+/* AICSL V265 (live V264 wording/view audit + Robotics generic-question provider-health check 2026-12-13 16:02-16:16 Dhaka, 1 question no retry: PARTIAL - markers V264, hero AND correct, 221/42 Showing 221/221, broken image 0; Robotics answer ~760 words, Inputs 10, Steps 1-9, quotation+owner lock, no truncation/promise/markdown/wrong-service/rate-limit fallback; BUT no never-send-passwords/API keys/one-time codes despite IP/remote-access account request, duplicate Inputs list inside Step 8, acceptance testing after handover, awkward Inputs heading, telegraphic starting-example values; Sample detail view glued words forSample/Trackingwith. Whole class: sanitize enforces never-send warning when remote/IP/account access is requested, drops duplicate Inputs steps and renumbers, moves acceptance testing before handover/training/sign-off, normalises Inputs heading, un-glues for<Name>/Trackingwith, replaces telegraphic starting-example numeric strings; badReply flags each class; wording layer un-glues detail-view text. Cache-bust v265. Not live until pushed+propagated verified.) */
 /* AICSL V264 (live V263 Fish Pond Management System retest 2026-12-13 15:44-15:46 Dhaka, 1 question no retry: PARTIAL - markers sw v263/JS V263, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, delivery-lock x2, broken image 0; answer ~950 words, Inputs 10, Steps 1-9 logical, quotation+compact owner lock, no truncation/promise/markdown/photo overclaim; BUT no never-send-passwords/API keys/one-time codes, starting-example dissolved-oxygen/pH/ammonia/mortality/feeding values assumed despite explicit do-not-assume instruction, email glued gmail.comfor, 'your client case' phrasing, Acceptance Testing capitalisation, compact lock wording. Whole class: deterministic canonical Fish Pond flow with confirmed thresholds only, do-not-assume exemption in numeric-specifics badReply rules, gmail.comfor spacing + client-case sanitize fixes. Cache-bust v264. Not live until pushed+propagated verified.) */
 /* AICSL V263 (live V262 Tower & Site Asset Tracking retest 2026-12-13 15:38-15:40 Dhaka, 1 question no retry: PARTIAL - V262 live markers sw v262/JS V262, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, delivery-lock x2, broken image 0; answer Inputs 8, Steps 1-9 logical order, quotation+owner lock, never-send-passwords/API keys/one-time codes x2, no assumed thresholds/truncation/promise/markdown/wrong-service; BUT Limits duplicated word 'final final delivery' grammar defect, root cause V262 limits normalisation matching the space before 'delivery' even when 'final' already precedes it. Whole class: badReply flags final-final, sanitize dedupes it, canonical normalisation only when final absent. Cache-bust v263. Not live until pushed+propagated verified.) */
 /* AICSL V262 (live V261 Tower & Site Asset Tracking retest 2026-12-13 14:22-14:26 Dhaka, 1 question no retry: PARTIAL - markers sw v261/JS V261, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, delivery-lock x2, broken image 0; answer ~760 words, Inputs 10, Steps 1-8, quotation+owner lock, no truncation/promise/markdown/wrong-service; BUT no never-send-passwords/API keys/one-time codes warning, starting-example alert thresholds with assumed values, illogical step order (Alerts/Roles/Testing before Location/Maintenance), Step 4 fragment 'for the rules in step.', lowercase step bodies after title periods, acceptance criteria referenced but not listed. Whole class: deterministic canonical Tower & Site Asset Tracking flow + badReply flags fragment/assumed-threshold/no-secrets-warning answers. Cache-bust v262. Not live until pushed+propagated verified.) */
@@ -283,6 +284,19 @@
     if (/as a starting example to confirm for the client case/i.test(r)) return true;
     if (/for a quotation after requirement review,\s*\./i.test(r)) return true;
     if (/\b(un)?labeled\b/i.test(r)) return true;
+    /* V265: generic-question audit classes (live Robotics PARTIAL). */
+    if (/\bfor[A-Z]/.test(r) || /[A-Za-z]with example data\b/.test(r)) return true;
+    if (/Inputs required from you before the build starts and deployment:/i.test(r)) return true;
+    if (((r.match(/(^|\n)Inputs:/g) || []).length) > 1) return true;
+    if (/(^|\n)\d+[.)]\s+(Inputs|Input list|Required inputs)\b/i.test(r)) return true;
+    if (/\b(remote access|IP address|account access|login credentials|API keys?)\b/i.test(r) && !/never send passwords/i.test(r)) return true;
+    if (/starting example\s+[\d][^\n.]*\//i.test(r)) return true;
+    (function(){ var ls=r.split("\n").filter(function(l){return /^\d+[.)]\s+/.test(l);});
+      var ai=-1, hi=-1;
+      ls.forEach(function(l,i){ if(ai<0 && /acceptance testing/i.test(l)) ai=i;
+        if(hi<0 && /\b(handover|written sign-off|launch and support|training, written sign-off|training and handover)\b/i.test(l) && !/acceptance/i.test(l)) hi=i; });
+      if(ai>=0 && hi>=0 && ai>hi) r="\u0002V265ORDER"; })();
+    if (r==="\u0002V265ORDER") return true;
     /* V251: wrong-service localisation plan answering an accessibility
        question (live V250 Inclusive retest) must retry, never display. */
     if (/accessib|wcag|screen reader/i.test(String(question || "")) &&
@@ -3124,6 +3138,41 @@
     /* V263 whole-class dedupe. */
     r = r.replace(/\bfinal final delivery\b/gi, "final delivery");
     r = r.replace(/gmail\.comfor\b/g, "gmail.com for").replace(/your client case/gi, "your case");
+    /* V265 whole-class generic-question hygiene (live Robotics PARTIAL
+       2026-12-13): heading, glued words, telegraphic values, duplicate
+       Inputs step, acceptance-before-handover order, never-send warning. */
+    r = r.replace(/(^|\n)Inputs required from you before the build starts and deployment:/gi, "$1Inputs:")
+      .replace(/(^|\n)Inputs (?:I need|needed|required) from you[^:\n]*:/gi, "$1Inputs:")
+      .replace(/\bfor([A-Z])/g, "for $1")
+      .replace(/([A-Za-z])with example data\b/g, "$1 with example data")
+      .replace(/starting example\s+[\d][^\n.,;]*(?:\.[\d]+)?\s*(?:N|kg|m|mm|cm|days?|hours?|%)?(?:\s*\/\s*[\d.]+\s*(?:N|kg|m|mm|cm|days?|hours?|%)?)+/gi,
+               "starting values to confirm during owner review");
+    r = r.replace(/^Inputs:\n(?:- [^\n]*\n)+?\n(?=Inputs:)/, function (m) {
+        return /Your current records, catalogue/i.test(m) ? "" : m;
+      });
+    (function () {
+      var lines = r.split("\n");
+      var stepIdx = [];
+      lines.forEach(function (l, i) { if (/^\d+[.)]\s+/.test(l)) stepIdx.push(i); });
+      if (stepIdx.length < 2) return;
+      var bodies = stepIdx.map(function (i) { return lines[i].replace(/^\d+[.)]\s+/, ""); });
+      bodies = bodies.filter(function (b) { return !/^(Inputs|Input list|Required inputs)\b/i.test(b); });
+      var ai = -1, hi = -1;
+      bodies.forEach(function (b, i) {
+        if (ai < 0 && /acceptance testing/i.test(b)) ai = i;
+        if (hi < 0 && /\b(handover|written sign-off|launch and support|training, written sign-off|training and handover)\b/i.test(b) && !/acceptance/i.test(b)) hi = i;
+      });
+      if (ai >= 0 && hi >= 0 && ai > hi) { var acc = bodies.splice(ai, 1)[0]; bodies.splice(hi, 0, acc); }
+      if (bodies.length === stepIdx.length && ai < hi) return;
+      var first = stepIdx[0], last = stepIdx[stepIdx.length - 1];
+      var rebuilt = bodies.map(function (b, i) { return (i + 1) + ". " + b; });
+      lines = lines.slice(0, first).concat(rebuilt).concat(lines.slice(last + 1));
+      r = lines.join("\n");
+    })();
+    if (/\b(remote access|IP address|account access|login credentials|API keys?)\b/i.test(r) && !/never send passwords/i.test(r)) {
+      var warn265 = "Never send passwords, API keys or one-time codes; each user creates their own login through the authorised sign-in route.";
+      r = r.replace(/\s+$/, "") + " " + warn265;
+    }
     return r;
   }
 
