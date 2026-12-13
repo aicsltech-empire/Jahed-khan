@@ -1,3 +1,4 @@
+/* AICSL V276 (live V275 ERP generic retest 2026-12-14: no build summary before Inputs though question asked what will you build; canonical opening went straight to Inputs. Whole class: sanitize inserts service-named summary before Inputs when absent, badReply flags missing summary; cache-bust v276. Not live until pushed+propagated verified.) */
 /* AICSL V275 (live V274 Retail POS generic retest 2026-12-14: 'What we will build...' summary run-on glued to last Inputs bullet after Inputs, step 1 title repeats service name and POS within itself. Whole class: build-summary sentence moved before Inputs with clean separation, long step title with repeated significant word loses leading service-name phrase; cache-bust v275. Not live until pushed+propagated verified.) */
 /* AICSL V274 (live V273 Citizen Service generic retest 2026-12-14: single-word 'Portal' prefix repeated in all 7 step titles, validation step with no training/written sign-off ending. Whole class: single-word repeated prefix stripped, validation-titled final step gains sign-off ending; cache-bust v274. Not live until pushed+propagated verified.) */
 /* AICSL V273 (live V272 Telemedicine generic retest 2026-12-14: 'To proceed, send your requirements through the inquiry form...' contact sentence still inside Step 7 - V272 patterns missed send-your-requirements/to-proceed variants. Whole class in sanitize step bodies + badReply; cache-bust v273. Not live until pushed+propagated verified.) */
@@ -338,6 +339,11 @@
         return words.slice(cut+1).some(function(w){ var k=w.toLowerCase().replace(/[^a-z0-9]/g,""); return k.length>=3 && before.indexOf(k)>=0; }); });
       if(badTitle) r="\u0002V275TITLE"; })();
     if (r.indexOf("\u0002V275")===0) return true;
+    /* V276: build question answered with Inputs/Steps but no build
+       summary before Inputs (live V275 ERP canonical opening). */
+    if (/what (?:will|would) you build|what you will build/i.test(String(question || "")) &&
+        /(^|\n)Inputs:/.test(r) && /(^|\n)\d+[.)]\s+/.test(r) &&
+        !/What we will build/i.test(r.slice(0, r.indexOf("Inputs:")))) return true;
     (function(){ var ls=r.split("\n").filter(function(l){return /^\d+[.)]\s+/.test(l);});
       var ti=-1;
       ls.forEach(function(l,i){ if(ti<0 && /^\d+[.)]\s+[^:\n]{0,90}\b(field testing|acceptance testing|user acceptance testing|UAT|validation with|final validation)\b/i.test(l)) ti=i; });
@@ -3303,6 +3309,19 @@
              .replace(/^(- Acceptance criteria:[^\n]*[^.\n])$/m, "$1.");
       }
       r = r.replace(/([^.\n])\s+(What we will build\b)/g, "$1.\n\n$2");
+      /* V276: no summary at all before Inputs (live V275 ERP): insert a
+         service-named summary; canonical opening names the service. */
+      var head276 = r.slice(0, r.indexOf("Inputs:") >= 0 ? r.indexOf("Inputs:") : r.length);
+      if (/(^|\n)Inputs:/.test(r) && /(^|\n)\d+[.)]\s+/.test(r) &&
+          !/What we will build/i.test(head276) &&
+          (/^For AICSL's .+ service, the inputs, build steps and limits are:/.test(r) ||
+           /what (?:will|would) you build|what you will build/i.test(String(question || "")))) {
+        var svc276 = (r.match(/^For AICSL's (.+?) service, the inputs,/) || [])[1];
+        var sum276 = svc276
+          ? "What we will build for you is the " + svc276 + ", configured around your confirmed requirements, with the scope, checks and handover set out in the steps below."
+          : "What we will build for you is the service you asked about, configured around your confirmed requirements, with the scope, checks and handover set out in the steps below.";
+        r = sum276 + "\n" + r.replace(/^\s+/, "");
+      }
     })();
     /* V272 final guarantee (live V271 Telemedicine generic): closing/
        contact/pricing sentences never sit inside a step, field/acceptance
