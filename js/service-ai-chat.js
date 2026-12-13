@@ -1,3 +1,4 @@
+/* AICSL V273 (live V272 Telemedicine generic retest 2026-12-14: 'To proceed, send your requirements through the inquiry form...' contact sentence still inside Step 7 - V272 patterns missed send-your-requirements/to-proceed variants. Whole class in sanitize step bodies + badReply; cache-bust v273. Not live until pushed+propagated verified.) */
 /* AICSL V272 (live V271 Telemedicine generic retest 2026-12-14: closing/contact/pricing sentences inside a mid-list step, field testing before a later build step, dangling with-phrase, service name repeated in every step title, field testing without sign-off. Whole class in sanitize final guarantee + badReply; cache-bust v272. Not live until pushed+propagated verified.) */
 /* AICSL V271 (industry workflow panel service-specific for all 96 in js/v36-defer-13.js; cache-bust v271. Not live until pushed+propagated verified.) */
 /* AICSL V270 (simulation-family wording in service-ai-v93.js; cache-bust v270. Not live until pushed+propagated verified.) */
@@ -324,6 +325,7 @@
     if (/AICSL can build this/i.test(r)) return true;
     if (/send your details through an (?:inquiry|enquiry)/i.test(r)) return true;
     if (/pricing is by quotation/i.test(r)) return true;
+    if (/to proceed,?\s+send|send your (?:details|requirements) through|inquiry form on this website/i.test(r)) return true;
     (function(){ var ls=r.split("\n").filter(function(l){return /^\d+[.)]\s+/.test(l);});
       var ti=-1;
       ls.forEach(function(l,i){ if(ti<0 && /^\d+[.)]\s+[^:\n]{0,90}\b(field testing|acceptance testing|user acceptance testing|UAT)\b/i.test(l)) ti=i; });
@@ -3280,7 +3282,8 @@
        becomes an including-phrase, and field testing gains the training/
        written sign-off/launch/support ending. */
     r = r.replace(/\s*AICSL can build this [^.]*\./gi, "")
-         .replace(/\s*Send your details through an (?:inquiry|enquiry)[^.]*\./gi, "")
+         .replace(/\s*Send your (?:details|requirements) through[^.]*\./gi, "")
+         .replace(/\s*To proceed,?\s+send[^.]*\./gi, "")
          .replace(/\s*Pricing is by quotation[^.]*\./gi, "")
          .replace(/\s*Send [^.]*\b(?:WhatsApp|inquiry|enquiry)\b[^.]*\.(?=\s*(?:\n\d+[.)]|\n\nLimits:|$))/gi, "");
     (function () {
@@ -3308,7 +3311,9 @@
         }
       }
       bodies = bodies.map(function (b) {
-        b = b.replace(/\s*[^.\n]*\bWhatsApp \+\d[^.\n]*\./g, "")
+        b = b.replace(/\s*To proceed,?[\s\S]*$/i, function (m) { return /inquiry|enquiry|contact|WhatsApp|@/i.test(m) ? "" : m; })
+             .replace(/\s*Send your (?:details|requirements)[\s\S]*$/i, "")
+             .replace(/\s*[^.\n]*\bWhatsApp \+\d[^.\n]*\./g, "")
              .replace(/\.?[^.\s]*@gmail\.com[^.\n]*\./g, ".");
         if (!/[.!?]$/.test(b.trim())) b = b.trim() + ".";
         return b;
