@@ -1,3 +1,4 @@
+/* AICSL V261 (live V260 Technical Training / Workshops retest 2026-12-13 14:09-14:13 Dhaka, 1 question no retry: PARTIAL - markers sw v260/JS V260, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, delivery-lock x2, broken image 0; BUT answer ~214 words, Inputs 8, only Steps 1-2, Step 2 generic archetype 'for deliver it' fragment, starting-example cohort size and pass mark assumed, no curriculum/trainer/materials-delivery/session/assessment-feedback steps, no privacy, no never-send-passwords, no written sign-off/launch/support. Whole class: deterministic canonical Technical Training flow + badReply flags collapsed/generic/assumed-value answers. Cache-bust v261. Not live until pushed+propagated verified.) */
 /* AICSL V260 (live V259 Waste Collection Management retest 2026-12-13 11:53-11:57 Dhaka, 1 question no retry: PARTIAL - exact-ID 1/221, own AI panel, Inputs 10, Steps 1-7 all facets substantive, quotation+owner lock, no truncation/promise/markdown/overclaim; BUT no never-send-passwords line, starting-example fill thresholds and re-collection rule with assumed values, simulated missed-pickup wording, no training/written sign-off/launch/support step. Whole class: deterministic canonical Waste Collection flow. Cache-bust v260. Not live until pushed+propagated verified.) */
 /* AICSL V259 (live V257 Street Lighting Control System retest 2026-12-13 11:36-11:39 Dhaka, 1 question no retry: PARTIAL - markers sw v257/JS V257, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 8, Steps 1-8 all facets substantive, quotation present, privacy wording present, no truncation/promise/markdown/overclaim; BUT no never-send-passwords line, spacing fragments 'Specifics(starting-example' and 'gmail.comfor', starting-example dimming/fault/metering thresholds with assumed values, delivery-lock wording variant 'until scope and price are confirmed in writing' instead of owner payment/release lock, detail live-view generic City incident workflow. V258 Component Inventory fix was ready but push blocked by service restart twice, head still V257, so V259 carries V258 plus deterministic canonical Street Lighting flow. Cache-bust v259. Not live until pushed+propagated verified.) */
 /* AICSL V258 (live V257 Component Inventory Management retest 2026-12-13 08:12-08:15 Dhaka, 1 question no retry: PARTIAL - markers sw v257/JS V257, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 10, Steps 1-8 all facets substantive, quotation+delivery-lock, privacy wording present, no truncation/promise/markdown/overclaim; BUT no never-send-passwords line in answer, starting-example reorder thresholds with assumed day counts, Step 7 title-case heading against sentence-case others. Whole class: deterministic canonical Component Inventory flow (part numbers/manufacturers, stock/reorder with confirmed thresholds, lot/batch/date-code traceability, ESD/moisture handling, BOM linkage, supplier/lead-time records, barcode labels, roles/privacy, acceptance testing/training/written sign-off/launch/support), starting-example reorder flagged in badReply. Cache-bust v258. Not live until pushed+propagated verified.) */
@@ -426,6 +427,27 @@
         if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|confidential)/i.test(r)) return true;
         if (!/final delivery stays locked until the owner confirms payment and releases it/i.test(r)) return true;
         if (/starting example (threshold|rule)/i.test(r)) return true;
+        if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
+      }
+    }
+
+    /* V261: Technical Training collapsed steps, generic archetype,
+       assumed cohort/pass-mark values, no privacy/secrets/sign-off. */
+    if (/technical training|training workshops/i.test(String(question || "")) || /technical training \/ workshops/i.test(r)) {
+      var ttSteps261 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (ttSteps261.length >= 1) {
+        if (ttSteps261.length < 6) return true;
+        if (!ttSteps261.some(function (l) { return /audience/i.test(l) && /skills mapping/i.test(l); })) return true;
+        if (!ttSteps261.some(function (l) { return /curriculum/i.test(l) && /learning outcomes/i.test(l); })) return true;
+        if (!ttSteps261.some(function (l) { return /trainer/i.test(l) && /materials/i.test(l); })) return true;
+        if (!ttSteps261.some(function (l) { return /format/i.test(l) && /schedule/i.test(l) && /cohort/i.test(l); })) return true;
+        if (!ttSteps261.some(function (l) { return /session delivery/i.test(l) && /hands-on practice/i.test(l); })) return true;
+        if (!ttSteps261.some(function (l) { return /assessment/i.test(l) && /feedback/i.test(l); })) return true;
+        if (!ttSteps261.some(function (l) { return /privacy/i.test(l) && /acceptance testing/i.test(l); })) return true;
+        if (!ttSteps261.some(function (l) { return /written sign-off/i.test(l) && /launch/i.test(l) && /support/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|confidential)/i.test(r)) return true;
+        if (!/final delivery stays locked until the owner confirms payment and releases it/i.test(r)) return true;
+        if (/starting example \d/i.test(r) || /for deliver it/i.test(r)) return true;
         if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
       }
     }
@@ -2912,6 +2934,47 @@
         "\n\nSteps:\n" + steps260.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics260 +
         "\n\n" + limits260;
+    })();
+
+    /* V261 deterministic canonical Technical Training / Workshops flow. */
+    (function () {
+      var q261 = String(question || "");
+      var isTt261 = /technical training|training workshops/i.test(q261) || /technical training \/ workshops/i.test(r);
+      if (!isTt261) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 1) return;
+      var inputs261 = [
+        "Audience and current skills: team roles, departments, experience levels, current tools and systems each group uses, and the skill gaps you want to close",
+        "Topics and learning outcomes: technologies and subjects to cover, depth required for each group, and what participants should be able to do unaided after the training",
+        "Trainer and materials needs: subject expertise required, language of delivery, existing manuals, slides, code or internal documents we may use, and materials you want created or updated",
+        "Format, schedule and cohort rules: in-person, online or blended delivery, location or platform, session length, dates and time zone, cohort size you confirm and attendance rules (no cohort size is assumed for you)",
+        "Hands-on practice environment: devices, lab equipment, software versions and authorised practice accounts or environments for exercises (never send passwords, API keys, OTPs or confidential records in this chat)",
+        "Assessment and feedback rules: practical tasks, assessment method, pass mark you confirm, retake rules, attendance and completion records, and participant feedback you want collected (no pass mark is assumed and no result is guaranteed)",
+        "Roles, permissions and privacy rules: who approves the curriculum and schedule, who may view attendance and assessment records, recording and photography consent, retention period and audit requirements",
+        "Acceptance and support needs: pilot-session reviewers, completion-report format, who gives written sign-off, follow-up coaching or refresher needs and the support contact after delivery"
+      ];
+      var steps261 = [
+        "Audience and Skills Mapping: Map every participant group by role, department, experience level and current tools, record the skill gaps to close, and group participants into cohorts matched to the right level and topic track so beginners and experienced staff are not taught as one group.",
+        "Curriculum and Learning Outcomes: Build the curriculum module by module from your confirmed topics, with a clear learning outcome, prerequisites and practical exercise for every module, and have the module order, depth and outcomes approved in writing before materials are prepared.",
+        "Trainer Assignment and Materials Preparation: Assign a trainer with the confirmed subject expertise and delivery language, prepare or update slides, manuals, exercises and reference material from your approved documents, and check every exercise in the real software version and environment participants will use.",
+        "Format, Schedule and Cohort Planning: Confirm the delivery format, location or online platform, session dates, lengths and time zone, cohort size and attendance rules with you, then issue joining instructions and pre-work only to the confirmed participant list.",
+        "Session Delivery and Hands-on Practice: Deliver each session to the approved curriculum with explanation, live demonstration on authorised systems and supervised hands-on practice for every participant, recording attendance and questions raised, and adjusting pace where a group needs more practice before moving on.",
+        "Assessment and Feedback: Assess participants with the practical tasks and method you confirmed, apply only the pass mark you confirmed with the agreed retake rules, collect participant feedback on content, trainer and materials, and report results honestly with no result guaranteed in advance.",
+        "Privacy and Acceptance Testing: Protect participant, attendance and assessment records with access by role, secure storage, logged viewing and exporting and clear retention and deletion rules, then review a pilot session or the first delivered module against the approved outcomes and fix and recheck any gap found.",
+        "Written Sign-Off, Launch and Support: Issue attendance and completion records and the completion report for your written sign-off, launch the remaining cohorts or refresher sessions only after that sign-off, and provide follow-up support with a clear route for participant questions, materials updates and additional coaching."
+      ];
+      var specifics261 = "Privacy and confidentiality: participant, attendance and assessment records stay permission-controlled by role, with logged viewing, exporting and deleting, recording only with consent, and retention following the rules you agree. Security: never send passwords, API keys, OTPs or confidential records in this chat; each participant uses their own authorised login, and access is revoked when staff or contractors leave. Confirm the cohort size, session schedule, assessment method and pass mark during owner review; no cohort size, pass mark, schedule or training outcome is assumed or promised for you.";
+      var lim261 = r.search(/\n+Limits:/);
+      var limits261 = lim261 >= 0 ? r.slice(lim261).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      if (!/only by quotation/i.test(limits261)) limits261 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked|delivery remains locked/i.test(limits261)) limits261 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      limits261 = limits261.replace(/delivery remains locked until the owner confirms payment and releases it/i, "final delivery stays locked until the owner confirms payment and releases it");
+      limits261 = limits261.replace(/\. final delivery stays locked/i, ". Final delivery stays locked");
+      limits261 = limits261.replace(/(final delivery stays locked until the owner confirms payment and releases it\.)\s*Final delivery stays locked until the owner confirms payment and releases it\./i, "$1");
+      r = "For AICSL's Technical Training / Workshops service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs261.map(function (x) { return "- " + x; }).join("\n") +
+        "\n\nSteps:\n" + steps261.map(function (x, i) { return (i + 1) + ". " + x; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics261 +
+        "\n\n" + limits261;
     })();
 
     return r;
