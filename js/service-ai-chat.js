@@ -1,3 +1,4 @@
+/* AICSL V267 (live V266 Robotics retest 2026-12-13 19:26-19:28 Dhaka, 1 question no retry: PARTIAL - markers sw v266/JS V266 live, hero AND correct, 221/42 Showing 221/221, broken image 0, own AI panel; answer ~615 words, Inputs 9 plain heading, Steps 1-7 sequential, no duplicate Inputs step, never-send warning present, quotation+owner lock, no truncation/promise/markdown/rate-limit; BUT glued needsyour/whererelevant in Limits, motion programming late at Step 6 after monitoring/safety/roles, no training or launch/support step, sign-off not explicitly written; Sample detail still glued Trackingwith/Trackingfor (split nodes with leading whitespace). Whole class: deterministic canonical Robotics and Automation flow (cell design, controller integration, motion programming, safety systems, monitoring, roles/privacy, acceptance testing, training/written sign-off/launch/support, never-send warning), explicit needsyour/whererelevant unglue, wording layer spaces split-node with/for regardless of leading whitespace. Cache-bust v267. Not live until pushed+propagated verified.) */
 /* AICSL V266 (live V265 Robotics retest 2026-12-13 19:17-19:21 Dhaka, 1 question no retry: PARTIAL - markers sw v265/JS V265 live, hero AND correct, 221/42 Showing 221/221, broken image 0, own AI panel, delivery-lock present; answer ~580 words, Inputs 9 plain heading, Steps 1-7 sequential, no duplicate Inputs step, quotation+owner lock, no truncation/promise/markdown/rate-limit; BUT glued testingwith and needsyour, no never-send-passwords warning, acceptance testing final step with no training/handover/written sign-off after it, Acceptance Testing capital-T title; Sample detail still glued Trackingwith (split text nodes). Whole class: sanitize un-glues word+with/your, always appends never-send warning to Inputs+Steps answers lacking it, appends Training/Written Sign-Off/Launch/Support step when acceptance exists without sign-off; badReply flags each; wording layer spaces split-node with-example/for text. Cache-bust v266. Not live until pushed+propagated verified.) */
 /* AICSL V265 (live V264 wording/view audit + Robotics generic-question provider-health check 2026-12-13 16:02-16:16 Dhaka, 1 question no retry: PARTIAL - markers V264, hero AND correct, 221/42 Showing 221/221, broken image 0; Robotics answer ~760 words, Inputs 10, Steps 1-9, quotation+owner lock, no truncation/promise/markdown/wrong-service/rate-limit fallback; BUT no never-send-passwords/API keys/one-time codes despite IP/remote-access account request, duplicate Inputs list inside Step 8, acceptance testing after handover, awkward Inputs heading, telegraphic starting-example values; Sample detail view glued words forSample/Trackingwith. Whole class: sanitize enforces never-send warning when remote/IP/account access is requested, drops duplicate Inputs steps and renumbers, moves acceptance testing before handover/training/sign-off, normalises Inputs heading, un-glues for<Name>/Trackingwith, replaces telegraphic starting-example numeric strings; badReply flags each class; wording layer un-glues detail-view text. Cache-bust v265. Not live until pushed+propagated verified.) */
 /* AICSL V264 (live V263 Fish Pond Management System retest 2026-12-13 15:44-15:46 Dhaka, 1 question no retry: PARTIAL - markers sw v263/JS V263, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, delivery-lock x2, broken image 0; answer ~950 words, Inputs 10, Steps 1-9 logical, quotation+compact owner lock, no truncation/promise/markdown/photo overclaim; BUT no never-send-passwords/API keys/one-time codes, starting-example dissolved-oxygen/pH/ammonia/mortality/feeding values assumed despite explicit do-not-assume instruction, email glued gmail.comfor, 'your client case' phrasing, Acceptance Testing capitalisation, compact lock wording. Whole class: deterministic canonical Fish Pond flow with confirmed thresholds only, do-not-assume exemption in numeric-specifics badReply rules, gmail.comfor spacing + client-case sanitize fixes. Cache-bust v264. Not live until pushed+propagated verified.) */
@@ -296,6 +297,19 @@
     if (/\b\w{3,}your\b/i.test(r)) return true;
     if (r.length > 400 && /(^|\n)\d+[.)]\s+/.test(r) && /(^|\n)Inputs:/.test(r) && !/never send passwords/i.test(r)) return true;
     if (r.length > 400 && /acceptance testing/i.test(r) && !/sign-off/i.test(r) && ((r.match(/(^|\n)\d+[.)]\s+/g) || []).length <= 8)) return true;
+    if (/needsyour|whererelevant/i.test(r)) return true;
+    if (/robotics and automation|robot cell|motion programming/i.test(String(question || ""))) {
+      var robSteps267 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (!robSteps267.some(function (l) { return /cell design/i.test(l); })) return true;
+      if (!robSteps267.some(function (l) { return /controller integration/i.test(l); })) return true;
+      if (!robSteps267.some(function (l) { return /motion programming/i.test(l); })) return true;
+      if (!robSteps267.some(function (l) { return /safety systems/i.test(l); })) return true;
+      if (!robSteps267.some(function (l) { return /monitoring/i.test(l); })) return true;
+      if (!robSteps267.some(function (l) { return /roles/i.test(l) && /privacy/i.test(l); })) return true;
+      if (!robSteps267.some(function (l) { return /acceptance testing/i.test(l); })) return true;
+      if (!robSteps267.some(function (l) { return /training/i.test(l) && /written sign-off/i.test(l) && /launch/i.test(l) && /support/i.test(l); })) return true;
+      if (!/never send passwords/i.test(r)) return true;
+    }
     (function(){ var ls=r.split("\n").filter(function(l){return /^\d+[.)]\s+/.test(l);});
       var ai=-1, hi=-1;
       ls.forEach(function(l,i){ if(ai<0 && /acceptance testing/i.test(l)) ai=i;
@@ -3140,6 +3154,45 @@
         "\n\n" + limits264;
     })();
 
+    /* V267 deterministic canonical Robotics and Automation flow. */
+    (function () {
+      var q267 = String(question || "");
+      if (!/robotics and automation|robot cell|motion programming/i.test(q267)) return;
+      if (((r.match(/(^|\n)\d+[.)]\s+/g) || []).length) < 1) return;
+      var inputs267 = [
+        "Robot cell details: tasks the robot must do, parts handled, payload, reach, cycle needs, cell layout and existing equipment to work around",
+        "Controller and connectivity: robot and controller model, network arrangement, remote monitoring needs and existing production systems to connect (never send passwords, API keys or one-time codes)",
+        "Motion and process rules: pick, place, weld, inspect or other motion paths, speeds you confirm, tooling, grippers and changeover needs",
+        "Safety systems: guarding, light curtains, emergency stops, safety zones, risk assessment records and who may enter the cell and when",
+        "Sensors, vision and monitoring: cameras, sensors, inspection points, reject handling, alert rules you confirm and production reports you need",
+        "Roles, permissions and privacy rules: operators, supervisors, maintenance staff and viewers, which cells and records each role may view or change, audit-log needs and retention period",
+        "Acceptance and support needs: acceptance criteria you confirm, test parts and records for trials, staff to train, training language, who gives written sign-off, support hours and how urgent faults are escalated after launch"
+      ];
+      var steps267 = [
+        "Robot Cell Design: Design the robot cell around your tasks, parts, payload, reach and layout, fixing the robot position, tooling, guarding boundaries and operator access points before anything is programmed.",
+        "Controller Integration: Integrate the robot controller with your sensors, vision, safety devices and production systems using authorised connections only, with each user creating their own login through the authorised sign-in route.",
+        "Motion Programming: Programme the motion paths for each task at the speeds you confirmed, with interlocks, error recovery and safe restart rules, and test every path at reduced speed before full operation.",
+        "Safety Systems: Build the safety systems with guarding checks, light-curtain and emergency-stop monitoring, safety-zone alerts and restart rules that stop motion whenever a person enters the cell.",
+        "Monitoring and Reporting: Build monitoring for cell status, cycle counts, faults and alerts using only the alert rules you confirmed, with shift and production reports in the formats you need.",
+        "Roles, Permissions and Privacy: Build roles, permissions and privacy controls so operators, supervisors, maintenance staff and viewers each see only their cells and records, with audit history for viewing, changing and exporting.",
+        "Acceptance Testing: Run acceptance testing with real parts and authorised users against your confirmed acceptance criteria, covering every task, safety stop, alert and report, fix defects found and retest before release.",
+        "Training, Written Sign-Off, Launch and Support: Train operators, supervisors and maintenance staff on their own workflows, hand over the operating notes, release only after your written sign-off, then launch cell by cell and support corrections after launch."
+      ];
+      var specifics267 = "Privacy and confidentiality: cell, production, fault and audit records stay permission-controlled by role and cell, with logged viewing, changing and exporting, and retention following the period you confirm. Safety limits: guarding, emergency stops and risk assessment must be checked on the real cell by a competent person before production use, and no software setting replaces physical guarding.";
+      var lim267 = r.search(/\n+Limits:/);
+      var limits267 = lim267 >= 0 ? r.slice(lim267).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      limits267 = limits267.replace(/needsyour/gi, "needs your").replace(/whererelevant/gi, "where relevant")
+        .replace(/;\s*Privacy\/access\/regulatory limits:[\s\S]*$/i, ".")
+        .replace(/\bfinal final delivery\b/gi, "final delivery");
+      if (!/only by quotation/i.test(limits267)) limits267 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked/i.test(limits267)) limits267 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      r = "For AICSL's Robotics and Automation service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs267.map(function (x) { return "- " + x; }).join("\n") +
+        "\n\nSteps:\n" + steps267.map(function (x, i) { return (i + 1) + ". " + x; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics267 +
+        "\n\n" + limits267;
+    })();
+    r = r.replace(/needsyour/gi, "needs your").replace(/whererelevant/gi, "where relevant");
     /* V263 whole-class dedupe. */
     r = r.replace(/\bfinal final delivery\b/gi, "final delivery");
     r = r.replace(/gmail\.comfor\b/g, "gmail.com for").replace(/your client case/gi, "your case");
