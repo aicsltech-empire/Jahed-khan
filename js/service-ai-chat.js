@@ -1,3 +1,4 @@
+/* AICSL V277 (live V276 ERP generic retest 2026-12-14: 'What will be built is...' summary glued inside Inputs bullet, only 2 steps slipped past >=3-step ERP guards, repeated prefix in both titles, stray checks.aicsltech fragment. Whole class fixed; cache-bust v277. Not live until pushed+propagated verified.) */
 /* AICSL V276 (live V275 ERP generic retest 2026-12-14: no build summary before Inputs though question asked what will you build; canonical opening went straight to Inputs. Whole class: sanitize inserts service-named summary before Inputs when absent, badReply flags missing summary; cache-bust v276. Not live until pushed+propagated verified.) */
 /* AICSL V275 (live V274 Retail POS generic retest 2026-12-14: 'What we will build...' summary run-on glued to last Inputs bullet after Inputs, step 1 title repeats service name and POS within itself. Whole class: build-summary sentence moved before Inputs with clean separation, long step title with repeated significant word loses leading service-name phrase; cache-bust v275. Not live until pushed+propagated verified.) */
 /* AICSL V274 (live V273 Citizen Service generic retest 2026-12-14: single-word 'Portal' prefix repeated in all 7 step titles, validation step with no training/written sign-off ending. Whole class: single-word repeated prefix stripped, validation-titled final step gains sign-off ending; cache-bust v274. Not live until pushed+propagated verified.) */
@@ -343,7 +344,23 @@
        summary before Inputs (live V275 ERP canonical opening). */
     if (/what (?:will|would) you build|what you will build/i.test(String(question || "")) &&
         /(^|\n)Inputs:/.test(r) && /(^|\n)\d+[.)]\s+/.test(r) &&
-        !/What we will build/i.test(r.slice(0, r.indexOf("Inputs:")))) return true;
+        !/What (?:we will build|will be built|AICSL will build)/i.test(r.slice(0, r.indexOf("Inputs:")))) return true;
+    /* V277: summary variant after Inputs / run-on, too few steps for a
+       build question, stray domain fragment, two-title repeated prefix. */
+    if (/[^.\n] What (?:will be built|we will build|AICSL will build)\b/.test(r)) return true;
+    if (/(^|\n)Inputs:/.test(r) && /What (?:will be built|AICSL will build)\b/.test(r.slice(r.indexOf("Inputs:")))) return true;
+    if (/[A-Za-z]\.aicsltech\.(?=\s|$)/.test(r)) return true;
+    if (/what (?:will|would) you build|what you will build/i.test(String(question || "")) &&
+        /(^|\n)Inputs:/.test(r) &&
+        ((r.match(/(^|\n)\d+[.)]\s+/g) || []).length) < 3) return true;
+    (function(){ var ls=r.split("\n").filter(function(l){return /^\d+[.)]\s+/.test(l);});
+      if(ls.length!==2) return;
+      var ts=ls.map(function(l){ var m=l.match(/^\d+[.)]\s+([^:\n.]{2,90})[:.]/); return m?m[1].trim():""; });
+      if(ts[0] && ts[1]){
+        var a=ts[0].split(/\s+/), b=ts[1].split(/\s+/);
+        if(a.length>=4 && b.length>=4 && a.slice(0,2).join(" ").toLowerCase()===b.slice(0,2).join(" ").toLowerCase()) r="\u0002V277PREFIX";
+      } })();
+    if (r.indexOf("\u0002V277")===0) return true;
     (function(){ var ls=r.split("\n").filter(function(l){return /^\d+[.)]\s+/.test(l);});
       var ti=-1;
       ls.forEach(function(l,i){ if(ti<0 && /^\d+[.)]\s+[^:\n]{0,90}\b(field testing|acceptance testing|user acceptance testing|UAT|validation with|final validation)\b/i.test(l)) ti=i; });
@@ -628,7 +645,7 @@
        displayable. */
     if (/\berp\b|business management suite/.test(q201) || /erp & business management suite/i.test(r)) {
       var erpSteps216 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
-      if (erpSteps216.length >= 3) {
+      if (erpSteps216.length >= 1) {
         if (!erpSteps216.some(function (l) { return /roles.*permissions|permissions.*approval/i.test(l); })) return true;
         if (!erpSteps216.some(function (l) { return /migrat|import/i.test(l); })) return true;
         if (!erpSteps216.some(function (l) { return /dashboard/i.test(l); })) return true;
@@ -2353,7 +2370,7 @@
       var q216 = String(question || "");
       var isErp216 = /\berp\b|business management suite/i.test(q216) || /erp & business management suite/i.test(r);
       if (!isErp216) return;
-      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 3) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 1) return;
       var inputs216 = [
         "Company structure: legal and trading names, branches, warehouses, departments, currencies and financial year",
         "Current processes and approval rules for inventory, sales, purchase, accounts and HR, including who approves discounts, purchase orders, payments and leave",
@@ -3300,7 +3317,7 @@
     /* V275: build-summary sentence belongs before Inputs, never run-on
        glued to the last Inputs bullet. */
     (function () {
-      var m = r.match(/\s*(What we will build[^.\n]*\.)/);
+      var m = r.match(/\s*(What (?:we will build|will be built|AICSL will build)[^.\n]*\.)/);
       if (m && /(^|\n)Inputs:/.test(r) && r.indexOf(m[1]) > r.indexOf("Inputs:")) {
         r = r.replace(m[0], "");
         r = m[1].trim() + "\n" + r.replace(/^\s+/, "");
@@ -3308,12 +3325,12 @@
         r = r.replace(/\s*,?\s*to confirm for your case\b(?=[.,;])/gi, "")
              .replace(/^(- Acceptance criteria:[^\n]*[^.\n])$/m, "$1.");
       }
-      r = r.replace(/([^.\n])\s+(What we will build\b)/g, "$1.\n\n$2");
+      r = r.replace(/([^.\n])\s+(What (?:we will build|will be built|AICSL will build)\b)/g, "$1.\n\n$2");
       /* V276: no summary at all before Inputs (live V275 ERP): insert a
          service-named summary; canonical opening names the service. */
       var head276 = r.slice(0, r.indexOf("Inputs:") >= 0 ? r.indexOf("Inputs:") : r.length);
       if (/(^|\n)Inputs:/.test(r) && /(^|\n)\d+[.)]\s+/.test(r) &&
-          !/What we will build/i.test(head276) &&
+          !/What (?:we will build|will be built|AICSL will build)/i.test(head276) &&
           (/^For AICSL's .+ service, the inputs, build steps and limits are:/.test(r) ||
            /what (?:will|would) you build|what you will build/i.test(String(question || "")))) {
         var svc276 = (r.match(/^For AICSL's (.+?) service, the inputs,/) || [])[1];
@@ -3322,6 +3339,33 @@
           : "What we will build for you is the service you asked about, configured around your confirmed requirements, with the scope, checks and handover set out in the steps below.";
         r = sum276 + "\n" + r.replace(/^\s+/, "");
       }
+    })();
+    /* V277: stray glued domain fragment; repeated prefix when only
+       two step titles exist (live V276 ERP). */
+    r = r.replace(/([A-Za-z])\.aicsltech\.(?=\s|$)/g, "$1.");
+    (function () {
+      var lines = r.split("\n");
+      var idx = [];
+      lines.forEach(function (l, i) { if (/^\d+[.)]\s+/.test(l)) idx.push(i); });
+      if (idx.length !== 2) return;
+      var bodies = idx.map(function (i) { return lines[i].replace(/^\d+[.)]\s+/, ""); });
+      var titles = bodies.map(function (b) { var m = b.match(/^([^:\n.]{2,90})[:.]/); return m ? m[1].trim() : ""; });
+      if (!titles[0] || !titles[1]) return;
+      var a = titles[0].split(/\s+/), b = titles[1].split(/\s+/);
+      if (a.length < 4 || b.length < 4) return;
+      if (a.slice(0, 2).join(" ").toLowerCase() !== b.slice(0, 2).join(" ").toLowerCase()) return;
+      /* strip shared leading phrase up to and including a service-type
+         noun when present, else the shared first two words */
+      var cut = 2;
+      a.forEach(function (w, i) { if (/^(system|platform|portal|dashboard|suite|hub|console|panel|app|website|service)$/i.test(w.replace(/[^A-Za-z]/g, "")) && i + 1 < a.length && i + 1 < b.length && a.slice(0, i + 1).join(" ").toLowerCase() === b.slice(0, i + 1).join(" ").toLowerCase()) cut = i + 1; });
+      bodies = bodies.map(function (bd, i) {
+        var t = titles[i]; var rest = t.split(/\s+/).slice(cut).join(" ");
+        if (rest.split(/\s+/).length < 2) return bd;
+        var tail = bd.slice(t.length).replace(/^\.\s*/, ": ");
+        return rest.charAt(0).toUpperCase() + rest.slice(1) + tail;
+      });
+      idx.forEach(function (li, i) { lines[li] = (i + 1) + ". " + bodies[i]; });
+      r = lines.join("\n");
     })();
     /* V272 final guarantee (live V271 Telemedicine generic): closing/
        contact/pricing sentences never sit inside a step, field/acceptance
