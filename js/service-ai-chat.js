@@ -1,3 +1,4 @@
+/* AICSL V260 (live V259 Waste Collection Management retest 2026-12-13 11:53-11:57 Dhaka, 1 question no retry: PARTIAL - exact-ID 1/221, own AI panel, Inputs 10, Steps 1-7 all facets substantive, quotation+owner lock, no truncation/promise/markdown/overclaim; BUT no never-send-passwords line, starting-example fill thresholds and re-collection rule with assumed values, simulated missed-pickup wording, no training/written sign-off/launch/support step. Whole class: deterministic canonical Waste Collection flow. Cache-bust v260. Not live until pushed+propagated verified.) */
 /* AICSL V259 (live V257 Street Lighting Control System retest 2026-12-13 11:36-11:39 Dhaka, 1 question no retry: PARTIAL - markers sw v257/JS V257, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 8, Steps 1-8 all facets substantive, quotation present, privacy wording present, no truncation/promise/markdown/overclaim; BUT no never-send-passwords line, spacing fragments 'Specifics(starting-example' and 'gmail.comfor', starting-example dimming/fault/metering thresholds with assumed values, delivery-lock wording variant 'until scope and price are confirmed in writing' instead of owner payment/release lock, detail live-view generic City incident workflow. V258 Component Inventory fix was ready but push blocked by service restart twice, head still V257, so V259 carries V258 plus deterministic canonical Street Lighting flow. Cache-bust v259. Not live until pushed+propagated verified.) */
 /* AICSL V258 (live V257 Component Inventory Management retest 2026-12-13 08:12-08:15 Dhaka, 1 question no retry: PARTIAL - markers sw v257/JS V257, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 10, Steps 1-8 all facets substantive, quotation+delivery-lock, privacy wording present, no truncation/promise/markdown/overclaim; BUT no never-send-passwords line in answer, starting-example reorder thresholds with assumed day counts, Step 7 title-case heading against sentence-case others. Whole class: deterministic canonical Component Inventory flow (part numbers/manufacturers, stock/reorder with confirmed thresholds, lot/batch/date-code traceability, ESD/moisture handling, BOM linkage, supplier/lead-time records, barcode labels, roles/privacy, acceptance testing/training/written sign-off/launch/support), starting-example reorder flagged in badReply. Cache-bust v258. Not live until pushed+propagated verified.) */
 /* AICSL V257 (live V255 Quantum Readiness Education retest 2026-12-13 04:14-04:18 Dhaka, 1 question no retry: PARTIAL - markers sw v255/JS V255, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 9, Steps 1-4 all facets substantive, quotation+delivery-lock, no truncation/promise/markdown/overclaim; BUT no privacy/never-send-passwords in answer, no written client sign-off, no launch/pilot or support/handover step, starting-example thresholds, roles each with view/edit/approve ambiguity. V256 Innovation Lab fix was ready but push blocked by service restart, head still V255, so V257 carries V256 plus deterministic canonical Quantum Readiness flow. Cache-bust v257. Not live until pushed+propagated verified.) */
@@ -406,6 +407,25 @@
         if (!slSteps259.some(function (l) { return /training/i.test(l) && /written sign-off/i.test(l) && /launch/i.test(l) && /support/i.test(l); })) return true;
         if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|confidential)/i.test(r)) return true;
         if (!/final delivery stays locked until the owner confirms payment and releases it/i.test(r)) return true;
+        if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
+      }
+    }
+
+    /* V260: Waste Collection assumed thresholds, no secrets warning. */
+    if (/waste collection/i.test(String(question || "")) || /waste collection management/i.test(r)) {
+      var wcSteps260 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (wcSteps260.length >= 3) {
+        if (!wcSteps260.some(function (l) { return /zones/i.test(l) && /collection points/i.test(l); })) return true;
+        if (!wcSteps260.some(function (l) { return /bins and containers/i.test(l); })) return true;
+        if (!wcSteps260.some(function (l) { return /routes and schedules/i.test(l); })) return true;
+        if (!wcSteps260.some(function (l) { return /vehicles and drivers/i.test(l); })) return true;
+        if (!wcSteps260.some(function (l) { return /fill-level/i.test(l) && /status reporting/i.test(l); })) return true;
+        if (!wcSteps260.some(function (l) { return /missed-pickup/i.test(l) && /resident notifications/i.test(l); })) return true;
+        if (!wcSteps260.some(function (l) { return /privacy/i.test(l) && /acceptance testing/i.test(l); })) return true;
+        if (!wcSteps260.some(function (l) { return /training/i.test(l) && /written sign-off/i.test(l) && /launch/i.test(l) && /support/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|confidential)/i.test(r)) return true;
+        if (!/final delivery stays locked until the owner confirms payment and releases it/i.test(r)) return true;
+        if (/starting example (threshold|rule)/i.test(r)) return true;
         if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
       }
     }
@@ -2853,6 +2873,47 @@
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics259 +
         "\n\n" + limits259;
     })();
+    /* V260 deterministic canonical Waste Collection Management flow. */
+    (function () {
+      var q260 = String(question || "");
+      var isWc260 = /waste collection/i.test(q260) || /waste collection management/i.test(r);
+      if (!isWc260) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 1) return;
+      var inputs260 = [
+        "Zones and collection points: ward or zone boundaries, collection-point locations, waste types at each point, access restrictions and current route records you hold",
+        "Bins and containers inventory: bin identifiers, locations, types, capacities, waste categories, condition and QR or RFID codes where you use them",
+        "Collection routes and schedules: collection days and time windows by area and waste type, holiday exceptions, disposal or transfer points and route-change approval rules (no route time or frequency is assumed for you)",
+        "Vehicles and drivers roster: vehicle identifiers, capacities, depots, driver shifts, licence classes and GPS tracker identifiers where fitted",
+        "Fill-level and status reporting rules: sensor identifiers and reading intervals where sensors exist, alert thresholds you confirm, and the manual process for reporting full, damaged, blocked or overflowing bins where they do not",
+        "Missed-pickup and resident notification rules: report channels, evidence required, re-collection target you confirm, escalation contacts, notification channels and languages, and resident consent and message-approval rules",
+        "Roles and privacy rules: administrator, route planner, driver, supervisor, resident-support and read-only roles, which records each role may view or change, retention period and audit requirements",
+        "Existing records and support needs: current maps, spreadsheets or software records to import, naming rules, user list, network coverage, offline needs, backup location and support contact (never send passwords or confidential resident records in this chat)"
+      ];
+      var steps260 = [
+        "Build Zones and Collection Points: Build the zone and collection-point register with ward boundaries, a map location and waste types for every collection point, access notes and the disposal or transfer point each area uses, and flag points with missing locations or conflicting waste types for field verification.",
+        "Build Bins and Containers: Build the bins and containers register with a unique identifier, location, type, capacity, waste category and condition for every bin, QR or RFID codes where you use them, and a field-verification list for bins whose location, capacity or condition is missing.",
+        "Build Collection Routes and Schedules: Build collection routes and schedules by grouping collection points into vehicle loads within confirmed capacity, assigning the days and time windows you confirmed, sequencing stops on the map, and checking route distance, estimated duration and driver shift limits before a route is approved.",
+        "Build Vehicles and Drivers: Build the vehicles and drivers roster with vehicle capacity, depot, driver shift and licence class, GPS position where trackers are fitted, and a daily operations view of scheduled, completed, delayed and missed stops by route, vehicle and driver.",
+        "Build Fill-Level and Status Reporting: Build fill-level and status reporting from sensor readings where sensors exist, using only the alert thresholds you confirmed, with a manual status form for full, damaged, blocked, overflowing or not-accessible bins in areas without sensors.",
+        "Build Missed-Pickup Handling and Resident Notifications: Build missed-pickup handling and resident notifications so residents receive schedule reminders and delay or re-collection notices through the approved channel, report a missed pickup with location and photo where available, and each case is assigned to a route supervisor and closed only after re-collection is recorded within your confirmed target.",
+        "Privacy and Acceptance Testing: Protect resident, driver and route records with access by role, encryption in transit, secure login, audit logs, backups with a recovery test before launch and clear retention and deletion rules, then run acceptance testing on a pilot ward through route planning, a completed collection, a fill-level alert, a missed-pickup case and a resident notification, and fix and retest any gap found.",
+        "Training, Written Sign-Off, Launch and Support: Train your route planners, drivers, supervisors and resident-support staff on their own workflows, release only after your written sign-off, then launch ward by ward, monitor route completion, missed pickups and notification delivery, and provide ongoing support with a clear route for route, bin, vehicle and notification queries."
+      ];
+      var specifics260 = "Privacy and confidentiality: resident contact, driver and route records stay permission-controlled by role and area, with logged viewing, exporting and deleting, and retention following the rules you agree. Security: never send passwords or confidential resident records in this chat; each user creates their own login after owner review, and access is revoked when staff or contractors leave. Confirm the fill-level alert thresholds, re-collection target, collection windows and notification rules during owner review; no threshold, time target or compliance outcome is assumed or promised for you.";
+      var lim260 = r.search(/\n+Limits:/);
+      var limits260 = lim260 >= 0 ? r.slice(lim260).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      if (!/only by quotation/i.test(limits260)) limits260 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked|delivery remains locked/i.test(limits260)) limits260 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      limits260 = limits260.replace(/delivery remains locked until the owner confirms payment and releases it/i, "final delivery stays locked until the owner confirms payment and releases it");
+      limits260 = limits260.replace(/\. final delivery stays locked/i, ". Final delivery stays locked");
+      limits260 = limits260.replace(/(final delivery stays locked until the owner confirms payment and releases it\.)\s*Final delivery stays locked until the owner confirms payment and releases it\./i, "$1");
+      r = "For AICSL's Waste Collection Management service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs260.map(function (t) { return "- " + t; }).join("\n") +
+        "\n\nSteps:\n" + steps260.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics260 +
+        "\n\n" + limits260;
+    })();
+
     return r;
   }
 
