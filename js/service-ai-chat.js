@@ -1,3 +1,4 @@
+/* AICSL V272 (live V271 Telemedicine generic retest 2026-12-14: closing/contact/pricing sentences inside a mid-list step, field testing before a later build step, dangling with-phrase, service name repeated in every step title, field testing without sign-off. Whole class in sanitize final guarantee + badReply; cache-bust v272. Not live until pushed+propagated verified.) */
 /* AICSL V271 (industry workflow panel service-specific for all 96 in js/v36-defer-13.js; cache-bust v271. Not live until pushed+propagated verified.) */
 /* AICSL V270 (simulation-family wording in service-ai-v93.js; cache-bust v270. Not live until pushed+propagated verified.) */
 /* AICSL V268 (live V267 Robotics retest 2026-12-13 19:36-19:38 Dhaka, 1 question no retry: structure PASS - markers v267 live, AND correct, 221/42, 221/221, broken 0, Inputs 7, Steps 1-8 canonical order, motion before monitoring, acceptance before training/written sign-off/launch/support, never-send present, quotation+owner lock, no truncation/promise/markdown/telegraphic values/rate-limit; BUT visually glued afterlaunch/needsyour/whererelevant while extracted text is spaced, and Sample detail Trackingwith/Trackingfor still glued. Whole class: explicit word-spacing on chat answers and page text so rendered spaces cannot collapse visually. Cache-bust v268. Not live until pushed+propagated verified.) */
@@ -319,6 +320,30 @@
         if(hi<0 && /\b(handover|written sign-off|launch and support|training, written sign-off|training and handover)\b/i.test(l) && !/acceptance/i.test(l)) hi=i; });
       if(ai>=0 && hi>=0 && ai>hi) r="\u0002V265ORDER"; })();
     if (r==="\u0002V265ORDER") return true;
+    /* V272: generic-question hygiene classes (live V271 Telemedicine). */
+    if (/AICSL can build this/i.test(r)) return true;
+    if (/send your details through an (?:inquiry|enquiry)/i.test(r)) return true;
+    if (/pricing is by quotation/i.test(r)) return true;
+    (function(){ var ls=r.split("\n").filter(function(l){return /^\d+[.)]\s+/.test(l);});
+      var ti=-1;
+      ls.forEach(function(l,i){ if(ti<0 && /^\d+[.)]\s+[^:\n]{0,90}\b(field testing|acceptance testing|user acceptance testing|UAT)\b/i.test(l)) ti=i; });
+      if(ti>=0){
+        var laterBuild=ls.slice(ti+1).some(function(l){ var parts=l.split(":"); return !/\b(training|sign-off|launch|support|handover|acceptance|testing|validate|validation|verify)\b/i.test(parts[0]) && /^\s*(build|create|develop|design|configure|set up|implement)\b/i.test(parts.slice(1).join(":")); });
+        if(laterBuild) r="\u0002V272ORDER";
+        else if(!/(written sign-off|obtain sign-off|sign-off from authorised|final sign-off)/i.test(r) && ls.length<=8) r="\u0002V272SIGNOFF";
+      }
+      if(r.indexOf("\u0002")<0){
+        var titles=ls.map(function(l){ var m=l.match(/^\d+[.)]\s+([^:\n]{2,90}):/); return m?m[1].trim():""; }).filter(Boolean);
+        if(titles.length>=3){
+          var first2=titles.map(function(t){ return t.split(/\s+/).slice(0,2).join(" ").toLowerCase(); });
+          var counts={}; first2.forEach(function(k){ counts[k]=(counts[k]||0)+1; });
+          var top=Math.max.apply(null,Object.keys(counts).map(function(k){return counts[k];}));
+          if(top>=3 && top>=Math.ceil(titles.length*0.6)) r="\u0002V272PREFIX";
+        }
+      }
+      if(r.indexOf("\u0002")<0 && ls.some(function(l){ var m=l.match(/, with ([^.,;]{3,60})\.$/); return m && m[1].trim().split(/\s+/).length<=7 && !/\b(is|are|was|were|will|can|could|should|must|has|have|had)\b/i.test(m[1]); })) r="\u0002V272DANGLE";
+    })();
+    if (r.indexOf("\u0002V272")===0) return true;
     /* V251: wrong-service localisation plan answering an accessibility
        question (live V250 Inclusive retest) must retry, never display. */
     if (/accessib|wcag|screen reader/i.test(String(question || "")) &&
@@ -3247,6 +3272,79 @@
          (/(^|\n)Inputs:/.test(r) && /(^|\n)\d+[.)]\s+/.test(r)))) {
       var warn265 = "Never send passwords, API keys or one-time codes; each user creates their own login through the authorised sign-in route.";
       r = r.replace(/\s+$/, "") + " " + warn265;
+    }
+    /* V272 final guarantee (live V271 Telemedicine generic): closing/
+       contact/pricing sentences never sit inside a step, field/acceptance
+       testing never precedes a later build step, a repeated service-name
+       prefix is stripped from step titles, a dangling ', with ...' tail
+       becomes an including-phrase, and field testing gains the training/
+       written sign-off/launch/support ending. */
+    r = r.replace(/\s*AICSL can build this [^.]*\./gi, "")
+         .replace(/\s*Send your details through an (?:inquiry|enquiry)[^.]*\./gi, "")
+         .replace(/\s*Pricing is by quotation[^.]*\./gi, "")
+         .replace(/\s*Send [^.]*\b(?:WhatsApp|inquiry|enquiry)\b[^.]*\.(?=\s*(?:\n\d+[.)]|\n\nLimits:|$))/gi, "");
+    (function () {
+      var lines = r.split("\n");
+      var stepIdx = [];
+      lines.forEach(function (l, i) { if (/^\d+[.)]\s+/.test(l)) stepIdx.push(i); });
+      if (stepIdx.length < 2) return;
+      var bodies = stepIdx.map(function (i) { return lines[i].replace(/^\d+[.)]\s+/, ""); });
+      /* repeated prefix across step titles */
+      var titles = bodies.map(function (b) { var m = b.match(/^([^:\n]{2,90}):/); return m ? m[1].trim() : ""; });
+      var titled = titles.filter(Boolean);
+      if (titled.length >= 3) {
+        var first2 = titled.map(function (t) { return t.split(/\s+/).slice(0, 2).join(" ").toLowerCase(); });
+        var counts = {}; first2.forEach(function (k) { counts[k] = (counts[k] || 0) + 1; });
+        var topKey = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
+        if (counts[topKey] >= 3 && counts[topKey] >= Math.ceil(titled.length * 0.6)) {
+          var prefixWords = topKey.split(" ").length;
+          bodies = bodies.map(function (b, i) {
+            var t = titles[i]; if (!t) return b;
+            if (t.split(/\s+/).slice(0, 2).join(" ").toLowerCase() !== topKey) return b;
+            var rest = t.split(/\s+/).slice(prefixWords).join(" ");
+            if (rest.split(/\s+/).length < 2) return b;
+            return rest + b.slice(t.length);
+          });
+        }
+      }
+      bodies = bodies.map(function (b) {
+        b = b.replace(/\s*[^.\n]*\bWhatsApp \+\d[^.\n]*\./g, "")
+             .replace(/\.?[^.\s]*@gmail\.com[^.\n]*\./g, ".");
+        if (!/[.!?]$/.test(b.trim())) b = b.trim() + ".";
+        return b;
+      });
+      /* dangling with-tail on step lines */
+      bodies = bodies.map(function (b) {
+        return b.replace(/, with ([^.,;]{3,60})\.$/, function (m, tail) {
+          return (tail.trim().split(/\s+/).length <= 7 && !/\b(is|are|was|were|will|can|could|should|must|has|have|had)\b/i.test(tail))
+            ? ", including " + tail + "." : m;
+        });
+      });
+      /* testing step after build steps, before training/sign-off ending */
+      var ti = -1;
+      bodies.forEach(function (b, i) { if (ti < 0 && /^[^:\n]{0,90}\b(field testing|acceptance testing|user acceptance testing|UAT)\b/i.test(b)) ti = i; });
+      if (ti >= 0) {
+        var laterBuild = bodies.slice(ti + 1).some(function (b) { var parts = b.split(":"); return !/\b(training|sign-off|launch|support|handover|acceptance|testing|validate|validation|verify)\b/i.test(parts[0]) && /^\s*(build|create|develop|design|configure|set up|implement)\b/i.test(parts.slice(1).join(":")); });
+        if (laterBuild) {
+          var testStep = bodies.splice(ti, 1)[0].replace(/\bbefore handover\b/gi, "before release");
+          var insertAt = bodies.length;
+          bodies.forEach(function (b, i) { if (insertAt === bodies.length && /^[^:\n]{0,90}\b(training|written sign-off|launch and support)\b/i.test(b)) insertAt = i; });
+          bodies.splice(insertAt, 0, testStep);
+        }
+      }
+      var first = stepIdx[0], last = stepIdx[stepIdx.length - 1];
+      var rebuilt = bodies.map(function (b, i) { return (i + 1) + ". " + b; });
+      lines = lines.slice(0, first).concat(rebuilt).concat(lines.slice(last + 1));
+      r = lines.join("\n");
+    })();
+    if (/(field testing|acceptance testing)/i.test(r) && !/(written sign-off|obtain sign-off|sign-off from authorised|final sign-off)/i.test(r) &&
+        ((r.match(/(^|\n)\d+[.)]\s+/g) || []).length >= 3) &&
+        ((r.match(/(^|\n)\d+[.)]\s+/g) || []).length <= 8)) {
+      var n272 = (r.match(/(^|\n)\d+[.)]\s+/g) || []).length + 1;
+      var step272 = n272 + ". Training, written sign-off, launch and support: Train your team on their own workflows, hand over the operating notes, release only after your written sign-off, then launch in stages and support corrections after launch.";
+      if (/\n+Specifics\b/.test(r)) r = r.replace(/\n+Specifics\b/, "\n" + step272 + "\n\nSpecifics");
+      else if (/\n+Limits:/.test(r)) r = r.replace(/\n+Limits:/, "\n" + step272 + "\n\nLimits:");
+      else r = r + "\n" + step272;
     }
     return r;
   }
