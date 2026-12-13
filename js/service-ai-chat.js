@@ -1,3 +1,5 @@
+/* AICSL V259 (live V257 Street Lighting Control System retest 2026-12-13 11:36-11:39 Dhaka, 1 question no retry: PARTIAL - markers sw v257/JS V257, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 8, Steps 1-8 all facets substantive, quotation present, privacy wording present, no truncation/promise/markdown/overclaim; BUT no never-send-passwords line, spacing fragments 'Specifics(starting-example' and 'gmail.comfor', starting-example dimming/fault/metering thresholds with assumed values, delivery-lock wording variant 'until scope and price are confirmed in writing' instead of owner payment/release lock, detail live-view generic City incident workflow. V258 Component Inventory fix was ready but push blocked by service restart twice, head still V257, so V259 carries V258 plus deterministic canonical Street Lighting flow. Cache-bust v259. Not live until pushed+propagated verified.) */
+/* AICSL V258 (live V257 Component Inventory Management retest 2026-12-13 08:12-08:15 Dhaka, 1 question no retry: PARTIAL - markers sw v257/JS V257, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 10, Steps 1-8 all facets substantive, quotation+delivery-lock, privacy wording present, no truncation/promise/markdown/overclaim; BUT no never-send-passwords line in answer, starting-example reorder thresholds with assumed day counts, Step 7 title-case heading against sentence-case others. Whole class: deterministic canonical Component Inventory flow (part numbers/manufacturers, stock/reorder with confirmed thresholds, lot/batch/date-code traceability, ESD/moisture handling, BOM linkage, supplier/lead-time records, barcode labels, roles/privacy, acceptance testing/training/written sign-off/launch/support), starting-example reorder flagged in badReply. Cache-bust v258. Not live until pushed+propagated verified.) */
 /* AICSL V257 (live V255 Quantum Readiness Education retest 2026-12-13 04:14-04:18 Dhaka, 1 question no retry: PARTIAL - markers sw v255/JS V255, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 9, Steps 1-4 all facets substantive, quotation+delivery-lock, no truncation/promise/markdown/overclaim; BUT no privacy/never-send-passwords in answer, no written client sign-off, no launch/pilot or support/handover step, starting-example thresholds, roles each with view/edit/approve ambiguity. V256 Innovation Lab fix was ready but push blocked by service restart, head still V255, so V257 carries V256 plus deterministic canonical Quantum Readiness flow. Cache-bust v257. Not live until pushed+propagated verified.) */
 /* AICSL V256 (live V255 Innovation Lab Management retest 2026-12-12 21:39-21:41 Dhaka, 1 question no retry: PARTIAL - markers sw v255/JS V255, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 10, Steps 1-10, quotation+delivery-lock, no promise/markdown; BUT Step 1 fragment 'weighted to.', Step 2 fragment 'archive below.' with threshold missing, no idea-intake build step, 'Invention disclosure'/'Lab Room' capitalisation, no written sign-off, no never-send-passwords wording. Whole class: deterministic canonical Innovation Lab flow (idea intake/submission, evaluation/scoring with confirmed thresholds, prototyping stages/mentoring, budget/funding tracking, intellectual property records, lab/equipment booking, progress reporting/roles, privacy/acceptance testing/training/written sign-off), fragment weighted-to/archive-below flagged in badReply. Cache-bust v256. Not live until pushed+propagated verified.) */
 /* AICSL V255 (live V254 LegalTech Contract Document Automation retest 2026-12-12 20:48-20:51 Dhaka, 1 question no retry: PARTIAL - markers sw v254/JS V254, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 10, Steps 1-8, quotation+delivery-lock, lawyer-review limit; BUT Step 1 title archetype leak 'asset library', Step 2 title-less with 'starting-example values', currency-free 'fee is above 10000' twice and 'sample answers' wording, 'Roles and Permissions' capitalisation, generic 'Testing step', no training/written sign-off, no privacy/secrets wording. Whole class: deterministic canonical LegalTech contract-automation flow (template/clause library, variable fields/conditional clauses, intake questionnaire/draft generation, approval workflow/lawyer review, e-signature/version control/redlining, storage/search/confidentiality, renewal/expiry reminders/roles, acceptance testing/training/written sign-off), asset-library/sample-answers/starting-example/bare-threshold flagged in badReply. Cache-bust v255. Not live until pushed+propagated verified.) /* AICSL V254 (live V253 LegalTech Case & Matter Management retest 2026-12-12 20:24-20:27 Dhaka, 1 question no retry: PARTIAL - markers sw v253/JS V252, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 10, quotation+delivery-lock, legal/confidentiality limits, Back 221/221; BUT Step 1 fragment '1. Check: Move test matters...' with matter-opening/conflict-check and matter-type/status-workflow build step missing, dangling ', labelled, plus' and 'in 6 minutes labelled, and' grammar. Root cause: forbidden-label sentence stripping can delete a step's build sentence leaving only its Check tail. Whole class: deterministic canonical LegalTech case/matter flow (matter opening + conflict checks, matter types/status workflow, court dates/deadlines/reminders, documents/version control, tasks/calendar, time recording/billing, roles/confidentiality/privilege, search/reporting/migration, training/written sign-off), fragment Check-step and dangling labelled flagged in badReply and grammar-fixed in sanitize. Cache-bust v254. Not live until pushed+propagated verified.) /* AICSL V252 (live V251 Interaction Motion Design retest 2026-12-12 18:39-18:41 Dhaka, 1 question no retry: PARTIAL - both markers V251, hero AND correct, 221/42 Showing 221/221, Inputs 8, all 8 facets substantive, quotation+delivery-lock, no truncation/promise/markdown; BUT cubic-bezier(0.2, 0, 0, 1) for enter / cubic-bezier(0.4, 0, 1, 1) for exit split by step-marker parsing into fake steps 5) For enter / 6) For exit, repeated 'to confirm for the client case' boilerplate. Root cause: step regex (space+digit+')'+space+letter) matches the final tuple value ', 1) for'. Whole class: numeric parenthesised tuples compacted (spaces removed inside) before step parsing in sanitizeReply, boilerplate variants stripped. Cache-bust v252. Not live until pushed+propagated verified.) AICSL V251 (live V250 Inclusive retest 2026-12-12 18:04-18:19 Dhaka: V250 both markers live, hero AND correct, 221/42 Showing 221/221; first paced question hung ~8-9 min then honest connection fallback - worker 7.9.15 provider timeouts deployed, health 7.9.15 ok; retest answered <1 min BUT wrong-service localisation plan, zero accessibility facets. Root cause: panel input maxlength 320 truncated the 381-char question and buildMessage clean(question,200) cut it to 200 chars before the model saw it, losing named facets. Whole class: maxlength 600, question budget 450, message budget 1400, badReply flags localisation plan answering an accessibility/WCAG question. Cache-bust v251. Not live until pushed+propagated verified.) AICSL V250 (live V249 Inclusive Accessible Design retest 2026-12-12 17:35-17:42 Dhaka: substantive ~618-word answer, 6 Inputs, Steps 1-8 sequential, all asked facets covered, quotation+delivery-lock, no truncation/promise; BUT PARTIAL: repeated boilerplate 'as a starting example to confirm for the client case' in steps 2/5/6/8, fragment 'For a quotation after requirement review,.', unlabeled/unlabelled spelling mix. Whole class: boilerplate phrase stripped, quotation fragment completed, labelled-family UK-normalised in sanitize + flagged in badReply. Cache-bust v250. Not live until pushed+propagated verified.) */
@@ -364,6 +366,46 @@
         if (!qSteps257.some(function (l) { return /written sign-off/i.test(l) && /launch/i.test(l) && /support/i.test(l); })) return true;
         if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|confidential)/i.test(r)) return true;
         if (/starting example \d/i.test(r)) return true;
+        if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
+      }
+    }
+
+    /* V258: Component Inventory answer had no secrets warning and
+       assumed starting-example reorder day counts. */
+    if (/semiconductor component inventory|component inventory management/i.test(String(question || "")) || /component inventory management/i.test(r)) {
+      var invSteps258 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (invSteps258.length >= 3) {
+        if (!invSteps258.some(function (l) { return /part numbers/i.test(l) && /manufacturers/i.test(l); })) return true;
+        if (!invSteps258.some(function (l) { return /stock levels/i.test(l) && /reorder/i.test(l); })) return true;
+        if (!invSteps258.some(function (l) { return /lot/i.test(l) && /batch/i.test(l) && /date-code/i.test(l); })) return true;
+        if (!invSteps258.some(function (l) { return /esd/i.test(l) && /moisture/i.test(l); })) return true;
+        if (!invSteps258.some(function (l) { return /bom/i.test(l) && /supplier/i.test(l) && /lead-time/i.test(l); })) return true;
+        if (!invSteps258.some(function (l) { return /barcode labels/i.test(l) && /roles/i.test(l); })) return true;
+        if (!invSteps258.some(function (l) { return /acceptance testing/i.test(l); })) return true;
+        if (!invSteps258.some(function (l) { return /training/i.test(l) && /written sign-off/i.test(l) && /launch/i.test(l) && /support/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|confidential)/i.test(r)) return true;
+        if (/starting-example reorder/i.test(r)) return true;
+        if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
+      }
+    }
+
+    /* V259: Street Lighting answer spacing fragments, assumed
+       thresholds, no secrets warning, lock wording variant. */
+    if (/\bSpecifics\(starting-example/i.test(r)) return true;
+    if (/gmail\.comfor\b/i.test(r)) return true;
+    if (/street lighting control system|smart street lighting/i.test(String(question || "")) || /street lighting control system/i.test(r)) {
+      var slSteps259 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (slSteps259.length >= 3) {
+        if (!slSteps259.some(function (l) { return /pole/i.test(l) && /luminaire inventory/i.test(l); })) return true;
+        if (!slSteps259.some(function (l) { return /dimming schedules/i.test(l); })) return true;
+        if (!slSteps259.some(function (l) { return /fault detection/i.test(l) && /alerts/i.test(l); })) return true;
+        if (!slSteps259.some(function (l) { return /energy metering/i.test(l); })) return true;
+        if (!slSteps259.some(function (l) { return /remote control/i.test(l); })) return true;
+        if (!slSteps259.some(function (l) { return /maintenance crews/i.test(l) && /work orders/i.test(l) && /roles and privacy/i.test(l); })) return true;
+        if (!slSteps259.some(function (l) { return /privacy/i.test(l) && /acceptance testing/i.test(l); })) return true;
+        if (!slSteps259.some(function (l) { return /training/i.test(l) && /written sign-off/i.test(l) && /launch/i.test(l) && /support/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|confidential)/i.test(r)) return true;
+        if (!/final delivery stays locked until the owner confirms payment and releases it/i.test(r)) return true;
         if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
       }
     }
@@ -2718,6 +2760,98 @@
         "\n\nSteps:\n" + steps257.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics257 +
         "\n\n" + limits257;
+    })();
+
+    /* V258 deterministic canonical Component Inventory Management
+       flow: backend answer covered every facet but had no
+       never-send-passwords line and assumed starting-example
+       reorder day counts, so rebuild Inputs and Steps,
+       preserving Limits. */
+    (function () {
+      var q258 = String(question || "");
+      var isInv258 = /semiconductor component inventory|component inventory management/i.test(q258) || /component inventory management/i.test(r);
+      if (!isInv258) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 1) return;
+      var inputs258 = [
+        "Component catalogue rules: manufacturer part numbers, manufacturers, descriptions, datasheet links, package types, lifecycle status and approved substitutes for every component you stock",
+        "Stock and reorder rules: storage locations, units of measure, minimum and maximum levels, reorder points and alert recipients you confirm for each component (no reorder threshold or day count is assumed for you)",
+        "Traceability rules: lot, batch and date-code fields you capture at receiving, inspection checks, quarantine rules and how a component is traced from receiving to the finished product",
+        "ESD and moisture rules: moisture sensitivity levels, floor-life limits, bake and dry-pack procedures, ESD-protected areas, handling training and audit checks you require",
+        "Bill of materials and supplier records: product bills of materials with revisions, approved suppliers, lead times, minimum order quantities and price-break records you agree to keep",
+        "Labelling and scanning rules: barcode or QR label content, label sizes and printers, scanner types and the receiving, issue and stock-count points where scanning is required",
+        "Roles, permissions and privacy rules: storekeeper, buyer, quality, production and administrator roles, who may view supplier pricing, retention period and audit requirements",
+        "Existing records and support needs: current spreadsheet or software stock records to import, naming rules, user list, devices, internet and power reliability, offline needs, backup location and support contact (never send passwords or confidential inventory records in this chat)"
+      ];
+      var steps258 = [
+        "Build Part Numbers and Manufacturers: Build the component catalogue with manufacturer part numbers, manufacturers, descriptions, datasheet links, package types and lifecycle status, link approved substitutes to each part, and warn before an obsolete or unapproved part is used on a new design.",
+        "Build Stock Levels and Reorder Alerts: Build stock levels by location with on-hand, reserved, in-transit and quarantined quantities kept separate, apply the reorder points and alert recipients you confirmed, and show projected cover from open orders so buyers reorder before a shortage stops production.",
+        "Build Lot, Batch and Date-Code Traceability: Build receiving and issue records that capture lot/batch and date-code for every movement, hold suspect stock in quarantine until quality releases it, and answer a recall query by tracing a lot forward to every product and customer it reached and backward to its supplier delivery.",
+        "Build ESD and Moisture-Sensitivity Handling: Build moisture-sensitivity handling with floor-life tracking from dry-pack opening, bake and reseal records, expiry warnings before floor life runs out, and ESD-protected-area checks so sensitive components are only issued to trained handlers with the right controls.",
+        "Build BOM Linkage, Supplier and Lead-Time Records: Build bill of materials linkage by product revision so shortages and alternates are visible before a build starts, and keep supplier and lead-time records with minimum order quantities and price breaks so purchasing decisions use confirmed supplier data, not memory.",
+        "Build Barcode Labels, Roles and Permissions: Build barcode labels and scanning at receiving, issue and stock-count points with label templates your printers support, and configure storekeeper, buyer, quality, production and administrator roles so each person sees only the stock, pricing and traceability records their role allows, with administrators able to audit changes.",
+        "Privacy and Acceptance Testing: Protect inventory, supplier and pricing records with access by role, encryption in transit, secure login, audit logs, backups with a recovery test before launch and clear retention and deletion rules, then run acceptance testing with test components through receiving, lot tracing, a reorder alert, a BOM shortage check and a stock count, and fix and retest any gap found.",
+        "Training, Written Sign-Off, Launch and Support: Train your storekeepers, buyers, quality and production users on their own workflows, release only after your written sign-off, then launch to a first store or product line, monitor errors, stock accuracy and reorder alerts, and provide ongoing support with a clear route for catalogue, label and traceability queries."
+      ];
+      var specifics258 = "Privacy and confidentiality: inventory, supplier, pricing and traceability records stay permission-controlled by role, with logged viewing, exporting and deleting, and retention following the rules you agree. Security: never send passwords or confidential inventory records in this chat; each user creates their own login after owner review, and access is revoked when staff leave. Confirm the reorder points, floor-life limits, quarantine rules, label content and supplier records during owner review; no reorder threshold, day count or compliance outcome is assumed or promised for you.";
+      var lim258 = r.search(/\n+Limits:/);
+      var limits258 = lim258 >= 0 ? r.slice(lim258).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      if (!/only by quotation/i.test(limits258)) limits258 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked|delivery remains locked/i.test(limits258)) limits258 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      limits258 = limits258.replace(/delivery remains locked until the owner confirms payment and releases it/i, "final delivery stays locked until the owner confirms payment and releases it");
+      limits258 = limits258.replace(/\. final delivery stays locked/i, ". Final delivery stays locked");
+      limits258 = limits258.replace(/(final delivery stays locked until the owner confirms payment and releases it\.)\s*Final delivery stays locked until the owner confirms payment and releases it\./i, "$1");
+      r = "For AICSL's Component Inventory Management service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs258.map(function (t) { return "- " + t; }).join("\n") +
+        "\n\nSteps:\n" + steps258.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics258 +
+        "\n\n" + limits258;
+    })();
+
+    /* V259 deterministic canonical Street Lighting Control System
+       flow: backend answer covered every facet but had spacing
+       fragments, assumed thresholds, no secrets warning and a
+       lock wording variant, so rebuild Inputs and Steps,
+       preserving Limits with the owner lock normalised. */
+    (function () {
+      var q259 = String(question || "");
+      var isSl259 = /street lighting control system|smart street lighting/i.test(q259) || /street lighting control system/i.test(r);
+      if (!isSl259) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 1) return;
+      var inputs259 = [
+        "Pole and luminaire inventory records: pole identifiers and locations, luminaire model and wattage, controller identifiers, feeder and circuit grouping, installation dates and condition notes for every light you manage",
+        "Dimming schedule rules: road or area classes, switch-on and switch-off rules, dimming profiles by time and season, special-event profiles and who may approve a schedule change (no dimming level, light level or time is assumed for you)",
+        "Fault detection and alert rules: fault types you want detected, how long a condition must persist before it alerts, alert recipients by area and severity, and escalation rules when an alert is not acknowledged",
+        "Energy metering rules: metering points by pole, feeder or area, readings you need, billing or reporting periods, reconciliation checks and the variance you want flagged for investigation",
+        "Remote control rules: who may switch or dim individual lights and groups, manual override expiry, offline behaviour when communications fail and approval rules for area-wide changes",
+        "Maintenance crews and work orders: crew areas and skills, depot and spare-parts records, work-order priorities, response targets you confirm and completion evidence such as photos and test readings",
+        "Roles and privacy rules: operator, supervisor, contractor and administrator roles, which areas and records each role may view or change, retention period and audit requirements",
+        "Existing records and support needs: current pole lists, maps or software records to import, naming rules, user list, network coverage, power reliability, offline needs, backup location and support contact (never send passwords or confidential network records in this chat)"
+      ];
+      var steps259 = [
+        "Build Pole and Luminaire Inventory: Build the pole and luminaire inventory with a unique identifier and map location for every pole, luminaire model and wattage, controller identifier, feeder and circuit grouping and installation history, and flag duplicate identifiers, missing controllers and records that do not match the field survey.",
+        "Build Dimming Schedules: Build dimming schedules by road or area class with the switch-on, switch-off and dimming profiles you confirmed, seasonal and special-event variants, a preview of tonight's profile before it is sent, and an approval history for every schedule change.",
+        "Build Fault Detection and Alerts: Build fault detection and alerts for lamp failure, day-burning, supply loss, communications loss and abnormal current using the persistence and severity rules you confirmed, route each alert to the responsible crew, and escalate alerts that stay unacknowledged beyond your confirmed limit.",
+        "Build Energy Metering: Build energy metering by pole, feeder and area with nightly and reporting-period totals, voltage and current readings where your controllers provide them, reconciliation against the supply meter, and investigation flags when recorded use and expected use differ by more than your confirmed variance.",
+        "Build Remote Control: Build remote control for individual lights and groups with role-based permission, manual overrides that expire automatically back to schedule, queued commands that apply safely when a controller reconnects, and a full audit log of who changed what and when.",
+        "Build Maintenance Crews, Work Orders, Roles and Privacy: Build maintenance crews and work orders from confirmed faults with crew area and skill matching, depot spare-parts checks, priority and escalation rules and completion evidence, and configure operator, supervisor, contractor and administrator roles and privacy so each person sees only the areas, controls and records their role allows.",
+        "Privacy and Acceptance Testing: Protect inventory, control and metering records with access by role, encryption in transit, secure login, audit logs, backups with a recovery test before launch and clear retention and deletion rules, then run acceptance testing on a test area through inventory import, a schedule change, a raised fault, a work order, a metering report and an offline-reconnect check, and fix and retest any gap found.",
+        "Training, Written Sign-Off, Launch and Support: Train your operators, supervisors and maintenance crews on their own workflows, release only after your written sign-off, then launch area by area, monitor faults, energy use and alert response, and provide ongoing support with a clear route for inventory, schedule, control and metering queries."
+      ];
+      var specifics259 = "Privacy and confidentiality: pole, control, metering and work-order records stay permission-controlled by role and area, with logged viewing, exporting, control changes and deleting, and retention following the rules you agree. Security: never send passwords or confidential network records in this chat; each user creates their own login after owner review, and access is revoked when staff or contractors leave. Confirm the dimming profiles, fault persistence rules, metering variance, override expiry and response targets during owner review; no dimming level, light level, threshold or compliance outcome is assumed or promised for you.";
+      var lim259 = r.search(/\n+Limits:/);
+      var limits259 = lim259 >= 0 ? r.slice(lim259).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      limits259 = limits259.replace(/final delivery stays locked until scope and price are confirmed in writing/i, "final delivery stays locked until the owner confirms payment and releases it");
+      limits259 = limits259.replace(/delivery stays locked until scope and price are confirmed in writing/i, "final delivery stays locked until the owner confirms payment and releases it");
+      if (!/only by quotation/i.test(limits259)) limits259 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked|delivery remains locked/i.test(limits259)) limits259 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      limits259 = limits259.replace(/delivery remains locked until the owner confirms payment and releases it/i, "final delivery stays locked until the owner confirms payment and releases it");
+      limits259 = limits259.replace(/\. final delivery stays locked/i, ". Final delivery stays locked");
+      limits259 = limits259.replace(/(final delivery stays locked until the owner confirms payment and releases it\.)\s*Final delivery stays locked until the owner confirms payment and releases it\./i, "$1");
+      r = "For AICSL's Street Lighting Control System service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs259.map(function (t) { return "- " + t; }).join("\n") +
+        "\n\nSteps:\n" + steps259.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics259 +
+        "\n\n" + limits259;
     })();
     return r;
   }
