@@ -1,9 +1,10 @@
+/* AICSL V271: deferred-layer cache-bust v271 so v36-defer-13 service-specific workflow config propagates. */
 window.AICSL_CONFIG=window.AICSL_CONFIG||{enquiry:{mode:"live-worker",endpoint:"https://aicsl-api.www-aicsltech-empire.workers.dev"}};(function(){var queue=["v36-defer-0", "v36-defer-1", "v36-defer-2", "v36-defer-3", "v36-defer-4", "v36-defer-6", "v36-defer-7", "v36-defer-8", "v36-defer-9", "v36-defer-10", "v36-defer-11", "v36-defer-12", "v36-defer-13"],loaded={},loading=false;
 function loadOne(id,cb){if(loaded[id]){cb&&cb();return}loaded[id]=1;
  var qi=queue.indexOf(id);if(qi>-1)queue.splice(qi,1);
  if(id==="layer-4"&&!document.getElementById("dsCss")){var lk=document.createElement("link");
-  lk.id="dsCss";lk.rel="stylesheet";lk.href="css/demosite.css?v=251";document.head.appendChild(lk)}
- var sc=document.createElement("script");sc.src="js/"+id+".js?v=251";
+  lk.id="dsCss";lk.rel="stylesheet";lk.href="css/demosite.css?v=271";document.head.appendChild(lk)}
+ var sc=document.createElement("script");sc.src="js/"+id+".js?v=271";
  sc.onload=function(){cb&&cb()};sc.onerror=function(){cb&&cb()};
  document.body.appendChild(sc)}
 var done=false;function loadAll(){if(loading||done)return;loading=true;

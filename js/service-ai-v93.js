@@ -1,3 +1,4 @@
+/* AICSL V271 (industry workflow panel service-specific for all 96 in js/v36-defer-13.js; cache-bust v271. Not live until pushed+propagated verified.) */
 /* AICSL V270 (simulation-family wording whole class: rendered simulation/simulated/simulate/simulator -> test run/example/test/modeller with phrase-specific grammar; legitimate service name Interactive Simulation protected via \u0004; panel humanSteps simulate->test, sim spec->test specification; specialist type robotics-sim -> Robotics and automation. Cache-bust v270. Not live until pushed+propagated verified.) */
 /* AICSL V268 (page word-spacing so rendered spaces cannot collapse visually; see service-ai-chat.js V268.) */
 /* AICSL V267 (split-node glued with/for spacing regardless of leading whitespace; see service-ai-chat.js V267.) */
