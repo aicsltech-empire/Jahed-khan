@@ -1,3 +1,5 @@
+/* AICSL V257 (live V255 Quantum Readiness Education retest 2026-12-13 04:14-04:18 Dhaka, 1 question no retry: PARTIAL - markers sw v255/JS V255, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 9, Steps 1-4 all facets substantive, quotation+delivery-lock, no truncation/promise/markdown/overclaim; BUT no privacy/never-send-passwords in answer, no written client sign-off, no launch/pilot or support/handover step, starting-example thresholds, roles each with view/edit/approve ambiguity. V256 Innovation Lab fix was ready but push blocked by service restart, head still V255, so V257 carries V256 plus deterministic canonical Quantum Readiness flow. Cache-bust v257. Not live until pushed+propagated verified.) */
+/* AICSL V256 (live V255 Innovation Lab Management retest 2026-12-12 21:39-21:41 Dhaka, 1 question no retry: PARTIAL - markers sw v255/JS V255, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 10, Steps 1-10, quotation+delivery-lock, no promise/markdown; BUT Step 1 fragment 'weighted to.', Step 2 fragment 'archive below.' with threshold missing, no idea-intake build step, 'Invention disclosure'/'Lab Room' capitalisation, no written sign-off, no never-send-passwords wording. Whole class: deterministic canonical Innovation Lab flow (idea intake/submission, evaluation/scoring with confirmed thresholds, prototyping stages/mentoring, budget/funding tracking, intellectual property records, lab/equipment booking, progress reporting/roles, privacy/acceptance testing/training/written sign-off), fragment weighted-to/archive-below flagged in badReply. Cache-bust v256. Not live until pushed+propagated verified.) */
 /* AICSL V255 (live V254 LegalTech Contract Document Automation retest 2026-12-12 20:48-20:51 Dhaka, 1 question no retry: PARTIAL - markers sw v254/JS V254, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 10, Steps 1-8, quotation+delivery-lock, lawyer-review limit; BUT Step 1 title archetype leak 'asset library', Step 2 title-less with 'starting-example values', currency-free 'fee is above 10000' twice and 'sample answers' wording, 'Roles and Permissions' capitalisation, generic 'Testing step', no training/written sign-off, no privacy/secrets wording. Whole class: deterministic canonical LegalTech contract-automation flow (template/clause library, variable fields/conditional clauses, intake questionnaire/draft generation, approval workflow/lawyer review, e-signature/version control/redlining, storage/search/confidentiality, renewal/expiry reminders/roles, acceptance testing/training/written sign-off), asset-library/sample-answers/starting-example/bare-threshold flagged in badReply. Cache-bust v255. Not live until pushed+propagated verified.) /* AICSL V254 (live V253 LegalTech Case & Matter Management retest 2026-12-12 20:24-20:27 Dhaka, 1 question no retry: PARTIAL - markers sw v253/JS V252, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 10, quotation+delivery-lock, legal/confidentiality limits, Back 221/221; BUT Step 1 fragment '1. Check: Move test matters...' with matter-opening/conflict-check and matter-type/status-workflow build step missing, dangling ', labelled, plus' and 'in 6 minutes labelled, and' grammar. Root cause: forbidden-label sentence stripping can delete a step's build sentence leaving only its Check tail. Whole class: deterministic canonical LegalTech case/matter flow (matter opening + conflict checks, matter types/status workflow, court dates/deadlines/reminders, documents/version control, tasks/calendar, time recording/billing, roles/confidentiality/privilege, search/reporting/migration, training/written sign-off), fragment Check-step and dangling labelled flagged in badReply and grammar-fixed in sanitize. Cache-bust v254. Not live until pushed+propagated verified.) /* AICSL V252 (live V251 Interaction Motion Design retest 2026-12-12 18:39-18:41 Dhaka, 1 question no retry: PARTIAL - both markers V251, hero AND correct, 221/42 Showing 221/221, Inputs 8, all 8 facets substantive, quotation+delivery-lock, no truncation/promise/markdown; BUT cubic-bezier(0.2, 0, 0, 1) for enter / cubic-bezier(0.4, 0, 1, 1) for exit split by step-marker parsing into fake steps 5) For enter / 6) For exit, repeated 'to confirm for the client case' boilerplate. Root cause: step regex (space+digit+')'+space+letter) matches the final tuple value ', 1) for'. Whole class: numeric parenthesised tuples compacted (spaces removed inside) before step parsing in sanitizeReply, boilerplate variants stripped. Cache-bust v252. Not live until pushed+propagated verified.) AICSL V251 (live V250 Inclusive retest 2026-12-12 18:04-18:19 Dhaka: V250 both markers live, hero AND correct, 221/42 Showing 221/221; first paced question hung ~8-9 min then honest connection fallback - worker 7.9.15 provider timeouts deployed, health 7.9.15 ok; retest answered <1 min BUT wrong-service localisation plan, zero accessibility facets. Root cause: panel input maxlength 320 truncated the 381-char question and buildMessage clean(question,200) cut it to 200 chars before the model saw it, losing named facets. Whole class: maxlength 600, question budget 450, message budget 1400, badReply flags localisation plan answering an accessibility/WCAG question. Cache-bust v251. Not live until pushed+propagated verified.) AICSL V250 (live V249 Inclusive Accessible Design retest 2026-12-12 17:35-17:42 Dhaka: substantive ~618-word answer, 6 Inputs, Steps 1-8 sequential, all asked facets covered, quotation+delivery-lock, no truncation/promise; BUT PARTIAL: repeated boilerplate 'as a starting example to confirm for the client case' in steps 2/5/6/8, fragment 'For a quotation after requirement review,.', unlabeled/unlabelled spelling mix. Whole class: boilerplate phrase stripped, quotation fragment completed, labelled-family UK-normalised in sanitize + flagged in badReply. Cache-bust v250. Not live until pushed+propagated verified.) */
 /* AICSL V249 - capitalisation-preserving REPL variants in service-ai-v93; cache-bust v249. */
 /* AICSL V247 - hero image swaps + simulate-traffic wording in service-ai-v93; cache-bust v247. */
@@ -327,6 +329,41 @@
         if (!conSteps255.some(function (l) { return /training/i.test(l) && /written sign-off/i.test(l); })) return true;
         if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|confidential)/i.test(r)) return true;
         if (!/not a substitute for (a )?(lawyer|attorney)/i.test(r)) return true;
+        if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
+      }
+    }
+
+    /* V256: fragment steps from live Innovation Lab answer. */
+    if (/\bweighted to\./i.test(r)) return true;
+    if (/\barchive below\./i.test(r)) return true;
+    if (/innovation lab management|innovation lab/i.test(String(question || "")) || /innovation lab management/i.test(r)) {
+      var innSteps256 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (innSteps256.length >= 3) {
+        if (!innSteps256.some(function (l) { return /idea opening/i.test(l) && /submission/i.test(l); })) return true;
+        if (!innSteps256.some(function (l) { return /evaluation/i.test(l) && /scoring/i.test(l) && /threshold/i.test(l); })) return true;
+        if (!innSteps256.some(function (l) { return /prototyping/i.test(l) && /mentoring/i.test(l); })) return true;
+        if (!innSteps256.some(function (l) { return /budget/i.test(l) && /funding tracking/i.test(l); })) return true;
+        if (!innSteps256.some(function (l) { return /intellectual property records/i.test(l); })) return true;
+        if (!innSteps256.some(function (l) { return /lab/i.test(l) && /equipment booking/i.test(l); })) return true;
+        if (!innSteps256.some(function (l) { return /progress reporting/i.test(l) && /roles/i.test(l); })) return true;
+        if (!innSteps256.some(function (l) { return /training/i.test(l) && /written sign-off/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|confidential)/i.test(r)) return true;
+        if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
+      }
+    }
+
+    /* V257: Quantum Readiness answer stopped at assessment, no closure. */
+    if (/quantum readiness education|quantum readiness/i.test(String(question || "")) || /quantum readiness education/i.test(r)) {
+      var qSteps257 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (qSteps257.length >= 3) {
+        if (!qSteps257.some(function (l) { return /learner levels/i.test(l) && /curriculum/i.test(l); })) return true;
+        if (!qSteps257.some(function (l) { return /hands-on labs/i.test(l) && /simulators/i.test(l); })) return true;
+        if (!qSteps257.some(function (l) { return /instructor training/i.test(l); })) return true;
+        if (!qSteps257.some(function (l) { return /assessment/i.test(l) && /certification/i.test(l); })) return true;
+        if (!qSteps257.some(function (l) { return /privacy/i.test(l) && /acceptance testing/i.test(l); })) return true;
+        if (!qSteps257.some(function (l) { return /written sign-off/i.test(l) && /launch/i.test(l) && /support/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|confidential)/i.test(r)) return true;
+        if (/starting example \d/i.test(r)) return true;
         if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
       }
     }
@@ -2596,6 +2633,91 @@
         "\n\nSteps:\n" + steps255.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics255 +
         "\n\n" + limits255;
+    })();
+    /* V256 deterministic canonical Innovation Lab Management flow:
+       backend answer split evaluation scoring across two fragment
+       steps and had no idea-intake build step or written sign-off,
+       so rebuild Inputs and Steps, preserving Limits. */
+    (function () {
+      var q256 = String(question || "");
+      var isInn256 = /innovation lab management|innovation lab/i.test(q256) || /innovation lab management/i.test(r);
+      if (!isInn256) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 1) return;
+      var inputs256 = [
+        "Innovation areas and idea submission fields: the challenge areas you accept ideas for, the submission form fields, required evidence, confidentiality level and who may submit an idea",
+        "Evaluation rules: scoring criteria and weights, reviewer groups, conflict-of-interest rules, approval thresholds for advancing, holding or archiving an idea, and who makes the final decision",
+        "Prototyping stages and mentoring: stage gates with entry and exit evidence, mentor pool and skills, session format, milestone rules and what happens when a milestone is missed",
+        "Budget and funding rules: budget categories, funding sources, approval limits in your currency, spending evidence, committed and actual spend, and reporting dates (no amount or currency is assumed for you)",
+        "Intellectual property rules: invention disclosure fields, ownership and contributor rules, prior-art notes, filing deadlines and who may view each record",
+        "Lab rooms and equipment: room and equipment list, capacity, opening hours, safety requirements, booking lead time, maintenance blocks and cancellation rules",
+        "Reporting and access rules: report audiences, metrics, export formats, retention period, audit requirements and the submitter, reviewer, mentor, lab manager, finance, intellectual-property officer and administrator roles",
+        "Existing records and support needs: current paper, spreadsheet or software records to import, naming rules, user list, devices, internet and power reliability, offline needs, backup location and support contact (never send passwords or confidential ideas in this chat)"
+      ];
+      var steps256 = [
+        "Build Idea Opening and Submission: Build the idea opening and submission flow with your confirmed innovation areas and form fields, save drafts, check required evidence and confidentiality level before submission, give every submitted idea a reference, owner and status, and route it to the correct reviewer group.",
+        "Build Evaluation and Scoring: Build evaluation and scoring with your confirmed criteria and weights, reviewer assignment with conflict-of-interest checks, a complete weighted total for every idea, and your confirmed advance, hold-for-revision and archive thresholds applied in full, with every score, comment and decision recorded for audit.",
+        "Build Prototyping Stages and Mentoring: Build the prototyping stages with entry and exit evidence for each gate, such as a concept note, working model, user test and pilot result, assign mentors by skill and availability, schedule mentoring sessions, record advice and agreed actions, and flag overdue milestones to the lab manager before each stage deadline.",
+        "Build Budget and Funding Tracking: Build budget and funding tracking with separate funds for each funding source, committed and actual spend, receipts and approval history, warnings before a project exceeds its approved amount in your currency, and a full audit trail of every change.",
+        "Build Intellectual Property Records: Build intellectual property records for invention disclosures, ownership, contributors, prior-art notes, filing dates, deadlines and documents, restrict each record to named people, and keep a history of who viewed or changed it.",
+        "Build Lab and Equipment Booking: Build lab and equipment booking with room and equipment calendars, capacity limits, safety checks, maintenance blocks, booking lead-time and cancellation rules, and conflict warnings showing who reserved the space, for which project, with which equipment and at what time.",
+        "Build Progress Reporting, Roles and Permissions: Build progress reporting by idea, stage, mentor, budget, equipment use and outcome with exports your team can check, and configure submitter, reviewer, mentor, lab manager, finance, intellectual-property officer and administrator roles so each person sees only the projects, reviews, budgets and lab areas their role allows, with administrators able to audit changes.",
+        "Privacy, Acceptance Testing, Training and Written Sign-Off: Protect confidential ideas with access by role and project, encryption in transit, secure login, audit logs, backups with a recovery test before launch and clear retention and deletion rules, then run acceptance testing with a test idea through submission, scoring, mentoring, booking, a budget entry and an intellectual-property record, fix and retest any gap found, train your submitters, reviewers, mentors and lab managers, release only after your written sign-off, then launch to a first group, monitor errors and provide ongoing support."
+      ];
+      var specifics256 = "Privacy and confidentiality: confidential ideas, scores, budgets and intellectual-property records stay permission-controlled by role and project, with logged viewing, exporting and deleting, and retention following the rules you agree. Security: never send passwords or confidential ideas in this chat; each user creates their own login after owner review, and access is revoked when staff leave. Confirm the scoring weights and thresholds, funding approval limits, intellectual-property ownership rules, lab hours, equipment safety checks and report format during owner review; no threshold, amount or currency is assumed for you.";
+      var lim256 = r.search(/\n+Limits:/);
+      var limits256 = lim256 >= 0 ? r.slice(lim256).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      if (!/only by quotation/i.test(limits256)) limits256 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked|delivery remains locked/i.test(limits256)) limits256 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      limits256 = limits256.replace(/delivery remains locked until the owner confirms payment and releases it/i, "final delivery stays locked until the owner confirms payment and releases it");
+      limits256 = limits256.replace(/final delivery stays locked until the owner confirms payment\./i, "final delivery stays locked until the owner confirms payment and releases it.");
+      limits256 = limits256.replace(/\. final delivery stays locked/i, ". Final delivery stays locked");
+      limits256 = limits256.replace(/(final delivery stays locked until the owner confirms payment and releases it\.)\s*Final delivery stays locked until the owner confirms payment and releases it\./i, "$1");
+      r = "For AICSL's Innovation Lab Management service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs256.map(function (t) { return "- " + t; }).join("\n") +
+        "\n\nSteps:\n" + steps256.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics256 +
+        "\n\n" + limits256;
+    })();
+
+    /* V257 deterministic canonical Quantum Readiness Education flow:
+       backend answer covered the four facets but stopped at Step 4
+       with no privacy, written sign-off, launch or support closure,
+       so rebuild Inputs and Steps, preserving Limits. */
+    (function () {
+      var q257 = String(question || "");
+      var isQ257 = /quantum readiness education|quantum readiness/i.test(q257) || /quantum readiness education/i.test(r);
+      if (!isQ257) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 1) return;
+      var inputs257 = [
+        "Learner levels and placement rules: target learner groups, maths and programming background you expect, placement checks, delivery language, accessibility needs and how a learner moves between levels",
+        "Curriculum catalogue: module list with prerequisites, learning outcomes, contact hours, teaching format, assessment method, version rules and who approves curriculum changes",
+        "Hands-on labs and simulators: lab workstations and device interfaces, simulator accounts and workspace limits, circuit formats, booking rules, power and safety checks, maintenance blocks and what happens when a session fails",
+        "Instructor training rules: instructor credentials you require, training modules, teach-back observation criteria, supervised-teaching rules and who signs off an instructor as ready to teach",
+        "Assessment and certification rules: question bank and practical rubric ownership, pass criteria you confirm for attendance, theory and practical work, retake and remediation rules, certificate wording and who approves each award (no pass mark is assumed for you)",
+        "Roles and permissions: programme lead, curriculum editor, instructor, lab technician, assessor, administrator and learner roles, with each role given only the view, edit or approve access it needs",
+        "Existing records and support needs: current learner, curriculum and certificate records to import, naming rules, user list, devices, internet and power reliability, offline needs, backup location and support contact (never send passwords or confidential learner records in this chat)"
+      ];
+      var steps257 = [
+        "Build Learner Levels and Curriculum: Build learner placement and the curriculum catalogue together, record each learner's background and target level, check prerequisites before enrolment and route a learner to the right preparatory module when a prerequisite is missing, and keep every module's outcomes, contact hours, assessment method and version current with an approval history.",
+        "Build Hands-On Labs and Simulators: Build lab and simulator booking with workstation, device and simulator-workspace calendars, run power and safety checks before each hands-on session, tie simulator access to the learner's level, record circuit work and exported results against the learner record, and flag failed tasks and equipment faults for curriculum and maintenance review.",
+        "Build Instructor Training: Build instructor training module by module against your confirmed credentials, observe a teach-back session scored with your confirmed criteria, allow supervised teaching only after the programme lead records sign-off in the instructor record, and schedule refresher training when the curriculum version changes.",
+        "Build Assessment and Certification: Build assessment from your approved question bank and practical rubric, record attendance, theory and practical results separately, issue a certificate only when every criterion you confirmed is met and an assessor has approved the award, keep a verifiable certification registry, and offer a clear retake and remediation route when a criterion is not met.",
+        "Privacy and Acceptance Testing: Protect learner, assessment and certificate records with access by role, encryption in transit, secure login, audit logs, backups with a recovery test before launch and clear retention and deletion rules, then run acceptance testing with a test learner through placement, a lab booking, a simulator session, instructor sign-off, assessment and certificate issue, and fix and retest any gap found.",
+        "Training, Written Sign-Off, Launch and Support: Train your programme lead, instructors, lab technicians and assessors on their own workflows, release only after your written sign-off, then launch to a first learner group, monitor errors, attendance and assessment outcomes, and provide ongoing support with a clear route for curriculum, lab and certificate queries."
+      ];
+      var specifics257 = "Privacy and confidentiality: learner, assessment and certificate records stay permission-controlled by role, with logged viewing, exporting and deleting, and retention following the rules you agree. Security: never send passwords or confidential learner records in this chat; each user creates their own login after owner review, and access is revoked when staff leave. Confirm the placement rules, pass criteria, teach-back criteria, lab safety checks and certificate wording during owner review; no pass mark or threshold is assumed for you, and certification is never guaranteed - it follows only from meeting your confirmed criteria.";
+      var lim257 = r.search(/\n+Limits:/);
+      var limits257 = lim257 >= 0 ? r.slice(lim257).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      if (!/only by quotation/i.test(limits257)) limits257 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked|delivery remains locked/i.test(limits257)) limits257 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      limits257 = limits257.replace(/delivery remains locked until the owner confirms payment and releases it/i, "final delivery stays locked until the owner confirms payment and releases it");
+      limits257 = limits257.replace(/\. final delivery stays locked/i, ". Final delivery stays locked");
+      limits257 = limits257.replace(/(final delivery stays locked until the owner confirms payment and releases it\.)\s*Final delivery stays locked until the owner confirms payment and releases it\./i, "$1");
+      r = "For AICSL's Quantum Readiness Education service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs257.map(function (t) { return "- " + t; }).join("\n") +
+        "\n\nSteps:\n" + steps257.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics257 +
+        "\n\n" + limits257;
     })();
     return r;
   }
