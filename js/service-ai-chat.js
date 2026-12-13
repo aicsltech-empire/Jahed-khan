@@ -1,3 +1,4 @@
+/* AICSL V266 (live V265 Robotics retest 2026-12-13 19:17-19:21 Dhaka, 1 question no retry: PARTIAL - markers sw v265/JS V265 live, hero AND correct, 221/42 Showing 221/221, broken image 0, own AI panel, delivery-lock present; answer ~580 words, Inputs 9 plain heading, Steps 1-7 sequential, no duplicate Inputs step, quotation+owner lock, no truncation/promise/markdown/rate-limit; BUT glued testingwith and needsyour, no never-send-passwords warning, acceptance testing final step with no training/handover/written sign-off after it, Acceptance Testing capital-T title; Sample detail still glued Trackingwith (split text nodes). Whole class: sanitize un-glues word+with/your, always appends never-send warning to Inputs+Steps answers lacking it, appends Training/Written Sign-Off/Launch/Support step when acceptance exists without sign-off; badReply flags each; wording layer spaces split-node with-example/for text. Cache-bust v266. Not live until pushed+propagated verified.) */
 /* AICSL V265 (live V264 wording/view audit + Robotics generic-question provider-health check 2026-12-13 16:02-16:16 Dhaka, 1 question no retry: PARTIAL - markers V264, hero AND correct, 221/42 Showing 221/221, broken image 0; Robotics answer ~760 words, Inputs 10, Steps 1-9, quotation+owner lock, no truncation/promise/markdown/wrong-service/rate-limit fallback; BUT no never-send-passwords/API keys/one-time codes despite IP/remote-access account request, duplicate Inputs list inside Step 8, acceptance testing after handover, awkward Inputs heading, telegraphic starting-example values; Sample detail view glued words forSample/Trackingwith. Whole class: sanitize enforces never-send warning when remote/IP/account access is requested, drops duplicate Inputs steps and renumbers, moves acceptance testing before handover/training/sign-off, normalises Inputs heading, un-glues for<Name>/Trackingwith, replaces telegraphic starting-example numeric strings; badReply flags each class; wording layer un-glues detail-view text. Cache-bust v265. Not live until pushed+propagated verified.) */
 /* AICSL V264 (live V263 Fish Pond Management System retest 2026-12-13 15:44-15:46 Dhaka, 1 question no retry: PARTIAL - markers sw v263/JS V263, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, delivery-lock x2, broken image 0; answer ~950 words, Inputs 10, Steps 1-9 logical, quotation+compact owner lock, no truncation/promise/markdown/photo overclaim; BUT no never-send-passwords/API keys/one-time codes, starting-example dissolved-oxygen/pH/ammonia/mortality/feeding values assumed despite explicit do-not-assume instruction, email glued gmail.comfor, 'your client case' phrasing, Acceptance Testing capitalisation, compact lock wording. Whole class: deterministic canonical Fish Pond flow with confirmed thresholds only, do-not-assume exemption in numeric-specifics badReply rules, gmail.comfor spacing + client-case sanitize fixes. Cache-bust v264. Not live until pushed+propagated verified.) */
 /* AICSL V263 (live V262 Tower & Site Asset Tracking retest 2026-12-13 15:38-15:40 Dhaka, 1 question no retry: PARTIAL - V262 live markers sw v262/JS V262, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, delivery-lock x2, broken image 0; answer Inputs 8, Steps 1-9 logical order, quotation+owner lock, never-send-passwords/API keys/one-time codes x2, no assumed thresholds/truncation/promise/markdown/wrong-service; BUT Limits duplicated word 'final final delivery' grammar defect, root cause V262 limits normalisation matching the space before 'delivery' even when 'final' already precedes it. Whole class: badReply flags final-final, sanitize dedupes it, canonical normalisation only when final absent. Cache-bust v263. Not live until pushed+propagated verified.) */
@@ -291,6 +292,10 @@
     if (/(^|\n)\d+[.)]\s+(Inputs|Input list|Required inputs)\b/i.test(r)) return true;
     if (/\b(remote access|IP address|account access|login credentials|API keys?)\b/i.test(r) && !/never send passwords/i.test(r)) return true;
     if (/starting example\s+[\d][^\n.]*\//i.test(r)) return true;
+    if (/\b\w{3,}with\b/.test(r) && /testingwith/i.test(r)) return true;
+    if (/\b\w{3,}your\b/i.test(r)) return true;
+    if (r.length > 400 && /(^|\n)\d+[.)]\s+/.test(r) && /(^|\n)Inputs:/.test(r) && !/never send passwords/i.test(r)) return true;
+    if (r.length > 400 && /acceptance testing/i.test(r) && !/sign-off/i.test(r) && ((r.match(/(^|\n)\d+[.)]\s+/g) || []).length <= 8)) return true;
     (function(){ var ls=r.split("\n").filter(function(l){return /^\d+[.)]\s+/.test(l);});
       var ai=-1, hi=-1;
       ls.forEach(function(l,i){ if(ai<0 && /acceptance testing/i.test(l)) ai=i;
@@ -3169,7 +3174,21 @@
       lines = lines.slice(0, first).concat(rebuilt).concat(lines.slice(last + 1));
       r = lines.join("\n");
     })();
-    if (/\b(remote access|IP address|account access|login credentials|API keys?)\b/i.test(r) && !/never send passwords/i.test(r)) {
+    r = r.replace(/\b(\w{3,}?)(with|your)\b/g, function (m, a, b) {
+        return /^(forth|here|there|where|along|together)$/i.test(a) ? m : a + " " + b;
+      });
+    if (/acceptance testing/i.test(r) && !/sign-off/i.test(r) &&
+        ((r.match(/(^|\n)\d+[.)]\s+/g) || []).length >= 3) &&
+        ((r.match(/(^|\n)\d+[.)]\s+/g) || []).length <= 8)) {
+      var n266 = (r.match(/(^|\n)\d+[.)]\s+/g) || []).length + 1;
+      var step266 = n266 + ". Training, written sign-off, launch and support: Train your team on their own workflows, hand over the operating notes, release only after your written sign-off, then launch in stages and support corrections after launch.";
+      if (/\n+Specifics\b/.test(r)) r = r.replace(/\n+Specifics\b/, "\n" + step266 + "\n\nSpecifics");
+      else if (/\n+Limits:/.test(r)) r = r.replace(/\n+Limits:/, "\n" + step266 + "\n\nLimits:");
+      else r = r + "\n" + step266;
+    }
+    if (!/never send passwords/i.test(r) &&
+        (/\b(remote access|IP address|account access|login credentials|API keys?)\b/i.test(r) ||
+         (/(^|\n)Inputs:/.test(r) && /(^|\n)\d+[.)]\s+/.test(r)))) {
       var warn265 = "Never send passwords, API keys or one-time codes; each user creates their own login through the authorised sign-in route.";
       r = r.replace(/\s+$/, "") + " " + warn265;
     }
