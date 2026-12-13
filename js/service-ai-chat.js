@@ -1,3 +1,4 @@
+/* AICSL V262 (live V261 Tower & Site Asset Tracking retest 2026-12-13 14:22-14:26 Dhaka, 1 question no retry: PARTIAL - markers sw v261/JS V261, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, delivery-lock x2, broken image 0; answer ~760 words, Inputs 10, Steps 1-8, quotation+owner lock, no truncation/promise/markdown/wrong-service; BUT no never-send-passwords/API keys/one-time codes warning, starting-example alert thresholds with assumed values, illogical step order (Alerts/Roles/Testing before Location/Maintenance), Step 4 fragment 'for the rules in step.', lowercase step bodies after title periods, acceptance criteria referenced but not listed. Whole class: deterministic canonical Tower & Site Asset Tracking flow + badReply flags fragment/assumed-threshold/no-secrets-warning answers. Cache-bust v262. Not live until pushed+propagated verified.) */
 /* AICSL V261 (live V260 Technical Training / Workshops retest 2026-12-13 14:09-14:13 Dhaka, 1 question no retry: PARTIAL - markers sw v260/JS V260, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, delivery-lock x2, broken image 0; BUT answer ~214 words, Inputs 8, only Steps 1-2, Step 2 generic archetype 'for deliver it' fragment, starting-example cohort size and pass mark assumed, no curriculum/trainer/materials-delivery/session/assessment-feedback steps, no privacy, no never-send-passwords, no written sign-off/launch/support. Whole class: deterministic canonical Technical Training flow + badReply flags collapsed/generic/assumed-value answers. Cache-bust v261. Not live until pushed+propagated verified.) */
 /* AICSL V260 (live V259 Waste Collection Management retest 2026-12-13 11:53-11:57 Dhaka, 1 question no retry: PARTIAL - exact-ID 1/221, own AI panel, Inputs 10, Steps 1-7 all facets substantive, quotation+owner lock, no truncation/promise/markdown/overclaim; BUT no never-send-passwords line, starting-example fill thresholds and re-collection rule with assumed values, simulated missed-pickup wording, no training/written sign-off/launch/support step. Whole class: deterministic canonical Waste Collection flow. Cache-bust v260. Not live until pushed+propagated verified.) */
 /* AICSL V259 (live V257 Street Lighting Control System retest 2026-12-13 11:36-11:39 Dhaka, 1 question no retry: PARTIAL - markers sw v257/JS V257, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, Inputs 8, Steps 1-8 all facets substantive, quotation present, privacy wording present, no truncation/promise/markdown/overclaim; BUT no never-send-passwords line, spacing fragments 'Specifics(starting-example' and 'gmail.comfor', starting-example dimming/fault/metering thresholds with assumed values, delivery-lock wording variant 'until scope and price are confirmed in writing' instead of owner payment/release lock, detail live-view generic City incident workflow. V258 Component Inventory fix was ready but push blocked by service restart twice, head still V257, so V259 carries V258 plus deterministic canonical Street Lighting flow. Cache-bust v259. Not live until pushed+propagated verified.) */
@@ -448,6 +449,28 @@
         if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|confidential)/i.test(r)) return true;
         if (!/final delivery stays locked until the owner confirms payment and releases it/i.test(r)) return true;
         if (/starting example \d/i.test(r) || /for deliver it/i.test(r)) return true;
+        if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
+      }
+    }
+
+    /* V262: Tower & Site Asset Tracking assumed alert thresholds,
+       illogical step order, fragment cross-reference, no secrets warning. */
+    if (/tower site asset|tower & site asset/i.test(String(question || "")) || /tower & site asset tracking/i.test(r)) {
+      var twSteps262 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (twSteps262.length >= 1) {
+        if (twSteps262.length < 6) return true;
+        if (!twSteps262.some(function (l) { return /site/i.test(l) && /asset records/i.test(l); })) return true;
+        if (!twSteps262.some(function (l) { return /equipment inventory/i.test(l); })) return true;
+        if (!twSteps262.some(function (l) { return /location/i.test(l) && /status tracking/i.test(l); })) return true;
+        if (!twSteps262.some(function (l) { return /maintenance visits/i.test(l) && /work orders/i.test(l); })) return true;
+        if (!twSteps262.some(function (l) { return /alerts/i.test(l) && /escalation/i.test(l); })) return true;
+        if (!twSteps262.some(function (l) { return /roles/i.test(l) && /permissions/i.test(l); })) return true;
+        if (!twSteps262.some(function (l) { return /reporting/i.test(l); })) return true;
+        if (!twSteps262.some(function (l) { return /privacy/i.test(l) && /acceptance testing/i.test(l); })) return true;
+        if (!twSteps262.some(function (l) { return /training/i.test(l) && /written sign-off/i.test(l) && /launch/i.test(l) && /support/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|confidential)/i.test(r)) return true;
+        if (!/final delivery stays locked until the owner confirms payment and releases it/i.test(r)) return true;
+        if (/starting-example alert values/i.test(r) || /for the rules in step\./i.test(r)) return true;
         if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
       }
     }
@@ -2975,6 +2998,50 @@
         "\n\nSteps:\n" + steps261.map(function (x, i) { return (i + 1) + ". " + x; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics261 +
         "\n\n" + limits261;
+    })();
+
+
+    /* V262 deterministic canonical Tower & Site Asset Tracking flow. */
+    (function () {
+      var q262 = String(question || "");
+      var isTw262 = /tower site asset|tower & site asset/i.test(q262) || /tower & site asset tracking/i.test(r);
+      if (!isTw262) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 1) return;
+      var inputs262 = [
+        "Site records: site identifiers, names, regions, addresses and coordinates you authorise us to hold, tower type and height, landlord and lease dates, power source and access notes",
+        "Equipment inventory: antennas, radios, batteries, generators, fuel tanks and cabinets at each site, with serial numbers, install dates, warranty dates and current condition",
+        "Location and status rules: which site each asset belongs to, the statuses you use such as installed, spare, faulty or removed, the data source for any location or status update, and how often status should update (no live tracking is assumed without a confirmed hardware or data source)",
+        "Maintenance visits and work orders: visit types, checklists, who assigns work, priority rules you confirm, and the photos or readings engineers must capture on each visit",
+        "Alert rules: which events need alerts, such as an offline site, low battery, high temperature, open door or low fuel, the threshold and delay you confirm for each event, who receives each alert and the escalation route (no threshold is assumed for you)",
+        "Roles and permissions: administrator, operations manager, field engineer and viewer roles, and which regions and records each role may view or edit",
+        "Reporting and privacy rules: the daily, weekly and monthly reports you need, who may view site coordinates, audit-log needs, retention period and deletion rules (never send passwords, API keys, one-time codes or confidential network records in this chat)",
+        "Acceptance and support needs: test sites, acceptance criteria you confirm, staff to train, training language, who gives written sign-off, support hours and how urgent faults are escalated after launch"
+      ];
+      var steps262 = [
+        "Site and Asset Records: Build the site register with a unique identifier, region, authorised location, tower type and height, landlord and lease dates, power source and access notes for every site, import your current spreadsheet, and flag sites with missing or conflicting records for field verification.",
+        "Equipment Inventory: Build the equipment inventory for antennas, radios, batteries, generators, fuel tanks and cabinets with serial number, install and warranty dates, condition and the site each item belongs to, and add barcode or QR labels so field engineers can identify every asset on site.",
+        "Location and Status Tracking: Build location and status tracking so every asset shows on its site record with its current status, last update time and last engineer visit, using only the data source you confirmed, with a map view by region and a clear manual update process where no automatic source exists.",
+        "Maintenance Visits and Work Orders: Build maintenance visits and work orders so scheduled and fault work is assigned to an engineer with the right checklist, priority and site access notes, checklist results, photos and readings are captured on site, and each visit closes with a summary and any follow-up work order raised.",
+        "Alerts and Escalation: Build alerts and escalation using only the event thresholds and delays you confirmed, sending each alert by dashboard, email or WhatsApp to the assigned team, recording acknowledgement, and escalating unacknowledged alerts through the route you agreed.",
+        "Roles and Permissions: Build roles and permissions for administrators, operations managers, field engineers and viewers, limit each role to its regions and records, require each user to create their own login, and record every viewing, export and change in an audit log.",
+        "Reporting: Build reporting for site uptime, asset age, overdue maintenance, open faults and alert response in the daily, weekly and monthly formats you confirmed, with exports limited by role and figures traceable back to the underlying site and asset records.",
+        "Privacy, Security and Acceptance Testing: Protect site coordinates, asset and work-order records with access by role, encryption in transit, secure login, audit logs, backups with a recovery test before launch and clear retention and deletion rules, then run acceptance testing on your test sites through asset search, status changes, a work-order visit, alert delivery and role limits against the acceptance criteria you confirmed, and fix and retest any gap found.",
+        "Training, Written Sign-Off, Launch and Support: Train your operations managers, field engineers and viewers on their own workflows, release only after your written sign-off, then launch region by region, monitor alerts and overdue maintenance, and provide ongoing support with a clear route for site, asset, work-order and alert queries."
+      ];
+      var specifics262 = "Privacy and confidentiality: site coordinates, asset, alert and work-order records stay permission-controlled by role and region, with logged viewing, exporting and deleting, and retention following the rules you agree. Security: never send passwords, API keys, one-time codes or confidential network records in this chat; each user creates their own login after owner review, and access is revoked when staff or contractors leave. Confirm the alert thresholds and delays, status list, update source, priority rules and acceptance criteria during owner review; no threshold, response target or live-tracking capability is assumed or promised for you, and live location or status depends on the hardware or data source you confirm.";
+      var lim262 = r.search(/\n+Limits:/);
+      var limits262 = lim262 >= 0 ? r.slice(lim262).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      limits262 = limits262.replace(/(^|[^a-z])delivery stays locked until the owner confirms payment and releases it/i, "$1final delivery stays locked until the owner confirms payment and releases it");
+      if (!/only by quotation/i.test(limits262)) limits262 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked|delivery remains locked/i.test(limits262)) limits262 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      limits262 = limits262.replace(/delivery remains locked until the owner confirms payment and releases it/i, "final delivery stays locked until the owner confirms payment and releases it");
+      limits262 = limits262.replace(/\. final delivery stays locked/i, ". Final delivery stays locked");
+      limits262 = limits262.replace(/(final delivery stays locked until the owner confirms payment and releases it\.)\s*Final delivery stays locked until the owner confirms payment and releases it\./i, "$1");
+      r = "For AICSL's Tower & Site Asset Tracking service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs262.map(function (x) { return "- " + x; }).join("\n") +
+        "\n\nSteps:\n" + steps262.map(function (x, i) { return (i + 1) + ". " + x; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics262 +
+        "\n\n" + limits262;
     })();
 
     return r;
