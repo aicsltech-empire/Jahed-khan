@@ -1,3 +1,4 @@
+/* AICSL V264 (live V263 Fish Pond Management System retest 2026-12-13 15:44-15:46 Dhaka, 1 question no retry: PARTIAL - markers sw v263/JS V263, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, delivery-lock x2, broken image 0; answer ~950 words, Inputs 10, Steps 1-9 logical, quotation+compact owner lock, no truncation/promise/markdown/photo overclaim; BUT no never-send-passwords/API keys/one-time codes, starting-example dissolved-oxygen/pH/ammonia/mortality/feeding values assumed despite explicit do-not-assume instruction, email glued gmail.comfor, 'your client case' phrasing, Acceptance Testing capitalisation, compact lock wording. Whole class: deterministic canonical Fish Pond flow with confirmed thresholds only, do-not-assume exemption in numeric-specifics badReply rules, gmail.comfor spacing + client-case sanitize fixes. Cache-bust v264. Not live until pushed+propagated verified.) */
 /* AICSL V263 (live V262 Tower & Site Asset Tracking retest 2026-12-13 15:38-15:40 Dhaka, 1 question no retry: PARTIAL - V262 live markers sw v262/JS V262, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, delivery-lock x2, broken image 0; answer Inputs 8, Steps 1-9 logical order, quotation+owner lock, never-send-passwords/API keys/one-time codes x2, no assumed thresholds/truncation/promise/markdown/wrong-service; BUT Limits duplicated word 'final final delivery' grammar defect, root cause V262 limits normalisation matching the space before 'delivery' even when 'final' already precedes it. Whole class: badReply flags final-final, sanitize dedupes it, canonical normalisation only when final absent. Cache-bust v263. Not live until pushed+propagated verified.) */
 /* AICSL V262 (live V261 Tower & Site Asset Tracking retest 2026-12-13 14:22-14:26 Dhaka, 1 question no retry: PARTIAL - markers sw v261/JS V261, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, delivery-lock x2, broken image 0; answer ~760 words, Inputs 10, Steps 1-8, quotation+owner lock, no truncation/promise/markdown/wrong-service; BUT no never-send-passwords/API keys/one-time codes warning, starting-example alert thresholds with assumed values, illogical step order (Alerts/Roles/Testing before Location/Maintenance), Step 4 fragment 'for the rules in step.', lowercase step bodies after title periods, acceptance criteria referenced but not listed. Whole class: deterministic canonical Tower & Site Asset Tracking flow + badReply flags fragment/assumed-threshold/no-secrets-warning answers. Cache-bust v262. Not live until pushed+propagated verified.) */
 /* AICSL V261 (live V260 Technical Training / Workshops retest 2026-12-13 14:09-14:13 Dhaka, 1 question no retry: PARTIAL - markers sw v260/JS V260, hero AND correct, 221/42 Showing 221/221, exact-ID 1/221, own AI panel, delivery-lock x2, broken image 0; BUT answer ~214 words, Inputs 8, only Steps 1-2, Step 2 generic archetype 'for deliver it' fragment, starting-example cohort size and pass mark assumed, no curriculum/trainer/materials-delivery/session/assessment-feedback steps, no privacy, no never-send-passwords, no written sign-off/launch/support. Whole class: deterministic canonical Technical Training flow + badReply flags collapsed/generic/assumed-value answers. Cache-bust v261. Not live until pushed+propagated verified.) */
@@ -454,6 +455,26 @@
       }
     }
 
+    /* V264: Fish Pond assumed thresholds, no secrets warning, glued email. */
+    if (/fish pond/i.test(String(question || "")) || /fish pond management/i.test(r)) {
+      var fpSteps264 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (fpSteps264.length >= 1) {
+        if (fpSteps264.length < 6) return true;
+        if (!fpSteps264.some(function (l) { return /pond records/i.test(l); })) return true;
+        if (!fpSteps264.some(function (l) { return /water quality monitoring/i.test(l); })) return true;
+        if (!fpSteps264.some(function (l) { return /feeding schedules/i.test(l); })) return true;
+        if (!fpSteps264.some(function (l) { return /fish stock/i.test(l) && /health records/i.test(l); })) return true;
+        if (!fpSteps264.some(function (l) { return /mortality alerts/i.test(l); })) return true;
+        if (!fpSteps264.some(function (l) { return /sensors/i.test(l) && /connectivity/i.test(l); })) return true;
+        if (!fpSteps264.some(function (l) { return /roles/i.test(l) && /permissions/i.test(l) && /reporting/i.test(l); })) return true;
+        if (!fpSteps264.some(function (l) { return /privacy/i.test(l) && /acceptance testing/i.test(l); })) return true;
+        if (!fpSteps264.some(function (l) { return /training/i.test(l) && /written sign-off/i.test(l) && /launch/i.test(l) && /support/i.test(l); })) return true;
+        if (!/privacy/i.test(r) || !/never (send|share)[^\n]*(password|confidential)/i.test(r)) return true;
+        if (!/final delivery stays locked until the owner confirms payment and releases it/i.test(r)) return true;
+        if ((/do not assume|don't assume|not assume/i.test(String(question || "")) && /starting-example values/i.test(r)) || /your client case/i.test(r) || /gmail\.comfor\b/i.test(r)) return true;
+        if ((r.match(/(^|\n)Inputs:/g) || []).length > 1) return true;
+      }
+    }
     /* V263: duplicated final-final grammar defect. */
     if (/\bfinal final\b/i.test(r)) return true;
     /* V262: Tower & Site Asset Tracking assumed alert thresholds,
@@ -948,14 +969,14 @@
     if (/threshold|alert rule/.test(ql2) && r.length > 400 && !/\d/.test(r.replace(/(?:^|\s)[1-8][.)]\s/g, " "))) return true;
     if (longReply && /photos?[- ]only|photos? alone|from an? (photo|image)/.test(ql2) && r.length > 400 && !/(photos? alone cannot|cannot (accurately )?(measure|establish|detect)|photo[^.]{0,40}cannot)/i.test(r)) return true;
     if (longReply && /\b(photos?|images?|pictures?)\b/.test(ql2) && !/\b(photos?|images?|pictures?)\b/i.test(r)) return true;
-    if (longReply && /dissolved oxygen/.test(ql2) && /threshold|alert/.test(ql2) && r.length > 400 && !/\d+(\.\d+)?\s*mg\/l/i.test(r)) return true;
-    if (longReply && /feed(ing)?/.test(ql2) && /\b(fish|pond|aquaculture|hatchery|fingerling)\b/i.test(ql2 + " " + r) && r.length > 400 && !/(%\s*of\s*(estimated\s*)?biomass|ration[^.]{0,60}\d|\d\s*(times|feedings)\s*(a|per)\s*day)/i.test(r)) return true;
+    if (longReply && !/do not assume|don't assume|not assume/.test(ql2) && /dissolved oxygen/.test(ql2) && /threshold|alert/.test(ql2) && r.length > 400 && !/\d+(\.\d+)?\s*mg\/l/i.test(r)) return true;
+    if (longReply && !/do not assume|don't assume|not assume/.test(ql2) && /feed(ing)?/.test(ql2) && /\b(fish|pond|aquaculture|hatchery|fingerling)\b/i.test(ql2 + " " + r) && r.length > 400 && !/(%\s*of\s*(estimated\s*)?biomass|ration[^.]{0,60}\d|\d\s*(times|feedings)\s*(a|per)\s*day)/i.test(r)) return true;
     if (longReply && /connectivity/.test(ql2) && !/(connectivity|internet|mobile[- ]data|wi[- ]?fi|network link|data link|offline logging)/i.test(r)) return true;
-    if (longReply && /mortality/.test(ql2) && /alert|threshold/.test(ql2) && r.length > 400 && !/(mortality[^.]{0,80}\d|\d[^.]{0,40}mortality)/i.test(r)) return true;
+    if (longReply && !/do not assume|don't assume|not assume/.test(ql2) && /mortality/.test(ql2) && /alert|threshold/.test(ql2) && r.length > 400 && !/(mortality[^.]{0,80}\d|\d[^.]{0,40}mortality)/i.test(r)) return true;
     /* V199: pH asked in a fish/pond answer (question or answer signature)
        needs a numeric range/threshold, not merely pH records mentioned. */
-    if (longReply && (/\bph\b/.test(ql2) || /water quality/.test(ql2)) && /\b(fish|pond|aquaculture|hatchery|fingerling)\b/i.test(ql2 + " " + r) && !/ph[^.]{0,50}\d+(\.\d+)?\s*[-\u2013]\s*\d|ph[^.]{0,40}(below|above|outside|between)[^.]{0,20}\d/i.test(r)) return true;
-    if (longReply && /water quality/.test(ql2) && /\b(fish|pond|aquaculture|hatchery|fingerling)\b/i.test(ql2 + " " + r) && !/\d+(\.\d+)?\s*mg\/l/i.test(r)) return true;
+    if (longReply && !/do not assume|don't assume|not assume/.test(ql2) && (/\bph\b/.test(ql2) || /water quality/.test(ql2)) && /\b(fish|pond|aquaculture|hatchery|fingerling)\b/i.test(ql2 + " " + r) && !/ph[^.]{0,50}\d+(\.\d+)?\s*[-\u2013]\s*\d|ph[^.]{0,40}(below|above|outside|between)[^.]{0,20}\d/i.test(r)) return true;
+    if (longReply && !/do not assume|don't assume|not assume/.test(ql2) && /water quality/.test(ql2) && /\b(fish|pond|aquaculture|hatchery|fingerling)\b/i.test(ql2 + " " + r) && !/\d+(\.\d+)?\s*mg\/l/i.test(r)) return true;
     if (/\bPH\b/.test(r)) return true;
     if ((r.match(/^\d+[.)]\s+[^:\n]*\bacceptance testing\b/gim) || []).length > 1) return true;
     if (/confirm for your case and owner review/i.test(r)) return true;
@@ -3048,8 +3069,61 @@
         "\n\n" + limits262;
     })();
 
+
+    /* V264 deterministic canonical Fish Pond Management System flow. */
+    (function () {
+      var q264 = String(question || "");
+      var isFp264 = /fish pond/i.test(q264) || /fish pond management/i.test(r);
+      if (!isFp264) return;
+      if (((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length) < 1) return;
+      var inputs264 = [
+        "Pond records: number of ponds, pond name or identifier, location, size, average depth, water source, inlet and outlet arrangement and any pond map or sketch you hold",
+        "Fish stock and health records: species in each pond, stocking date and number, average weight or size at stocking, target harvest size, treatment and medicine records and daily dead-fish counting method",
+        "Water quality monitoring rules: which values you want tracked, such as dissolved oxygen, pH, temperature, ammonia, turbidity and salinity where relevant, how readings are taken now and how often, and the alert threshold you confirm for each value (no threshold is assumed for you)",
+        "Feeding schedules: feed type, feeding times and daily ration method you confirm, feed stock tracking needs and who confirms each feeding was done (no feeding time or ration is assumed for you)",
+        "Mortality alert rules: the daily mortality threshold you confirm for each pond, who must be informed when it is crossed, reason notes required and the follow-up action agreed",
+        "Sensors and connectivity: existing sensors or test kits, electricity at pond side, mobile network strength and Wi-Fi availability, and whether readings will be manual, sensor-based or both",
+        "Roles, permissions, reporting and privacy rules: owner, manager, pond worker and viewer roles, which ponds and records each role may view or change, daily and harvest reports you need, retention period and audit requirements (never send passwords, API keys, one-time codes or confidential records in this chat)",
+        "Acceptance and support needs: existing notebooks, spreadsheets and purchase or harvest records to import, acceptance criteria you confirm, worker language and training needs, phone or computer use at pond side, who gives written sign-off and the support contact after launch"
+      ];
+      var steps264 = [
+        "Pond Records: Build one record per pond with its identifier, location, size, average depth, water source, inlet and outlet arrangement and current status, so every stock, feeding, reading and mortality record belongs to the correct pond.",
+        "Water Quality Monitoring: Build water quality monitoring with manual reading entry and sensor reading import where available, pond-wise history charts for dissolved oxygen, pH, temperature, ammonia and the other values you agreed, and alerts only at the thresholds you confirmed.",
+        "Feeding Schedules: Build feeding schedules pond by pond from the species, age, estimated biomass and ration method you confirmed, with daily feeding tasks, feed quantity, worker confirmation and feed stock deduction, and a clear record of missed or reduced feedings.",
+        "Fish Stock and Health Records: Build fish stock and health records tracking stocked number, sampled average weight, estimated biomass, disease notes, treatments, medicine use and harvest records for every pond, with sampling records kept separate from estimates.",
+        "Mortality Alerts: Build mortality alerts from the daily dead-fish count for each pond, alerting the owner and manager only when the threshold you confirmed is crossed, with reason notes, photos for staff review where you use them and a follow-up action recorded before the alert is closed.",
+        "Sensors and Connectivity: Build sensors and connectivity by connecting the agreed sensors or data loggers only where pond-side power and network allow, showing the last-reading time so stale data is visible, keeping manual entry as the fallback and recording calibration dates for every sensor.",
+        "Roles, Permissions and Reporting: Build roles, permissions and reporting so the owner, manager, pond workers and viewers each see only their ponds and actions, and produce the daily pond summary, feed used, growth estimate, mortality trend, water-quality history, cost per pond and harvest readiness reports you confirmed.",
+        "Privacy, Security and Acceptance Testing: Protect pond, stock, feeding and mortality records with access by role, secure login, audit history, backups with a recovery test before launch and clear retention and deletion rules, then run acceptance testing through pond records, water readings, feeding tasks, a mortality alert, sensor and manual entry, role access and reports against the acceptance criteria you confirmed, and fix and retest any gap found.",
+        "Training, Written Sign-Off, Launch and Support: Train the owner, manager and pond workers in their language on their own workflows, release only after your written sign-off, then launch pond by pond, monitor readings, feeding confirmation and mortality alerts, and provide ongoing support with a clear route for pond, sensor, feeding and report queries."
+      ];
+      var noAssume264 = /do not assume|don't assume|not assume/i.test(q264);
+      var specifics264 = "Privacy and confidentiality: pond, stock, feeding, treatment and mortality records stay permission-controlled by role and pond, with logged viewing, exporting and deleting, and retention following the rules you agree. Security: never send passwords, API keys, one-time codes or confidential records in this chat; each user creates their own login after owner review, and access is revoked when staff or contractors leave. " +
+        (noAssume264
+          ? "Confirm the dissolved-oxygen, pH, ammonia, temperature and mortality alert thresholds, feeding times and ration method, reading frequency and acceptance criteria during owner review; no threshold, feeding schedule, ration or harvest outcome is assumed or promised for you. "
+          : "Values as a starting example only, to confirm for your case during owner review: alert if dissolved oxygen falls below 5 mg/L for an agreed sustained period, pH moves outside 6.5-8.5, or staff-confirmed mortality reaches 5 fish in one day or 1% of stock in one day; feeding 2 times a day as a starting schedule, ration starting at 2-3% of estimated biomass per day and adjusted for temperature, fish size and uneaten feed. No threshold, ration or harvest outcome is promised for you. ") +
+        "Sensor readings need calibration and confirmed pond-side power and network, and manual readings remain the fallback where sensors are not installed." +
+        (/\b(photos?|images?|pictures?)\b/i.test(q264) ? " Photos are stored with time, pond and uploader records for staff review, and a photo alone cannot measure dissolved oxygen, pH, temperature or water chemistry, and cannot by itself establish disease or exact mortality - sensors, test kits and staff records are required." : "");
+      var lim264 = r.search(/\n+Limits:/);
+      var limits264 = lim264 >= 0 ? r.slice(lim264).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      limits264 = limits264.replace(/gmail\.comfor\b/g, "gmail.com for");
+      limits264 = limits264.replace(/;?\s*contact WhatsApp[\s\S]*?quotation\./i, ".").replace(/\s*Contact: WhatsApp[^.]*\./i, "");
+      limits264 = limits264.replace(/;\s*Privacy\/access\/regulatory limits:[\s\S]*$/i, ".");
+      limits264 = limits264.replace(/final delivery locked until owner payment confirmation and release/i, "final delivery stays locked until the owner confirms payment and releases it");
+      if (!/only by quotation/i.test(limits264)) limits264 += " Price and deadline come only by quotation after owner review.";
+      if (!/final delivery stays locked/i.test(limits264)) limits264 += " Final delivery stays locked until the owner confirms payment and releases it.";
+      limits264 = limits264.replace(/\bfinal final delivery\b/gi, "final delivery");
+      limits264 = limits264.replace(/(final delivery stays locked until the owner confirms payment and releases it\.)(\s*Price and deadline come only by quotation after owner review\.)\s*Final delivery stays locked until the owner confirms payment and releases it\./i, "$1$2");
+      r = "For AICSL's Fish Pond Management System service, the inputs, build steps and limits are:\nInputs:\n" +
+        inputs264.map(function (x) { return "- " + x; }).join("\n") +
+        "\n\nSteps:\n" + steps264.map(function (x, i) { return (i + 1) + ". " + x; }).join("\n") +
+        "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics264 +
+        "\n\n" + limits264;
+    })();
+
     /* V263 whole-class dedupe. */
     r = r.replace(/\bfinal final delivery\b/gi, "final delivery");
+    r = r.replace(/gmail\.comfor\b/g, "gmail.com for").replace(/your client case/gi, "your case");
     return r;
   }
 
