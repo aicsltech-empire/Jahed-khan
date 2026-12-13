@@ -1,3 +1,4 @@
+/* AICSL V274 (live V273 Citizen Service generic retest 2026-12-14: single-word 'Portal' prefix repeated in all 7 step titles, validation step with no training/written sign-off ending. Whole class: single-word repeated prefix stripped, validation-titled final step gains sign-off ending; cache-bust v274. Not live until pushed+propagated verified.) */
 /* AICSL V273 (live V272 Telemedicine generic retest 2026-12-14: 'To proceed, send your requirements through the inquiry form...' contact sentence still inside Step 7 - V272 patterns missed send-your-requirements/to-proceed variants. Whole class in sanitize step bodies + badReply; cache-bust v273. Not live until pushed+propagated verified.) */
 /* AICSL V272 (live V271 Telemedicine generic retest 2026-12-14: closing/contact/pricing sentences inside a mid-list step, field testing before a later build step, dangling with-phrase, service name repeated in every step title, field testing without sign-off. Whole class in sanitize final guarantee + badReply; cache-bust v272. Not live until pushed+propagated verified.) */
 /* AICSL V271 (industry workflow panel service-specific for all 96 in js/v36-defer-13.js; cache-bust v271. Not live until pushed+propagated verified.) */
@@ -328,7 +329,7 @@
     if (/to proceed,?\s+send|send your (?:details|requirements) through|inquiry form on this website/i.test(r)) return true;
     (function(){ var ls=r.split("\n").filter(function(l){return /^\d+[.)]\s+/.test(l);});
       var ti=-1;
-      ls.forEach(function(l,i){ if(ti<0 && /^\d+[.)]\s+[^:\n]{0,90}\b(field testing|acceptance testing|user acceptance testing|UAT)\b/i.test(l)) ti=i; });
+      ls.forEach(function(l,i){ if(ti<0 && /^\d+[.)]\s+[^:\n]{0,90}\b(field testing|acceptance testing|user acceptance testing|UAT|validation with|final validation)\b/i.test(l)) ti=i; });
       if(ti>=0){
         var laterBuild=ls.slice(ti+1).some(function(l){ var parts=l.split(":"); return !/\b(training|sign-off|launch|support|handover|acceptance|testing|validate|validation|verify)\b/i.test(parts[0]) && /^\s*(build|create|develop|design|configure|set up|implement)\b/i.test(parts.slice(1).join(":")); });
         if(laterBuild) r="\u0002V272ORDER";
@@ -337,10 +338,14 @@
       if(r.indexOf("\u0002")<0){
         var titles=ls.map(function(l){ var m=l.match(/^\d+[.)]\s+([^:\n]{2,90}):/); return m?m[1].trim():""; }).filter(Boolean);
         if(titles.length>=3){
-          var first2=titles.map(function(t){ return t.split(/\s+/).slice(0,2).join(" ").toLowerCase(); });
-          var counts={}; first2.forEach(function(k){ counts[k]=(counts[k]||0)+1; });
-          var top=Math.max.apply(null,Object.keys(counts).map(function(k){return counts[k];}));
-          if(top>=3 && top>=Math.ceil(titles.length*0.6)) r="\u0002V272PREFIX";
+          [2,1].forEach(function(nw){
+            if(r.indexOf("\u0002")>=0) return;
+            var firstN=titles.map(function(t){ return t.split(/\s+/).slice(0,nw).join(" ").toLowerCase(); });
+            var counts={}; firstN.forEach(function(k){ counts[k]=(counts[k]||0)+1; });
+            var topKey272=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];})[0];
+            var top=counts[topKey272];
+            if(top>=3 && top>=Math.ceil(titles.length*0.6) && (nw===2 || /^(portal|platform|system|dashboard|app|website|suite|hub|console|panel|tool|service)$/.test(topKey272))) r="\u0002V272PREFIX";
+          });
         }
       }
       if(r.indexOf("\u0002")<0 && ls.some(function(l){ var m=l.match(/, with ([^.,;]{3,60})\.$/); return m && m[1].trim().split(/\s+/).length<=7 && !/\b(is|are|was|were|will|can|could|should|must|has|have|had)\b/i.test(m[1]); })) r="\u0002V272DANGLE";
@@ -3296,19 +3301,24 @@
       var titles = bodies.map(function (b) { var m = b.match(/^([^:\n]{2,90}):/); return m ? m[1].trim() : ""; });
       var titled = titles.filter(Boolean);
       if (titled.length >= 3) {
-        var first2 = titled.map(function (t) { return t.split(/\s+/).slice(0, 2).join(" ").toLowerCase(); });
-        var counts = {}; first2.forEach(function (k) { counts[k] = (counts[k] || 0) + 1; });
-        var topKey = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
-        if (counts[topKey] >= 3 && counts[topKey] >= Math.ceil(titled.length * 0.6)) {
-          var prefixWords = topKey.split(" ").length;
-          bodies = bodies.map(function (b, i) {
-            var t = titles[i]; if (!t) return b;
-            if (t.split(/\s+/).slice(0, 2).join(" ").toLowerCase() !== topKey) return b;
-            var rest = t.split(/\s+/).slice(prefixWords).join(" ");
-            if (rest.split(/\s+/).length < 2) return b;
-            return rest + b.slice(t.length);
-          });
-        }
+        [2, 1].forEach(function (nw) {
+          var curTitles = bodies.map(function (b) { var m = b.match(/^([^:\n]{2,90}):/); return m ? m[1].trim() : ""; });
+          var curTitled = curTitles.filter(Boolean);
+          if (curTitled.length < 3) return;
+          var firstN = curTitled.map(function (t) { return t.split(/\s+/).slice(0, nw).join(" ").toLowerCase(); });
+          var counts = {}; firstN.forEach(function (k) { counts[k] = (counts[k] || 0) + 1; });
+          var topKey = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
+          if (counts[topKey] >= 3 && counts[topKey] >= Math.ceil(curTitled.length * 0.6) &&
+              (nw === 2 || /^(portal|platform|system|dashboard|app|website|suite|hub|console|panel|tool|service)$/.test(topKey))) {
+            bodies = bodies.map(function (b, i) {
+              var t = curTitles[i]; if (!t) return b;
+              if (t.split(/\s+/).slice(0, nw).join(" ").toLowerCase() !== topKey) return b;
+              var rest = t.split(/\s+/).slice(nw).join(" ");
+              if (rest.split(/\s+/).length < 2) return b;
+              return rest + b.slice(t.length);
+            });
+          }
+        });
       }
       bodies = bodies.map(function (b) {
         b = b.replace(/\s*To proceed,?[\s\S]*$/i, function (m) { return /inquiry|enquiry|contact|WhatsApp|@/i.test(m) ? "" : m; })
@@ -3342,7 +3352,7 @@
       lines = lines.slice(0, first).concat(rebuilt).concat(lines.slice(last + 1));
       r = lines.join("\n");
     })();
-    if (/(field testing|acceptance testing)/i.test(r) && !/(written sign-off|obtain sign-off|sign-off from authorised|final sign-off)/i.test(r) &&
+    if (/(field testing|acceptance testing|\n\d+[.)]\s+[^:\n]{0,90}\bvalidation\b[^:\n]{0,60}:)/i.test(r) && !/(written sign-off|obtain sign-off|sign-off from authorised|final sign-off)/i.test(r) &&
         ((r.match(/(^|\n)\d+[.)]\s+/g) || []).length >= 3) &&
         ((r.match(/(^|\n)\d+[.)]\s+/g) || []).length <= 8)) {
       var n272 = (r.match(/(^|\n)\d+[.)]\s+/g) || []).length + 1;
