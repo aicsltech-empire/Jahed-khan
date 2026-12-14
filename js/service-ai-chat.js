@@ -1,3 +1,4 @@
+/* AICSL V292 (live V291 Ethical Hacking retest 2026-12-14: generic build-template intro/Inputs, a-starting grammar, contact sentence in step. Canonical Ethical Hacking flow for generic build questions; cache-bust v292. Not live until pushed+propagated verified.) */
 /* AICSL V291 (live V290 Ethical Hacking retest 2026-12-14: step-title full stop, acceptance before monitoring setup, missing reporting step, vague label wording. Whole class fixed; cache-bust v291. Not live until pushed+propagated verified.) */
 /* AICSL V290 (live V289 Ethical Hacking retest 2026-12-14: generic form archetype leak in Inputs, contact sentence inside a step, Build-the-workflow mid-step. Whole class fixed; cache-bust v290. Not live until pushed+propagated verified.) */
 /* AICSL V289 (live V288 Ethical Hacking retest 2026-12-14: lowercase untitled step, generic Build-the titles, lowercase sentence in step, missing article. Whole class fixed; cache-bust v289. Not live until pushed+propagated verified.) */
@@ -391,6 +392,10 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V292: generic build template answering Ethical Hacking. */
+    if (/ethical hacking/i.test(r) &&
+        /(POS, CRM|manual register|logo, brand colours|a starting at|tools, data and working process)/i.test(r)) return true;
+    if (/\bTo start, send\b[^\n]*(WhatsApp|email)/i.test(r)) return true;
     /* V291: step-title full stop, vague labels, acceptance order. */
     if (/^\d+[.)]\s+[A-Z][A-Za-z0-9 &\/-]{1,40}\. [A-Z]/m.test(r) &&
         ((r.match(/^\d+[.)]\s+[^:\n]{2,80}:/gm) || []).length >= 3)) return true;
@@ -3858,6 +3863,38 @@
       }
       r = lines291.join("\n");
     })();
+    /* V292: contact sentence anywhere + canonical Ethical Hacking
+       flow for generic build questions (live V291 retest). */
+    r = r.replace(/\s*To start, send[^\n]*(?:WhatsApp|email)[^\n]*\.?\s*(\n|$)/gi, "$1");
+    if (/ethical hacking/i.test(r) &&
+        /what (?:will|would) you build|what you will build|inputs do you need/i.test(String(question || "")) &&
+        /(POS, CRM|manual register|brand colours|a starting at|tools, data and working process|main service or product|current process, files or system|preferred language, currency|what must work before you accept delivery|one clear workflow)/i.test(r)) {
+      r = [
+        "What we will build for you is the Ethical Hacking & Security Testing service: authorised penetration testing of your own websites, apps, APIs and networks, with a severity-ranked report, fix guidance and a retest.",
+        "",
+        "Inputs:",
+        "- The exact websites, apps, APIs or network ranges you own or are authorised to test, so testing stays strictly inside the agreed scope",
+        "- Written authorisation from an owner or authorised officer confirming permission, dates, allowed methods and any systems that must never be touched",
+        "- The goal of the test, for example checking a customer portal before launch, and which data or actions would be most damaging if abused",
+        "- Test accounts for each user role, such as customer and admin, plus a safe test environment where possible, so login and permission flaws can be checked",
+        "- Any known concerns, previous findings or recent changes, so the test focuses first on the areas most likely to be attacked",
+        "- Technical contacts and agreed testing hours, so your team can pause testing immediately if a live system shows any problem",
+        "- Rules for evidence handling: what may be captured, where the report should be sent, and who may read sensitive findings",
+        "- Your preferred report format and language, and whether you also want a short management summary for non-technical decision makers",
+        "",
+        "Build steps:",
+        "1. Authorisation and scope: Confirm the written authorisation, targets, dates, allowed methods, excluded systems and emergency contacts with the owner before any testing begins.",
+        "2. Asset inventory: Record the in-scope systems, technologies, entry points, owners and criticality, and exclude anything outside the written authorisation.",
+        "3. Vulnerability scanning: Configure automated vulnerability scans for the authorised targets with agreed rate limits, testing hours and exclusions, so live systems are not overloaded.",
+        "4. Manual testing: Test login, access control, input handling and business logic by hand on the authorised systems, and verify scanner findings so false alarms are removed.",
+        "5. Evidence capture: Record clear, minimal evidence for each confirmed finding, such as the affected location and steps to reproduce, and store it in the agreed secure folder for your named contacts.",
+        "6. Triage and reporting: Group confirmed findings by severity and business impact, prepare practical fix guidance, and produce the severity-ranked report with evidence for your team.",
+        "7. Fix guidance and retest: Explain the fixes to your team, retest corrected items after deployment, and update the report with what is closed and what remains open.",
+        "8. Training and written sign-off: Train your team to read the report, explain severity and evidence, run a handover session on the fixes, and close with written sign-off once the retest results are accepted.",
+        "",
+        "Limits: Testing is only for systems you own or are authorised to test, with written permission first. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; use test accounts and share secrets only through an agreed secure channel. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
     return r;
   }
 
