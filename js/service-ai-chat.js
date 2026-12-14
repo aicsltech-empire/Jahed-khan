@@ -1,3 +1,4 @@
+/* AICSL V289 (live V288 Ethical Hacking retest 2026-12-14: lowercase untitled step, generic Build-the titles, lowercase sentence in step, missing article. Whole class fixed; cache-bust v289. Not live until pushed+propagated verified.) */
 /* AICSL V288 (live V287 Ethical Hacking retest 2026-12-14: lowercase Inputs bullets, such-as capital, reporting citing retest results before retest. Whole class fixed; cache-bust v288. Not live until pushed+propagated verified.) */
 /* AICSL V287 (live V286 Ethical Hacking retest 2026-12-14: a-agreed article grammar, lowercase verb after step-title colon, stacked double step title. Whole class fixed; cache-bust v287. Not live until pushed+propagated verified.) */
 /* AICSL V286 (live V284 Ethical Hacking generic audit 2026-12-14: comma-period punctuation, Specialist AI label inside a step, missing owner delivery-lock and one-time-codes warning, lowercase prototype wording. Whole class fixed; cache-bust v286. Not live until pushed+propagated verified.) */
@@ -388,6 +389,13 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V289: lowercase step start/sentence, generic Build-the title,
+       Specialist AI label in step body, missing article. */
+    if (/^\d+[.)]\s+[a-z]/m.test(r)) return true;
+    if (/^\d+[.)]\s+Build the [^:\n]{2,60} (step|workflow|setup|pack):/m.test(r)) return true;
+    if (/^\d+[.)][^\n]*\. [a-z]/m.test(r)) return true;
+    if (/^\d+[.)][^\n]*Specialist AI:\s*[A-Z]/m.test(r)) return true;
+    if (/\bwith (signed|written|agreed) [a-z]+ (record|document|agreement)\b/i.test(r)) return true;
     /* V288: Inputs bullet polish, such-as capital, early retest results. */
     if (/(^|\n)Inputs[^\n]*:\n[•\-]\s+[a-z]/.test(r)) return true;
     if (/\bsuch as:\s+[A-Z][a-z]/.test(r)) return true;
@@ -3733,6 +3741,38 @@
           .replace(/\bretest results,?\s*/i, "");
       r = lines288.join("\n");
     })();
+    /* V289: step-title and sentence hygiene (live V288 Ethical
+       Hacking retest). */
+    r = r.replace(/\bwith (signed|written|agreed) ([a-z]+) (record|document|agreement)\b/gi,
+                  "with a $1 $2 $3");
+    r = r.split("\n").map(function (l289) {
+      if (!/^\d+[.)]\s+/.test(l289)) return l289;
+      /* generic Build-the titles become plain service titles */
+      l289 = l289.replace(/^(\d+[.)]\s+)Build the ([a-z][^:\n]{2,60}?) (step|workflow|setup|pack):\s*/,
+        function (m289, num289, name289) {
+          return num289 + name289.charAt(0).toUpperCase() + name289.slice(1) + ": ";
+        });
+      /* Specialist AI label inside a step body */
+      l289 = l289.replace(/\bthe Specialist AI:\s*([A-Z][A-Za-z]+) assistant\b/g,
+                          function (m289, w289) {
+                            return "the " + w289.toLowerCase() + " specialist AI assistant";
+                          });
+      l289 = l289.replace(/\bSpecialist AI:\s*([A-Z][A-Za-z]+) assistant\b/g, "$1 specialist AI assistant");
+      /* capitalise step start and sentences inside the step */
+      l289 = l289.replace(/^(\d+[.)]\s+)([a-z])/, function (m289, num289, c289) {
+        return num289 + c289.toUpperCase();
+      });
+      l289 = l289.replace(/([.!?]\s+)([a-z])/g, function (m289, pre289, c289, off289, whole289) {
+        var before289 = whole289.slice(0, off289);
+        if (/\b(e\.g|i\.e|etc|vs|Mr|Dr)$/.test(before289.trim())) return m289;
+        return pre289 + c289.toUpperCase();
+      });
+      /* capitalise body after the step-title colon */
+      l289 = l289.replace(/^(\d+[.)]\s+[^:\n]{2,80}:\s+)([a-z])/, function (m289, pre289, c289) {
+        return pre289 + c289.toUpperCase();
+      });
+      return l289;
+    }).join("\n");
     return r;
   }
 
