@@ -1,3 +1,4 @@
+/* AICSL V290 (live V289 Ethical Hacking retest 2026-12-14: generic form archetype leak in Inputs, contact sentence inside a step, Build-the-workflow mid-step. Whole class fixed; cache-bust v290. Not live until pushed+propagated verified.) */
 /* AICSL V289 (live V288 Ethical Hacking retest 2026-12-14: lowercase untitled step, generic Build-the titles, lowercase sentence in step, missing article. Whole class fixed; cache-bust v289. Not live until pushed+propagated verified.) */
 /* AICSL V288 (live V287 Ethical Hacking retest 2026-12-14: lowercase Inputs bullets, such-as capital, reporting citing retest results before retest. Whole class fixed; cache-bust v288. Not live until pushed+propagated verified.) */
 /* AICSL V287 (live V286 Ethical Hacking retest 2026-12-14: a-agreed article grammar, lowercase verb after step-title colon, stacked double step title. Whole class fixed; cache-bust v287. Not live until pushed+propagated verified.) */

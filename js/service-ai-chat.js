@@ -1,3 +1,4 @@
+/* AICSL V290 (live V289 Ethical Hacking retest 2026-12-14: generic form archetype leak in Inputs, contact sentence inside a step, Build-the-workflow mid-step. Whole class fixed; cache-bust v290. Not live until pushed+propagated verified.) */
 /* AICSL V289 (live V288 Ethical Hacking retest 2026-12-14: lowercase untitled step, generic Build-the titles, lowercase sentence in step, missing article. Whole class fixed; cache-bust v289. Not live until pushed+propagated verified.) */
 /* AICSL V288 (live V287 Ethical Hacking retest 2026-12-14: lowercase Inputs bullets, such-as capital, reporting citing retest results before retest. Whole class fixed; cache-bust v288. Not live until pushed+propagated verified.) */
 /* AICSL V287 (live V286 Ethical Hacking retest 2026-12-14: a-agreed article grammar, lowercase verb after step-title colon, stacked double step title. Whole class fixed; cache-bust v287. Not live until pushed+propagated verified.) */
@@ -389,6 +390,10 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V290: archetype leak in Inputs, contact sentence in a step. */
+    if (/\b(Start with one item:|Example format:|Sample starting values:)/.test(r)) return true;
+    if (/^\d+[.)][^\n]*\bTo start, send\b[^\n]*(WhatsApp|email)/m.test(r)) return true;
+    if (/^\d+[.)]\s+[^:\n]{2,80}:\s+Build the [a-z]+ workflow,/m.test(r)) return true;
     /* V289: lowercase step start/sentence, generic Build-the title,
        Specialist AI label in step body, missing article. */
     if (/^\d+[.)]\s+[a-z]/m.test(r)) return true;
@@ -3772,6 +3777,27 @@
         return pre289 + c289.toUpperCase();
       });
       return l289;
+    }).join("\n");
+    /* V290: archetype-leak and in-step contact hygiene (live V289
+       Ethical Hacking retest). */
+    r = r.split("\n").map(function (l290) {
+      /* truncate a leaked generic form template inside an Inputs bullet */
+      if (/^[•\-]\s+/.test(l290)) {
+        var cut290 = l290.search(/\s+(Start with one item:|Example format:|Sample starting values:)/);
+        if (cut290 > 10) l290 = l290.slice(0, cut290).trim();
+        return l290;
+      }
+      if (!/^\d+[.)]\s+/.test(l290)) return l290;
+      /* contact sentence never sits inside a step */
+      l290 = l290.replace(/\s+To start, send[\s\S]*$/i, function (m290) {
+        return /WhatsApp|email|@|\+?\d{7,}/i.test(m290) ? "" : m290;
+      });
+      l290 = l290.replace(/\s+Send your [^.]*\b(?:WhatsApp|email)\b[^.]*\.?\s*$/i, "");
+      /* generic Build-the-workflow opening inside a titled step */
+      l290 = l290.replace(/^(\d+[.)]\s+[^:\n]{2,80}:\s+)Build the [a-z]+ workflow,\s+([a-z])/,
+        function (m290, pre290, c290) { return pre290 + c290.toUpperCase(); });
+      if (!/[.!?]$/.test(l290.trim())) l290 = l290.trim() + ".";
+      return l290;
     }).join("\n");
     return r;
   }
