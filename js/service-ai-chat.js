@@ -1,3 +1,4 @@
+/* AICSL V287 (live V286 Ethical Hacking retest 2026-12-14: a-agreed article grammar, lowercase verb after step-title colon, stacked double step title. Whole class fixed; cache-bust v287. Not live until pushed+propagated verified.) */
 /* AICSL V286 (live V284 Ethical Hacking generic audit 2026-12-14: comma-period punctuation, Specialist AI label inside a step, missing owner delivery-lock and one-time-codes warning, lowercase prototype wording. Whole class fixed; cache-bust v286. Not live until pushed+propagated verified.) */
 /* AICSL V284 (live V283 Data Warehouse generic retest 2026-12-14: truncated business email, starting-example rules, sample export wording, lowercase after step colon. Whole class fixed; cache-bust v284. Not live until pushed+propagated verified.) */
 /* AICSL V283 (live V282 Data Warehouse generic audit 2026-12-14: planned-setup/starting-example weakening, dangling fragment, missing step number, label step titles, slash wording. Whole class fixed; cache-bust v283. Not live until pushed+propagated verified.) */
@@ -386,6 +387,11 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V287: article grammar, lowercase after step-title colon,
+       stacked double step title. */
+    if (/\ba (agreed|authorised|authorized|approved|accepted|existing|exact|operating|online|offline|initial|internal|external|agreed)\b/i.test(r)) return true;
+    if (/^\d+[.)]\s+[^:\n]{2,80}:\s+[a-z]/m.test(r)) return true;
+    if (/^\d+[.)]\s+[A-Z][^:\n]{1,29}:\s+(?:[A-Z][A-Za-z]+ )+[A-Z][A-Za-z]+:\s+[A-Z]/m.test(r)) return true;
     /* V286: comma-period punctuation, Specialist AI label inside a
        step, build answer without owner delivery-lock / one-time codes. */
     if (/[,;][.!?](?=\s|$)/.test(r)) return true;
@@ -3663,6 +3669,32 @@
         else r = r + "\n\nLimits: " + lock286;
       }
     }
+    /* V287: article grammar + step-title hygiene (live V286 Ethical
+       Hacking retest). */
+    r = r.replace(/\b(a|A) ([aeiou][a-z]+)/g, function (m287, art287, word287) {
+      if (/^(user|users|university|unit|units|unique|european|one)/i.test(word287)) return m287;
+      return (art287 === "A" ? "An " : "an ") + word287;
+    });
+    r = r.replace(/\b(an|An) ([bcdfgjklmnpqrstvwxyz][a-z]+)/g, function (m287, art287, word287) {
+      if (/^(hour|hours|honest|heir)/i.test(word287)) return m287;
+      return (art287 === "An" ? "A " : "a ") + word287;
+    });
+    r = r.split("\n").map(function (l287) {
+      if (!/^\d+[.)]\s+/.test(l287)) return l287;
+      /* stacked double title: keep the longer Title-Case second title */
+      l287 = l287.replace(/^(\d+[.)]\s+)([^:\n]{2,30}):\s+([^:\n]{10,80}):\s+([A-Z])/, function (m287, num287, first287, second287, cap287) {
+        var words287 = second287.trim().split(/\s+/);
+        var capWords287 = words287.filter(function (w287) { return /^[A-Z]/.test(w287) || /^(and|of|the|for|&)$/i.test(w287); }).length;
+        if (words287.length >= 3 && capWords287 >= words287.length - 1)
+          return num287 + second287.trim() + ": " + cap287;
+        return m287;
+      });
+      /* capitalise the verb after the step-title colon */
+      l287 = l287.replace(/^(\d+[.)]\s+[^:\n]{2,80}:\s+)([a-z])/, function (m287, pre287, c287) {
+        return pre287 + c287.toUpperCase();
+      });
+      return l287;
+    }).join("\n");
     return r;
   }
 
