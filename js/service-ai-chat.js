@@ -1,3 +1,4 @@
+/* AICSL V297 (live V296 Cross-platform App retest 2026-12-15: contact fragment in step, US colors, assumed features. Canonical trigger widened; cache-bust v297. Not live until pushed+propagated verified.) */
 /* AICSL V296 (live V295 Cross-platform App generic audit 2026-12-15: contact in step, assumed features, payment-details input. Generic cross-platform build questions always use the canonical flow; cache-bust v296. Not live until pushed+propagated verified.) */
 /* AICSL V295 (live V294 Android App Development generic audit 2026-12-15: single step, stacked title, assumed Android thresholds. Generic Android build questions always use the canonical flow; cache-bust v295. Not live until pushed+propagated verified.) */
 /* AICSL V294 (live V293 Ethical Hacking retest 2026-12-14: stacked double titles, Specialist AI label in step, untitled step. Generic Ethical Hacking build questions always use the canonical flow; cache-bust v294. Not live until pushed+propagated verified.) */
@@ -396,6 +397,9 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V297: residual contact fragment in a step; US colors spelling. */
+    if (/To start,\s*aicsltech\b/i.test(r)) return true;
+    if (/\bbrand colors\b/i.test(r)) return true;
     /* V296: contact inside a numbered step; payment-details input;
        incomplete cross-platform answer. */
     if (/^\d+[.)]\s+[^\n]*(?:send|email|contact)[^\n]*@gmail\.com/im.test(r)) return true;
@@ -3996,7 +4000,7 @@
     /* V296: canonical Cross-platform App flow for generic build
        questions (live V295 audit: contact in step, assumed features,
        payment-details input). Confirmed features only. */
-    if (/cross-platform app/i.test(r) &&
+    if (/(cross-platform app|shared app for android and (?:iphone|ios)|one shared app)/i.test(r) &&
         /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the Cross-platform App service, one shared app for Android and iOS, built around the screens and features you confirm, tested on real Android phones and iPhones and prepared for release through your own store accounts.",
