@@ -1,3 +1,4 @@
+/* AICSL V294 (live V293 Ethical Hacking retest 2026-12-14: stacked double titles, Specialist AI label in step, untitled step. Generic Ethical Hacking build questions always use the canonical flow; cache-bust v294. Not live until pushed+propagated verified.) */
 /* AICSL V293 (live V292 Ethical Hacking retest 2026-12-14: duplicate Specialist AI label step out of sequence, missing reporting step. Final step surgery whole class; cache-bust v293. Not live until pushed+propagated verified.) */
 /* AICSL V292 (live V291 Ethical Hacking retest 2026-12-14: generic build-template intro/Inputs, a-starting grammar, contact sentence in step. Canonical Ethical Hacking flow for generic build questions; cache-bust v292. Not live until pushed+propagated verified.) */
 /* AICSL V291 (live V290 Ethical Hacking retest 2026-12-14: step-title full stop, acceptance before monitoring setup, missing reporting step, vague label wording. Whole class fixed; cache-bust v291. Not live until pushed+propagated verified.) */
@@ -393,6 +394,9 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V294: stacked double title, label sentence inside a step. */
+    if (/^\d+[.)]\s+[^:\n]{2,60}:\s+[A-Z][A-Za-z ]{2,40}\. [A-Z]/m.test(r)) return true;
+    if (/^\d+[.)][^\n]*Specialist AI:\s*[A-Z][A-Za-z]+\. AI-assisted,/m.test(r)) return true;
     /* V293: duplicate Specialist AI label step, manual after retest. */
     if (/^\d+[.)]\s+Specialist AI:/m.test(r)) return true;
     (function(){ var ls293=r.split("\n").filter(function(l){return /^\d+[.)]\s+/.test(l);});
@@ -3877,7 +3881,7 @@
     r = r.replace(/\s*To start, send[^\n]*(?:WhatsApp|email)[^\n]*\.?\s*(\n|$)/gi, "$1");
     if (/ethical hacking/i.test(r) &&
         /what (?:will|would) you build|what you will build|inputs do you need/i.test(String(question || "")) &&
-        /(POS, CRM|manual register|brand colours|a starting at|tools, data and working process|main service or product|current process, files or system|preferred language, currency|what must work before you accept delivery|one clear workflow)/i.test(r)) {
+        true) {
       r = [
         "What we will build for you is the Ethical Hacking & Security Testing service: authorised penetration testing of your own websites, apps, APIs and networks, with a severity-ranked report, fix guidance and a retest.",
         "",
@@ -3942,6 +3946,8 @@
       lines293 = lines293.slice(0, first293).concat(rebuilt293).concat(lines293.slice(last293 + 1));
       r = lines293.join("\n");
     })();
+    /* V294: strip Specialist AI label sentence anywhere in a step. */
+    r = r.replace(/\s*Specialist AI:\s*[A-Z][A-Za-z]+\.\s*AI-assisted,[^.\n]*only\.\s*/g, " ");
     return r;
   }
 
