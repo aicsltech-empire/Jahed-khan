@@ -1,3 +1,4 @@
+/* AICSL V293 (live V292 Ethical Hacking retest 2026-12-14: duplicate Specialist AI label step out of sequence, missing reporting step. Final step surgery whole class; cache-bust v293. Not live until pushed+propagated verified.) */
 /* AICSL V292 (live V291 Ethical Hacking retest 2026-12-14: generic build-template intro/Inputs, a-starting grammar, contact sentence in step. Canonical Ethical Hacking flow for generic build questions; cache-bust v292. Not live until pushed+propagated verified.) */
 /* AICSL V291 (live V290 Ethical Hacking retest 2026-12-14: step-title full stop, acceptance before monitoring setup, missing reporting step, vague label wording. Whole class fixed; cache-bust v291. Not live until pushed+propagated verified.) */
 /* AICSL V290 (live V289 Ethical Hacking retest 2026-12-14: generic form archetype leak in Inputs, contact sentence inside a step, Build-the-workflow mid-step. Whole class fixed; cache-bust v290. Not live until pushed+propagated verified.) */
@@ -392,6 +393,14 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V293: duplicate Specialist AI label step, manual after retest. */
+    if (/^\d+[.)]\s+Specialist AI:/m.test(r)) return true;
+    (function(){ var ls293=r.split("\n").filter(function(l){return /^\d+[.)]\s+/.test(l);});
+      var mi293=-1, ri293=-1;
+      ls293.forEach(function(l,i){ if(mi293<0 && /^[^:\n]*manual testing/i.test(l.replace(/^\d+[.)]\s+/,""))) mi293=i;
+        if(ri293<0 && /^[^:\n]*\b(retest|reporting)\b/i.test(l.replace(/^\d+[.)]\s+/,""))) ri293=i; });
+      if(mi293>=0 && ri293>=0 && mi293>ri293) r="V293ORDER"; })();
+    if (r==="V293ORDER") return true;
     /* V292: generic build template answering Ethical Hacking. */
     if (/ethical hacking/i.test(r) &&
         /(POS, CRM|manual register|logo, brand colours|a starting at|tools, data and working process)/i.test(r)) return true;
@@ -3895,6 +3904,44 @@
         "Limits: Testing is only for systems you own or are authorised to test, with written permission first. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; use test accounts and share secrets only through an agreed secure channel. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
+    /* V293: final step surgery (live V292 Ethical Hacking retest):
+       drop duplicate Specialist AI label step, manual testing before
+       evidence/reporting/retest, explicit reporting step. */
+    (function () {
+      var lines293 = r.split("\n");
+      var idx293 = [];
+      lines293.forEach(function (l293, i293) { if (/^\d+[.)]\s+/.test(l293)) idx293.push(i293); });
+      if (idx293.length < 4) return;
+      var bodies293 = idx293.map(function (i293) { return lines293[i293].replace(/^\d+[.)]\s+/, ""); });
+      bodies293 = bodies293.filter(function (b293) {
+        return !(/^Specialist AI:/i.test(b293) && /AI-assisted,[^.\n]*only/i.test(b293));
+      });
+      var title293 = function (b293) { var m293 = b293.match(/^([^:\n]{2,80}):/); return m293 ? m293[1] : b293.slice(0, 60); };
+      var mi293 = -1;
+      bodies293.forEach(function (b293, i293) { if (mi293 < 0 && /manual testing/i.test(title293(b293))) mi293 = i293; });
+      if (mi293 >= 0) {
+        var early293 = -1;
+        bodies293.forEach(function (b293, i293) {
+          if (early293 < 0 && i293 < mi293 && /\b(evidence|reporting|retest)\b/i.test(title293(b293))) early293 = i293;
+        });
+        if (early293 >= 0) {
+          var man293 = bodies293.splice(mi293, 1)[0];
+          bodies293.splice(early293, 0, man293);
+        }
+      }
+      var hasReport293 = bodies293.some(function (b293) { return /\b(reporting|report and retest)\b/i.test(title293(b293)); });
+      if (!hasReport293 && /severity-ranked report/i.test(r)) {
+        var ins293 = bodies293.length;
+        bodies293.forEach(function (b293, i293) {
+          if (ins293 === bodies293.length && /\b(retest|training|written sign-off)\b/i.test(title293(b293))) ins293 = i293;
+        });
+        bodies293.splice(ins293, 0, "Reporting: Compile the severity-ranked report with evidence, affected systems, business impact and recommended fixes, and explain it to your team.");
+      }
+      var first293 = idx293[0], last293 = idx293[idx293.length - 1];
+      var rebuilt293 = bodies293.map(function (b293, i293) { return (i293 + 1) + ". " + b293; });
+      lines293 = lines293.slice(0, first293).concat(rebuilt293).concat(lines293.slice(last293 + 1));
+      r = lines293.join("\n");
+    })();
     return r;
   }
 
