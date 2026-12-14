@@ -1,3 +1,4 @@
+/* AICSL V279 (queued 2026-12-14: payment method names visible in footer, details private only; Prototype service-name titles protected from Orderable-now replacement whole class; sitemap Mudir Shop URLs removed. Cache-bust v279. Not live until pushed+propagated verified.) */
 /* AICSL V277 (live V276 ERP generic retest 2026-12-14: 'What will be built is...' summary glued inside Inputs bullet, only 2 steps slipped past >=3-step ERP guards, repeated prefix in both titles, stray checks.aicsltech fragment. Whole class fixed; cache-bust v277. Not live until pushed+propagated verified.) */
 /* AICSL V276 (live V275 ERP generic retest 2026-12-14: no build summary before Inputs though question asked what will you build; canonical opening went straight to Inputs. Whole class: sanitize inserts service-named summary before Inputs when absent, badReply flags missing summary; cache-bust v276. Not live until pushed+propagated verified.) */
 /* AICSL V275 (live V274 Retail POS generic retest 2026-12-14: 'What we will build...' summary run-on glued to last Inputs bullet after Inputs, step 1 title repeats service name and POS within itself. Whole class: build-summary sentence moved before Inputs with clean separation, long step title with repeated significant word loses leading service-name phrase; cache-bust v275. Not live until pushed+propagated verified.) */
@@ -99,7 +100,7 @@
   }
   function serviceName(panel) {
     var h1 = document.querySelector("h1");
-    var name = h1 ? clean(h1.textContent, 90).replace(/\bBlockchain\s+Orderable now\s*\/\s*Proof of Concept\b/gi, "Blockchain Prototype / Proof of Concept").replace(/\bBlockchain\s*\/\s*Proof of Concept\b/gi, "Blockchain Prototype / Proof of Concept").replace(/\borderable now\b/gi, "").replace(/\s+/g, " ").trim() : "";
+    var name = h1 ? clean(h1.textContent, 90).replace(/\bBlockchain\s+Orderable now\s*\/\s*Proof of Concept\b/gi, "Blockchain Prototype / Proof of Concept").replace(/\bBlockchain\s*\/\s*Proof of Concept\b/gi, "Blockchain Prototype / Proof of Concept").replace(/\bApp\s+Orderable now\s*&\s*MVP\b/gi, "App Prototype & MVP").replace(/\bSpatial Computing\s+Orderable now\b/gi, "Spatial Computing Prototype").replace(/\bGame\s+Orderable now\b/gi, "Game Prototype").replace(/\bBanking App\s+Orderable now\b/gi, "Banking App Prototype").replace(/\bFintech App\s+Orderable now\b/gi, "Fintech App Prototype").replace(/\bResearch\s*&\s*Orderable now\s+Lab\b/gi, "Research & Prototype Lab").replace(/\borderable now\b/gi, "").replace(/\s+/g, " ").trim() : "";
     if (!name || /aicsl/i.test(name) && name.length < 30) {
       var slug = slugFromPath();
       name = slug ? slug.replace(/-/g, " ") : "this service";
