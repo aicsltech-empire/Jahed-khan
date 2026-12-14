@@ -1,3 +1,4 @@
+/* AICSL V301 (live V300 Marketplace Platform audit 2026-12-15: wrong-service Inputs, assumed commission, real-payment validation. Canonical Marketplace flow; cache-bust v301. Not live until pushed+propagated verified.) */
 /* AICSL V300 (live V299 Online Store retest 2026-12-15: canonical trigger missed 'functional online store' wording. Trigger widened to online store/shop + shopping cart; cache-bust v300. Not live until pushed+propagated verified.) */
 /* AICSL V299 (live V298 Online Store Development audit 2026-12-15: 7 steps, payment gateway details input, missing owner lock and never-send warning. Canonical Online Store flow; cache-bust v299. Not live until pushed+propagated verified.) */
 /* AICSL V298 (live V297 iOS App Development audit 2026-12-15: IOS capitalisation, dash steps, provider leak, certificate input. Canonical iOS flow; cache-bust v298. Not live until pushed+propagated verified.) */
@@ -400,6 +401,19 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V301: wrong-service Marketplace Inputs, generic opening,
+       assumed commission figure, real-payment validation. */
+    if (/Marketplace Platform/i.test(r) && /Shipment events, suppliers, locations and handover points/i.test(r)) return true;
+    if (/Marketplace Platform/i.test(r) && /Test wallet addresses only/i.test(r)) return true;
+    if (/Marketplace Platform, configured around your confirmed requirements/i.test(r)) return true;
+    if (/\d+\s*(?:percent|%)\s+marketplace commission/i.test(r)) return true;
+    if (/real payment transaction followed by refund/i.test(r)) return true;
+    if (/Marketplace Platform/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        (((r.match(/^\d+[.)]\s+/gm) || []).length < 8) ||
+         !/seller/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r))) return true;
     /* V300: 'Inputs I need from you:' heading, hosting-details
        input, widened Online Store compound trigger. */
     if (/Inputs I need from you:/i.test(r)) return true;
@@ -4121,6 +4135,39 @@
         "8. Training, written sign-off and launch: Train your team to manage products and orders, close with written sign-off, publish the store on your domain with HTTPS, and agree the support arrangement after launch.",
         "",
         "Limits: Only the products and features you confirm are built; nothing is assumed, and sales or search rankings are never guaranteed. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; sign in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V301: canonical Marketplace Platform flow for generic build
+       questions (live V300 audit defects above). Commission and
+       payout rules are the client's confirmed rules, never an
+       assumed figure; payment testing stays in provider test mode;
+       payment details are never requested in chat. */
+    if (/Marketplace Platform/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Marketplace Platform service, a multi-seller marketplace where approved sellers list products, buyers search and buy through one checkout, and you control commission, payouts, orders and disputes from one admin area, built around the rules you confirm and tested through the full seller and buyer journey before launch.",
+        "",
+        "Inputs:",
+        "- The marketplace name, what will be sold, who the sellers and buyers are, and the Bengali or English language choice for the screens",
+        "- The product categories and listing rules you confirm, with example products, prices, stock counts and product photos where you have them",
+        "- Your branding files, such as logo, colours and fonts, and any existing domain name you want the marketplace published on",
+        "- How sellers are approved, what each seller may list and change, and the seller identity or document checks you require before a shop opens",
+        "- Your confirmed commission and payout rules, written exactly as sellers should see them, including when earnings become payable and how refunds adjust them",
+        "- How payments should be taken, using your own payment provider account, so money goes directly to your business; payment details are shared privately only after contact is confirmed, never in this chat",
+        "- The delivery areas, delivery charges, return or refund rules and dispute process you confirm, written exactly as buyers and sellers should see them",
+        "- Your acceptance criteria: the seller and buyer flows that must work on mobile and desktop, from seller approval and listing to order, payout record and review, before you accept delivery",
+        "",
+        "Build steps:",
+        "1. Scope and rules setup: Confirm the categories, seller approval rules, commission and payout rules, delivery rules and dispute process with you, then set up the marketplace structure and admin roles.",
+        "2. Seller onboarding and catalogue: Build seller registration, seller shop pages, product listing with categories, prices, stock and photos, and admin approval of sellers and listings before they appear to buyers.",
+        "3. Buyer storefront and search: Build the home page, category pages, product pages, search and filters, seller shop pages and clear stock availability in a mobile-friendly layout.",
+        "4. Cart, checkout and payment connection: Build the cart and checkout with the confirmed delivery areas and charges, connect your own payment provider account, and test the full payment flow in the provider test mode before real customer payments are taken.",
+        "5. Order, delivery and returns: Build order views for buyers, sellers and admin, packing and dispatch status, delivery updates, order history, and return or refund requests with a traceable case for each one.",
+        "6. Commission, payout and dispute management: Build the per-order commission record from your confirmed rules, seller earnings and payout requests, admin payout approval, refund adjustments, buyer reviews after delivery and the admin dispute decision record.",
+        "7. Seller and buyer journey testing: Test the complete journey on mobile and desktop with test seller and buyer accounts, from listing and approval to checkout, order status, payout calculation and review, fix defects found, and retest until your acceptance criteria pass.",
+        "8. Training, written sign-off and launch: Train your team to manage sellers, orders, payouts and disputes, close with written sign-off, publish the marketplace on your domain with HTTPS, and agree the support arrangement after launch.",
+        "",
+        "Limits: Only the categories, features and rules you confirm are built; nothing is assumed, and sales or search rankings are never guaranteed. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; sign in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
