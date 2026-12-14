@@ -1,3 +1,4 @@
+/* AICSL V280 (live V279 Fleet Tracking generic retest 2026-12-14: generic 'service you asked about' summary, Step 1 service-name title prefix, no training/sign-off ending, access/data slash. Whole class fixed; cache-bust v280. Not live until pushed+propagated verified.) */
 /* AICSL V279 (queued 2026-12-14: payment method names visible in footer, details private only; Prototype service-name titles protected from Orderable-now replacement whole class; sitemap Mudir Shop URLs removed. Cache-bust v279. Not live until pushed+propagated verified.) */
 /* AICSL V277 (live V276 ERP generic retest 2026-12-14: 'What will be built is...' summary glued inside Inputs bullet, only 2 steps slipped past >=3-step ERP guards, repeated prefix in both titles, stray checks.aicsltech fragment. Whole class fixed; cache-bust v277. Not live until pushed+propagated verified.) */
 /* AICSL V276 (live V275 ERP generic retest 2026-12-14: no build summary before Inputs though question asked what will you build; canonical opening went straight to Inputs. Whole class: sanitize inserts service-named summary before Inputs when absent, badReply flags missing summary; cache-bust v276. Not live until pushed+propagated verified.) */
@@ -362,6 +363,17 @@
         if(a.length>=4 && b.length>=4 && a.slice(0,2).join(" ").toLowerCase()===b.slice(0,2).join(" ").toLowerCase()) r="\u0002V277PREFIX";
       } })();
     if (r.indexOf("\u0002V277")===0) return true;
+    /* V280: generic summary, slash wording, build answer ending at
+       testing with no training/sign-off step (live V279 Fleet). */
+    if (/the service you (?:asked about|requested)\b/i.test(r)) return true;
+    if (/authorised access\/data/i.test(r)) return true;
+    if (/what (?:will|would) you build|what you will build/i.test(String(question || "")) &&
+        /(^|\n)Inputs:/.test(r)) {
+      var ls280 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (ls280.length >= 3 && ls280.length <= 7 &&
+          !ls280.some(function (l) { return /^\d+[.)]\s+[^:\n]{0,90}\b(training|handover|written sign-off|launch and support)\b/i.test(l); }))
+        return true;
+    }
     (function(){ var ls=r.split("\n").filter(function(l){return /^\d+[.)]\s+/.test(l);});
       var ti=-1;
       ls.forEach(function(l,i){ if(ti<0 && /^\d+[.)]\s+[^:\n]{0,90}\b(field testing|acceptance testing|user acceptance testing|UAT|validation with|final validation)\b/i.test(l)) ti=i; });
@@ -3367,6 +3379,43 @@
       });
       idx.forEach(function (li, i) { lines[li] = (i + 1) + ". " + bodies[i]; });
       r = lines.join("\n");
+    })();
+    /* V280: generic summary named/de-tautologised, service-name step
+       title prefix stripped, access/data slash normalised, training
+       ending appended (live V279 Fleet Tracking). */
+    r = r.replace(/authorised access\/data/gi, "authorised access and data");
+    (function () {
+      var svc280 = "";
+      try { if (typeof serviceName === "function") svc280 = String(serviceName(null) || ""); } catch (e280) { svc280 = ""; }
+      if (!svc280 || svc280.length < 3 || svc280.length > 90 || /aicsl|this service/i.test(svc280)) svc280 = "";
+      if (svc280) {
+        r = r.replace(/What we will build for you is the service you (?:asked about|requested),/gi,
+                      "What we will build for you is the " + svc280 + ",");
+        var lines280 = r.split("\n");
+        lines280 = lines280.map(function (l) {
+          var m280 = l.match(/^(\d+[.)]\s+)([^:\n]{2,90}):/);
+          if (!m280) return l;
+          var t280 = m280[2].trim();
+          if (t280.toLowerCase().indexOf(svc280.toLowerCase() + " ") !== 0) return l;
+          var rest280 = t280.slice(svc280.length).trim();
+          if (rest280.split(/\s+/).length < 2) return l;
+          return m280[1] + rest280.charAt(0).toUpperCase() + rest280.slice(1) + l.slice(m280[0].length - 1);
+        });
+        r = lines280.join("\n");
+      } else {
+        r = r.replace(/What we will build for you is the service you (?:asked about|requested),\s*/gi,
+                      "What we will build for you is ");
+      }
+      var steps280 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+      if (/(^|\n)Inputs:/.test(r) && steps280.length >= 3 && steps280.length <= 7 &&
+          !steps280.some(function (l) { return /^\d+[.)]\s+[^:\n]{0,90}\b(training|handover|written sign-off|launch and support)\b/i.test(l); }) &&
+          (/what (?:will|would) you build|what you will build/i.test(String(question || "")) ||
+           steps280.some(function (l) { return /^\d+[.)]\s+[^:\n]{0,90}\b(field testing|acceptance testing|validation)\b/i.test(l); }))) {
+        var step280 = (steps280.length + 1) + ". Training, written sign-off, launch and support: Train your team on their own workflows, hand over the operating notes, release only after your written sign-off, then launch in stages and support corrections after launch.";
+        if (/\n+Specifics\b/.test(r)) r = r.replace(/\n+Specifics\b/, "\n" + step280 + "\n\nSpecifics");
+        else if (/\n+Limits:/.test(r)) r = r.replace(/\n+Limits:/, "\n" + step280 + "\n\nLimits:");
+        else r = r + "\n" + step280;
+      }
     })();
     /* V272 final guarantee (live V271 Telemedicine generic): closing/
        contact/pricing sentences never sit inside a step, field/acceptance
