@@ -1,3 +1,4 @@
+/* AICSL V286 (live V284 Ethical Hacking generic audit 2026-12-14: comma-period punctuation, Specialist AI label inside a step, missing owner delivery-lock and one-time-codes warning, lowercase prototype wording. Whole class fixed; cache-bust v286. Not live until pushed+propagated verified.) */
 /* AICSL V284 (live V283 Data Warehouse generic retest 2026-12-14: truncated business email, starting-example rules, sample export wording, lowercase after step colon. Whole class fixed; cache-bust v284. Not live until pushed+propagated verified.) */
 /* AICSL V283 (live V282 Data Warehouse generic audit 2026-12-14: planned-setup/starting-example weakening, dangling fragment, missing step number, label step titles, slash wording. Whole class fixed; cache-bust v283. Not live until pushed+propagated verified.) */
 /* AICSL V282 (live V281 Fleet Tracking retest 2026-12-14: prototype scope/sample vehicles/platform concept wording, handover without training/written sign-off. Whole class fixed; cache-bust v282. Not live until pushed+propagated verified.) */
@@ -48,6 +49,7 @@ var REPL=[[/^\s*with example/," with example"],[/^\s*for\b/," for"],[/for\s*$/,"
 [/\bDemo:/g,"Real service view:"],[/working sample demo/gi,"real functional service view"],
 [/sample demo/gi,"real service view"],[/\bPlanned\b/g,"Orderable now"],
 [/\bPrototype\b/g,"Orderable now"],[/\bplanned\b/g,"orderable"],
+[/\bfocused prototype\b/gi,"focused first version"],[/\bprototype scope\b/g,"review scope"],[/\bprototype\b/g,"first version"],
 [/sample data/gi,"example records you can replace with your own"],
 [/working sample/gi,"working service view"],[/\(Sample\)/g,""],
 [/\s*\([^)]*(?:gate:|->)[^)]*\)/g,""],[/\bAI stack:/g,"Tools used:"],

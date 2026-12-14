@@ -1,3 +1,4 @@
+/* AICSL V286 (live V284 Ethical Hacking generic audit 2026-12-14: comma-period punctuation, Specialist AI label inside a step, missing owner delivery-lock and one-time-codes warning, lowercase prototype wording. Whole class fixed; cache-bust v286. Not live until pushed+propagated verified.) */
 /* AICSL V284 (live V283 Data Warehouse generic retest 2026-12-14: truncated business email, starting-example rules, sample export wording, lowercase after step colon. Whole class fixed; cache-bust v284. Not live until pushed+propagated verified.) */
 /* AICSL V283 (live V282 Data Warehouse generic audit 2026-12-14: planned-setup/starting-example weakening, dangling fragment, missing step number, label step titles, slash wording. Whole class fixed; cache-bust v283. Not live until pushed+propagated verified.) */
 /* AICSL V282 (live V281 Fleet Tracking retest 2026-12-14: prototype scope/sample vehicles/platform concept wording, handover without training/written sign-off. Whole class fixed; cache-bust v282. Not live until pushed+propagated verified.) */
@@ -385,6 +386,15 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V286: comma-period punctuation, Specialist AI label inside a
+       step, build answer without owner delivery-lock / one-time codes. */
+    if (/[,;][.!?](?=\s|$)/.test(r)) return true;
+    if (/^\d+[.)]\s+[^:\n]{2,80}:\s*Specialist AI:/m.test(r)) return true;
+    if (r.length > 400 && /(^|\n)Inputs:/.test(r) &&
+        ((r.match(/(^|\n)\d+[.)]\s+/g) || []).length >= 3) &&
+        !/(final delivery stays locked|delivery is locked|locked until the owner|owner confirms payment)/i.test(r)) return true;
+    if (/never send passwords/i.test(r) && !/one-time codes/i.test(r) &&
+        /(^|\n)Inputs:/.test(r)) return true;
     /* V284: truncated email, starting-example/sample-export weakening,
        lowercase verb after a step-body colon. */
     if (/[\w.+-]+@gmail\.(?=\s|$)/i.test(r)) return true;
@@ -3626,6 +3636,33 @@
         return (before.indexOf(":") >= 0) ? p + c.toUpperCase() : m;
       });
     }).join("\n");
+    /* V286: punctuation, in-step Specialist AI label, owner
+       delivery-lock and one-time-codes guarantee (live V284 Ethical
+       Hacking generic audit). */
+    r = r.replace(/[,;]([.!?])(?=\s|$)/g, "$1");
+    r = r.replace(/Specialist AI:\s*[^.\n]{2,60}\.\s*AI-assisted,[^:\n]{2,60}:\s*/gi, "");
+    r = r.replace(/(:\s*)Specialist AI:\s*[^:\n]{2,60}:\s*/gi, "$1");
+    if (/(^|\n)Inputs:/.test(r) &&
+        ((r.match(/(^|\n)\d+[.)]\s+/g) || []).length >= 3)) {
+      if (!/one-time codes/i.test(r)) {
+        var lim286 = r.indexOf("\nLimits:");
+        var tail286 = lim286 >= 0 ? r.slice(lim286) : "";
+        if (/never send passwords, API keys or /i.test(tail286))
+          tail286 = tail286.replace(/(never send passwords, API keys)( or )/i, "$1 or one-time codes$2");
+        else if (/never send passwords[^.\n]*\b(in this chat|in chat)\b/i.test(tail286))
+          tail286 = tail286.replace(/(never send passwords[^.\n]*?)( in this chat| in chat)\b/i, "$1 or one-time codes$2");
+        else if (/never send passwords/i.test(tail286))
+          tail286 = tail286.replace(/([Nn]ever send passwords)(, API keys)?/, "$1, API keys or one-time codes");
+        else if (lim286 >= 0)
+          tail286 = tail286.replace(/\nLimits:([^\n]*)/, "\nLimits:$1 Never send passwords, API keys or one-time codes in this chat.");
+        if (lim286 >= 0) r = r.slice(0, lim286) + tail286;
+      }
+      if (!/(final delivery stays locked|delivery is locked|locked until the owner|owner confirms payment)/i.test(r)) {
+        var lock286 = "Final delivery stays locked until the owner confirms payment and releases it.";
+        if (/\nLimits:/.test(r)) r = r.replace(/\nLimits:([^\n]*)/, "\nLimits:$1 " + lock286);
+        else r = r + "\n\nLimits: " + lock286;
+      }
+    }
     return r;
   }
 
