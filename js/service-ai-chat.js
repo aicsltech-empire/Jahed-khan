@@ -1,3 +1,4 @@
+/* AICSL V296 (live V295 Cross-platform App generic audit 2026-12-15: contact in step, assumed features, payment-details input. Generic cross-platform build questions always use the canonical flow; cache-bust v296. Not live until pushed+propagated verified.) */
 /* AICSL V295 (live V294 Android App Development generic audit 2026-12-15: single step, stacked title, assumed Android thresholds. Generic Android build questions always use the canonical flow; cache-bust v295. Not live until pushed+propagated verified.) */
 /* AICSL V294 (live V293 Ethical Hacking retest 2026-12-14: stacked double titles, Specialist AI label in step, untitled step. Generic Ethical Hacking build questions always use the canonical flow; cache-bust v294. Not live until pushed+propagated verified.) */
 /* AICSL V293 (live V292 Ethical Hacking retest 2026-12-14: duplicate Specialist AI label step out of sequence, missing reporting step. Final step surgery whole class; cache-bust v293. Not live until pushed+propagated verified.) */
@@ -395,6 +396,13 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V296: contact inside a numbered step; payment-details input;
+       incomplete cross-platform answer. */
+    if (/^\d+[.)]\s+[^\n]*(?:send|email|contact)[^\n]*@gmail\.com/im.test(r)) return true;
+    if (/payment method details/i.test(r)) return true;
+    if (/cross-platform app/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        ((r.match(/^\d+[.)]\s+/gm) || []).length < 8)) return true;
     /* V295: stacked second-colon title; incomplete Android answer. */
     if (/^\d+[.)]\s+[^:\n]{2,60}:\s+[A-Z][^:\n]{2,60}:\s+[A-Z]/m.test(r)) return true;
     if (/\b(Kotlin|Jetpack Compose|AndroidManifest)\b/.test(r) &&
@@ -3983,6 +3991,37 @@
         "8. Training, written sign-off and release: Train your team to use and update the app, close with written sign-off, prepare the release build for your own store account, and agree the support arrangement after launch.",
         "",
         "Limits: The supported Android version and phone models are the ones you confirm; nothing is assumed. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; sign in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V296: canonical Cross-platform App flow for generic build
+       questions (live V295 audit: contact in step, assumed features,
+       payment-details input). Confirmed features only. */
+    if (/cross-platform app/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Cross-platform App service, one shared app for Android and iOS, built around the screens and features you confirm, tested on real Android phones and iPhones and prepared for release through your own store accounts.",
+        "",
+        "Inputs:",
+        "- The business purpose of the app, who will use it, and what each user role may see and do, so permissions are correct from the start",
+        "- The screen list and main flows you confirm you need, such as catalogue, enquiry or booking, account and admin screens, with anything not needed left out",
+        "- Your existing catalogue or records in a spreadsheet or CSV file, with images and descriptions where they apply",
+        "- Your backend details if you already have one, such as the API address and data fields, or confirmation that a backend must be built as part of the project",
+        "- The Android phone models and iPhone models your customers use, and any camera, location or push notification needs, confirmed by you rather than assumed",
+        "- Your branding files, such as logo, colours and fonts, the exact app name, and the Bengali or English language choice for the screens",
+        "- How payments, if any, should be taken, using your own payment provider account, so money goes directly to your business",
+        "- Your acceptance criteria: the flows that must work on a real Android phone and a real iPhone before you accept delivery, and whether offline viewing is required",
+        "",
+        "Build steps:",
+        "1. Scope and setup: Confirm the screens, roles, supported devices and features with you, then set up the shared project, navigation and app structure for Android and iOS.",
+        "2. Screen design: Build the agreed screens once with your branding, covering the confirmed flows from opening the app to completing an enquiry, order or booking.",
+        "3. Data and backend connection: Connect the app to your backend or the new backend, load your catalogue or records, and check every data field matches what the screens show.",
+        "4. Accounts and permissions: Add sign-in through the agreed authorised route and role permissions where accounts are confirmed, so each user sees only the screens and records allowed for their role.",
+        "5. Device features: Add the confirmed device features, such as camera, location or push notifications, asking for each permission only when the feature is used.",
+        "6. Payment and checkout: Connect your own payment provider for checkout where required, and test the full payment flow in the provider test mode before real customer payments are taken.",
+        "7. Real-device testing: Test every agreed flow on real Android phones and iPhones, fix defects found, and retest until your acceptance criteria pass on both platforms.",
+        "8. Training, written sign-off and release: Train your team to use and update the app, close with written sign-off, prepare the release builds for your own store accounts, and agree the support arrangement after launch.",
+        "",
+        "Limits: Only the screens and features you confirm are built; nothing is assumed. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; sign in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
