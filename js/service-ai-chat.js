@@ -1,3 +1,4 @@
+/* AICSL V282 (live V281 Fleet Tracking retest 2026-12-14: prototype scope/sample vehicles/platform concept wording, handover without training/written sign-off. Whole class fixed; cache-bust v282. Not live until pushed+propagated verified.) */
 /* AICSL V281 (live V280 Fleet Tracking retest 2026-12-14: summary grammar 'is the Fleet Tracking & Management' and stray 'To start,' fragment ending Step 7. Whole class fixed; cache-bust v281. Not live until pushed+propagated verified.) */
 /* AICSL V280 (live V279 Fleet Tracking generic retest 2026-12-14: generic 'service you asked about' summary, Step 1 service-name title prefix, no training/sign-off ending, access/data slash. Whole class fixed; cache-bust v280. Not live until pushed+propagated verified.) */
 /* AICSL V279 (queued 2026-12-14: payment method names visible in footer, details private only; Prototype service-name titles protected from Orderable-now replacement whole class; sitemap Mudir Shop URLs removed. Cache-bust v279. Not live until pushed+propagated verified.) */
@@ -372,6 +373,12 @@
     if (/What we will build for you is the [^,\n]{3,90},/i.test(r) &&
         !/What we will build for you is the [^,\n]*\b(Suite|System|Platform|Application|App|Software|Solution|Lab|Centre|Center|Hub|Network|Portal|Dashboard|service),/i.test(r)) return true;
     if (/\b(To start|To begin|Next|Then|Finally),\.?\s*(\n|\d+[.)]\s|$)/.test(r)) return true;
+    /* V282: weakened prototype/sample/concept wording + missing
+       training/sign-off in a build answer. */
+    if (/\bprototype scope\b|\bplatform concept\b|\bsample (?:vehicles|answers)\b|\bsample or provider data\b/i.test(r)) return true;
+    var steps282 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
+    if (steps282.length >= 6 && steps282.some(function (l) { return /handover/i.test(l); }) &&
+        !/\btraining\b/i.test(r) && !/written sign-off/i.test(r)) return true;
     if (/what (?:will|would) you build|what you will build/i.test(String(question || "")) &&
         /(^|\n)Inputs:/.test(r)) {
       var ls280 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
@@ -3430,6 +3437,27 @@
         return "What we will build for you is the " + name281.trim() + " service,";
       });
     r = r.replace(/\s+\b(To start|To begin|Next|Then|Finally),\.?(?=\s*(?:\n|\d+[.)]\s|$))/gi, "");
+    /* V282: real-service wording (live V281 Fleet Tracking). */
+    (function () {
+      var svc282 = (typeof serviceName !== "undefined" && serviceName) ? String(serviceName) : "";
+      if (!/prototype/i.test(svc282)) r = r.replace(/\bprototype scope\b/gi, "review scope");
+      r = r.replace(/\bplatform concept\b/gi, "platform");
+      if (!/sample/i.test(svc282)) {
+        r = r.replace(/\bsample (vehicles|answers)\b/gi, "example $1");
+        r = r.replace(/\bsample or provider data\b/gi, "example or provider data");
+      }
+      var lines282 = r.split("\n");
+      var stepIdx282 = [];
+      lines282.forEach(function (l, i) { if (/^\d+[.)]\s+/.test(l)) stepIdx282.push(i); });
+      if (stepIdx282.length >= 6 && lines282.some(function (l) { return /^\d+[.)]\s+[^\n]*handover/i.test(l); }) &&
+          !/\btraining\b/i.test(r) && !/written sign-off/i.test(r)) {
+        var last282 = stepIdx282[stepIdx282.length - 1];
+        lines282.splice(last282 + 1, 0,
+          /(testing|validation)/i.test(r) ? "Training and written sign-off are completed before launch."
+                                           : "Acceptance testing, training and written sign-off are completed before launch.");
+        r = lines282.join("\n");
+      }
+    })();
     /* V272 final guarantee (live V271 Telemedicine generic): closing/
        contact/pricing sentences never sit inside a step, field/acceptance
        testing never precedes a later build step, a repeated service-name
