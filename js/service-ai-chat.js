@@ -1,3 +1,4 @@
+/* AICSL V281 (live V280 Fleet Tracking retest 2026-12-14: summary grammar 'is the Fleet Tracking & Management' and stray 'To start,' fragment ending Step 7. Whole class fixed; cache-bust v281. Not live until pushed+propagated verified.) */
 /* AICSL V280 (live V279 Fleet Tracking generic retest 2026-12-14: generic 'service you asked about' summary, Step 1 service-name title prefix, no training/sign-off ending, access/data slash. Whole class fixed; cache-bust v280. Not live until pushed+propagated verified.) */
 /* AICSL V279 (queued 2026-12-14: payment method names visible in footer, details private only; Prototype service-name titles protected from Orderable-now replacement whole class; sitemap Mudir Shop URLs removed. Cache-bust v279. Not live until pushed+propagated verified.) */
 /* AICSL V277 (live V276 ERP generic retest 2026-12-14: 'What will be built is...' summary glued inside Inputs bullet, only 2 steps slipped past >=3-step ERP guards, repeated prefix in both titles, stray checks.aicsltech fragment. Whole class fixed; cache-bust v277. Not live until pushed+propagated verified.) */
@@ -367,6 +368,10 @@
        testing with no training/sign-off step (live V279 Fleet). */
     if (/the service you (?:asked about|requested)\b/i.test(r)) return true;
     if (/authorised access\/data/i.test(r)) return true;
+    /* V281: summary article grammar + stray trailing fragment. */
+    if (/What we will build for you is the [^,\n]{3,90},/i.test(r) &&
+        !/What we will build for you is the [^,\n]*\b(Suite|System|Platform|Application|App|Software|Solution|Lab|Centre|Center|Hub|Network|Portal|Dashboard|service),/i.test(r)) return true;
+    if (/\b(To start|To begin|Next|Then|Finally),\.?\s*(\n|\d+[.)]\s|$)/.test(r)) return true;
     if (/what (?:will|would) you build|what you will build/i.test(String(question || "")) &&
         /(^|\n)Inputs:/.test(r)) {
       var ls280 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
@@ -3417,6 +3422,14 @@
         else r = r + "\n" + step280;
       }
     })();
+    /* V281: summary article grammar, stray trailing fragment strip
+       (live V280 Fleet Tracking). */
+    r = r.replace(/What we will build for you is the ([^,\n]{3,90}),/gi,
+      function (m281, name281) {
+        if (/\b(Suite|System|Platform|Application|App|Software|Solution|Lab|Centre|Center|Hub|Network|Portal|Dashboard|service)$/i.test(name281.trim())) return m281;
+        return "What we will build for you is the " + name281.trim() + " service,";
+      });
+    r = r.replace(/\s+\b(To start|To begin|Next|Then|Finally),\.?(?=\s*(?:\n|\d+[.)]\s|$))/gi, "");
     /* V272 final guarantee (live V271 Telemedicine generic): closing/
        contact/pricing sentences never sit inside a step, field/acceptance
        testing never precedes a later build step, a repeated service-name
