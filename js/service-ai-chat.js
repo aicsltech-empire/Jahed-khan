@@ -1,3 +1,4 @@
+/* AICSL V299 (live V298 Online Store Development audit 2026-12-15: 7 steps, payment gateway details input, missing owner lock and never-send warning. Canonical Online Store flow; cache-bust v299. Not live until pushed+propagated verified.) */
 /* AICSL V298 (live V297 iOS App Development audit 2026-12-15: IOS capitalisation, dash steps, provider leak, certificate input. Canonical iOS flow; cache-bust v298. Not live until pushed+propagated verified.) */
 /* AICSL V297 (live V296 Cross-platform App retest 2026-12-15: contact fragment in step, US colors, assumed features. Canonical trigger widened; cache-bust v297. Not live until pushed+propagated verified.) */
 /* AICSL V296 (live V295 Cross-platform App generic audit 2026-12-15: contact in step, assumed features, payment-details input. Generic cross-platform build questions always use the canonical flow; cache-bust v296. Not live until pushed+propagated verified.) */
@@ -398,6 +399,16 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V299: payment gateway details input, non-canonical Inputs
+       heading, incomplete Online Store answer, missing owner lock
+       or never-send warning on a generic Online Store answer. */
+    if (/payment gateway details/i.test(r)) return true;
+    if (/What I need from you \(Inputs\)/i.test(r)) return true;
+    if (/(Online Store Development|functional online shop)/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        (((r.match(/^\d+[.)]\s+/gm) || []).length < 8) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r))) return true;
     /* V298: IOS capitalisation, leading-dash step, provider leak,
        certificate/UDID input, US behavior spelling. */
     if (/\bIOS App\b/.test(r)) return true;
@@ -4066,6 +4077,38 @@
         "8. Training, written sign-off and release: Train your team to use and update the app, close with written sign-off, prepare the App Store submission for your own Apple Developer account, and agree the support arrangement after launch.",
         "",
         "Limits: Only the screens and features you confirm are built; nothing is assumed. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; sign in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V299: canonical Online Store Development flow for generic
+       build questions (live V298 audit defects above). Confirmed
+       features only; payment stays in the client's own provider
+       account and payment details are never requested in chat. */
+    if (/(Online Store Development|functional online shop)/.test(r) &&
+        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Online Store Development service, a complete online store with a product catalogue, shopping cart, checkout and order management, built around the products and features you confirm and tested through the full buying journey before launch.",
+        "",
+        "Inputs:",
+        "- The store name, what you sell, who your customers are, and the Bengali or English language choice for the store screens",
+        "- Your product list in a spreadsheet or CSV file, with names, descriptions, prices, categories, stock counts and product photos where you have them",
+        "- Your branding files, such as logo, colours and fonts, and any existing domain name you want the store published on",
+        "- The delivery areas, delivery charges and return or refund rules you confirm, written exactly as customers should see them",
+        "- How payments should be taken, using your own payment provider account, so money goes directly to your business; payment details are shared privately only after contact is confirmed, never in this chat",
+        "- The features you confirm you need, such as customer accounts, discount codes, wishlist or cash on delivery, with anything not needed left out",
+        "- Who on your team will manage products and orders, and what each role may see and change in the admin area",
+        "- Your acceptance criteria: the buying flows that must work on mobile and desktop, from finding a product to receiving the order confirmation, before you accept delivery",
+        "",
+        "Build steps:",
+        "1. Scope and setup: Confirm the products, categories, delivery rules, payment route and features with you, then set up the store structure, navigation and admin roles.",
+        "2. Store design: Build the storefront with your branding, covering the home page, category pages, product pages, cart and checkout in a mobile-friendly layout.",
+        "3. Catalogue setup: Load your products, categories, prices and stock counts, and check every product page shows the correct details, images and availability.",
+        "4. Cart and checkout: Build the shopping cart and checkout with the confirmed delivery areas and charges, guest or account checkout as agreed, and clear order confirmation for the customer.",
+        "5. Payment connection: Connect your own payment provider account for checkout where required, and test the full payment flow in the provider test mode before real customer payments are taken.",
+        "6. Order and inventory management: Set up the admin area so your team can view orders, update stock, print invoices and manage customers, with each role seeing only what it is allowed to change.",
+        "7. Buying-journey testing: Test the complete journey on mobile and desktop, from product search to payment and order confirmation emails, fix defects found, and retest until your acceptance criteria pass.",
+        "8. Training, written sign-off and launch: Train your team to manage products and orders, close with written sign-off, publish the store on your domain with HTTPS, and agree the support arrangement after launch.",
+        "",
+        "Limits: Only the products and features you confirm are built; nothing is assumed, and sales or search rankings are never guaranteed. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; sign in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;

@@ -1,3 +1,4 @@
+/* AICSL V299 (live V298 Online Store Development audit 2026-12-15: 7 steps, payment gateway details input, missing owner lock and never-send warning. Canonical Online Store flow; cache-bust v299. Not live until pushed+propagated verified.) */
 /* AICSL V298 (live V297 iOS App Development audit 2026-12-15: IOS capitalisation, dash steps, provider leak, certificate input. Canonical iOS flow; cache-bust v298. Not live until pushed+propagated verified.) */
 /* AICSL V297 (live V296 Cross-platform App retest 2026-12-15: contact fragment in step, US colors, assumed features. Canonical trigger widened; cache-bust v297. Not live until pushed+propagated verified.) */
 /* AICSL V296 (live V295 Cross-platform App generic audit 2026-12-15: contact in step, assumed features, payment-details input. Generic cross-platform build questions always use the canonical flow; cache-bust v296. Not live until pushed+propagated verified.) */
