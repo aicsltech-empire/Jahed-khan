@@ -1,3 +1,4 @@
+/* AICSL V283 (live V282 Data Warehouse generic audit 2026-12-14: planned-setup/starting-example weakening, dangling fragment, missing step number, label step titles, slash wording. Whole class fixed; cache-bust v283. Not live until pushed+propagated verified.) */
 /* AICSL V282 (live V281 Fleet Tracking retest 2026-12-14: prototype scope/sample vehicles/platform concept wording, handover without training/written sign-off. Whole class fixed; cache-bust v282. Not live until pushed+propagated verified.) */
 /* AICSL V281 (live V280 Fleet Tracking retest 2026-12-14: summary grammar 'is the Fleet Tracking & Management' and stray 'To start,' fragment ending Step 7. Whole class fixed; cache-bust v281. Not live until pushed+propagated verified.) */
 /* AICSL V280 (live V279 Fleet Tracking generic retest 2026-12-14: generic 'service you asked about' summary, Step 1 service-name title prefix, no training/sign-off ending, access/data slash. Whole class fixed; cache-bust v280. Not live until pushed+propagated verified.) */
@@ -376,6 +377,13 @@
     /* V282: weakened prototype/sample/concept wording + missing
        training/sign-off in a build answer. */
     if (/\bprototype scope\b|\bplatform concept\b|\bsample (?:vehicles|answers)\b|\bsample or provider data\b/i.test(r)) return true;
+    /* V283: planned-setup/starting-example weakening, dangling
+       fragment, missing step number, label step titles, slash wording. */
+    if (/\ba planned [^\n]{2,80}? setup\b|\bstarting example\b|\bin step\s*[.,]/i.test(r)) return true;
+    if (/^[^\n]*,\s+(all|and|or)\s*$/im.test(r)) return true;
+    if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
+    if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
+    if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
     var steps282 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
     if (steps282.length >= 6 && steps282.some(function (l) { return /handover/i.test(l); }) &&
         !/\btraining\b/i.test(r) && !/written sign-off/i.test(r)) return true;
@@ -3555,6 +3563,39 @@
       else if (/\n+Limits:/.test(r)) r = r.replace(/\n+Limits:/, "\n" + step272 + "\n\nLimits:");
       else r = r + "\n" + step272;
     }
+    /* V283: real-service wording + fragments (live V282 Data Warehouse). */
+    (function () {
+      var svc283 = "";
+      try { if (typeof serviceName === "function") svc283 = String(serviceName(null) || ""); } catch (e283) { svc283 = ""; }
+      r = r.replace(/\ba planned ([A-Z][^.,\n]{2,70}?) setup\b/g, "the $1 service");
+      r = r.replace(/\bwith a Specialist AI:\s*([^.,\n]+?) draft reviewed by you before use\b/gi,
+                    "and a specialist AI draft for $1, reviewed by you before use");
+      r = r.replace(/\bstarting example (?=\d)/gi, "starting at ");
+      r = r.replace(/\bstarting example for\b/gi, "as a starting point for");
+      r = r.replace(/\bstarting example\./gi, "as a starting point.");
+      r = r.replace(/\bstarting example\b/gi, "starting point");
+      r = r.replace(/\bin step\s*\./gi, "in the earlier step.");
+      r = r.replace(/\bin step\s*,/gi, "in the earlier step,");
+      /* dangling conjunction fragment at end of a line */
+      r = r.replace(/,\s+(all|and|or)\.?\s*(\n|$)/gi, ".$2");
+      /* institution slash wording -> or (technical pairs kept) */
+      r = r.replace(/\b(school|clinic)\/(school|clinic)\b/gi, "$1 or $2");
+      /* label-only step titles + title repeated at body start */
+      var lines283 = r.split("\n").map(function (l) {
+        var m = l.match(/^(\d+[.)]\s+)([^:\n]{2,80}):\s*(.*)$/);
+        if (!m) return l;
+        var title = m[2].trim(), body = m[3];
+        if (/^Specialist AI$/i.test(title)) { title = "Specialist AI support"; body = body.replace(/^[^:\n]{2,80}:\s*/, ""); }
+        else if (/^Specialist AI:/i.test(title)) title = "Specialist AI support";
+        else if (svc283 && title.toLowerCase() === svc283.toLowerCase()) title = "Scope and setup";
+        if (body.toLowerCase().indexOf(title.toLowerCase()) === 0) {
+          body = body.slice(title.length).replace(/^[:\s\u2014-]+/, "").replace(/^and\s+/i, "");
+          if (body) body = body.charAt(0).toUpperCase() + body.slice(1);
+        }
+        return m[1] + title + ": " + body;
+      });
+      r = lines283.join("\n");
+    })();
     return r;
   }
 
