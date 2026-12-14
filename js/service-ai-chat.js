@@ -1,3 +1,4 @@
+/* AICSL V288 (live V287 Ethical Hacking retest 2026-12-14: lowercase Inputs bullets, such-as capital, reporting citing retest results before retest. Whole class fixed; cache-bust v288. Not live until pushed+propagated verified.) */
 /* AICSL V287 (live V286 Ethical Hacking retest 2026-12-14: a-agreed article grammar, lowercase verb after step-title colon, stacked double step title. Whole class fixed; cache-bust v287. Not live until pushed+propagated verified.) */
 /* AICSL V286 (live V284 Ethical Hacking generic audit 2026-12-14: comma-period punctuation, Specialist AI label inside a step, missing owner delivery-lock and one-time-codes warning, lowercase prototype wording. Whole class fixed; cache-bust v286. Not live until pushed+propagated verified.) */
 /* AICSL V284 (live V283 Data Warehouse generic retest 2026-12-14: truncated business email, starting-example rules, sample export wording, lowercase after step colon. Whole class fixed; cache-bust v284. Not live until pushed+propagated verified.) */
@@ -387,6 +388,11 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V288: Inputs bullet polish, such-as capital, early retest results. */
+    if (/(^|\n)Inputs[^\n]*:\n[•\-]\s+[a-z]/.test(r)) return true;
+    if (/\bsuch as:\s+[A-Z][a-z]/.test(r)) return true;
+    if (/^\d+[.)]\s+Reporting:[^\n]*retest results/im.test(r) &&
+        /^\d+[.)]\s+[^:\n]*retest/im.test(r.split(/^\d+[.)]\s+Reporting:/im)[1] || "")) return true;
     /* V287: article grammar, lowercase after step-title colon,
        stacked double step title. */
     if (/\ba (agreed|authorised|authorized|approved|accepted|existing|exact|operating|online|offline|initial|internal|external|agreed)\b/i.test(r)) return true;
@@ -3695,6 +3701,38 @@
       });
       return l287;
     }).join("\n");
+    /* V288: Inputs bullets capitalised,
+       such-as list normalised, reporting never cites retest results
+       before the retest step (live V287 Ethical Hacking retest). */
+    r = r.replace(/\bsuch as:\s+([A-Z][a-z]+)/g, function (m288, w288) {
+      if (/^(DuckDB|Metabase|Apache|MySQL|PostgreSQL|WhatsApp|Google|Microsoft|Apple|Amazon|Facebook|Instagram|YouTube|Android|Windows|Linux|Python|JavaScript|TypeScript|React|Node|Docker|Kubernetes|GitHub|WordPress|Shopify|Stripe|PayPal)$/.test(w288))
+        return "such as " + w288;
+      return "such as " + w288.charAt(0).toLowerCase() + w288.slice(1);
+    });
+    (function () {
+      var lines288 = r.split("\n");
+      var inInputs288 = false;
+      lines288 = lines288.map(function (l288) {
+        if (/^Inputs\b/.test(l288)) { inInputs288 = true; return l288; }
+        if (/^(Build steps|Steps|Limits|Specifics)\b/.test(l288) || /^\d+[.)]\s+/.test(l288)) inInputs288 = false;
+        if (!inInputs288) return l288;
+        var m288 = l288.match(/^([•\-]\s+)([A-Za-z])(.*)$/);
+        if (!m288) return l288;
+        var body288 = m288[2].toUpperCase() + m288[3];
+        return m288[1] + body288;
+      });
+      /* reporting step must not cite retest results before retest step */
+      var repIdx288 = -1, retIdx288 = -1;
+      lines288.forEach(function (l288, i288) {
+        if (repIdx288 < 0 && /^\d+[.)]\s+Reporting:/i.test(l288)) repIdx288 = i288;
+        else if (repIdx288 >= 0 && retIdx288 < 0 && /^\d+[.)]\s+[^:\n]*\bretest\b/i.test(l288)) retIdx288 = i288;
+      });
+      if (repIdx288 >= 0 && retIdx288 > repIdx288)
+        lines288[repIdx288] = lines288[repIdx288]
+          .replace(/,?\s+and retest results\b/i, "")
+          .replace(/\bretest results,?\s*/i, "");
+      r = lines288.join("\n");
+    })();
     return r;
   }
 
