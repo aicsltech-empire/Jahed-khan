@@ -1,3 +1,4 @@
+/* AICSL V284 (live V283 Data Warehouse generic retest 2026-12-14: truncated business email, starting-example rules, sample export wording, lowercase after step colon. Whole class fixed; cache-bust v284. Not live until pushed+propagated verified.) */
 /* AICSL V283 (live V282 Data Warehouse generic audit 2026-12-14: planned-setup/starting-example weakening, dangling fragment, missing step number, label step titles, slash wording. Whole class fixed; cache-bust v283. Not live until pushed+propagated verified.) */
 /* AICSL V282 (live V281 Fleet Tracking retest 2026-12-14: prototype scope/sample vehicles/platform concept wording, handover without training/written sign-off. Whole class fixed; cache-bust v282. Not live until pushed+propagated verified.) */
 /* AICSL V281 (live V280 Fleet Tracking retest 2026-12-14: summary grammar 'is the Fleet Tracking & Management' and stray 'To start,' fragment ending Step 7. Whole class fixed; cache-bust v281. Not live until pushed+propagated verified.) */
@@ -384,6 +385,11 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V284: truncated email, starting-example/sample-export weakening,
+       lowercase verb after a step-body colon. */
+    if (/[\w.+-]+@gmail\.(?=\s|$)/i.test(r)) return true;
+    if (/\bstarting-example\b|\bsample export\b/i.test(r)) return true;
+    if (/^\d+[.)]\s+[^:\n]{2,80}:[^:\n]{2,80}:\s+[a-z]/m.test(r)) return true;
     var steps282 = r.split("\n").filter(function (l) { return /^\d+[.)]\s+/.test(l); });
     if (steps282.length >= 6 && steps282.some(function (l) { return /handover/i.test(l); }) &&
         !/\btraining\b/i.test(r) && !/written sign-off/i.test(r)) return true;
@@ -3596,6 +3602,30 @@
       });
       r = lines283.join("\n");
     })();
+    /* V284: email integrity + residual weakening wording (live V283
+       Data Warehouse). The business email is never shown truncated. */
+    r = r.replace(/www\.aicsltech\.empire@gmail\.(?=\s|$)/gi,
+                  "www.aicsltech.empire@gmail.com");
+    /* glued truncated fragment after a sentence period: drop it */
+    r = r.replace(/([.!?])aicsltech\.empire@gmail\.(?=\s|$)/gi, "$1");
+    r = r.replace(/\baicsltech\.empire@gmail\.(?=\s|$)/gi,
+                  "www.aicsltech.empire@gmail.com");
+    r = r.replace(/([\w.+-]+@gmail)\.(?=\s+(?:or|and)\b)/gi, "$1.com");
+    r = r.replace(/\bby email to www\.aicsltech\.(?=\s)/gi, "by email");
+    r = r.replace(/\busing starting-example rules\b/gi, "using the agreed rules");
+    r = r.replace(/\bstarting-example (rules|values|alerts?)\b/gi, "agreed $1");
+    r = r.replace(/\bstarting-example\b/gi, "agreed");
+    r = r.replace(/\banything that stays a sample export\b/gi,
+                  "anything that is not part of the handover");
+    r = r.replace(/\bsample export\b/gi, "preview export");
+    /* capitalise the verb after a step-body colon */
+    r = r.split("\n").map(function (l) {
+      if (!/^\d+[.)]\s+/.test(l)) return l;
+      return l.replace(/(:\s+)([a-z])/, function (m, p, c, off, whole) {
+        var before = whole.slice(0, off);
+        return (before.indexOf(":") >= 0) ? p + c.toUpperCase() : m;
+      });
+    }).join("\n");
     return r;
   }
 
