@@ -1,3 +1,4 @@
+/* AICSL V300 (live V299 Online Store retest 2026-12-15: canonical trigger missed 'functional online store' wording. Trigger widened to online store/shop + shopping cart; cache-bust v300. Not live until pushed+propagated verified.) */
 /* AICSL V299 (live V298 Online Store Development audit 2026-12-15: 7 steps, payment gateway details input, missing owner lock and never-send warning. Canonical Online Store flow; cache-bust v299. Not live until pushed+propagated verified.) */
 /* AICSL V298 (live V297 iOS App Development audit 2026-12-15: IOS capitalisation, dash steps, provider leak, certificate input. Canonical iOS flow; cache-bust v298. Not live until pushed+propagated verified.) */
 /* AICSL V297 (live V296 Cross-platform App retest 2026-12-15: contact fragment in step, US colors, assumed features. Canonical trigger widened; cache-bust v297. Not live until pushed+propagated verified.) */

@@ -1,3 +1,4 @@
+/* AICSL V300 (live V299 Online Store retest 2026-12-15: canonical trigger missed 'functional online store' wording. Trigger widened to online store/shop + shopping cart; cache-bust v300. Not live until pushed+propagated verified.) */
 /* AICSL V299 (live V298 Online Store Development audit 2026-12-15: 7 steps, payment gateway details input, missing owner lock and never-send warning. Canonical Online Store flow; cache-bust v299. Not live until pushed+propagated verified.) */
 /* AICSL V298 (live V297 iOS App Development audit 2026-12-15: IOS capitalisation, dash steps, provider leak, certificate input. Canonical iOS flow; cache-bust v298. Not live until pushed+propagated verified.) */
 /* AICSL V297 (live V296 Cross-platform App retest 2026-12-15: contact fragment in step, US colors, assumed features. Canonical trigger widened; cache-bust v297. Not live until pushed+propagated verified.) */
@@ -399,6 +400,16 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V300: 'Inputs I need from you:' heading, hosting-details
+       input, widened Online Store compound trigger. */
+    if (/Inputs I need from you:/i.test(r)) return true;
+    if (/hosting details \(or I can guide/i.test(r)) return true;
+    if (/(Online Store Development|functional online (?:shop|store)|online store)/i.test(r) &&
+        /shopping cart/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        (((r.match(/^\d+[.)]\s+/gm) || []).length < 8) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r))) return true;
     /* V299: payment gateway details input, non-canonical Inputs
        heading, incomplete Online Store answer, missing owner lock
        or never-send warning on a generic Online Store answer. */
@@ -4083,7 +4094,8 @@
        build questions (live V298 audit defects above). Confirmed
        features only; payment stays in the client's own provider
        account and payment details are never requested in chat. */
-    if (/(Online Store Development|functional online shop)/.test(r) &&
+    if (/(Online Store Development|functional online (?:shop|store)|online store)/i.test(r) &&
+        /shopping cart/i.test(r) &&
         /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the Online Store Development service, a complete online store with a product catalogue, shopping cart, checkout and order management, built around the products and features you confirm and tested through the full buying journey before launch.",
