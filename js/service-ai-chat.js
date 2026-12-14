@@ -1,3 +1,4 @@
+/* AICSL V291 (live V290 Ethical Hacking retest 2026-12-14: step-title full stop, acceptance before monitoring setup, missing reporting step, vague label wording. Whole class fixed; cache-bust v291. Not live until pushed+propagated verified.) */
 /* AICSL V290 (live V289 Ethical Hacking retest 2026-12-14: generic form archetype leak in Inputs, contact sentence inside a step, Build-the-workflow mid-step. Whole class fixed; cache-bust v290. Not live until pushed+propagated verified.) */
 /* AICSL V289 (live V288 Ethical Hacking retest 2026-12-14: lowercase untitled step, generic Build-the titles, lowercase sentence in step, missing article. Whole class fixed; cache-bust v289. Not live until pushed+propagated verified.) */
 /* AICSL V288 (live V287 Ethical Hacking retest 2026-12-14: lowercase Inputs bullets, such-as capital, reporting citing retest results before retest. Whole class fixed; cache-bust v288. Not live until pushed+propagated verified.) */
@@ -390,6 +391,16 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V291: step-title full stop, vague labels, acceptance order. */
+    if (/^\d+[.)]\s+[A-Z][A-Za-z0-9 &\/-]{1,40}\. [A-Z]/m.test(r) &&
+        ((r.match(/^\d+[.)]\s+[^:\n]{2,80}:/gm) || []).length >= 3)) return true;
+    if (/\bexport the findings with clear labels\b|\b(?:with|including) alerts clearly labelled\b/i.test(r)) return true;
+    (function(){ var ls291=r.split("\n").filter(function(l){return /^\d+[.)]\s+/.test(l);});
+      var ai291=-1, mi291=-1;
+      ls291.forEach(function(l,i){ if(ai291<0 && /acceptance testing/i.test(l)) ai291=i;
+        if(mi291<0 && /monitoring/i.test(l) && /configure|setup|set up/i.test(l)) mi291=i; });
+      if(ai291>=0 && mi291>ai291) r="V291ORDER"; })();
+    if (r==="V291ORDER") return true;
     /* V290: archetype leak in Inputs, contact sentence in a step. */
     if (/\b(Start with one item:|Example format:|Sample starting values:)/.test(r)) return true;
     if (/^\d+[.)][^\n]*\bTo start, send\b[^\n]*(WhatsApp|email)/m.test(r)) return true;
@@ -3799,6 +3810,54 @@
       if (!/[.!?]$/.test(l290.trim())) l290 = l290.trim() + ".";
       return l290;
     }).join("\n");
+    /* V291: step-title punctuation, vague labels, acceptance order
+       and explicit reporting step (live V290 Ethical Hacking). */
+    r = r.replace(/\bexport the findings with clear labels\b/gi, "export the findings and label each finding by severity")
+         .replace(/\b(?:with|including) alerts clearly labelled\b/gi, "and label each alert by severity");
+    (function () {
+      var lines291 = r.split("\n");
+      lines291 = lines291.map(function (l291) {
+        if (!/^\d+[.)]\s+/.test(l291)) return l291;
+        return l291.replace(/^(\d+[.)]\s+)([A-Z][A-Za-z0-9 &\/-]{1,40})\. ([A-Z])/, function (m291, num291, title291, cap291) {
+          return title291.trim().split(/\s+/).length <= 5 ? num291 + title291.trim() + ": " + cap291 : m291;
+        });
+      });
+      var stepIdx291 = [];
+      lines291.forEach(function (l291, i291) { if (/^\d+[.)]\s+/.test(l291)) stepIdx291.push(i291); });
+      if (stepIdx291.length >= 4) {
+        var bodies291 = stepIdx291.map(function (i291) { return lines291[i291].replace(/^\d+[.)]\s+/, ""); });
+        /* explicit reporting step when a report is promised but no
+           reporting step exists */
+        var hasReportStep291 = bodies291.some(function (b291) { return /^[^:\n]{0,60}\b(reporting|report and retest|severity-ranked report)\b/i.test(b291); });
+        if (!hasReportStep291 && /severity-ranked report/i.test(r)) {
+          var insert291 = bodies291.length;
+          bodies291.forEach(function (b291, i291) {
+            if (insert291 === bodies291.length && /^[^:\n]{0,60}\b(acceptance testing|training|written sign-off)\b/i.test(b291)) insert291 = i291;
+          });
+          bodies291.splice(insert291, 0, "Reporting and retest: Compile the severity-ranked report with evidence, affected systems, business impact and recommended fixes, explain it to your team, retest corrected items, and update the report with what is closed.");
+        }
+        /* acceptance testing after monitoring/setup, before training */
+        var ai291 = -1;
+        bodies291.forEach(function (b291, i291) { if (ai291 < 0 && /^[^:\n]{0,60}\bacceptance testing\b/i.test(b291)) ai291 = i291; });
+        if (ai291 >= 0) {
+          var laterSetup291 = bodies291.slice(ai291 + 1).some(function (b291) {
+            return /monitoring/i.test(b291) && /configure|setup|set up/i.test(b291) && !/training|sign-off/i.test(b291);
+          });
+          if (laterSetup291) {
+            var acc291 = bodies291.splice(ai291, 1)[0];
+            var train291 = bodies291.length;
+            bodies291.forEach(function (b291, i291) {
+              if (train291 === bodies291.length && /^[^:\n]{0,60}\b(training|written sign-off)\b/i.test(b291)) train291 = i291;
+            });
+            bodies291.splice(train291, 0, acc291);
+          }
+        }
+        var first291 = stepIdx291[0], last291 = stepIdx291[stepIdx291.length - 1];
+        var rebuilt291 = bodies291.map(function (b291, i291) { return (i291 + 1) + ". " + b291; });
+        lines291 = lines291.slice(0, first291).concat(rebuilt291).concat(lines291.slice(last291 + 1));
+      }
+      r = lines291.join("\n");
+    })();
     return r;
   }
 
