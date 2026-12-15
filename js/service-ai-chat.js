@@ -1,3 +1,4 @@
+/* AICSL V305 (live V304 Payment Integration Support audit 2026-12-15: 4 generic Inputs, unnumbered provider stage, contact step with truncated domain, assumed thresholds, double comma, credential ambiguity, real-record testing. Canonical payment integration flow; cache-bust v305. Not live until pushed+propagated verified.) */
 /* AICSL V304 (live V303 Restaurant / Retail POS System audit 2026-12-15: 10 Inputs, only 2 steps, generic archetype step, missing written sign-off, assumed thresholds, PIN/access ambiguity. Canonical POS flow; cache-bust v304. Not live until pushed+propagated verified.) */
 /* AICSL V303 (live V302 Booking retest grammar polish: possessive in staff/resource working-days Input; cache-bust v303. Not live until pushed+propagated verified.) */
 /* AICSL V302 (live V301 Booking & Appointment System audit 2026-12-15: 6 Inputs, 9 steps, missing sign-off, owner lock and never-send warning. Canonical Booking flow; cache-bust v302. Not live until pushed+propagated verified.) */
@@ -258,7 +259,7 @@
          delivery is released') are covered by roles/Limits/delivery-lock
          sections, not build steps - parsing them as missing modules
          forced a needless retry live on V193. */
-      .filter(function (x) { return x.length > 1 && x.length < 60 && !/\b(inputs?|step[- ]by[- ]step|build steps?|needed from|photos?|images?|pictures?|alone)\b/.test(x) && !/^(who does what|limits|how delivery is released|delivery release|approvals?|testnet versus mainnet limits|wallet|key security|how ordering|delivery work|ordering and delivery|blockchain prototype|a blockchain prototype|access\/privacy|ordering|delivery|accuracy|accuracy limits|written sign-off|sign-off|privacy|access)$/.test(x) && !/^what are the limits\b/.test(x) && !/\b(thresholds?|alert level|feeding|mortality|connectivity|power limits|quotation|amounts?|dissolved[- ]oxygen|ph alert)\b/.test(x) && !/^your limits\b/.test(x); })
+      .filter(function (x) { return x.length > 1 && x.length < 60 && !/\b(inputs?|step[- ]by[- ]step|build steps?|needed from|photos?|images?|pictures?|alone)\b/.test(x) && !/^(who does what|limits|how delivery is released|delivery release|approvals?|testnet versus mainnet limits|wallet|key security|how ordering|delivery work|ordering and delivery|blockchain prototype|a blockchain prototype|access\/privacy|ordering|delivery|accuracy|accuracy limits|written sign-off|sign-off|privacy|access)$/.test(x) && !/^what are the limits\b/.test(x) && !/^what (?:will|would) you build\b/.test(x) && !/^what do you need\b/.test(x) /* V305: generic plan-question clauses are not coverage modules */ && !/\b(thresholds?|alert level|feeding|mortality|connectivity|power limits|quotation|amounts?|dissolved[- ]oxygen|ph alert)\b/.test(x) && !/^your limits\b/.test(x); })
       .map(function (x) {
         x = x.replace(/^a\s+/, "").replace(/\s+(from|to)\s+.*$/, "").trim();
         if (/^sample tracking\b/.test(x)) return "sample tracking";
@@ -404,6 +405,27 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V305: Payment Integration Support answer with generic
+       Inputs, wrong Inputs/step counts, missing Build steps
+       heading, written sign-off, owner lock or never-send
+       warning, unnumbered provider stage, contact step, assumed
+       thresholds, credential ambiguity or real-record testing. */
+    if (/contact www\.aicsltech\.(?:\s|$)/i.test(r)) return true;
+    if (/hour,,/i.test(r)) return true;
+    if (/Payment Integration Support/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /Your current records, catalogue and data format|Devices, interfaces and existing systems where relevant/i.test(r) ||
+         /using merchant credentials/i.test(r) ||
+         /acceptance testing with real records/i.test(r) ||
+         /\b\d+(?:\.\d+)?\s*(?:percent|%|currency units|hours?|retries)\b/i.test(r))) return true;
     /* V304: POS answer with wrong Inputs/step counts, missing
        Build steps heading, written sign-off, owner lock or
        never-send warning, generic archetype step, assumed
@@ -4268,6 +4290,40 @@
         "8. Training, written sign-off and launch: Train your cashiers, waiters and managers on ordering, billing, approvals and daily closing, close with written sign-off, put the till live at your counters, and agree the support arrangement after launch.",
         "",
         "Limits: Only the order types, payment methods, devices and rules you confirm are built; no tax rate, charge, discount limit, stock level or alert threshold is assumed. Card and mobile payment settlement depends on your payment provider, and printer, scanner and drawer behaviour depends on the confirmed device models. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user signs in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V305: canonical Payment Integration Support flow for
+       generic build questions (live V304 audit defects above).
+       Only the provider, payment methods, currencies and rules
+       the client confirms are built; no threshold is assumed,
+       testing uses the provider test mode, and no credential,
+       card detail or account access material is requested. */
+    if (/Payment Integration Support/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Payment Integration Support service, connecting your website, app or checkout to the payment provider you confirm, covering payment request and checkout handover, success, failure and cancellation callbacks, refund and settlement records, transaction monitoring and failure handling, built around the provider, payment methods, currencies and rules you confirm.",
+        "",
+        "Inputs:",
+        "- The business name and the website, app or checkout where payments must be taken, with the order or invoice record each payment must match",
+        "- The payment provider you confirm, or the providers you want compared, and whether your provider account with that provider is already approved, applied for or not yet started; account approval stays with the provider",
+        "- The payment methods you confirm customers must be offered, such as card, mobile banking or bank transfer, and the currencies you confirm must be accepted, with no method or currency assumed",
+        "- Your confirmed payment rules: when an order counts as paid, how part payment or payment on delivery is handled if you confirm either, and what the customer sees on success, failure and cancellation",
+        "- Your confirmed refund, cancellation and chargeback rules, including who may approve a refund and what record must be kept for each one",
+        "- Your settlement and reporting needs: how provider settlements must be matched to paid orders, which reports you need, and who receives mismatch or failure alerts, at the levels you confirm with no threshold assumed",
+        "- The user roles you confirm, such as owner, manager, accountant or support staff, and what each role may view or approve; the provider account is connected by you through the authorised sign-in route, and no password, API key or card detail is ever sent in this chat",
+        "- Your acceptance criteria: the successful payment, failed payment, cancelled payment, refund and settlement-matching flows that must pass in the provider test mode before you accept delivery",
+        "",
+        "Build steps:",
+        "1. Scope and payment rules setup: Confirm the checkout, provider, payment methods, currencies, paid-order rules, refund rules and reporting needs with you, then set up the payment structure and user roles.",
+        "2. Provider connection in test mode: Connect the confirmed provider in its provider test mode, with the account connected by you through the authorised sign-in route, and check that a test payment request returns a valid provider reference and payment status.",
+        "3. Checkout payment flow: Build the customer checkout handover linking the order record, amount and currency to the provider payment request, so the amount shown to the customer always matches the order record before payment is submitted.",
+        "4. Callback and webhook handling: Build success, failure and cancellation callback handling with signature verification and idempotency tied to the order, so a repeated callback never credits the same order twice and a failed payment leaves the order unpaid.",
+        "5. Refund and settlement reconciliation: Build refund request and status records, chargeback notices and settlement matching, so provider settlement totals are matched to paid orders and any mismatch is reported at the levels you confirm.",
+        "6. Security, roles and failure handling: Use the provider hosted payment page or hosted fields so raw card data is never stored in your system, restrict refund and payment review actions by the roles you confirm, and record decline, timeout and incomplete-payment reasons for follow-up.",
+        "7. Test-mode journey testing: Test complete successful, failed, cancelled and refunded payment journeys and settlement matching in the provider test mode, fix defects found, and retest until your acceptance criteria pass before real customer payments are taken.",
+        "8. Training, written sign-off and launch: Train your team on payment review, refunds and settlement reports, close with written sign-off, switch the confirmed provider account to live mode with you, and agree the support arrangement after launch.",
+        "",
+        "Limits: Only the provider, payment methods, currencies and rules you confirm are built; no fee, retry count, alert level or settlement threshold is assumed, and provider account approval, fees and settlement timing stay with your payment provider. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user signs in only through the agreed authorised route, and card details are entered only on the provider hosted payment page. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
