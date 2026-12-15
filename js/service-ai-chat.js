@@ -1,3 +1,4 @@
+/* AICSL V303 (live V302 Booking retest grammar polish: possessive in staff/resource working-days Input; cache-bust v303. Not live until pushed+propagated verified.) */
 /* AICSL V302 (live V301 Booking & Appointment System audit 2026-12-15: 6 Inputs, 9 steps, missing sign-off, owner lock and never-send warning. Canonical Booking flow; cache-bust v302. Not live until pushed+propagated verified.) */
 /* AICSL V301 (live V300 Marketplace Platform audit 2026-12-15: wrong-service Inputs, assumed commission, real-payment validation. Canonical Marketplace flow; cache-bust v301. Not live until pushed+propagated verified.) */
 /* AICSL V300 (live V299 Online Store retest 2026-12-15: canonical trigger missed 'functional online store' wording. Trigger widened to online store/shop + shopping cart; cache-bust v300. Not live until pushed+propagated verified.) */
@@ -4197,7 +4198,7 @@
         "",
         "Inputs:",
         "- The business name and what customers book, such as services, rooms, tables, classes or consultations, with the duration of each and any price you confirm should be shown",
-        "- Your opening hours and time zone, the staff or resource list, and each staff member or resource working days, hours and planned closures",
+        "- Your opening hours and time zone, the staff or resource list, and each staff member's or resource's working days, hours and planned closures",
         "- Your confirmed booking rules: slot length, buffer time between bookings, how far ahead customers may book, the latest booking and cancellation times, rescheduling rules and the maximum bookings per slot",
         "- Your branding files, such as logo, colours and fonts, the Bengali or English language choice for the screens, and any existing website or domain name the booking page should connect to",
         "- The customer details each booking must collect, which fields are optional, and your privacy and data-retention rules for booking records, written exactly as customers should see them",
