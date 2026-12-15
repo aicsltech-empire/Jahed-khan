@@ -1,3 +1,4 @@
+/* AICSL V322 (live V321 AI Automation Workflow audit 2026-12-16: 6 bullet Inputs, Steps heading 9 steps, assumed systems/IDs/roles/retry threshold, internal tool steps, generic authorised-access Limits. Canonical automation workflow flow; cache-bust v322. Not live until pushed+propagated+verified.) */
 /* AICSL V321 (live V320 AI Chatbot & Assistant audit 2026-12-15: service unnamed, 7 bullet Inputs, Steps heading, assumed documents/catalogue/channels/roles/languages, internal tool steps, generic authorised-access Limits. Canonical chatbot flow; cache-bust v321. Not live until pushed+propagated+verified.) */
 /* AICSL V320 (live V319 Desktop Software audit 2026-12-15: service unnamed, bullet Inputs, Steps heading, assumed Windows/roles/database/import/records, no sync or installer step, provider step, generic authorised-access Limits. Canonical desktop flow; cache-bust v320. Not live until pushed+propagated+verified.) */
 /* AICSL V319 (live V318 Legacy Software Modernization audit 2026-12-15: service unnamed, 7 Inputs, Steps heading with 7 steps, assumed repository/database/records/roles/cutover, provider step, sign-off not written, generic authorised-access Limits. Canonical legacy flow; cache-bust v319. Not live until pushed+propagated+verified.) */
@@ -422,6 +423,25 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V322: AI Automation Workflow answer with wrong Inputs/step
+       counts, missing Build steps heading, written sign-off,
+       owner lock or never-send warning, generic
+       authorised-access wording, assumed systems, record IDs,
+       roles, approval queue or retry threshold, real-account
+       testing, or internal automation tool steps. */
+    if (/AI Automation Workflow/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /CRM contact IDs|order IDs, invoice IDs|approval queue|operator as workflow runner|3 attempts at 1, 5, and 15 minutes|your real connected account|real records and users|OTP codes/i.test(r) ||
+         /n8n|LangGraph/i.test(r))) return true;
     /* V321: AI Chatbot & Assistant answer with wrong Inputs/step
        counts, missing Build steps heading, written sign-off,
        owner lock or never-send warning, generic
@@ -4990,6 +5010,41 @@
         "8. Launch, acceptance testing and written sign-off: Run the acceptance checks with your team on the confirmed channels, fix and retest defects found, hand over the documentation you confirmed and train your team on keeping sources current, and release only after your written sign-off.",
         "",
         "Limits: A chat assistant can only answer from the sources and rules you confirm, so a wrong, outdated or missing source cannot be promised to produce a correct answer, and a channel, language or action that is never confirmed cannot be promised to work. Channel and connected-system behaviour depends on the access you confirm and on those services staying available. Only the sources, channels, languages, roles and actions you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V322: canonical AI Automation Workflow flow for generic
+       build questions (live V321 audit defects above). Process
+       and scope are confirmed first; only the triggers,
+       systems, data, decisions, roles and failure rules the
+       client confirms are built, nothing about the business
+       is assumed, and internal build tools are never
+       client-facing steps. */
+    if (/AI Automation Workflow/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the AI Automation Workflow service, where only the repeated process you confirm is automated, step by step, with a person checking the result wherever you confirm a check is needed. The process, scope and acceptance criteria are agreed with you first, before anything is built.",
+        "",
+        "Inputs:",
+        "- Which outcome you confirm for the first version: the exact repeated process to automate, what a finished result looks like, the tasks it must not do, and anything recorded as out of scope, with no system or channel assumed for you",
+        "- What starts it, only as you confirm: the event, schedule or manual start that begins each run, how often it may run, and what must happen when the same item arrives twice, with no trigger assumed",
+        "- The systems it touches, only the ones that exist and you confirm: each source and destination, who owns each one and may authorise its use, and what must happen when a system is unavailable, with no connected app assumed",
+        "- The data it may use, only as you confirm: the fields it may read or write, how each item is identified, what must never be copied or sent, and how long run records are kept, with no record type or identifier assumed and no private record sent in this chat",
+        "- The decision and approval rules you confirm: each choice the workflow may make on its own, each result a person must check before it is used or sent, who that person is, and what happens when no one responds, with no approval step assumed for you",
+        "- The users and access rules you confirm: who may start, pause, view or change the workflow, what each person may see, and how each person signs in, with no role assumed for you",
+        "- The failure rules you confirm: what counts as a failure, whether a failed run may be tried again and how many times, who is told and how, and when the workflow must stop instead of continuing, with no retry count or timing assumed for you",
+        "- Your acceptance rules: the example cases that must pass, including a failure case and a duplicate case, the systems and devices to check on, the documentation and training your team needs, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and process setup: Confirm the process, exclusions, triggers, systems and acceptance criteria with you before any building begins, and record them as the agreed scope.",
+        "2. Process mapping, only as confirmed: Map each step of the confirmed process in order, marking every decision, human check and stopping point, and agree the map with you before the full build.",
+        "3. Connections, only as confirmed: Connect only the systems you confirmed, using the access you authorise through the secure route agreed after owner review, and check each connection with test items before real work depends on it.",
+        "4. Workflow build: Build the agreed steps, data handling and run records so each run can be traced from start to result, and check that an item arriving twice does not produce the result twice where you confirmed it must not.",
+        "5. Decision and approval checks, only if in scope: If human checks are in scope, hold only the results you confirmed for the person you confirmed, and check that an edited or refused result is never used or sent as if it had been approved.",
+        "6. Failure handling, only as confirmed: Set up only the retry, stopping and alert rules you confirmed, and check that a failed run is recorded, reported to the person you confirmed, and never silently treated as a success.",
+        "7. Testing and security checks: Test your confirmed example cases with test items, including failure, duplicate and unavailable-system cases, check that private data never appears where it should not, and fix and retest anything that fails.",
+        "8. Launch, acceptance testing and written sign-off: Run the acceptance checks with your team on the confirmed systems, fix and retest defects found, hand over the documentation you confirmed and train your team on pausing and checking runs, and release only after your written sign-off.",
+        "",
+        "Limits: An automation can only follow the process, data and rules you confirm, so a step, system or decision that is never described cannot be promised to work, and a wrong rule confirmed by you will be followed until it is changed. Connected-system behaviour depends on the access you confirm and on those services staying available. Only the triggers, systems, data, decisions, roles and failure rules you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
