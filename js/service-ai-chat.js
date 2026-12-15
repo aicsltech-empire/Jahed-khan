@@ -1,3 +1,4 @@
+/* AICSL V308 (live V307 Progressive Web App (PWA) audit 2026-12-15: 7 Inputs, Steps heading, assumed cache and performance thresholds, spliced truncated contact line. Canonical PWA flow; cache-bust v308. Not live until pushed+propagated verified.) */
 /* AICSL V307 (live V306 Inventory retest returned POS canonical: broad POS trigger overwrote inventory answer. POS canonical guarded against exact Inventory & Order Management name; cache-bust v307. Not live until pushed+propagated verified.) */
 /* AICSL V306 (live V305 Inventory & Order Management audit 2026-12-15: assumed example thresholds, Steps heading, real-record validation, comma splice. Canonical inventory and order flow; cache-bust v306. Not live until pushed+propagated verified.) */
 /* AICSL V305 (live V304 Payment Integration Support audit 2026-12-15: 4 generic Inputs, unnumbered provider stage, contact step with truncated domain, assumed thresholds, double comma, credential ambiguity, real-record testing. Canonical payment integration flow; cache-bust v305. Not live until pushed+propagated verified.) */
@@ -407,6 +408,25 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V308: Progressive Web App (PWA) answer with wrong
+       Inputs/step counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning, assumed cache
+       or performance thresholds, spliced contact line or generic
+       authorised-access wording. */
+    if (/starting point (?:cache limit|target)/i.test(r)) return true;
+    if (/Progressive Web App \(PWA\)/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /\b\d+(?:\.\d+)?\s*(?:pages|MB)\b[^.\n]*(?:cache|images)/i.test(r) ||
+         /\btarget of \d+ or higher\b/i.test(r))) return true;
     /* V306: Inventory & Order Management answer with wrong
        Inputs/step counts, missing Build steps heading, written
        sign-off, owner lock or never-send warning, assumed
@@ -4379,6 +4399,40 @@
         "8. Training, written sign-off and launch: Train your team on stock entry, order handling, counts and reports, close with written sign-off, launch location by location as you confirm, and agree the support arrangement after launch.",
         "",
         "Limits: The system records the quantities and movements your team enters and confirms. It cannot physically count stock, weigh items or verify quality inside a sealed box, and barcode accuracy depends on label quality, device compatibility and correct SKU assignment. Alerts depend on the levels and dates you confirm and on stock records being updated promptly, and entry during power or internet loss depends on the devices and connection you provide. Only the locations, catalogue, rules and alert levels you confirm are built, with no threshold assumed. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user signs in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V308: canonical Progressive Web App (PWA) flow for
+       generic build questions (live V307 audit defects above).
+       Only the pages, offline records, cache rules, sync rules
+       and notification categories the client confirms are
+       built; no cache limit or performance target is assumed
+       and no credential or access material is requested. */
+    if (/Progressive Web App \(PWA\)/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Progressive Web App (PWA) service, turning the website or web app you confirm into an installable app-like experience with a web app manifest, service worker caching, offline access to the records you confirm, background sync for queued submissions and, only if you confirm them, push notifications, built around the pages, data and rules you confirm.",
+        "",
+        "Inputs:",
+        "- The business or app name, the short name shown under the home-screen icon, and the theme and background colours you confirm for the manifest and splash screen",
+        "- Your logo and icon artwork, or confirmation that icons must be prepared from your existing logo, so install icons can be produced in the sizes and maskable form browsers require",
+        "- The existing website or web app to be converted, or the pages and routes you confirm must be included, with which pages form the app shell that must open offline and which pages always need a live connection",
+        "- The records that must remain available offline, such as catalogue entries, order lists or profile fields, with the fields for each record and how often each record changes, so offline storage matches your real data",
+        "- Your confirmed cache rules: what may be cached, how long cached content may be kept, when it must refresh, and any content that must never be cached, with no cache size or page limit assumed",
+        "- Your confirmed offline submission rules: which forms may be queued while offline, what the user sees while a submission is queued, and how a conflict is handled if the same record changed on the server before sync",
+        "- Whether push notifications are wanted, and if so the notification categories and approved message wording you confirm, plus the user roles you confirm and which records each role may view offline; each user signs in only through the agreed authorised route, and no password or access material is ever sent in this chat",
+        "- Your acceptance criteria: the install, offline reload, offline record, queued submission, sync, update and notification flows that must pass on the devices and browsers you confirm before you accept delivery",
+        "",
+        "Build steps:",
+        "1. Scope and offline rules setup: Confirm the pages, app shell, offline records, cache rules, queued submission rules, notification categories and user roles with you, then set up the PWA structure.",
+        "2. Manifest and install setup: Build the web app manifest with the confirmed name, short name, start page, display mode, colours and icons, serve everything over HTTPS, and check that supported browsers offer installation and the installed icon and name are correct.",
+        "3. Service worker and app shell caching: Register the service worker, cache the app shell and the assets you confirm under your confirmed cache rules, remove old cache versions on update, and show a clear offline fallback for pages that are not cached.",
+        "4. Offline data storage: Store the confirmed offline records in browser storage with a record identifier and last-updated time, refresh them when a connection is available, and keep records belonging to a signed-out user from being shown to the next user.",
+        "5. Background sync and conflict handling: Queue the confirmed form submissions while offline, show their queued state to the user, send each queued submission once when connectivity returns, and apply your confirmed conflict rule if the server record changed meanwhile.",
+        "6. Update and notification handling: Prompt the user or apply the new version on reload when an updated service worker is ready, and, only if you confirmed notifications, request permission after a user action, store each subscription against the signed-in user, and leave core app use fully available if permission is refused.",
+        "7. Device and browser testing: Test install, offline reload, offline records, queued submission and sync, cache update and notification permission on the devices and browsers you confirm, including a physical Android phone where you confirm one is available, fix defects found, and retest until your acceptance criteria pass.",
+        "8. Training, written sign-off and launch: Train your team on publishing updates, checking offline behaviour and handling queued submissions, close with written sign-off, launch on your confirmed domain, and agree the support arrangement after launch.",
+        "",
+        "Limits: Install prompts, push notifications and background sync depend on the browser and device each visitor uses, so behaviour differs between Android, desktop and Apple devices and some features may be unavailable on older browsers. Cached content can be cleared by the browser or the user, offline records are only as current as the last successful sync, and a queued submission reaches the server only after connectivity returns. Only the pages, offline records, cache rules and notification categories you confirm are built, with no cache limit or performance target assumed. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user signs in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
