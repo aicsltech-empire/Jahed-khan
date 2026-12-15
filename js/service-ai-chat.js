@@ -1,3 +1,4 @@
+/* AICSL V320 (live V319 Desktop Software audit 2026-12-15: service unnamed, bullet Inputs, Steps heading, assumed Windows/roles/database/import/records, no sync or installer step, provider step, generic authorised-access Limits. Canonical desktop flow; cache-bust v320. Not live until pushed+propagated+verified.) */
 /* AICSL V319 (live V318 Legacy Software Modernization audit 2026-12-15: service unnamed, 7 Inputs, Steps heading with 7 steps, assumed repository/database/records/roles/cutover, provider step, sign-off not written, generic authorised-access Limits. Canonical legacy flow; cache-bust v319. Not live until pushed+propagated+verified.) */
 /* AICSL V318 (live V317 API Development & Integration audit 2026-12-15: service unnamed, Steps heading with 5 steps, assumed systems/auth/thresholds, provider step, no written sign-off, generic authorised-access Limits. Canonical API flow; cache-bust v318. Not live until pushed+propagated verified.) */
 /* AICSL V317 (live V316 ERP / Operations System audit 2026-12-15: ERP & Business Management Suite naming drift, Steps heading, assumed modules, opening balances and migration, Specifics examples paragraph, generic authorised-access Limits. Canonical ERP flow; cache-bust v317. Not live until pushed+propagated verified.) */
@@ -420,6 +421,25 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V320: Desktop Software answer with wrong Inputs/step
+       counts, missing Build steps heading, written sign-off,
+       owner lock or never-send warning, generic
+       authorised-access wording, assumed operating system,
+       roles, database, import, backup, export or records, or
+       internal AI provider steps. */
+    if (/Desktop Software/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /the Windows computer to be used|applicable Windows device interface|customer ledger entries|owner, operator, and accountant roles|scheduled local backup|Local Database and Import Module/i.test(r) ||
+         /Workers AI Llama|Gemini free tier|Qwen2\.5-Coder|CodeLlama/i.test(r))) return true;
     /* V319: Legacy Software Modernization answer with wrong
        Inputs/step counts, missing Build steps heading, written
        sign-off, owner lock or never-send warning, generic
@@ -4881,6 +4901,41 @@
         "8. Acceptance testing, changeover and written sign-off: Run the acceptance checks with your team, fix and retest defects found, hand over the documentation you confirmed and train your team, change over only by the method and timing you confirmed with a way back agreed first, and release only after your written sign-off.",
         "",
         "Limits: Modernisation can only preserve the behaviour, records and rules you confirm, so a part, calculation or connection that is never described cannot be rebuilt or checked, and anything outside the agreed scope needs a separate agreement. Where source code, documentation or data access does not exist or cannot be authorised, some behaviour may only be recoverable by observation, and no identical replacement, zero downtime or third-party approval is promised. Only the parts, data, roles and changeover method you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V320: canonical Desktop Software flow for generic build
+       questions (live V319 audit defects above). Scope and
+       target computers are confirmed first; only the records,
+       roles, devices, offline or sync behaviour and outputs
+       the client confirms are built, nothing about the
+       operating system or business is assumed, and internal
+       build tools are never client-facing steps. */
+    if (/Desktop Software/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Desktop Software service, where software for the computers you confirm is built around the tasks, records and outputs you agree first, installed and checked on a computer like yours before release. The scope, target computers and acceptance criteria are agreed with you first, before anything is built.",
+        "",
+        "Inputs:",
+        "- Which outcome you confirm for the first version: the exact tasks the software must do, what it must not do, and anything recorded as out of scope, with no task or record type assumed for you",
+        "- The computers it must run on, only as you describe them: how many, the operating system and version on each, available storage and memory where known, and whether each computer is used by one person or shared, with no operating system assumed",
+        "- The records and calculations involved, only the ones you confirm: what each record holds, how identifiers are formed, the rules for totals, duplicates and cancelled entries, and the expected volume only where you can state it, without sending real customer records in this chat",
+        "- What exists to move from, only where it exists: current files, spreadsheets, registers or programs, their formats and column headings, and who owns them and may authorise their use, with no import assumed and missing items recorded honestly",
+        "- The users and access rules you confirm: whether sign-in is needed at all, the roles that actually exist, what each role may view, create, change, delete, print or export, and how each person signs in, with no role assumed for you",
+        "- The devices and printed output, only the ones you confirm: each printer, scanner or other device by model where known, the paper sizes and layouts needed, and what must happen when a device is offline or disconnected, with no device assumed",
+        "- How it must behave without internet and between computers, only as you confirm: whether it must work fully offline, whether records must move or sync between computers and by what method, and the backup, restore and export formats you need, with no sync, cloud service or backup schedule assumed",
+        "- Your installation and acceptance rules: who may install and update it, how updates reach each computer, the exact checks that must pass unaided on your own computer, the documentation and training your team needs, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and target setup: Confirm the tasks, record types, target computers, exclusions and acceptance criteria with you before any building begins, and record them as the agreed scope.",
+        "2. Screens and workflow design: Design the screens, fields, calculations and printed layouts for only the tasks you confirmed, and agree them with you before the full build, so nothing is built around records you never asked for.",
+        "3. Core software, only as confirmed: Build the agreed screens, record handling, search and calculations, with sign-in and access rules set up only if you confirmed them and only for the roles you confirmed.",
+        "4. Existing data, only if in scope: If moving existing data is in scope, import only the files and fields you confirmed into a test copy first, check counts and sample records against the source, and list every rejected row with its reason before real data is touched.",
+        "5. Devices and printing, only if in scope: If devices or printed output are in scope, connect only the devices you confirmed, set the agreed layouts, and check correct behaviour when a device is offline, disconnected or out of paper.",
+        "6. Offline, sync, backup and export, only as confirmed: Set up only the offline behaviour, movement or sync between computers, backup and restore, and export formats you confirmed, and check that a restored backup returns the records it should.",
+        "7. Testing and security checks: Test every confirmed task with test records on a computer like yours, including invalid input, refused access and a device or file being unavailable, check that private data never appears where it should not, and fix and retest anything that fails.",
+        "8. Installer, acceptance testing and written sign-off: Prepare the installer and update method you confirmed, run the acceptance checks with your team on your own computer, fix and retest defects found, hand over the documentation you confirmed and train your team, and release only after your written sign-off.",
+        "",
+        "Limits: Desktop software can only run on the computers, operating system versions and devices it is built and checked for, so a different computer, an unconfirmed device or a task that is never described cannot be promised to work. Sync between computers, cloud services and third-party device behaviour depend on the method and access you confirm, and no identical behaviour on untested hardware is promised. Only the tasks, records, roles, devices and offline or sync behaviour you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
