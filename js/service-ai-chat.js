@@ -1,3 +1,4 @@
+/* AICSL V306 (live V305 Inventory & Order Management audit 2026-12-15: assumed example thresholds, Steps heading, real-record validation, comma splice. Canonical inventory and order flow; cache-bust v306. Not live until pushed+propagated verified.) */
 /* AICSL V305 (live V304 Payment Integration Support audit 2026-12-15: 4 generic Inputs, unnumbered provider stage, contact step with truncated domain, assumed thresholds, double comma, credential ambiguity, real-record testing. Canonical payment integration flow; cache-bust v305. Not live until pushed+propagated verified.) */
 /* AICSL V304 (live V303 Restaurant / Retail POS System audit 2026-12-15: 10 Inputs, only 2 steps, generic archetype step, missing written sign-off, assumed thresholds, PIN/access ambiguity. Canonical POS flow; cache-bust v304. Not live until pushed+propagated verified.) */
 /* AICSL V303 (live V302 Booking retest grammar polish: possessive in staff/resource working-days Input; cache-bust v303. Not live until pushed+propagated verified.) */
@@ -405,6 +406,23 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V306: Inventory & Order Management answer with wrong
+       Inputs/step counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning, assumed
+       thresholds, real-record validation or comma splice. */
+    if (/movements you confirm, it cannot/i.test(r)) return true;
+    if (/Inventory & Order Management/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /validation with real records|real pending orders/i.test(r) ||
+         /\b\d+(?:\.\d+)?\s*(?:percent|%|units|days?|test SKUs)\b/i.test(r))) return true;
     /* V305: Payment Integration Support answer with generic
        Inputs, wrong Inputs/step counts, missing Build steps
        heading, written sign-off, owner lock or never-send
@@ -4324,6 +4342,40 @@
         "8. Training, written sign-off and launch: Train your team on payment review, refunds and settlement reports, close with written sign-off, switch the confirmed provider account to live mode with you, and agree the support arrangement after launch.",
         "",
         "Limits: Only the provider, payment methods, currencies and rules you confirm are built; no fee, retry count, alert level or settlement threshold is assumed, and provider account approval, fees and settlement timing stay with your payment provider. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user signs in only through the agreed authorised route, and card details are entered only on the provider hosted payment page. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V306: canonical Inventory & Order Management flow for
+       generic build questions (live V305 audit defects above).
+       Only the locations, catalogue, order rules, stock rules
+       and alert levels the client confirms are built; no
+       threshold is assumed and no credential or access material
+       is requested. */
+    if (/Inventory & Order Management/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Inventory & Order Management service, covering product and supplier records, stock balances by location, stock-in, stock-out, transfer and adjustment movements, order capture and status flow, reservation, barcode handling, low-stock and overdue-order alerts and stock and order reports, built around the locations, catalogue and rules you confirm.",
+        "",
+        "Inputs:",
+        "- The business name and the shops, warehouses or storage locations you confirm, with which locations hold stock, receive deliveries and fulfil orders",
+        "- Your product catalogue: SKU, product name, category, unit of measure, barcode value where you confirm one exists, and the location or locations each item is stocked at, with no item or location assumed",
+        "- Your opening stock and recent stock movement records in the format you confirm, such as a spreadsheet or register export, so opening balances can be imported and checked against a physical count you confirm",
+        "- Your supplier records and purchase rules: supplier name, items supplied, lead time as you confirm it, and who may raise and approve a purchase order, with supplier contact details shared only through the agreed route and never in this chat",
+        "- Your confirmed order rules: where orders come from, the order statuses you confirm, when stock is reserved, how part fulfilment, cancellation and returns are handled, and whether back-order is allowed, with no status or rule assumed",
+        "- Your confirmed stock rules: reorder and low-stock alert levels per item or category, overdue-order alert timing, stock adjustment approval, and expiry or batch tracking only where you confirm it is needed, with no alert level assumed",
+        "- The barcode scanner, label printer and devices you confirm will be used, or confirmation that SKU entry will be manual, so scanning and label fields match your actual devices",
+        "- The user roles you confirm, such as owner, manager, warehouse staff or sales staff, what each role may view, add, edit or approve, and your acceptance criteria: the stock-in, order, reservation, alert and report flows that must pass before you accept delivery",
+        "",
+        "Build steps:",
+        "1. Scope and rules setup: Confirm the locations, catalogue structure, order statuses, stock rules, alert levels and user roles with you, then set up the inventory and order structure.",
+        "2. Catalogue and opening stock import: Build product, supplier and location records keyed by SKU with duplicate checks, import opening balances from the format you confirm, and reconcile them against the physical count you confirm before go-live.",
+        "3. Stock movement and reservation: Build stock-in, stock-out, transfer, adjustment and reservation records linked to supplier deliveries and confirmed orders, so available quantity always equals on-hand quantity minus reserved quantity and negative stock is blocked unless you confirm a rule that allows it.",
+        "4. Order capture and status flow: Build order entry with customer, line items by SKU, quantity and the statuses you confirm, so an order cannot be confirmed beyond available stock unless your confirmed back-order rule allows it, and cancellation or return releases reserved stock.",
+        "5. Barcode and label handling: Configure SKU search, barcode entry and label fields for the devices you confirm, so a known barcode opens the correct product record and an unknown barcode is rejected with a clear message.",
+        "6. Alerts and reports: Configure low-stock, reorder and overdue-order alerts at exactly the levels and timing you confirm, with stock balance, movement history, order status and supplier purchase reports for the roles you confirm.",
+        "7. Journey testing and reconciliation: Test complete stock-in, order, packing, delivery, cancellation, return and alert journeys using confirmed test records and a physical count of items you select, fix defects found, and retest until your acceptance criteria pass.",
+        "8. Training, written sign-off and launch: Train your team on stock entry, order handling, counts and reports, close with written sign-off, launch location by location as you confirm, and agree the support arrangement after launch.",
+        "",
+        "Limits: The system records the quantities and movements your team enters and confirms. It cannot physically count stock, weigh items or verify quality inside a sealed box, and barcode accuracy depends on label quality, device compatibility and correct SKU assignment. Alerts depend on the levels and dates you confirm and on stock records being updated promptly, and entry during power or internet loss depends on the devices and connection you provide. Only the locations, catalogue, rules and alert levels you confirm are built, with no threshold assumed. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user signs in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
