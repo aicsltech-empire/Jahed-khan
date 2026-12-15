@@ -1,3 +1,4 @@
+/* AICSL V315 (live V314 CRM System audit 2026-12-15: Steps heading, 7 steps, assumed existing records, email/SMS notifications and integrations, generic authorised-access Limits. Canonical CRM System flow; cache-bust v315. Not live until pushed+propagated verified.) */
 /* AICSL V314 (live V313 SaaS retest 2026-12-15: natural phrasing 'how will you build it for me, step by step' missed the canonical trigger, raw archetype answer showed. Whole-class generic-build trigger broadening; cache-bust v314. Not live until pushed+propagated verified.) */
 /* AICSL V312 (live V311 SaaS Product Development audit 2026-12-15: 6 Inputs, 6 steps, Steps heading, assumed roles, records, billing structure and thresholds, internal provider steps, generic access wording. Canonical SaaS flow; cache-bust v312. Not live until pushed+propagated verified.) */
 /* AICSL V311 (live V310 Custom Business Software audit 2026-12-15: 7 Inputs, Steps heading, assumed records, roles, devices and thresholds, internal tool steps, contact splice, generic access wording. Canonical custom business software flow; cache-bust v311. Not live until pushed+propagated verified.) */
@@ -415,6 +416,24 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V315: CRM System answer with wrong Inputs/step counts,
+       missing Build steps heading, written sign-off, owner
+       lock or never-send warning, generic authorised-access
+       wording, unconditional existing-records/notification/
+       integration assumptions, or internal AI provider steps. */
+    if (/CRM System|CRM & Sales Pipeline/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Existing lead, contact, company and opportunity records to import|Email and SMS notification templates|Existing ERP, accounting, email or calendar systems to integrate/i.test(r) ||
+         /Workers AI Llama|Gemini free tier|Qwen2\.5-Coder|CodeLlama/i.test(r))) return true;
     /* V312: SaaS Product Development answer with wrong
        Inputs/step counts, missing Build steps heading, written
        sign-off, owner lock or never-send warning, generic
@@ -4658,6 +4677,41 @@
         "8. Training, written sign-off and launch: Train your team on administration and support, hand over operating notes and the agreed scope record, launch only after your written sign-off, and agree the support arrangement for corrections, monitoring and later changes.",
         "",
         "Limits: The product can only match the workflows, tenant rules and records you confirm, so a workflow, role or rule that is never described cannot be built or checked, and anything outside the agreed scope needs a separate agreement. Only the roles, plans, integrations and limits you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user creates their own login through the authorised sign-in route. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V315: canonical CRM System flow for generic build
+       questions (live V314 audit defects above). Pipeline
+       scope and visibility rules are confirmed first; only
+       the roles, records, notification channels, reports and
+       integrations the client confirms are built, no existing
+       record set, channel or connected system is assumed,
+       and internal build tools are never client-facing steps. */
+    if (/CRM System|CRM & Sales Pipeline/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the CRM System service, where leads, customers and follow-ups are managed around your confirmed sales process, so every lead, contact and deal sits in one place with a clear next action. The pipeline stages, visibility rules and acceptance checks are agreed with you first, before anything is built.",
+        "",
+        "Inputs:",
+        "- Your sales process: the pipeline stages a deal moves through, the rule for entering and leaving each stage, deal values and currencies, and who may see each pipeline, so the board matches how your team actually sells",
+        "- The people and roles you confirm, such as sales representatives, managers and administrators, and what each role may view, create, change, export and approve, with test accounts only and never real passwords in this chat",
+        "- The lead, contact, company and opportunity records the CRM must keep, with the fields for each record and which fields are required; only the record types you confirm are built, nothing is assumed",
+        "- Where leads come from and how they are handled: the lead sources you confirm, assignment and routing rules, follow-up tasks, activities and reminder rules, so no lead waits without an owner",
+        "- Whether notifications are part of the first version: if they are, only the channels you confirm, such as email or SMS, with your sender details, message wording, and consent and opt-out rules for customers; if they are not, that is recorded as out of scope",
+        "- The sales reports you need to see: the dashboard figures, performance metrics and forecasting rules you confirm, in your own terms, with no target or threshold assumed for you",
+        "- Whether existing records or systems are involved: if you have records to import, their file format, such as CSV or Excel, and the field mapping for each column; if a system such as accounting, email or calendar must connect, which one and the authorised access scope, arranged through a secure channel after owner review and never by sending keys in this chat; if neither applies, that is recorded and none of it is built",
+        "- Your privacy, retention and acceptance rules: who may view or export customer data, how long records are kept before deletion, the exact tasks your team must complete unaided, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Pipeline scope and data rules setup: Confirm the pipeline stages, stage-entry and stage-exit rules, record fields, deal values, currencies, visibility rules, exclusions and acceptance criteria with you before any building begins, and record them as the agreed scope.",
+        "2. Roles, permissions and user accounts: Set up least-privilege access for each confirmed role and invite each user to create their own login, so customer data is visible only to the people you authorised and no passwords are shared with AICSL.",
+        "3. Lead, contact, company and opportunity management: Build lead capture with duplicate checks, assignment and routing, contact and company records, and opportunity tracking through every stage, using only the record types and fields you confirmed.",
+        "4. Pipeline board, tasks and follow-up reminders: Build the visual pipeline board, follow-up tasks and activities, overdue reminders and stage-change history, so every deal shows its stage, owner and next action.",
+        "5. Notifications and sales dashboard, only as confirmed: Build only the notification channels you confirmed, with consent and opt-out handling, and the sales dashboard and forecasting reports from the metrics you confirmed; a channel or report you did not confirm is not built.",
+        "6. Import and integration, only if confirmed: If existing records are in scope, import them with field mapping, validation and a duplicate report, and provide export in the formats you confirmed; if a connected system is in scope, integrate it using only the access scope you authorise, with any keys exchanged through a secure channel agreed after owner review; if neither is in scope, record that and build none of it.",
+        "7. Privacy, security and recovery checks: Check role limits, export permission, audit history, retention and deletion rules, and backup and restore on test data, and fix and retest anything that fails your confirmed rules.",
+        "8. Acceptance testing, training and written sign-off: Test with your team on the devices you confirmed, using test records, covering lead capture, stage movement, reminders, role limits, reports and any confirmed import or connection, fix and retest defects found, train your team, and release only after your written sign-off.",
+        "",
+        "Limits: The CRM can only match the pipeline stages, roles, records and rules you confirm, so a stage, field or rule that is never described cannot be built or checked, and anything outside the agreed scope needs a separate agreement. Dashboard and forecast figures are only as accurate as the records your team enters, and no sales result is promised. Only the notification channels, imports and integrations you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user creates their own login through the authorised sign-in route. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
