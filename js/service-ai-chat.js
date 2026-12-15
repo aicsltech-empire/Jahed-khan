@@ -1,3 +1,4 @@
+/* AICSL V314 (live V313 SaaS retest 2026-12-15: natural phrasing 'how will you build it for me, step by step' missed the canonical trigger, raw archetype answer showed. Whole-class generic-build trigger broadening; cache-bust v314. Not live until pushed+propagated verified.) */
 /* AICSL V312 (live V311 SaaS Product Development audit 2026-12-15: 6 Inputs, 6 steps, Steps heading, assumed roles, records, billing structure and thresholds, internal provider steps, generic access wording. Canonical SaaS flow; cache-bust v312. Not live until pushed+propagated verified.) */
 /* AICSL V311 (live V310 Custom Business Software audit 2026-12-15: 7 Inputs, Steps heading, assumed records, roles, devices and thresholds, internal tool steps, contact splice, generic access wording. Canonical custom business software flow; cache-bust v311. Not live until pushed+propagated verified.) */
 /* AICSL V310 (live V309 App Maintenance & Release Support audit 2026-12-15: 10 Inputs, Steps heading, assumed thresholds, generic access wording, scope defined late. Canonical maintenance/release flow; cache-bust v310. Not live until pushed+propagated verified.) */
@@ -314,8 +315,10 @@
     if (/sample tracking|specimen tracking|chain of custody|sample registration/.test(ql) && !(/chain[- ]of[- ]custody/.test(rl) && /(unique (identifier|ids?)|barcode)/.test(rl) && (!/storage|specimen/.test(ql) || /storage (location|condition)/.test(rl))) && missing.indexOf("sample tracking") < 0) missing.push("sample tracking");
     return missing;
   }
-  function badReply(reply, question) {
+  function badReply(reply, question, service) {
     var r = String(reply || "").trim();
+    /* V314: panel service name seeds canonical guards when the raw reply omits it. */
+    if (service && /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) && r.toLowerCase().indexOf(String(service).toLowerCase()) < 0) r = service + " service. " + r;
     if (unrelatedLimit(r, question)) return true;
     /* V229: raw unavailable/rate-limit fallback must not carry generic
        specifics or omit quotation-only/delivery-lock (live V228). */
@@ -419,7 +422,7 @@
        thresholds, internal AI provider steps, or API-key
        solicitation wording. */
     if (/SaaS Product Development/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
         (((r.match(/^- /gm) || []).length !== 8) ||
          ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
          !/^Inputs:$/m.test(r) ||
@@ -436,7 +439,7 @@
        authorised-access wording, assumed due/alert/discount
        thresholds, internal AI tool steps, or a contact splice. */
     if (/Custom Business Software/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
         (((r.match(/^- /gm) || []).length !== 8) ||
          ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
          !/^Inputs:$/m.test(r) ||
@@ -453,7 +456,7 @@
        authorised-access wording, or assumed crash/ANR/rollout
        thresholds, report counts or record windows. */
     if (/App Maintenance & Release Support/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
         (((r.match(/^- /gm) || []).length !== 8) ||
          ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
          !/^Inputs:$/m.test(r) ||
@@ -473,7 +476,7 @@
        scope, or no hypothesis, core journey or exclusions. */
     if (/API keys location/i.test(r)) return true;
     if (/App (?:Prototype|system) & MVP/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
         (((r.match(/^- /gm) || []).length !== 8) ||
          ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
          !/^Inputs:$/m.test(r) ||
@@ -494,7 +497,7 @@
        authorised-access wording. */
     if (/starting point (?:cache limit|target)/i.test(r)) return true;
     if (/Progressive Web App \(PWA\)/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
         (((r.match(/^- /gm) || []).length !== 8) ||
          ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
          !/^Inputs:$/m.test(r) ||
@@ -512,7 +515,7 @@
        thresholds, real-record validation or comma splice. */
     if (/movements you confirm, it cannot/i.test(r)) return true;
     if (/Inventory & Order Management/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
         (((r.match(/^- /gm) || []).length !== 8) ||
          ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
          !/^Inputs:$/m.test(r) ||
@@ -531,7 +534,7 @@
     if (/contact www\.aicsltech\.(?:\s|$)/i.test(r)) return true;
     if (/hour,,/i.test(r)) return true;
     if (/Payment Integration Support/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
         (((r.match(/^- /gm) || []).length !== 8) ||
          ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
          !/^Inputs:$/m.test(r) ||
@@ -552,7 +555,7 @@
     if (/PIN or login handling|internet connection details/i.test(r)) return true;
     if (/(?:Restaurant \/ Retail POS|POS system|point of sale|menu catalogue|retail product catalogue|kitchen stations)/i.test(r) &&
         !/Inventory & Order Management/i.test(r) /* V307: exact inventory service name wins over broad POS trigger */ &&
-        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
         (((r.match(/^- /gm) || []).length !== 8) ||
          ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
          !/^Inputs:$/m.test(r) ||
@@ -568,7 +571,7 @@
     if (/^Inputs we need from you\s*$/im.test(r)) return true;
     if (/send an order inquiry with your business details/i.test(r)) return true;
     if (/Booking & Appointment System/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
         (((r.match(/^- /gm) || []).length !== 8) ||
          ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
          !/^Inputs:$/m.test(r) ||
@@ -584,7 +587,7 @@
     if (/\d+\s*(?:percent|%)\s+marketplace commission/i.test(r)) return true;
     if (/real payment transaction followed by refund/i.test(r)) return true;
     if (/Marketplace Platform/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
         (((r.match(/^\d+[.)]\s+/gm) || []).length < 8) ||
          !/seller/i.test(r) ||
          !/owner confirms payment and releases it/i.test(r) ||
@@ -595,7 +598,7 @@
     if (/hosting details \(or I can guide/i.test(r)) return true;
     if (/(Online Store Development|functional online (?:shop|store)|online store)/i.test(r) &&
         /shopping cart/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
         (((r.match(/^\d+[.)]\s+/gm) || []).length < 8) ||
          !/owner confirms payment and releases it/i.test(r) ||
          !/never send passwords, API keys or one-time codes/i.test(r))) return true;
@@ -605,7 +608,7 @@
     if (/payment gateway details/i.test(r)) return true;
     if (/What I need from you \(Inputs\)/i.test(r)) return true;
     if (/(Online Store Development|functional online shop)/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
         (((r.match(/^\d+[.)]\s+/gm) || []).length < 8) ||
          !/owner confirms payment and releases it/i.test(r) ||
          !/never send passwords, API keys or one-time codes/i.test(r))) return true;
@@ -624,12 +627,12 @@
     if (/^\d+[.)]\s+[^\n]*(?:send|email|contact)[^\n]*@gmail\.com/im.test(r)) return true;
     if (/payment method details/i.test(r)) return true;
     if (/cross-platform app/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
         ((r.match(/^\d+[.)]\s+/gm) || []).length < 8)) return true;
     /* V295: stacked second-colon title; incomplete Android answer. */
     if (/^\d+[.)]\s+[^:\n]{2,60}:\s+[A-Z][^:\n]{2,60}:\s+[A-Z]/m.test(r)) return true;
     if (/\b(Kotlin|Jetpack Compose|AndroidManifest)\b/.test(r) &&
-        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
         ((r.match(/^\d+[.)]\s+/gm) || []).length < 8)) return true;
     /* V294: stacked double title, label sentence inside a step. */
     if (/^\d+[.)]\s+[^:\n]{2,60}:\s+[A-Z][A-Za-z ]{2,40}\. [A-Z]/m.test(r)) return true;
@@ -1462,7 +1465,7 @@
     return out.length > 25 ? out : "";
   }
 
-  function sanitizeReply(reply, question) {
+  function sanitizeReply(reply, question, service) {
     /* V201: strip catalogue badge mangled into titles and contact CTA sentences inside answers (contact path lives in panel text). */
     /* V252: numeric tuples (cubic-bezier(0.2, 0, 0, 1) for enter) must not
        be read as numbered steps - the final tuple value ', 1) for' matched
@@ -1484,6 +1487,8 @@
        hold, so these are corrected in code, never left to the model. */
     var r = String(reply || "").trim();
     if (!r) return r;
+    /* V314: panel service name seeds canonical guards when the raw reply omits it. */
+    if (service && /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) && r.toLowerCase().indexOf(String(service).toLowerCase()) < 0) r = "What we will build for you is the " + service + " service. " + r;
     /* V229: honest unavailable fallback, whole class - never dress a
        rate-limit/backend failure up with generic specifics bullets, and
        never omit quotation-only + delivery-lock. No invented plan. */
@@ -4189,7 +4194,7 @@
        questions (live V294 audit: single step, stacked title,
        assumed thresholds). Confirmed version only, never assumed. */
     if (/\b(Kotlin|Jetpack Compose|AndroidManifest|Android App)\b/.test(r) &&
-        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
       r = [
         "For your business, we will build the Android App Development service: a native Android app for your business, built with Kotlin and Jetpack Compose, tested on real phones and prepared for release through your own store account.",
         "",
@@ -4220,7 +4225,7 @@
        questions (live V295 audit: contact in step, assumed features,
        payment-details input). Confirmed features only. */
     if (/(cross-platform app|shared app for android and (?:iphone|ios)|one shared app)/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the Cross-platform App service, one shared app for Android and iOS, built around the screens and features you confirm, tested on real Android phones and iPhones and prepared for release through your own store accounts.",
         "",
@@ -4252,7 +4257,7 @@
        only; store account stays the client's own, no certificate or
        account-access material is ever requested. */
     if (/(iOS App Development|native iOS app|SwiftUI)/.test(r) &&
-        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the iOS App Development service, a native iOS app for iPhone and iPad, built around the screens and features you confirm, tested on real devices and prepared for App Store submission through your own Apple Developer account.",
         "",
@@ -4285,7 +4290,7 @@
        account and payment details are never requested in chat. */
     if (/(Online Store Development|functional online (?:shop|store)|online store)/i.test(r) &&
         /shopping cart/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the Online Store Development service, a complete online store with a product catalogue, shopping cart, checkout and order management, built around the products and features you confirm and tested through the full buying journey before launch.",
         "",
@@ -4318,7 +4323,7 @@
        assumed figure; payment testing stays in provider test mode;
        payment details are never requested in chat. */
     if (/Marketplace Platform/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the Marketplace Platform service, a multi-seller marketplace where approved sellers list products, buyers search and buy through one checkout, and you control commission, payouts, orders and disputes from one admin area, built around the rules you confirm and tested through the full seller and buyer journey before launch.",
         "",
@@ -4351,7 +4356,7 @@
        calendar sync the client confirms are built; payment details
        and account access material are never requested in chat. */
     if (/Booking & Appointment System/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the Booking & Appointment System service, a booking page where customers choose a service, date and available time slot and receive confirmation and reminders, while you manage bookings, staff or resource availability, rescheduling and cancellations from one admin calendar, built around the rules you confirm and tested against double-booking before launch.",
         "",
@@ -4385,7 +4390,7 @@
        PIN, password or account access material is requested. */
     if (/(?:Restaurant \/ Retail POS|POS system|point of sale|menu catalogue|retail product catalogue|kitchen stations)/i.test(r) &&
         !/Inventory & Order Management/i.test(r) /* V307: exact inventory service name wins over broad POS trigger */ &&
-        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the Restaurant / Retail POS System service, one till system for restaurant orders and retail sales, covering menu and product catalogue, table and kitchen orders, billing and payment, stock reduction, receipts and daily sales and cash closing, built around the order types, payment methods, devices and rules you confirm.",
         "",
@@ -4419,7 +4424,7 @@
        testing uses the provider test mode, and no credential,
        card detail or account access material is requested. */
     if (/Payment Integration Support/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the Payment Integration Support service, connecting your website, app or checkout to the payment provider you confirm, covering payment request and checkout handover, success, failure and cancellation callbacks, refund and settlement records, transaction monitoring and failure handling, built around the provider, payment methods, currencies and rules you confirm.",
         "",
@@ -4453,7 +4458,7 @@
        threshold is assumed and no credential or access material
        is requested. */
     if (/Inventory & Order Management/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the Inventory & Order Management service, covering product and supplier records, stock balances by location, stock-in, stock-out, transfer and adjustment movements, order capture and status flow, reservation, barcode handling, low-stock and overdue-order alerts and stock and order reports, built around the locations, catalogue and rules you confirm.",
         "",
@@ -4487,7 +4492,7 @@
        built; no cache limit or performance target is assumed
        and no credential or access material is requested. */
     if (/Progressive Web App \(PWA\)/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the Progressive Web App (PWA) service, turning the website or web app you confirm into an installable app-like experience with a web app manifest, service worker caching, offline access to the records you confirm, background sync for queued submissions and, only if you confirm them, push notifications, built around the pages, data and rules you confirm.",
         "",
@@ -4522,7 +4527,7 @@
        exclusions are stated, and no full app system, role set,
        payment flow, launch or credential material is assumed. */
     if (/App (?:Prototype|system) & MVP/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the App Prototype & MVP service, the smallest testable version of your app idea, built to validate one confirmed hypothesis through one core user journey before any full app is built. A clickable prototype shows the screens and flow for feedback, while a working MVP lets testers complete that core journey for real; which of the two you need, and on which platform, is confirmed with you first.",
         "",
@@ -4558,7 +4563,7 @@
        holder through the agreed authorised route, and no
        crash, rollout or alert threshold is assumed. */
     if (/App Maintenance & Release Support/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the App Maintenance & Release Support service, the ongoing care of your existing app: keeping it working, fixing confirmed issues, applying needed updates, and preparing each release safely for the platforms and stores you confirm. The supported versions, release rules and acceptance checks are agreed with you first, before any change is made.",
         "",
@@ -4593,7 +4598,7 @@
        alert threshold is assumed, and internal build tools are
        never presented as client-facing steps. */
     if (/Custom Business Software/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the Custom Business Software service, software matched to your specific business workflow: the records, screens, calculations, reports and user access you confirm, replacing the manual process you describe. The scope, workflow rules and acceptance checks are agreed with you first, before anything is built.",
         "",
@@ -4628,7 +4633,7 @@
        structure or threshold is assumed, and internal build
        tools are never presented as client-facing steps. */
     if (/SaaS Product Development/i.test(r) &&
-        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the SaaS Product Development service, an online software product your customers sign in to and use: the core workflows, accounts, records and administration you confirm, with each customer organisation kept separate from every other. The product scope, tenant rules and acceptance checks are agreed with you first, before anything is built.",
         "",
@@ -4768,13 +4773,13 @@
         return res;
       }).then(function (res) {
         var first = res.data && res.data.reply;
-        if (res.status === 200 && first && badReply(first, q) && badReply(sanitizeReply(first, q), q)) {
+        if (res.status === 200 && first && badReply(first, q, name) && badReply(sanitizeReply(first, q, name), q, name)) {
           missing = missingItems(first, q, true);
           /* One automatic retry only when the model wrongly refused an
              ordinary planning question; never for guardrail triggers. */
           return ask(true).then(function (res2) {
             var second = res2.data && res2.data.reply;
-            if (res2.status === 200 && second && !badReply(second, q)) return res2;
+            if (res2.status === 200 && second && !badReply(second, q, name)) return res2;
             var cleaned = stripArchetype(stripUnrelated(second || first, q)) || stripArchetype(stripUnrelated(first, q));
             if (cleaned) return { status: 200, data: { reply: cleaned } };
             return res2.status === 200 && second ? res2 : res;
@@ -4794,7 +4799,7 @@
         var incomplete = !!(reply && truncatedReply(reply));
         if (incomplete) reply = trimToComplete(reply);
         if (reply && unrelatedLimit(reply, q)) reply = stripUnrelated(reply, q) || reply;
-        if (reply) reply = sanitizeReply(reply, q);
+        if (reply) reply = sanitizeReply(reply, q, name);
         /* V173: a sanitised reply ending in a complete Limits paragraph
            with the delivery lock is not incomplete, even if the raw reply
            carried a truncated tail that trimming removed (live V172 LIS). */
