@@ -1,3 +1,4 @@
+/* AICSL V312 (live V311 SaaS Product Development audit 2026-12-15: 6 Inputs, 6 steps, Steps heading, assumed roles, records, billing structure and thresholds, internal provider steps, generic access wording. Canonical SaaS flow; cache-bust v312. Not live until pushed+propagated verified.) */
 /* AICSL V311 (live V310 Custom Business Software audit 2026-12-15: 7 Inputs, Steps heading, assumed records, roles, devices and thresholds, internal tool steps, contact splice, generic access wording. Canonical custom business software flow; cache-bust v311. Not live until pushed+propagated verified.) */
 /* AICSL V310 (live V309 App Maintenance & Release Support audit 2026-12-15: 10 Inputs, Steps heading, assumed thresholds, generic access wording, scope defined late. Canonical maintenance/release flow; cache-bust v310. Not live until pushed+propagated verified.) */
 /* AICSL V309 (live V308 App Prototype & MVP audit 2026-12-15: 10 Inputs, Steps heading, spliced truncated contact line, internal tool names, assumed full app scope. Canonical prototype/MVP validation flow; cache-bust v309. Not live until pushed+propagated verified.) */
@@ -411,6 +412,24 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V312: SaaS Product Development answer with wrong
+       Inputs/step counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning, generic
+       authorised-access wording, assumed timeout/retry
+       thresholds, internal AI provider steps, or API-key
+       solicitation wording. */
+    if (/SaaS Product Development/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Workers AI Llama|Gemini free tier|Qwen2\.5-Coder|CodeLlama|timeout at \d|retry limit at \d|API keys held by|product catalogue records/i.test(r))) return true;
     /* V311: Custom Business Software answer with wrong
        Inputs/step counts, missing Build steps heading, written
        sign-off, owner lock or never-send warning, generic
@@ -4599,6 +4618,41 @@
         "8. Training, written sign-off and launch: Train your team on their own workflows, hand over operating notes and the agreed scope record, launch only after your written sign-off, and agree the support arrangement for corrections and later changes.",
         "",
         "Limits: The software can only match the workflow, records and rules you confirm, so a step, record type or rule that is never described cannot be built or checked, and anything outside the agreed scope needs a separate agreement. Only the roles, devices, integrations and thresholds you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user creates their own login through the authorised sign-in route. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V312: canonical SaaS Product Development flow for
+       generic build questions (live V311 audit defects above).
+       Product scope and tenant rules are confirmed first; only
+       the users, roles, plans, billing, integrations and limits
+       the client confirms are built, no role set, plan
+       structure or threshold is assumed, and internal build
+       tools are never presented as client-facing steps. */
+    if (/SaaS Product Development/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the SaaS Product Development service, an online software product your customers sign in to and use: the core workflows, accounts, records and administration you confirm, with each customer organisation kept separate from every other. The product scope, tenant rules and acceptance checks are agreed with you first, before anything is built.",
+        "",
+        "Inputs:",
+        "- The product you want to offer: the problem it solves, who it is for, the core workflows each customer must complete, and what is out of scope for the first version, so the build matches your product rather than a generic template",
+        "- How customer organisations are separated: what one organisation may never see of another, who may invite or remove members, and how an organisation is suspended, exported or closed, using test organisations only",
+        "- The people and roles you confirm, what each role may view, create, change and approve inside its own organisation, and who administers the whole product, with test accounts only and never real passwords in this chat",
+        "- The records the product must keep for each organisation, with the fields for each record, which fields are required, and how records link; only the record types you confirm are built, nothing is assumed",
+        "- Whether charging is part of the first version: if it is, the plans, limits and billing rules you confirm in your own terms, handled through the payment provider you choose by its authorised route, with no card detail ever in this chat; if it is not, that is recorded as out of scope",
+        "- Sample material you choose to share for design and testing: example screens, exports or documents with private details removed, plus the wording, languages and devices your customers will use",
+        "- The connections you confirm it must work with, such as email sending, file storage or an existing system, each through an agreed authorised route, and any usage limits or alert levels you set yourself",
+        "- Your acceptance criteria and sign-off arrangement: the exact tasks a new customer must complete unaided from sign-up to the core workflow, the separation checks between organisations, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Product scope and tenant rules setup: Confirm the core workflows, organisation separation rules, roles, records, charging decision, integrations, exclusions and acceptance criteria with you before any building begins, and record them as the agreed scope.",
+        "2. Accounts, organisations and access design: Design sign-up, sign-in, member invitation and role access so every record belongs to one organisation and no role can reach another organisation's data, and check the design against your confirmed rules.",
+        "3. Core workflow build: Build the screens for each confirmed core workflow in the order your customers work, with clear validation messages, search and filtering where you confirm they are needed, and no module you did not ask for.",
+        "4. Plans and billing, only if confirmed: If charging is in scope, implement the plans, limits and billing rules exactly as you confirmed them through your chosen payment provider's authorised route and its test mode; if charging is out of scope, record that and build none of it.",
+        "5. Administration, support and audit record: Build the product administration you confirmed, keep a record of who created, changed and approved each item, and check that support access cannot expose one organisation's data to another.",
+        "6. Security, backup and recovery checks: Check sign-in protection, access limits, data export for an organisation, and backup and restore on test data, and fix and retest anything that fails your confirmed rules.",
+        "7. Testing with pilot customers and acceptance check: Test with pilot users on the devices you confirmed, using test organisations and sample data, covering sign-up, each acceptance task, wrong entries, role limits, organisation separation and connection loss where relevant, and fix and retest anything that fails your criteria.",
+        "8. Training, written sign-off and launch: Train your team on administration and support, hand over operating notes and the agreed scope record, launch only after your written sign-off, and agree the support arrangement for corrections, monitoring and later changes.",
+        "",
+        "Limits: The product can only match the workflows, tenant rules and records you confirm, so a workflow, role or rule that is never described cannot be built or checked, and anything outside the agreed scope needs a separate agreement. Only the roles, plans, integrations and limits you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user creates their own login through the authorised sign-in route. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
