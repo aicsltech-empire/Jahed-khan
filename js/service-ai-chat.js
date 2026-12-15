@@ -1,3 +1,4 @@
+/* AICSL V310 (live V309 App Maintenance & Release Support audit 2026-12-15: 10 Inputs, Steps heading, assumed thresholds, generic access wording, scope defined late. Canonical maintenance/release flow; cache-bust v310. Not live until pushed+propagated verified.) */
 /* AICSL V309 (live V308 App Prototype & MVP audit 2026-12-15: 10 Inputs, Steps heading, spliced truncated contact line, internal tool names, assumed full app scope. Canonical prototype/MVP validation flow; cache-bust v309. Not live until pushed+propagated verified.) */
 /* AICSL V308 (live V307 Progressive Web App (PWA) audit 2026-12-15: 7 Inputs, Steps heading, assumed cache and performance thresholds, spliced truncated contact line. Canonical PWA flow; cache-bust v308. Not live until pushed+propagated verified.) */
 /* AICSL V307 (live V306 Inventory retest returned POS canonical: broad POS trigger overwrote inventory answer. POS canonical guarded against exact Inventory & Order Management name; cache-bust v307. Not live until pushed+propagated verified.) */
@@ -409,6 +410,24 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V310: App Maintenance & Release Support answer with wrong
+       Inputs/step counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning, generic
+       authorised-access wording, or assumed crash/ANR/rollout
+       thresholds, report counts or record windows. */
+    if (/App Maintenance & Release Support/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         !/rollback/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Crash-free sessions at or above|staged rollout at \d|Crash rate above|ANR rate above|similar user reports in one hour|for the last \d+ days/i.test(r))) return true;
     /* V309: App Prototype & MVP answer with wrong Inputs/step
        counts, missing Build steps heading, written sign-off,
        owner lock or never-send warning, spliced contact line,
@@ -4491,6 +4510,42 @@
         "8. Handover, written sign-off and next-stage decision: Hand over the tested prototype or MVP with the validation findings and operating notes, close with written sign-off, and agree the next stage with you; a full production app is a separate stage, scoped and quoted on the evidence gathered.",
         "",
         "Limits: A prototype shows screens and flow only and does not process real orders, payments or customer data, and an MVP covers only the confirmed core journey, so it is not a finished production app and must not be launched to the public as one. Validation depends on the testers you confirm actually completing the agreed tasks, and their feedback supports a decision but cannot guarantee market success, investment or app-store approval. Only the hypothesis, core journey, screens, records and connections you confirm are built, with everything else out of scope. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user signs in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V310: canonical App Maintenance & Release Support flow
+       for generic build questions (live V309 audit defects
+       above). Scope, supported versions and release rules are
+       confirmed first; only the platforms, stores, thresholds,
+       release stages and cadence the client confirms are used,
+       signing and store accounts stay with their account
+       holder through the agreed authorised route, and no
+       crash, rollout or alert threshold is assumed. */
+    if (/App Maintenance & Release Support/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the App Maintenance & Release Support service, the ongoing care of your existing app: keeping it working, fixing confirmed issues, applying needed updates, and preparing each release safely for the platforms and stores you confirm. The supported versions, release rules and acceptance checks are agreed with you first, before any change is made.",
+        "",
+        "Inputs:",
+        "- Your app as it stands: the app name, the platforms you confirm, the current released version and build identifiers, and the store listings that already exist, if any, so maintenance starts from the real released app rather than an assumption",
+        "- How the source code will be reached through the agreed authorised route, which branch or tag matches the released build, and who on your side approves each release; no password, signing key or access material is ever sent in this chat",
+        "- The issues to be handled: crash and error reports, user reports and known bugs you provide for the period you choose, in the priority order you confirm, with the steps to reproduce each issue where you have them",
+        "- The current dependency, SDK and operating-system target versions, plus any deprecation or store-policy notices you have received, so required updates are separated from optional improvements",
+        "- Confirmation of who owns the signing and store accounts for each platform you confirm; each account holder signs in only through the agreed authorised route, and signing material stays in the account holder's own secure store",
+        "- The test devices and test accounts available for checking each release, covering the device models and operating-system versions you confirm, using test data only and never real customer or payment data",
+        "- Your release rules: the app versions that remain supported, how issue severity is defined, the monitoring measures and thresholds you set, the release stages you confirm, and who decides to pause or roll back a release",
+        "- Your acceptance criteria and sign-off arrangement: the exact checks a release must pass, the person who gives written sign-off, and the maintenance cadence and support window you confirm",
+        "",
+        "Build steps:",
+        "1. Scope, supported versions and release rules setup: Confirm the platforms, stores, supported app versions, severity definitions, monitoring thresholds, release stages, rollback decision maker and acceptance criteria with you before any change begins.",
+        "2. Issue triage and maintenance backlog: Group the crash, error and user reports you provided by cause, device and app version, link each group to a tracked issue with reproduction steps, and order the backlog by the priority you confirmed.",
+        "3. Dependency, SDK and store-policy updates: Apply the confirmed library, SDK, operating-system target and store-policy updates in a separate branch, and list every permission change and breaking change for your review before it is merged.",
+        "4. Bug fixes and maintenance changes: Fix the confirmed issues in priority order, keep each fix small and reviewable, and record what changed, which app versions it affects and how it was checked.",
+        "5. Build, signing and release candidate preparation: Build the release candidate for each confirmed platform, sign it through the account holder's agreed authorised route, and record the version, build identifier and release notes for that exact candidate.",
+        "6. Regression testing and acceptance check: Test the release candidate on your confirmed devices with test accounts and test data, covering the core flows, sign-in, offline and reconnect behaviour, permission prompts and low-storage or low-memory conditions you confirm, and fix and retest anything that fails your acceptance criteria.",
+        "7. Store submission and staged release: Submit only after your written sign-off, release in the stages you confirmed, watch the monitoring measures against the thresholds you set, and pause or roll back to the previous release if your release rules say to.",
+        "8. Handover, written sign-off and next maintenance cycle: Hand over the release record, release notes, known issues and operating notes, close the release with written sign-off, and agree the next maintenance cycle and support window with you.",
+        "",
+        "Limits: Store review and approval are decided by each store and cannot be guaranteed, and a release can only be checked on the devices, accounts and reports you confirm, so issues that never appear in those reports may still surface after release. Only the platforms, stores, versions, thresholds and release stages you confirm are used, with everything else out of scope. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each account holder signs in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
