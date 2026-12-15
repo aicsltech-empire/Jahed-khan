@@ -1,3 +1,4 @@
+/* AICSL V319 (live V318 Legacy Software Modernization audit 2026-12-15: service unnamed, 7 Inputs, Steps heading with 7 steps, assumed repository/database/records/roles/cutover, provider step, sign-off not written, generic authorised-access Limits. Canonical legacy flow; cache-bust v319. Not live until pushed+propagated+verified.) */
 /* AICSL V318 (live V317 API Development & Integration audit 2026-12-15: service unnamed, Steps heading with 5 steps, assumed systems/auth/thresholds, provider step, no written sign-off, generic authorised-access Limits. Canonical API flow; cache-bust v318. Not live until pushed+propagated verified.) */
 /* AICSL V317 (live V316 ERP / Operations System audit 2026-12-15: ERP & Business Management Suite naming drift, Steps heading, assumed modules, opening balances and migration, Specifics examples paragraph, generic authorised-access Limits. Canonical ERP flow; cache-bust v317. Not live until pushed+propagated verified.) */
 /* AICSL V316 (live V315 CRM System retest 2026-12-15: canonical flow PASS at panel/answer level, two minor Input/step mismatches - step 8 devices and step 6 export formats were referenced but not asked in Inputs. Wording polish; cache-bust v316. Not live until pushed+propagated verified.) */
@@ -419,6 +420,24 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V319: Legacy Software Modernization answer with wrong
+       Inputs/step counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning, generic
+       authorised-access wording, assumed repository, database,
+       records, roles or cutover, or internal AI provider steps. */
+    if (/Legacy Software Modernization|Legacy Software Modernisation/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Legacy source code repository|Database schema exports|password hash format|admin, operator, accountant, and auditor|Switch live traffic/i.test(r) ||
+         /Workers AI Llama|Gemini free tier|Qwen2\.5-Coder|CodeLlama/i.test(r))) return true;
     /* V318: API Development & Integration answer with wrong
        Inputs/step counts, missing Build steps heading, written
        sign-off, owner lock or never-send warning, generic
@@ -1347,7 +1366,7 @@
     /* V173 validator class: base -ize verbs, support grammar. */
     if (/\b(minimize|minimizes|minimized|organize|organizes|optimize|optimizes|optimized|utilize|utilizes|recognize|recognizes|recognized|standardize|standardizes|centralize|centralizes|customize|customizes|prioritize|prioritizes|prioritized|summarize|summarizes|summarized|analyze|analyzes|analyzed)\b/i.test(r)) return true;
     /* V187 validator class: categorization + remaining -ization families, unasked SEO. */
-    if (/\b(categorization|categorize|categorizes|categorized|categorizing|customization|optimization|utilization|prioritization|summarization|centralization|hospitalization|itemization|digitization|modernization|localization|globalization|visualization|specialization)\b/i.test(r)) return true;
+    if (/\b(categorization|categorize|categorizes|categorized|categorizing|customization|optimization|utilization|prioritization|summarization|centralization|hospitalization|itemization|digitization|modernization|localization|globalization|visualization|specialization)\b/i.test(r.replace(/Legacy Software Modernization/gi, ""))) return true; /* V319: exact catalogue title exempt */
     if (!/\bseo\b|search engine/i.test(String(question || "")) && (/\bSEO\b/.test(r) || /search engine optimi[sz]/i.test(r))) return true;
     /* V188 validator class: irrelevant field/calibration/power step in a
        content-signature answer, duplicate final validation beside UAT
@@ -4827,6 +4846,41 @@
         "8. Acceptance testing, documentation and written sign-off: Run the acceptance calls and record checks with your team, fix and retest defects found, hand over the documentation you confirmed and train your team, and release only after your written sign-off.",
         "",
         "Limits: The API and integrations can only exchange the records and follow the rules you confirm, so an endpoint, field or system that is never described cannot be built or checked, and anything outside the agreed scope needs a separate agreement. Each connected system decides what its own API allows, its limits and availability are outside AICSL control, and no error-free integration, uptime or third-party approval is promised. Only the systems, authentication and thresholds you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V319: canonical Legacy Software Modernization flow for
+       generic build questions (live V318 audit defects above).
+       Scope and approach are confirmed first; only the parts,
+       data, connections, roles and changeover method the client
+       confirms are modernised, nothing about the current system
+       is assumed, and internal build tools are never
+       client-facing steps. */
+    if (/Legacy Software Modernization|Legacy Software Modernisation/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Legacy Software Modernization service, where the parts of your current system that you confirm are assessed first and then modernised by the approach agreed with you, with the behaviour you rely on checked before anything replaces it. The scope, approach and acceptance criteria are agreed with you first, before anything is changed.",
+        "",
+        "Inputs:",
+        "- Which outcome you confirm for the first version: an assessment only, modernising named parts, or replacing the whole system, with anything not chosen recorded as out of scope and no approach assumed for you",
+        "- What the current system is, only as you describe it: what it does, who uses it, how old it is, the devices it runs on, and the problems that make you want it modernised, without sending real customer records in this chat",
+        "- What exists to work from, only where it exists: source code, installers, documentation, database structure or exports, and who owns each item and may authorise its use, with missing items recorded honestly rather than assumed",
+        "- The behaviour that must stay the same, only the parts you confirm: the screens, calculations, reports, record types and rules your team relies on, and anything that may change or be dropped, agreed before building",
+        "- The data involved, only if moving data is in scope: which records and fields must carry over, how identifiers must be preserved or mapped, the expected volume only where you can state it, and who may view or export it, with no migration assumed",
+        "- The connections to other systems, only the ones you confirm: each system name, what must pass between them, and the access method each one actually supports, with credentials exchanged only through the secure channel agreed after owner review, never by sending passwords, API keys or one-time codes in this chat",
+        "- The users and access rules you confirm: the roles that actually exist, what each role may view, create, change or approve, and how each person signs in, with no role or sign-in method assumed for you",
+        "- Your changeover and acceptance rules: whether the old and new systems must run side by side and for how long, what downtime if any is acceptable, the exact checks that must pass unaided, the documentation and training your team needs, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and approach setup: Confirm whether an assessment, modernising named parts or full replacement is in scope, the behaviour that must stay the same, exclusions and acceptance criteria with you before any building begins, and record them as the agreed scope.",
+        "2. Current system assessment, only as confirmed: Examine only the code, documentation, structure and behaviour you authorised, record what exists, what is missing and the risks found, and agree the modernisation approach with you from that evidence.",
+        "3. Modernised parts, only if in scope: If building is in scope, build only the parts you confirmed, keeping the agreed behaviour, screens, calculations and reports, with access rules set up only for the roles you confirmed; a part you did not confirm is not rebuilt.",
+        "4. Data movement, only if in scope: If moving data is in scope, move only the records and fields you confirmed into a test copy first, preserve or map identifiers as agreed, and check counts and sample records against the old system before any real data is touched.",
+        "5. Confirmed connections, only if in scope: If connections are in scope, connect only the systems you confirmed by the method each one actually supports, with least-privilege access and credentials issued through the secure channel agreed after owner review, so no secrets are shared in this chat.",
+        "6. Side-by-side checking, only as confirmed: If running old and new side by side is confirmed, run the same agreed checks on both, compare the results your team cares about, and fix and retest every difference that is not an agreed change.",
+        "7. Testing and security checks: Test every confirmed part with test records, including invalid input and refused access, check that private data and credentials never appear where they should not, and fix and retest anything that fails.",
+        "8. Acceptance testing, changeover and written sign-off: Run the acceptance checks with your team, fix and retest defects found, hand over the documentation you confirmed and train your team, change over only by the method and timing you confirmed with a way back agreed first, and release only after your written sign-off.",
+        "",
+        "Limits: Modernisation can only preserve the behaviour, records and rules you confirm, so a part, calculation or connection that is never described cannot be rebuilt or checked, and anything outside the agreed scope needs a separate agreement. Where source code, documentation or data access does not exist or cannot be authorised, some behaviour may only be recoverable by observation, and no identical replacement, zero downtime or third-party approval is promised. Only the parts, data, roles and changeover method you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
