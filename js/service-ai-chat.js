@@ -1,3 +1,4 @@
+/* AICSL V317 (live V316 ERP / Operations System audit 2026-12-15: ERP & Business Management Suite naming drift, Steps heading, assumed modules, opening balances and migration, Specifics examples paragraph, generic authorised-access Limits. Canonical ERP flow; cache-bust v317. Not live until pushed+propagated verified.) */
 /* AICSL V316 (live V315 CRM System retest 2026-12-15: canonical flow PASS at panel/answer level, two minor Input/step mismatches - step 8 devices and step 6 export formats were referenced but not asked in Inputs. Wording polish; cache-bust v316. Not live until pushed+propagated verified.) */
 /* AICSL V315 (live V314 CRM System audit 2026-12-15: Steps heading, 7 steps, assumed existing records, email/SMS notifications and integrations, generic authorised-access Limits. Canonical CRM System flow; cache-bust v315. Not live until pushed+propagated verified.) */
 /* AICSL V314 (live V313 SaaS retest 2026-12-15: natural phrasing 'how will you build it for me, step by step' missed the canonical trigger, raw archetype answer showed. Whole-class generic-build trigger broadening; cache-bust v314. Not live until pushed+propagated verified.) */
@@ -417,6 +418,29 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V317: ERP / Operations System answer with wrong
+       Inputs/step counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning, naming drift,
+       redundant second opening, Specifics examples paragraph,
+       generic authorised-access wording, unconditional module,
+       opening-balance or migration assumptions, or internal AI
+       provider steps. */
+    if (/ERP\s*\/\s*Operations System|ERP Operations System|ERP & Business Management Suite/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /ERP & Business Management Suite/i.test(r) ||
+         /For AICSL's ERP/i.test(r) ||
+         /Specifics \(starting examples only/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Existing systems and data to migrate|Opening stock by warehouse|Build Accounts and HR Modules/i.test(r) ||
+         /Workers AI Llama|Gemini free tier|Qwen2\.5-Coder|CodeLlama/i.test(r))) return true;
     /* V315: CRM System answer with wrong Inputs/step counts,
        missing Build steps heading, written sign-off, owner
        lock or never-send warning, generic authorised-access
@@ -4713,6 +4737,42 @@
         "8. Acceptance testing, training and written sign-off: Test with your team on the devices you confirmed, using test records, covering lead capture, stage movement, reminders, role limits, reports and any confirmed import or connection, fix and retest defects found, train your team, and release only after your written sign-off.",
         "",
         "Limits: The CRM can only match the pipeline stages, roles, records and rules you confirm, so a stage, field or rule that is never described cannot be built or checked, and anything outside the agreed scope needs a separate agreement. Dashboard and forecast figures are only as accurate as the records your team enters, and no sales result is promised. Only the notification channels, imports and integrations you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user creates their own login through the authorised sign-in route. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V317: canonical ERP / Operations System flow for
+       generic build questions (live V316 audit defects above).
+       Module scope and operating rules are confirmed first;
+       only the modules, branches, warehouses, records, opening
+       balances, migrations, integrations, reports and alerts
+       the client confirms are built, no company structure,
+       module or existing system is assumed, and internal build
+       tools are never client-facing steps. */
+    if (/ERP\s*\/\s*Operations System|ERP Operations System|ERP & Business Management Suite/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the ERP / Operations System service, where the operations modules you confirm run on one set of records and approval rules, so stock, sales, purchase, accounts and people data agree instead of living in separate files. The module scope, operating rules and acceptance checks are agreed with you first, before anything is built.",
+        "",
+        "Inputs:",
+        "- Which modules are in the first version, chosen from areas such as inventory, sales, purchase, accounts and HR, with anything not chosen recorded as out of scope, plus your company structure only as it really is: legal and trading names, and branches, warehouses and departments only if you have them, with currencies, financial year and the tax rules your accountant confirms",
+        "- Your current process and approval rules for each confirmed module, including who approves discounts, purchase orders, payments and leave where those apply, so the system follows your authority limits instead of assuming them",
+        "- The master records each confirmed module must keep, such as items, customers and suppliers, with their fields, categories, units, price lists, tax rates and credit terms only where they are relevant; only the record types you confirm are built, nothing is assumed",
+        "- Whether HR and payroll are in scope: if they are, the employee fields, attendance, leave, payroll components and payslip rules you confirm, reviewed by your accountant, without sending sensitive employee records in this chat; if they are not, that is recorded and no HR module is built",
+        "- Whether opening balances, existing data or connected systems are involved: if you start with opening stock or customer, supplier and account balances, their as-of date and who reconciles them; if existing data must migrate, its file format, such as CSV or Excel, field mapping and which history carries over; if another system must connect, which one and the authorised access scope, arranged through a secure channel after owner review and never by sending keys in this chat; if none of this applies, that is recorded and none of it is built",
+        "- The people, roles and devices you confirm: each role by department and what it may view, create, change, export and approve, the devices your team will use, and test accounts only, never real passwords in this chat",
+        "- The reports, dashboard, alerts and exports you need: the exact sales, stock, receivables, payables, profit and HR reports for your confirmed modules, their filters and who may see each one, alert thresholds only if alerts are confirmed, and the export formats you need, with no figure or threshold assumed for you",
+        "- Your privacy, retention and acceptance rules: who may view or export customer, employee and financial data, how long records are kept before deletion, the exact tasks your team must complete unaided, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Module scope and operating rules setup: Confirm the modules in scope and out of scope, company structure, currencies, financial year, tax rules, approval rules, exclusions and acceptance criteria with you before any building begins, and record them as the agreed scope.",
+        "2. Roles, permissions and approval authority: Set up least-privilege access for each confirmed role and approval authority for the actions you confirmed, with audit trails for sensitive changes, and invite each user to create their own login, so no passwords are shared with AICSL.",
+        "3. Confirmed operations modules: Build only the operations modules you confirmed, such as inventory and warehouse stock control, sales quotations, orders, invoicing and receivables, and purchase orders, goods receipt and payables, using your confirmed fields and approval rules; a module you did not confirm is not built.",
+        "4. Accounts and HR, only as confirmed: If accounts are in scope, build the chart of accounts, journals and income statement, balance sheet and cash-flow reporting from your confirmed rules; if HR is in scope, build employee records, attendance, leave and payroll preparation from your confirmed rules; anything not confirmed is recorded as out of scope and not built.",
+        "5. Reports, dashboard, alerts and exports, only as confirmed: Build the reports and management dashboard from your confirmed definitions, alerts only at the thresholds you confirmed, and export in the formats you confirmed, with each report visible only to the roles you authorised.",
+        "6. Opening data, migration and integration, only if confirmed: If opening balances or existing data are in scope, import them with field mapping, validation, duplicate checks and a reconciliation report you review before go-live; if a connected system is in scope, integrate it using only the access scope you authorise, with any keys exchanged through a secure channel agreed after owner review; if none of this is in scope, record that and build none of it.",
+        "7. Privacy, security and recovery checks: Check role limits, export permission, audit history, retention and deletion rules, and backup and restore on test data, and fix and retest anything that fails your confirmed rules.",
+        "8. Acceptance testing, training and written sign-off: Test with your team on the devices you confirmed, using test transactions across your confirmed modules, reports, permissions and backup, fix and retest defects found, train your team, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only match the modules, records and rules you confirm, so a module, field or rule that is never described cannot be built or checked, and anything outside the agreed scope needs a separate agreement. Reports are only as accurate as the data entered and migrated, opening balances need your reconciliation, and no error-free system, tax outcome or compliance result is promised; your accountant reviews tax and payroll rules before go-live. Only the opening data, migrations and integrations you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user creates their own login through the authorised sign-in route. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
