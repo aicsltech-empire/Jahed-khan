@@ -1,3 +1,4 @@
+/* AICSL V321 (live V320 AI Chatbot & Assistant audit 2026-12-15: service unnamed, 7 bullet Inputs, Steps heading, assumed documents/catalogue/channels/roles/languages, internal tool steps, generic authorised-access Limits. Canonical chatbot flow; cache-bust v321. Not live until pushed+propagated+verified.) */
 /* AICSL V320 (live V319 Desktop Software audit 2026-12-15: service unnamed, bullet Inputs, Steps heading, assumed Windows/roles/database/import/records, no sync or installer step, provider step, generic authorised-access Limits. Canonical desktop flow; cache-bust v320. Not live until pushed+propagated+verified.) */
 /* AICSL V319 (live V318 Legacy Software Modernization audit 2026-12-15: service unnamed, 7 Inputs, Steps heading with 7 steps, assumed repository/database/records/roles/cutover, provider step, sign-off not written, generic authorised-access Limits. Canonical legacy flow; cache-bust v319. Not live until pushed+propagated+verified.) */
 /* AICSL V318 (live V317 API Development & Integration audit 2026-12-15: service unnamed, Steps heading with 5 steps, assumed systems/auth/thresholds, provider step, no written sign-off, generic authorised-access Limits. Canonical API flow; cache-bust v318. Not live until pushed+propagated verified.) */
@@ -421,6 +422,24 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V321: AI Chatbot & Assistant answer with wrong Inputs/step
+       counts, missing Build steps heading, written sign-off,
+       owner lock or never-send warning, generic
+       authorised-access wording, assumed documents, catalogue,
+       channels, roles or languages, or internal AI tool steps. */
+    if (/AI Chatbot & Assistant/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /prices to quote only from records|Business owner as reviewer|staff admin for document uploads|website and messaging channels|Bengali and English replies|chat widget placement/i.test(r) ||
+         /Bge embeddings|Pgvector|Chroma|Llama\/Mistral/i.test(r))) return true;
     /* V320: Desktop Software answer with wrong Inputs/step
        counts, missing Build steps heading, written sign-off,
        owner lock or never-send warning, generic
@@ -4936,6 +4955,41 @@
         "8. Installer, acceptance testing and written sign-off: Prepare the installer and update method you confirmed, run the acceptance checks with your team on your own computer, fix and retest defects found, hand over the documentation you confirmed and train your team, and release only after your written sign-off.",
         "",
         "Limits: Desktop software can only run on the computers, operating system versions and devices it is built and checked for, so a different computer, an unconfirmed device or a task that is never described cannot be promised to work. Sync between computers, cloud services and third-party device behaviour depend on the method and access you confirm, and no identical behaviour on untested hardware is promised. Only the tasks, records, roles, devices and offline or sync behaviour you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V321: canonical AI Chatbot & Assistant flow for generic
+       build questions (live V320 audit defects above). Scope
+       and channels are confirmed first; only the sources,
+       languages, roles, review rules and actions the client
+       confirms are built, nothing about the business is
+       assumed, and internal build tools are never
+       client-facing steps. */
+    if (/AI Chatbot & Assistant/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the AI Chatbot & Assistant service, where a chat assistant answers only from the sources and rules you agree first, on only the channels you confirm, and says clearly when it has no confirmed answer instead of inventing one. The scope, channels and acceptance criteria are agreed with you first, before anything is built.",
+        "",
+        "Inputs:",
+        "- Which outcome you confirm for the first version: the exact questions it must answer, the tasks it must not do, and anything recorded as out of scope, with no channel, language or source assumed for you",
+        "- The channels it must run on, only the ones you confirm: where your visitors will use it, who owns each channel and may authorise its use, and what must happen when a channel is unavailable, with no channel assumed",
+        "- The knowledge sources, only the ones that exist and you confirm: documents, pages, records or approved answers, who owns each one, how often each changes and who keeps it current, with no document, catalogue or record assumed and no private document sent in this chat",
+        "- The answer rules you confirm: the topics it may answer, the topics it must refuse or hand over, the exact fallback wording when no confirmed answer exists, and the person or route a question is handed to, only where you confirm one",
+        "- The languages and tone, only as you confirm them: each language it must reply in, the tone for each, any wording that must always or never be used, and what it must do when a visitor writes in a language that was never confirmed",
+        "- The users and review rules you confirm: who may view, add or change sources, whether a person must review a reply before it is sent and for which topics, and how each person signs in, with no role or review step assumed for you",
+        "- Any action beyond answering, only if you confirm it: each lookup, form, booking or other action it may start, the system it touches, who may authorise that connection, and what it must never do on its own, with no action or connection assumed",
+        "- Your acceptance rules: the test questions that must pass, whether answers must show their source, the devices and channels to check on, the documentation and training your team needs, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and channel setup: Confirm the questions, exclusions, channels, languages and acceptance criteria with you before any building begins, and record them as the agreed scope.",
+        "2. Knowledge preparation, only as confirmed: Prepare only the sources you confirmed, remove anything outdated or private that must not be answered from, and keep each source identifiable so an answer can be traced back to it.",
+        "3. Answer rules and fallback: Set the topics it may answer, the topics it must refuse or hand over, and the exact fallback when no confirmed answer exists, so it never invents a fact to fill a gap.",
+        "4. Chat interface, only as confirmed: Build the chat view for only the channels and languages you confirmed, in the tone you confirmed, and check it on the devices you confirmed.",
+        "5. Grounded replies: Connect replies to only the prepared sources, show the source where you confirmed it, and check that unsupported questions receive the fallback instead of an invented answer.",
+        "6. Review and hand-over, only if in scope: If human review or hand-over is in scope, route only the topics you confirmed to the person or route you confirmed, and check that an edited reply is the version the visitor receives.",
+        "7. Testing and security checks: Test your confirmed questions, no-answer cases, refused topics and unavailable channels, check that private source material never appears where it should not, and fix and retest anything that fails.",
+        "8. Launch, acceptance testing and written sign-off: Run the acceptance checks with your team on the confirmed channels, fix and retest defects found, hand over the documentation you confirmed and train your team on keeping sources current, and release only after your written sign-off.",
+        "",
+        "Limits: A chat assistant can only answer from the sources and rules you confirm, so a wrong, outdated or missing source cannot be promised to produce a correct answer, and a channel, language or action that is never confirmed cannot be promised to work. Channel and connected-system behaviour depends on the access you confirm and on those services staying available. Only the sources, channels, languages, roles and actions you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
