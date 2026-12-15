@@ -1,3 +1,4 @@
+/* AICSL V304 (live V303 Restaurant / Retail POS System audit 2026-12-15: 10 Inputs, only 2 steps, generic archetype step, missing written sign-off, assumed thresholds, PIN/access ambiguity. Canonical POS flow; cache-bust v304. Not live until pushed+propagated verified.) */
 /* AICSL V303 (live V302 Booking retest grammar polish: possessive in staff/resource working-days Input; cache-bust v303. Not live until pushed+propagated verified.) */
 /* AICSL V302 (live V301 Booking & Appointment System audit 2026-12-15: 6 Inputs, 9 steps, missing sign-off, owner lock and never-send warning. Canonical Booking flow; cache-bust v302. Not live until pushed+propagated verified.) */
 /* AICSL V301 (live V300 Marketplace Platform audit 2026-12-15: wrong-service Inputs, assumed commission, real-payment validation. Canonical Marketplace flow; cache-bust v301. Not live until pushed+propagated verified.) */
@@ -403,6 +404,23 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V304: POS answer with wrong Inputs/step counts, missing
+       Build steps heading, written sign-off, owner lock or
+       never-send warning, generic archetype step, assumed
+       thresholds, or PIN/access ambiguity. */
+    if (/exceptions for to build it/i.test(r)) return true;
+    if (/PIN or login handling|internet connection details/i.test(r)) return true;
+    if (/(?:Restaurant \/ Retail POS|POS system|point of sale|menu catalogue|retail product catalogue|kitchen stations)/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /\b\d+\s*(?:percent|%|BDT|units|days)\b[^.\n]*(?:service charge|discount|variance|low-stock|expiry)/i.test(r))) return true;
     /* V302: Booking answer with non-canonical Inputs heading,
        wrong Inputs/step counts, missing written sign-off, owner
        lock or never-send warning, or contact instruction in Limits. */
@@ -4217,6 +4235,39 @@
         "8. Training, written sign-off and launch: Train your team to manage bookings, availability, reminders and cancellations, close with written sign-off, publish the booking page on your domain with HTTPS, and agree the support arrangement after launch.",
         "",
         "Limits: Only the services, rules, reminder channels, payment or deposit and calendar sync you confirm are built; nothing is assumed. Reminder delivery and any per-message cost depend on the email, SMS or WhatsApp provider, and calendar sync depends on the third-party calendar access rules. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; sign in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V304: canonical Restaurant / Retail POS System flow for
+       generic build questions (live V303 audit defects above).
+       Only the order types, payment methods, devices and rules the
+       client confirms are built; no threshold is assumed and no
+       PIN, password or account access material is requested. */
+    if (/(?:Restaurant \/ Retail POS|POS system|point of sale|menu catalogue|retail product catalogue|kitchen stations)/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Restaurant / Retail POS System service, one till system for restaurant orders and retail sales, covering menu and product catalogue, table and kitchen orders, billing and payment, stock reduction, receipts and daily sales and cash closing, built around the order types, payment methods, devices and rules you confirm.",
+        "",
+        "Inputs:",
+        "- The business name and outlets, and whether the till serves restaurant orders, retail sales or both, with the order types you confirm, such as dine-in, takeaway or delivery",
+        "- The restaurant menu you confirm, with item names, codes and prices in your currency, and any modifiers, add-ons or set menus you confirm should exist",
+        "- The retail product list you confirm, with product names, codes or barcodes, selling prices and opening stock quantities; purchase costs only if you confirm profit reporting is needed",
+        "- Your confirmed billing rules: tax, service charge, discount, refund, void and price-change rules, including who may approve each one, with no rate or threshold assumed",
+        "- The payment methods you confirm the till must accept, such as cash, card or mobile payment, and your settlement and refund rules for each; payment uses your own provider account and payment details are shared privately only after contact is confirmed, never in this chat",
+        "- The devices you confirm must work with the till, such as receipt printer, kitchen printer, barcode scanner, cash drawer, customer display and the computer or tablet at each counter, by make and model where you know them",
+        "- The user roles you confirm, such as owner, manager, cashier, waiter or kitchen staff, and what each role may view, change or approve; each user creates their own login through the authorised sign-in route, and no PIN or password is ever sent in this chat",
+        "- Your acceptance criteria: the restaurant order, retail sale, stock reduction, receipt printing and daily sales and cash-closing flows that must work before you accept delivery",
+        "",
+        "Build steps:",
+        "1. Scope and billing rules setup: Confirm the outlets, order types, menu and product structure, tax, service charge, discount, refund and approval rules and payment methods with you, then set up the till structure and user roles.",
+        "2. Menu and product catalogue setup: Configure the confirmed restaurant items, modifiers and retail products with codes, barcodes, prices and opening stock in one catalogue, and check that searching by name, code and barcode returns the correct item and price.",
+        "3. Restaurant order and kitchen flow: Build table or counter ordering, order types you confirm, kitchen station routing and preparation notes, so each order reaches the right station and its status is visible at the till.",
+        "4. Retail sale and stock flow: Build barcode and search-based retail billing with automatic stock reduction on each sale, and low-stock or expiry alerts only at the levels you confirm.",
+        "5. Billing, payment and receipts: Build the bill with your confirmed tax, service charge and discount rules, payment through the methods you confirm using your own provider account, split or part payment only if you confirm it, and receipt printing on the confirmed printers.",
+        "6. Roles, approvals and daily closing: Build role permissions so discounts, voids, refunds and price changes need the approval you confirm, plus daily sales, payment-method and cash-closing reports that reconcile with the cash drawer.",
+        "7. Device and journey testing: Test complete restaurant and retail journeys on the confirmed devices, including printer, scanner and cash drawer behaviour, stock reduction, approval rules and cash closing, fix defects found, and retest until your acceptance criteria pass.",
+        "8. Training, written sign-off and launch: Train your cashiers, waiters and managers on ordering, billing, approvals and daily closing, close with written sign-off, put the till live at your counters, and agree the support arrangement after launch.",
+        "",
+        "Limits: Only the order types, payment methods, devices and rules you confirm are built; no tax rate, charge, discount limit, stock level or alert threshold is assumed. Card and mobile payment settlement depends on your payment provider, and printer, scanner and drawer behaviour depends on the confirmed device models. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user signs in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;

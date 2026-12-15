@@ -1,3 +1,4 @@
+/* AICSL V304 (live V303 Restaurant / Retail POS System audit 2026-12-15: 10 Inputs, only 2 steps, generic archetype step, missing written sign-off, assumed thresholds, PIN/access ambiguity. Canonical POS flow; cache-bust v304. Not live until pushed+propagated verified.) */
 /* AICSL V303 (live V302 Booking retest grammar polish: possessive in staff/resource working-days Input; cache-bust v303. Not live until pushed+propagated verified.) */
 /* AICSL V302 (live V301 Booking & Appointment System audit 2026-12-15: 6 Inputs, 9 steps, missing sign-off, owner lock and never-send warning. Canonical Booking flow; cache-bust v302. Not live until pushed+propagated verified.) */
 /* AICSL V301 (live V300 Marketplace Platform audit 2026-12-15: wrong-service Inputs, assumed commission, real-payment validation. Canonical Marketplace flow; cache-bust v301. Not live until pushed+propagated verified.) */
