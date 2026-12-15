@@ -1,3 +1,4 @@
+/* AICSL V302 (live V301 Booking & Appointment System audit 2026-12-15: 6 Inputs, 9 steps, missing sign-off, owner lock and never-send warning. Canonical Booking flow; cache-bust v302. Not live until pushed+propagated verified.) */
 /* AICSL V301 (live V300 Marketplace Platform audit 2026-12-15: wrong-service Inputs, assumed commission, real-payment validation. Canonical Marketplace flow; cache-bust v301. Not live until pushed+propagated verified.) */
 /* AICSL V300 (live V299 Online Store retest 2026-12-15: canonical trigger missed 'functional online store' wording. Trigger widened to online store/shop + shopping cart; cache-bust v300. Not live until pushed+propagated verified.) */
 /* AICSL V299 (live V298 Online Store Development audit 2026-12-15: 7 steps, payment gateway details input, missing owner lock and never-send warning. Canonical Online Store flow; cache-bust v299. Not live until pushed+propagated verified.) */
@@ -401,6 +402,20 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V302: Booking answer with non-canonical Inputs heading,
+       wrong Inputs/step counts, missing written sign-off, owner
+       lock or never-send warning, or contact instruction in Limits. */
+    if (/^Inputs we need from you\s*$/im.test(r)) return true;
+    if (/send an order inquiry with your business details/i.test(r)) return true;
+    if (/Booking & Appointment System/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r))) return true;
     /* V301: wrong-service Marketplace Inputs, generic opening,
        assumed commission figure, real-payment validation. */
     if (/Marketplace Platform/i.test(r) && /Shipment events, suppliers, locations and handover points/i.test(r)) return true;
@@ -4168,6 +4183,39 @@
         "8. Training, written sign-off and launch: Train your team to manage sellers, orders, payouts and disputes, close with written sign-off, publish the marketplace on your domain with HTTPS, and agree the support arrangement after launch.",
         "",
         "Limits: Only the categories, features and rules you confirm are built; nothing is assumed, and sales or search rankings are never guaranteed. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; sign in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V302: canonical Booking & Appointment System flow for generic
+       build questions (live V301 audit defects above). Only the
+       services, rules, reminder channels, payment/deposit and
+       calendar sync the client confirms are built; payment details
+       and account access material are never requested in chat. */
+    if (/Booking & Appointment System/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Booking & Appointment System service, a booking page where customers choose a service, date and available time slot and receive confirmation and reminders, while you manage bookings, staff or resource availability, rescheduling and cancellations from one admin calendar, built around the rules you confirm and tested against double-booking before launch.",
+        "",
+        "Inputs:",
+        "- The business name and what customers book, such as services, rooms, tables, classes or consultations, with the duration of each and any price you confirm should be shown",
+        "- Your opening hours and time zone, the staff or resource list, and each staff member or resource working days, hours and planned closures",
+        "- Your confirmed booking rules: slot length, buffer time between bookings, how far ahead customers may book, the latest booking and cancellation times, rescheduling rules and the maximum bookings per slot",
+        "- Your branding files, such as logo, colours and fonts, the Bengali or English language choice for the screens, and any existing website or domain name the booking page should connect to",
+        "- The customer details each booking must collect, which fields are optional, and your privacy and data-retention rules for booking records, written exactly as customers should see them",
+        "- The confirmation and reminder channels you confirm, such as email, SMS or WhatsApp, when each message should be sent, and the message wording you approve",
+        "- Whether a payment or deposit is taken at booking and whether bookings must sync with a calendar you already use, both only if you confirm them; payment uses your own provider account, payment details are shared privately only after contact is confirmed, and calendar access is given only through the agreed authorised route, never in this chat",
+        "- Your acceptance criteria: the customer and admin flows that must work on mobile and desktop, from choosing a slot to confirmation, reminder, rescheduling and cancellation, before you accept delivery",
+        "",
+        "Build steps:",
+        "1. Scope and booking rules setup: Confirm the bookable services, durations, opening hours, time zone, staff or resources, slot and buffer rules, cancellation and rescheduling policy and reminder channels with you, then set up the booking structure and admin roles.",
+        "2. Booking page and service design: Design the customer booking page with your branding and language choice, showing each service, its duration and any confirmed price, and the admin calendar view for your team to review before the build continues.",
+        "3. Availability and booking engine: Build slot generation from opening hours, staff or resource availability, closures and buffer rules, with conflict checks so the same slot cannot be double-booked and full slots close automatically.",
+        "4. Customer booking flow: Build service selection, the date and time picker showing only available slots, the customer details form, and, only if you confirm payment or a deposit, checkout through your own payment provider account, ending with a clear confirmation screen and booking reference.",
+        "5. Admin calendar and booking management: Build the day and week calendar, manual booking creation, reschedule and cancel actions, staff or resource availability controls, closure dates and a searchable booking history for authorised team members.",
+        "6. Confirmation, reminders and calendar sync: Send confirmation and reminder messages on the channels and timing you confirm, using your approved wording, and connect the calendar sync only if you confirm it, through the agreed authorised access route.",
+        "7. Booking journey and conflict testing: Test the complete journey on mobile and desktop, including two customers trying for the same slot, time-zone display, reminder timing, cancellation and rescheduling rules and, if payment is in scope, the provider test mode, fix defects found, and retest until your acceptance criteria pass.",
+        "8. Training, written sign-off and launch: Train your team to manage bookings, availability, reminders and cancellations, close with written sign-off, publish the booking page on your domain with HTTPS, and agree the support arrangement after launch.",
+        "",
+        "Limits: Only the services, rules, reminder channels, payment or deposit and calendar sync you confirm are built; nothing is assumed. Reminder delivery and any per-message cost depend on the email, SMS or WhatsApp provider, and calendar sync depends on the third-party calendar access rules. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; sign in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;

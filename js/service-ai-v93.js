@@ -1,3 +1,4 @@
+/* AICSL V302 (live V301 Booking & Appointment System audit 2026-12-15: 6 Inputs, 9 steps, missing sign-off, owner lock and never-send warning. Canonical Booking flow; cache-bust v302. Not live until pushed+propagated verified.) */
 /* AICSL V301 (live V300 Marketplace Platform audit 2026-12-15: wrong-service Inputs, assumed commission, real-payment validation. Canonical Marketplace flow; cache-bust v301. Not live until pushed+propagated verified.) */
 /* AICSL V300 (live V299 Online Store retest 2026-12-15: canonical trigger missed 'functional online store' wording. Trigger widened to online store/shop + shopping cart; cache-bust v300. Not live until pushed+propagated verified.) */
 /* AICSL V299 (live V298 Online Store Development audit 2026-12-15: 7 steps, payment gateway details input, missing owner lock and never-send warning. Canonical Online Store flow; cache-bust v299. Not live until pushed+propagated verified.) */
