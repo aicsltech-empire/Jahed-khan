@@ -1,3 +1,4 @@
+/* AICSL V309 (live V308 App Prototype & MVP audit 2026-12-15: 10 Inputs, Steps heading, spliced truncated contact line, internal tool names, assumed full app scope. Canonical prototype/MVP validation flow; cache-bust v309. Not live until pushed+propagated verified.) */
 /* AICSL V308 (live V307 Progressive Web App (PWA) audit 2026-12-15: 7 Inputs, Steps heading, assumed cache and performance thresholds, spliced truncated contact line. Canonical PWA flow; cache-bust v308. Not live until pushed+propagated verified.) */
 /* AICSL V307 (live V306 Inventory retest returned POS canonical: broad POS trigger overwrote inventory answer. POS canonical guarded against exact Inventory & Order Management name; cache-bust v307. Not live until pushed+propagated verified.) */
 /* AICSL V306 (live V305 Inventory & Order Management audit 2026-12-15: assumed example thresholds, Steps heading, real-record validation, comma splice. Canonical inventory and order flow; cache-bust v306. Not live until pushed+propagated verified.) */
@@ -408,6 +409,28 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V309: App Prototype & MVP answer with wrong Inputs/step
+       counts, missing Build steps heading, written sign-off,
+       owner lock or never-send warning, spliced contact line,
+       generic authorised-access wording, internal tool/provider
+       names, credential-location request, assumed full app-system
+       scope, or no hypothesis, core journey or exclusions. */
+    if (/API keys location/i.test(r)) return true;
+    if (/App (?:Prototype|system) & MVP/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         !/hypothesis/i.test(r) ||
+         !/core (?:user )?journey/i.test(r) ||
+         !/out of scope|exclusions/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Workers AI|Llama|Qwen|Use Specialist AI|App system & MVP/i.test(r))) return true;
     /* V308: Progressive Web App (PWA) answer with wrong
        Inputs/step counts, missing Build steps heading, written
        sign-off, owner lock or never-send warning, assumed cache
@@ -4433,6 +4456,41 @@
         "8. Training, written sign-off and launch: Train your team on publishing updates, checking offline behaviour and handling queued submissions, close with written sign-off, launch on your confirmed domain, and agree the support arrangement after launch.",
         "",
         "Limits: Install prompts, push notifications and background sync depend on the browser and device each visitor uses, so behaviour differs between Android, desktop and Apple devices and some features may be unavailable on older browsers. Cached content can be cleared by the browser or the user, offline records are only as current as the last successful sync, and a queued submission reaches the server only after connectivity returns. Only the pages, offline records, cache rules and notification categories you confirm are built, with no cache limit or performance target assumed. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user signs in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V309: canonical App Prototype & MVP flow for generic
+       build questions (live V308 audit defects above). Only the
+       hypothesis, core journey, screens, records, integrations
+       and success criteria the client confirms are built; a
+       clickable prototype is distinguished from a working MVP,
+       exclusions are stated, and no full app system, role set,
+       payment flow, launch or credential material is assumed. */
+    if (/App (?:Prototype|system) & MVP/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the App Prototype & MVP service, the smallest testable version of your app idea, built to validate one confirmed hypothesis through one core user journey before any full app is built. A clickable prototype shows the screens and flow for feedback, while a working MVP lets testers complete that core journey for real; which of the two you need, and on which platform, is confirmed with you first.",
+        "",
+        "Inputs:",
+        "- Your app idea in plain words: the problem it solves, who it is for, and the one hypothesis this prototype or MVP must validate, so success can be judged on evidence rather than opinion",
+        "- Whether you need a clickable prototype, a working MVP, or the prototype first and the MVP after feedback, and the platform you confirm for it, such as Android, iOS or web",
+        "- The one core user journey to be tested, screen by screen, with the action on each screen, plus your exclusions: the features that are explicitly out of scope for this version",
+        "- The content to appear in the screens: your app name, logo and brand colours if you have them, the real wording you confirm, and sample catalogue, listing or profile content for testing, using test data rather than real customer or payment data",
+        "- Only the user roles and data records the core journey truly needs, as you confirm them, with what each role may view, create, edit or delete; no role, record or payment flow is added unless the core journey requires it and you confirm it",
+        "- Any existing material the core journey must connect to, such as a current website, spreadsheet or service, only where that connection is essential for validation and confirmed by you; each account holder signs in only through the agreed authorised route, and no password or access material is ever sent in this chat",
+        "- Who will test it: the testers you confirm, the phones, devices or browsers they will use, and how their feedback will be collected, such as a short form, a call or written notes after each task",
+        "- Your success criteria: the exact tasks a tester must complete, what result counts as the hypothesis being supported or not supported, and the decision you will take afterwards, such as proceed, change the idea or stop",
+        "",
+        "Build steps:",
+        "1. Scope and hypothesis setup: Confirm the hypothesis, target users, core user journey, exclusions and success criteria with you, and agree whether this version is a clickable prototype or a working MVP.",
+        "2. Screen map and core journey design: Map every screen in the core journey in order, with the action on each screen and where each button leads, and check the map with you before building.",
+        "3. Clickable prototype build: Build the confirmed screens as a clickable flow with your confirmed wording, branding and sample content, so testers can move through the whole core journey and react to it.",
+        "4. Working MVP build: If a working MVP is confirmed, build only the core journey so testers can complete it for real, with clear loading, empty and error states, and leave every out-of-scope feature out.",
+        "5. Roles, records and confirmed connections: Add only the roles, data records and essential connections you confirmed for the core journey, protect each record so a user sees only what their role allows, and keep test data separate from any real data.",
+        "6. Tester distribution and feedback collection: Share the prototype or MVP with your confirmed testers on their confirmed devices or browsers, give each tester the agreed tasks, and collect their results and feedback in the agreed form.",
+        "7. Validation review and iteration: Compare the tester evidence with your success criteria, fix defects that block the core journey, retest the changed screens, and record honestly whether the hypothesis was supported, partly supported or not supported.",
+        "8. Handover, written sign-off and next-stage decision: Hand over the tested prototype or MVP with the validation findings and operating notes, close with written sign-off, and agree the next stage with you; a full production app is a separate stage, scoped and quoted on the evidence gathered.",
+        "",
+        "Limits: A prototype shows screens and flow only and does not process real orders, payments or customer data, and an MVP covers only the confirmed core journey, so it is not a finished production app and must not be launched to the public as one. Validation depends on the testers you confirm actually completing the agreed tasks, and their feedback supports a decision but cannot guarantee market success, investment or app-store approval. Only the hypothesis, core journey, screens, records and connections you confirm are built, with everything else out of scope. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user signs in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
