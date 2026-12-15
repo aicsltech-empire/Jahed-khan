@@ -1,3 +1,4 @@
+/* AICSL V307 (live V306 Inventory retest returned POS canonical: broad POS trigger overwrote inventory answer. POS canonical guarded against exact Inventory & Order Management name; cache-bust v307. Not live until pushed+propagated verified.) */
 /* AICSL V306 (live V305 Inventory & Order Management audit 2026-12-15: assumed example thresholds, Steps heading, real-record validation, comma splice. Canonical inventory and order flow; cache-bust v306. Not live until pushed+propagated verified.) */
 /* AICSL V305 (live V304 Payment Integration Support audit 2026-12-15: 4 generic Inputs, unnumbered provider stage, contact step with truncated domain, assumed thresholds, double comma, credential ambiguity, real-record testing. Canonical payment integration flow; cache-bust v305. Not live until pushed+propagated verified.) */
 /* AICSL V304 (live V303 Restaurant / Retail POS System audit 2026-12-15: 10 Inputs, only 2 steps, generic archetype step, missing written sign-off, assumed thresholds, PIN/access ambiguity. Canonical POS flow; cache-bust v304. Not live until pushed+propagated verified.) */
@@ -451,6 +452,7 @@
     if (/exceptions for to build it/i.test(r)) return true;
     if (/PIN or login handling|internet connection details/i.test(r)) return true;
     if (/(?:Restaurant \/ Retail POS|POS system|point of sale|menu catalogue|retail product catalogue|kitchen stations)/i.test(r) &&
+        !/Inventory & Order Management/i.test(r) /* V307: exact inventory service name wins over broad POS trigger */ &&
         /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
         (((r.match(/^- /gm) || []).length !== 8) ||
          ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
@@ -4283,6 +4285,7 @@
        client confirms are built; no threshold is assumed and no
        PIN, password or account access material is requested. */
     if (/(?:Restaurant \/ Retail POS|POS system|point of sale|menu catalogue|retail product catalogue|kitchen stations)/i.test(r) &&
+        !/Inventory & Order Management/i.test(r) /* V307: exact inventory service name wins over broad POS trigger */ &&
         /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the Restaurant / Retail POS System service, one till system for restaurant orders and retail sales, covering menu and product catalogue, table and kitchen orders, billing and payment, stock reduction, receipts and daily sales and cash closing, built around the order types, payment methods, devices and rules you confirm.",
