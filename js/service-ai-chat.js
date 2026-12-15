@@ -1,3 +1,4 @@
+/* AICSL V311 (live V310 Custom Business Software audit 2026-12-15: 7 Inputs, Steps heading, assumed records, roles, devices and thresholds, internal tool steps, contact splice, generic access wording. Canonical custom business software flow; cache-bust v311. Not live until pushed+propagated verified.) */
 /* AICSL V310 (live V309 App Maintenance & Release Support audit 2026-12-15: 10 Inputs, Steps heading, assumed thresholds, generic access wording, scope defined late. Canonical maintenance/release flow; cache-bust v310. Not live until pushed+propagated verified.) */
 /* AICSL V309 (live V308 App Prototype & MVP audit 2026-12-15: 10 Inputs, Steps heading, spliced truncated contact line, internal tool names, assumed full app scope. Canonical prototype/MVP validation flow; cache-bust v309. Not live until pushed+propagated verified.) */
 /* AICSL V308 (live V307 Progressive Web App (PWA) audit 2026-12-15: 7 Inputs, Steps heading, assumed cache and performance thresholds, spliced truncated contact line. Canonical PWA flow; cache-bust v308. Not live until pushed+propagated verified.) */
@@ -410,6 +411,23 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V311: Custom Business Software answer with wrong
+       Inputs/step counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning, generic
+       authorised-access wording, assumed due/alert/discount
+       thresholds, internal AI tool steps, or a contact splice. */
+    if (/Custom Business Software/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Workers AI Llama|Gemini free tier|Qwen2\.5-Coder|CodeLlama|invoice due after \d|low stock alert at \d|payment overdue alert after \d|discount approval above \d|through this website inquiry, or contact/i.test(r))) return true;
     /* V310: App Maintenance & Release Support answer with wrong
        Inputs/step counts, missing Build steps heading, written
        sign-off, owner lock or never-send warning, generic
@@ -4546,6 +4564,41 @@
         "8. Handover, written sign-off and next maintenance cycle: Hand over the release record, release notes, known issues and operating notes, close the release with written sign-off, and agree the next maintenance cycle and support window with you.",
         "",
         "Limits: Store review and approval are decided by each store and cannot be guaranteed, and a release can only be checked on the devices, accounts and reports you confirm, so issues that never appear in those reports may still surface after release. Only the platforms, stores, versions, thresholds and release stages you confirm are used, with everything else out of scope. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each account holder signs in only through the agreed authorised route. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V311: canonical Custom Business Software flow for
+       generic build questions (live V310 audit defects above).
+       Scope and workflow rules are confirmed first; only the
+       records, roles, devices, integrations and thresholds the
+       client confirms are built, no record set, role set or
+       alert threshold is assumed, and internal build tools are
+       never presented as client-facing steps. */
+    if (/Custom Business Software/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step-by-step|what (?:will|would) you build/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Custom Business Software service, software matched to your specific business workflow: the records, screens, calculations, reports and user access you confirm, replacing the manual process you describe. The scope, workflow rules and acceptance checks are agreed with you first, before anything is built.",
+        "",
+        "Inputs:",
+        "- Your current workflow as it really runs: each step in order, who does it, where it slows down or goes wrong, and which parts must stay exactly as they are, so the software matches your business rather than a generic template",
+        "- The records you confirm the software must keep, with the fields for each record, which fields are required, and how records link to each other; only the record types you confirm are built, nothing is assumed",
+        "- Your business rules in your own terms: how each amount, status and approval is calculated or decided, and any due dates, alert levels or approval limits you set, with a hand-checked example for each rule",
+        "- The people who will use it: the roles you confirm, what each role may view, create, change and approve, and who gives final approval, using test accounts only and never real passwords in this chat",
+        "- Sample material you choose to share for design and testing: blank forms, report layouts or exports with private details removed, plus the identifier rules you confirm for numbering records without duplicates",
+        "- The devices and connections you confirm it must work with, such as the computers or phones your team uses and any printer, scanner or existing system it must exchange data with through an agreed authorised route",
+        "- What is out of scope for the first version, the order of importance if everything cannot come at once, and any existing software or spreadsheet the new software must replace or sit beside",
+        "- Your acceptance criteria and sign-off arrangement: the exact tasks your team must complete unaided, the example results each calculation must match, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and workflow rules setup: Confirm the workflow steps, record types, business rules, roles, devices, integrations, exclusions and acceptance criteria with you before any building begins, and record them as the agreed scope.",
+        "2. Records, fields and identifier design: Design each confirmed record with its fields, links, required values and duplicate-safe identifier rules, and check the design against your sample material and hand-checked examples.",
+        "3. Screens and workflow build: Build the screens for each confirmed workflow step in the order your team works, with clear validation messages, search and filtering where you confirm they are needed, and no module you did not ask for.",
+        "4. Calculations, statuses and approvals: Implement your confirmed calculation, status and approval rules exactly as agreed, including any due dates, alert levels or approval limits you set, and check every result against your hand-checked examples.",
+        "5. Roles, access and audit record: Apply the access each confirmed role may have, keep a record of who created, changed and approved each item, and check that a role cannot view or change anything outside its confirmed access.",
+        "6. Reports, exports and confirmed integrations: Build only the reports, print layouts, exports and system connections you confirmed, checking each total against the underlying records and each exchange through the agreed authorised route.",
+        "7. Testing with your team and acceptance check: Test with your team on the devices you confirmed, using test accounts and sample data, covering each acceptance task, wrong entries, duplicate attempts, access limits and connection loss where relevant, and fix and retest anything that fails your criteria.",
+        "8. Training, written sign-off and launch: Train your team on their own workflows, hand over operating notes and the agreed scope record, launch only after your written sign-off, and agree the support arrangement for corrections and later changes.",
+        "",
+        "Limits: The software can only match the workflow, records and rules you confirm, so a step, record type or rule that is never described cannot be built or checked, and anything outside the agreed scope needs a separate agreement. Only the roles, devices, integrations and thresholds you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user creates their own login through the authorised sign-in route. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
