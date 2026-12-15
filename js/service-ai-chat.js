@@ -1,3 +1,4 @@
+/* AICSL V323 (live V322 Generative AI Content Tools audit 2026-12-16: 7 bullet Inputs, Steps heading, assumed brand/catalogue/campaign/channel/format/roles, image-only narrowing, internal tool step, generic authorised-access Limits. Canonical generative content flow; cache-bust v323. Not live until pushed+propagated+verified.) */
 /* AICSL V322 (live V321 AI Automation Workflow audit 2026-12-16: 6 bullet Inputs, Steps heading 9 steps, assumed systems/IDs/roles/retry threshold, internal tool steps, generic authorised-access Limits. Canonical automation workflow flow; cache-bust v322. Not live until pushed+propagated+verified.) */
 /* AICSL V321 (live V320 AI Chatbot & Assistant audit 2026-12-15: service unnamed, 7 bullet Inputs, Steps heading, assumed documents/catalogue/channels/roles/languages, internal tool steps, generic authorised-access Limits. Canonical chatbot flow; cache-bust v321. Not live until pushed+propagated+verified.) */
 /* AICSL V320 (live V319 Desktop Software audit 2026-12-15: service unnamed, bullet Inputs, Steps heading, assumed Windows/roles/database/import/records, no sync or installer step, provider step, generic authorised-access Limits. Canonical desktop flow; cache-bust v320. Not live until pushed+propagated+verified.) */
@@ -423,6 +424,25 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V323: Generative AI Content Tools answer with wrong
+       Inputs/step counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning, generic
+       authorised-access wording, assumed brand assets, catalogue,
+       campaign, channels, formats or roles, real-record testing,
+       or internal generation tool steps. */
+    if (/Generative AI Content Tools/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Product catalogue records|Existing content library|Prompt brief records|Content requester, owner reviewer, and publisher|PNG, JPG, and WebP|real records and users/i.test(r) ||
+         /Stable Diffusion|FLUX/i.test(r))) return true;
     /* V322: AI Automation Workflow answer with wrong Inputs/step
        counts, missing Build steps heading, written sign-off,
        owner lock or never-send warning, generic
@@ -5045,6 +5065,40 @@
         "8. Launch, acceptance testing and written sign-off: Run the acceptance checks with your team on the confirmed systems, fix and retest defects found, hand over the documentation you confirmed and train your team on pausing and checking runs, and release only after your written sign-off.",
         "",
         "Limits: An automation can only follow the process, data and rules you confirm, so a step, system or decision that is never described cannot be promised to work, and a wrong rule confirmed by you will be followed until it is changed. Connected-system behaviour depends on the access you confirm and on those services staying available. Only the triggers, systems, data, decisions, roles and failure rules you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V323: canonical Generative AI Content Tools flow for
+       generic build questions (live V322 audit defects above).
+       Content types, sources, brand rules, channels and formats
+       are confirmed first; only what the client confirms is
+       built, nothing about the business is assumed, and internal
+       build tools are never client-facing steps. */
+    if (/Generative AI Content Tools/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Generative AI Content Tools service, where only the content types you confirm are drafted with AI help and checked by a person before anything is used. The content types, scope and acceptance criteria are agreed with you first, before anything is built.",
+        "",
+        "Inputs:",
+        "- Which outcome you confirm for the first version: the exact content types to draft, what a finished piece looks like, the content it must never produce, and anything recorded as out of scope, with no content type assumed for you",
+        "- The source material it may use, only as you confirm: the facts, text, images or other material you provide or approve, who owns each item and may authorise its use, and what must never be copied or sent, with no existing library assumed and no private material sent in this chat",
+        "- The brand, tone and language rules you confirm: any name, colours, wording, style or language that must be followed, the claims that must never be made, and what must happen when a rule is not described, with no brand asset or language assumed for you",
+        "- The audience, channel and format rules, only as you confirm: who each piece is for, where it will be used, and the size, length or file format each channel needs, with no channel or format assumed for you",
+        "- The review and approval rules you confirm: who checks each draft for facts, spelling, claims and rights before it is used, who may approve, ask for changes or refuse a draft, and what happens when no one responds, with no role assumed for you",
+        "- The users and access rules you confirm: who may request, view, change or approve drafts, what each person may see, and how each person signs in, with no role assumed for you",
+        "- The variation and failure rules you confirm: how many draft variants are wanted, what counts as a failed draft, whether a failed draft may be tried again and how many times, and who is told, with no variant count or retry count assumed for you",
+        "- Your acceptance rules: the example briefs that must pass, including a failure case with wrong or distorted output, the channels and devices to check on, the documentation and training your team needs, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and content setup: Confirm the content types, exclusions, source material, brand rules and acceptance criteria with you before any building begins, and record them as the agreed scope.",
+        "2. Brief setup, only as confirmed: Set up only the brief fields you confirmed, so each request records its purpose, source material, audience and rules before a draft is made, and agree the brief format with you before the full build.",
+        "3. Draft generation, only as confirmed: Build the draft flow for only the confirmed content types, keeping each draft linked to its brief and source material so any piece can be traced back to what it was made from.",
+        "4. Review and comparison, only if in scope: If review is in scope, hold only the drafts you confirmed for the person you confirmed, let variants be compared side by side, and check that a refused draft is never used as if it had been approved.",
+        "5. Quality and rights checks, only as confirmed: Check each draft against the confirmed facts, spelling, claims, brand rules and usage rights, flag wrong, distorted or unreadable output for a new attempt under your confirmed failure rules, and keep the human check you confirmed before anything is used.",
+        "6. Export and hand-over records, only as confirmed: Prepare approved pieces only in the channels, sizes and formats you confirmed, with clear names and a record of which approved draft each finished piece came from.",
+        "7. Testing and security checks: Test your confirmed example briefs with test material, including failure and refused-draft cases, check that private material never appears where it should not, and fix and retest anything that fails.",
+        "8. Launch, acceptance testing and written sign-off: Run the acceptance checks with your team on the confirmed channels, fix and retest defects found, hand over the documentation you confirmed and train your team on requesting and checking drafts, and release only after your written sign-off.",
+        "",
+        "Limits: Generated content can be wrong, distorted or misleading, so facts, spelling, claims and usage rights still need the human check you confirm before anything is published or sent, and a type, source, channel or format that is never described cannot be promised to work. Only the content types, source material, brand rules, channels, formats, roles and failure rules you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
