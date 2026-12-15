@@ -1,3 +1,4 @@
+/* AICSL V318 (live V317 API Development & Integration audit 2026-12-15: service unnamed, Steps heading with 5 steps, assumed systems/auth/thresholds, provider step, no written sign-off, generic authorised-access Limits. Canonical API flow; cache-bust v318. Not live until pushed+propagated verified.) */
 /* AICSL V317 (live V316 ERP / Operations System audit 2026-12-15: ERP & Business Management Suite naming drift, Steps heading, assumed modules, opening balances and migration, Specifics examples paragraph, generic authorised-access Limits. Canonical ERP flow; cache-bust v317. Not live until pushed+propagated verified.) */
 /* AICSL V316 (live V315 CRM System retest 2026-12-15: canonical flow PASS at panel/answer level, two minor Input/step mismatches - step 8 devices and step 6 export formats were referenced but not asked in Inputs. Wording polish; cache-bust v316. Not live until pushed+propagated verified.) */
 /* AICSL V315 (live V314 CRM System audit 2026-12-15: Steps heading, 7 steps, assumed existing records, email/SMS notifications and integrations, generic authorised-access Limits. Canonical CRM System flow; cache-bust v315. Not live until pushed+propagated verified.) */
@@ -418,6 +419,24 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V318: API Development & Integration answer with wrong
+       Inputs/step counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning, generic
+       authorised-access wording, assumed system, record, auth
+       or threshold values, or internal AI provider steps. */
+    if (/API Development & Integration|API Development and Integration/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Existing systems to connect|Authentication artefacts|retry failed calls 3 times|100 requests per minute|alert after 5 consecutive failures/i.test(r) ||
+         /Workers AI Llama|Gemini free tier|Qwen2\.5-Coder|CodeLlama/i.test(r))) return true;
     /* V317: ERP / Operations System answer with wrong
        Inputs/step counts, missing Build steps heading, written
        sign-off, owner lock or never-send warning, naming drift,
@@ -4773,6 +4792,41 @@
         "8. Acceptance testing, training and written sign-off: Test with your team on the devices you confirmed, using test transactions across your confirmed modules, reports, permissions and backup, fix and retest defects found, train your team, and release only after your written sign-off.",
         "",
         "Limits: The system can only match the modules, records and rules you confirm, so a module, field or rule that is never described cannot be built or checked, and anything outside the agreed scope needs a separate agreement. Reports are only as accurate as the data entered and migrated, opening balances need your reconciliation, and no error-free system, tax outcome or compliance result is promised; your accountant reviews tax and payroll rules before go-live. Only the opening data, migrations and integrations you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user creates their own login through the authorised sign-in route. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V318: canonical API Development & Integration flow for
+       generic build questions (live V317 audit defects above).
+       Scope is confirmed first; only the endpoints, systems,
+       records, authentication, formats, limits and alerts the
+       client confirms are built, no system, credential type or
+       threshold is assumed, and internal build tools are never
+       client-facing steps. */
+    if (/API Development & Integration|API Development and Integration/i.test(r) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the API Development & Integration service, where the API endpoints and system connections you confirm exchange the records you define, with agreed authentication, error handling and acceptance checks. The scope, endpoint contract and acceptance criteria are agreed with you first, before anything is built.",
+        "",
+        "Inputs:",
+        "- Which parts are in the first version: a new API, integration between systems you already use, or both, with anything not chosen recorded as out of scope; for each system involved, its name and version and who owns it, with no system assumed for you",
+        "- The endpoints or operations you confirm: what each one does, who or what will call it, the inputs it accepts and the result it returns, and the documentation your team needs, so the contract is fixed before building",
+        "- The data records and fields to exchange, only the ones you confirm: field names, which are required or optional, the direction each record moves, and the expected volume and frequency only where you can state them, without sending real customer records in this chat",
+        "- How access must be authenticated, only as you confirm it: the method each system requires, who may hold production credentials, and how credentials are issued, rotated and revoked through a secure channel after owner review, never by sending passwords, API keys or one-time codes in this chat",
+        "- The request and response formats you confirm: payload examples on test data, error responses and what each one means, and pagination, filtering or webhook behaviour only where they are actually needed, with none of them assumed",
+        "- The environments and test access available: a test environment where one exists, test accounts and test records only, and who on your side can approve test results, so production data is never used for testing",
+        "- The reliability rules you confirm: rate limits, timeout, retry and alert thresholds only at the values you agree, what must be logged, who may view logs, and how long logs are kept, with no threshold or retention period assumed for you",
+        "- Your privacy and acceptance rules: which data may move between which systems, who may view or export it, the exact calls and record checks that must pass unaided, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and endpoint contract setup: Confirm whether a new API, system integration or both are in scope, the systems involved, each endpoint or operation, its inputs and results, exclusions and acceptance criteria with you before any building begins, and record them as the agreed contract.",
+        "2. Authentication and access setup, only as confirmed: Set up the authentication method you confirmed for each endpoint and system, with least-privilege access, credential rotation and revocation, and credentials issued through the secure channel agreed after owner review, so no secrets are shared in this chat.",
+        "3. Confirmed API endpoints, only if in scope: If a new API is in scope, build only the endpoints you confirmed, with input validation and the agreed result and error formats; if it is not in scope, record that and build no new API.",
+        "4. Confirmed system integrations, only if in scope: If integration is in scope, build connectors only for the systems you confirmed, using the connection method each system actually supports and the access scope you authorised; a system you did not confirm is not connected.",
+        "5. Data mapping and error handling: Map the fields you confirmed between systems, convert formats and status values as agreed, reject invalid records with the agreed error responses, and make repeated calls safe where you confirmed that behaviour is needed.",
+        "6. Logging, limits and alerts, only as confirmed: Add the logging you confirmed without recording secrets, apply rate-limit, timeout and retry rules only at the values you agreed, and send alerts only to the people and thresholds you confirmed.",
+        "7. Testing and security checks: Test every confirmed endpoint and connection in the test environment with test records, including invalid input, refused access and failed-call handling, check that credentials and private data never appear in logs, and fix and retest anything that fails.",
+        "8. Acceptance testing, documentation and written sign-off: Run the acceptance calls and record checks with your team, fix and retest defects found, hand over the documentation you confirmed and train your team, and release only after your written sign-off.",
+        "",
+        "Limits: The API and integrations can only exchange the records and follow the rules you confirm, so an endpoint, field or system that is never described cannot be built or checked, and anything outside the agreed scope needs a separate agreement. Each connected system decides what its own API allows, its limits and availability are outside AICSL control, and no error-free integration, uptime or third-party approval is promised. Only the systems, authentication and thresholds you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
