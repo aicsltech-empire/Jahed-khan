@@ -1,3 +1,4 @@
+/* AICSL V324 (live V323 Generative retest 2026-12-16: unnamed raw answer, canonical missed because serviceName read hero h1 not service slug. Slug-first serviceName, name recomputed per send, trigger from question/service. Cache-bust v324. Not live until pushed+verified.) */
 /* AICSL V323 (live V322 Generative AI Content Tools audit 2026-12-16: 7 bullet Inputs, Steps heading, assumed brand/catalogue/campaign/channel/format/roles, image-only narrowing, internal tool step, generic authorised-access Limits. Canonical generative content flow; cache-bust v323. Not live until pushed+propagated+verified.) */
 /* AICSL V322 (live V321 AI Automation Workflow audit 2026-12-16: 6 bullet Inputs, Steps heading 9 steps, assumed systems/IDs/roles/retry threshold, internal tool steps, generic authorised-access Limits. Canonical automation workflow flow; cache-bust v322. Not live until pushed+propagated+verified.) */
 /* AICSL V321 (live V320 AI Chatbot & Assistant audit 2026-12-15: service unnamed, 7 bullet Inputs, Steps heading, assumed documents/catalogue/channels/roles/languages, internal tool steps, generic authorised-access Limits. Canonical chatbot flow; cache-bust v321. Not live until pushed+propagated+verified.) */
@@ -141,6 +142,17 @@
     return m ? m[1] : "";
   }
   function serviceName(panel) {
+    /* V324: slug first - on the catalogue page the h1 is the hero
+       headline, not the service, so h1-first naming seeded every
+       canonical guard with the wrong name and unnamed raw answers
+       escaped their canonical flow (live V323 Generative retest). */
+    var slug324 = slugFromPath();
+    if (slug324) {
+      var acro324 = { ai: "AI", api: "API", crm: "CRM", erp: "ERP", ios: "iOS", pwa: "PWA", saas: "SaaS", seo: "SEO", iot: "IoT", hr: "HR", ui: "UI", ux: "UX", gps: "GPS", rfid: "RFID", sms: "SMS", pos: "POS", mvp: "MVP", "3d": "3D" };
+      return slug324.split("-").map(function (w) {
+        return acro324[w] || (w.charAt(0).toUpperCase() + w.slice(1));
+      }).join(" ");
+    }
     var h1 = document.querySelector("h1");
     var name = h1 ? clean(h1.textContent, 90).replace(/\bBlockchain\s+Orderable now\s*\/\s*Proof of Concept\b/gi, "Blockchain Prototype / Proof of Concept").replace(/\bBlockchain\s*\/\s*Proof of Concept\b/gi, "Blockchain Prototype / Proof of Concept").replace(/\bApp\s+Orderable now\s*&\s*MVP\b/gi, "App Prototype & MVP").replace(/\bSpatial Computing\s+Orderable now\b/gi, "Spatial Computing Prototype").replace(/\bGame\s+Orderable now\b/gi, "Game Prototype").replace(/\bBanking App\s+Orderable now\b/gi, "Banking App Prototype").replace(/\bFintech App\s+Orderable now\b/gi, "Fintech App Prototype").replace(/\bResearch\s*&\s*Orderable now\s+Lab\b/gi, "Research & Prototype Lab").replace(/\borderable now\b/gi, "").replace(/\s+/g, " ").trim() : "";
     if (!name || /aicsl/i.test(name) && name.length < 30) {
@@ -430,7 +442,7 @@
        authorised-access wording, assumed brand assets, catalogue,
        campaign, channels, formats or roles, real-record testing,
        or internal generation tool steps. */
-    if (/Generative AI Content Tools/i.test(r) &&
+    if ((/Generative AI Content Tools/i.test(r) || /generative ai content tools/i.test(String(question || "")) || /generative ai content/i.test(String(service || ""))) &&
         /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
         (((r.match(/^- /gm) || []).length !== 8) ||
          ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
@@ -5073,7 +5085,7 @@
        are confirmed first; only what the client confirms is
        built, nothing about the business is assumed, and internal
        build tools are never client-facing steps. */
-    if (/Generative AI Content Tools/i.test(r) &&
+    if ((/Generative AI Content Tools/i.test(r) || /generative ai content tools/i.test(String(question || "")) || /generative ai content/i.test(String(service || ""))) &&
         /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the Generative AI Content Tools service, where only the content types you confirm are drafted with AI help and checked by a person before anything is used. The content types, scope and acceptance criteria are agreed with you first, before anything is built.",
@@ -5160,6 +5172,7 @@
         "' target='_blank' rel='noopener'>message on WhatsApp</a> and a human will reply.", false);
     }
     function send() {
+      name = serviceName(panel);
       var q = input.value.trim();
       if (!q || sendBtn.disabled) return;
       add(esc(q), true);
