@@ -1,3 +1,4 @@
+/* AICSL V328 (live V327 Voice AI audit 2026-12-17: two bullet Inputs lists, assumed records/devices/roles/formats/thresholds, internal tool names, grammar defect, no voice rights/capture/examples/human review, generic Limits. Canonical voice AI flow; cache-bust v328. Not live until pushed+propagated+verified.) */
 /* AICSL V325 (live V324 Computer Vision audit 2026-12-16: unnamed answer, 4 bullet Inputs, Steps heading, assumed records/devices/roles/sensors, internal tool names, real-device field test, generic Limits, no sign-off. Canonical computer vision flow; cache-bust v325. Not live until pushed+propagated+verified.) */
 /* AICSL V324 (live V323 Generative retest 2026-12-16: unnamed raw answer, canonical missed because serviceName read hero h1 not service slug. Slug-first serviceName, name recomputed per send, trigger from question/service. Cache-bust v324. Not live until pushed+verified.) */
 /* AICSL V323 (live V322 Generative AI Content Tools audit 2026-12-16: 7 bullet Inputs, Steps heading, assumed brand/catalogue/campaign/channel/format/roles, image-only narrowing, internal tool step, generic authorised-access Limits. Canonical generative content flow; cache-bust v323. Not live until pushed+propagated+verified.) */
@@ -437,6 +438,25 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V328: Voice AI & Speech Tools answer with wrong Inputs/
+       step counts, missing Build steps heading, written sign-off,
+       owner lock or never-send warning, generic authorised-access
+       wording, assumed records, devices, roles, formats or
+       thresholds, real-user field testing, grammar defect, or
+       internal speech tool names. */
+    if ((/Voice AI (?:&|and) Speech Tools/i.test(r) || /Voice AI Speech Tools/i.test(r) || /voice ai/i.test(String(question || "")) || /speech tools/i.test(String(question || "")) || /^Voice AI (?:&|and) Speech Tools$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /current records, catalogue|Devices, interfaces and existing systems|Users, roles and authorised access|admin, customer support|MP3, WAV|JSON, CSV|80%|200ms|Field Testing|real users, devices, and data|data flow and so that/i.test(r) ||
+         /Whisper|Piper/i.test(r))) return true;
     /* V325: Computer Vision answer with wrong Inputs/step
        counts, missing Build steps heading, written sign-off,
        owner lock or never-send warning, generic authorised-
@@ -5165,6 +5185,41 @@
         "8. Launch, acceptance testing and written sign-off: Run the acceptance checks with your team in the confirmed conditions, fix and retest defects found, hand over the documentation you confirmed and train your team on checking and reporting wrong results, and release only after your written sign-off.",
         "",
         "Limits: Vision results depend on the images, lighting, angle and examples you confirm, so a task, place, device or condition that is never described cannot be promised to work, and unclear or hidden subjects can still produce wrong results that need the human check you confirm. Only the task, image source, capture conditions, labels, outputs, roles and review rules you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V328: canonical Voice AI & Speech Tools flow for generic
+       build questions (live V327 audit defects above). Direction
+       (listening, speaking, or both), voice source, capture
+       conditions, examples, output and review rules are
+       confirmed first; only what the client confirms is built,
+       nothing about the business is assumed, and internal build
+       tools are never client-facing steps. */
+    if ((/Voice AI (?:&|and) Speech Tools/i.test(r) || /Voice AI Speech Tools/i.test(r) || /voice ai/i.test(String(question || "")) || /speech tools/i.test(String(question || "")) || /^Voice AI (?:&|and) Speech Tools$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Voice AI & Speech Tools service, where only the speech task you confirm is handled by software and a person reviews the result wherever you confirm a check is needed. The task, scope and acceptance criteria are agreed with you first, before anything is built.",
+        "",
+        "Inputs:",
+        "- Which outcome you confirm for the first version: whether it listens and writes down speech, speaks written text aloud, or does both only if you confirm both, the languages and accents it must handle, what a correct result looks like, what it must never decide on its own, and anything recorded as out of scope, with no direction assumed for you",
+        "- The audio and voice source you confirm: whose voice may be recorded or spoken, who owns that voice and may authorise its use, whose permission is needed for any person recorded, and what must never be copied, imitated or sent, with no voice library assumed and no private recording sent in this chat",
+        "- The capture conditions you confirm: the place, background noise, distance and speaking style expected when speech is captured, and any microphone, phone or device that already exists and you confirm may be used, with no device assumed for you",
+        "- The examples and wording you confirm: correct examples, wrong examples and difficult cases for each result, the names, words and numbers it must recognise, who checks those examples, and how new examples may be added later, with no catalogue or record format assumed",
+        "- The output and action rules you confirm: what the system shows, records or speaks for each result, who is told and how, what action may follow, and what must happen when the speech is unclear, with no alert or connected system assumed",
+        "- The users and access rules you confirm: who may listen to recordings and results, who may change the rules, what each person may hear or read, and how each person signs in, with no role assumed for you",
+        "- The error and review rules you confirm: which mistakes matter most, such as misheard names or numbers, when a person must check a result before it is used, what happens when no one responds, and how wrong results are reported and corrected, with no accuracy or speed level assumed for you",
+        "- Your acceptance rules: the test cases that must pass, including noisy and unclear cases, the places and devices to check on, the documentation and training your team needs, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and speech task setup: Confirm the speech task and direction, exclusions, voice source, capture conditions and acceptance criteria with you before any building begins, and record them as the agreed scope.",
+        "2. Example set, only as confirmed: Gather and check only the examples you confirmed, check the wording with the person you confirmed, and agree the example set with you before the full build.",
+        "3. Speech build, only as confirmed: Build the speech flow for only the confirmed task, languages and capture conditions, keeping each result linked to the recording or text and rules it came from so any result can be traced and questioned.",
+        "4. Output and alert setup, only if in scope: If showing, recording, speaking or alerting is in scope, set up only the outputs and actions you confirmed, and check that unclear speech follows your confirmed rule instead of being treated as certain.",
+        "5. Human review, only if in scope: If human review is in scope, hold only the results you confirmed for the person you confirmed, and check that a refused or corrected result is never used as if it had been approved.",
+        "6. Privacy and access checks, only as confirmed: Apply only the listening, keeping and deletion rules you confirmed for recordings and results, and check that a person without confirmed access cannot listen to them.",
+        "7. Testing and security checks: Test your confirmed cases with test recordings, including noisy, unclear and wrong-result cases, check that private recordings never appear where they should not, and fix and retest anything that fails.",
+        "8. Launch, acceptance testing and written sign-off: Run the acceptance checks with your team in the confirmed conditions, fix and retest defects found, hand over the documentation you confirmed and train your team on checking and reporting wrong results, and release only after your written sign-off.",
+        "",
+        "Limits: Speech results depend on the voices, languages, accents, noise and examples you confirm, so a language, place, device or condition that is never described cannot be promised to work, and unclear speech or similar-sounding names and numbers can still produce wrong results that need the human check you confirm. Only the task, voice source, capture conditions, examples, outputs, roles and review rules you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
