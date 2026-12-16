@@ -1,3 +1,4 @@
+/* AICSL V325 (live V324 Computer Vision audit 2026-12-16: unnamed answer, 4 bullet Inputs, Steps heading, assumed records/devices/roles/sensors, internal tool names, real-device field test, generic Limits, no sign-off. Canonical computer vision flow; cache-bust v325. Not live until pushed+propagated+verified.) */
 /* AICSL V324 (live V323 Generative retest 2026-12-16: unnamed raw answer, canonical missed because serviceName read hero h1 not service slug. Slug-first serviceName, name recomputed per send, trigger from question/service. Cache-bust v324. Not live until pushed+verified.) */
 /* AICSL V323 (live V322 Generative AI Content Tools audit 2026-12-16: 7 bullet Inputs, Steps heading, assumed brand/catalogue/campaign/channel/format/roles, image-only narrowing, internal tool step, generic authorised-access Limits. Canonical generative content flow; cache-bust v323. Not live until pushed+propagated+verified.) */
 /* AICSL V322 (live V321 AI Automation Workflow audit 2026-12-16: 6 bullet Inputs, Steps heading 9 steps, assumed systems/IDs/roles/retry threshold, internal tool steps, generic authorised-access Limits. Canonical automation workflow flow; cache-bust v322. Not live until pushed+propagated+verified.) */
@@ -436,6 +437,25 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V325: Computer Vision answer with wrong Inputs/step
+       counts, missing Build steps heading, written sign-off,
+       owner lock or never-send warning, generic authorised-
+       access wording, assumed records, devices, roles or
+       sensors, real-device testing, or internal vision tool
+       names. Excludes Computer Vision for Robotics. */
+    if (((/Computer Vision/i.test(r) || /computer vision/i.test(String(question || "")) || /^Computer Vision$/i.test(String(service || "").trim())) && !/robotics/i.test(String(question || "") + " " + String(service || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /current records, catalogue|Devices, interfaces and existing systems|Users, roles and authorised access|LiDAR|field test with real devices|cloud, on-premise|Continuously monitor/i.test(r) ||
+         /OpenCV|\bDETR\b|\bCLIP\b|\bSAM\b|YOLO/i.test(r))) return true;
     /* V323: Generative AI Content Tools answer with wrong
        Inputs/step counts, missing Build steps heading, written
        sign-off, owner lock or never-send warning, generic
@@ -5111,6 +5131,40 @@
         "8. Launch, acceptance testing and written sign-off: Run the acceptance checks with your team on the confirmed channels, fix and retest defects found, hand over the documentation you confirmed and train your team on requesting and checking drafts, and release only after your written sign-off.",
         "",
         "Limits: Generated content can be wrong, distorted or misleading, so facts, spelling, claims and usage rights still need the human check you confirm before anything is published or sent, and a type, source, channel or format that is never described cannot be promised to work. Only the content types, source material, brand rules, channels, formats, roles and failure rules you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V325: canonical Computer Vision flow for generic build
+       questions (live V324 audit defects above). Task, image
+       source, capture conditions, labels, output and review
+       rules are confirmed first; only what the client confirms
+       is built, nothing about the business is assumed, and
+       internal build tools are never client-facing steps. */
+    if (((/Computer Vision/i.test(r) || /computer vision/i.test(String(question || "")) || /^Computer Vision$/i.test(String(service || "").trim())) && !/robotics/i.test(String(question || "") + " " + String(service || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Computer Vision service, where only the visual task you confirm is checked by software and a person reviews the result wherever you confirm a check is needed. The task, scope and acceptance criteria are agreed with you first, before anything is built.",
+        "",
+        "Inputs:",
+        "- Which outcome you confirm for the first version: the exact visual task, what a correct result looks like, what it must never decide on its own, and anything recorded as out of scope, with no task assumed for you",
+        "- The images or video it may use, only as you confirm: where they come from, who owns them and may authorise their use, whose permission is needed for any person shown, and what must never be copied or sent, with no existing library assumed and no private image sent in this chat",
+        "- The capture conditions you confirm: the place, lighting, distance, angle and movement expected when images are taken, and any camera or device that already exists and you confirm may be used, with no device or sensor assumed for you",
+        "- The examples and labels you confirm: correct examples, wrong examples and difficult cases for each result, who checks those labels, and how new examples may be added later, with no catalogue or record format assumed",
+        "- The output and action rules you confirm: what the system shows or records for each result, who is told and how, what action may follow, and what must happen when the result is unclear, with no alert or connected system assumed",
+        "- The users and access rules you confirm: who may view images and results, who may change the rules, what each person may see, and how each person signs in, with no role assumed for you",
+        "- The error and review rules you confirm: which mistakes matter most, when a person must check a result before it is used, what happens when no one responds, and how wrong results are reported and corrected, with no accuracy level assumed for you",
+        "- Your acceptance rules: the test cases that must pass, including difficult and unclear cases, the places and devices to check on, the documentation and training your team needs, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and task setup: Confirm the visual task, exclusions, image source, capture conditions and acceptance criteria with you before any building begins, and record them as the agreed scope.",
+        "2. Example set, only as confirmed: Gather and label only the examples you confirmed, check the labels with the person you confirmed, and agree the example set with you before the full build.",
+        "3. Vision build, only as confirmed: Build the checking flow for only the confirmed task and capture conditions, keeping each result linked to the image and rules it came from so any result can be traced and questioned.",
+        "4. Output and alert setup, only if in scope: If showing, recording or alerting is in scope, set up only the outputs and actions you confirmed, and check that an unclear result follows your confirmed rule instead of being treated as certain.",
+        "5. Human review, only if in scope: If human review is in scope, hold only the results you confirmed for the person you confirmed, and check that a refused or corrected result is never used as if it had been approved.",
+        "6. Privacy and access checks, only as confirmed: Apply only the viewing, keeping and deletion rules you confirmed for images and results, and check that a person without confirmed access cannot view them.",
+        "7. Testing and security checks: Test your confirmed cases with test images, including difficult, unclear and wrong-result cases, check that private images never appear where they should not, and fix and retest anything that fails.",
+        "8. Launch, acceptance testing and written sign-off: Run the acceptance checks with your team in the confirmed conditions, fix and retest defects found, hand over the documentation you confirmed and train your team on checking and reporting wrong results, and release only after your written sign-off.",
+        "",
+        "Limits: Vision results depend on the images, lighting, angle and examples you confirm, so a task, place, device or condition that is never described cannot be promised to work, and unclear or hidden subjects can still produce wrong results that need the human check you confirm. Only the task, image source, capture conditions, labels, outputs, roles and review rules you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
