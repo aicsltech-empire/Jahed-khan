@@ -1,3 +1,4 @@
+/* AICSL V334 (live Data Dashboard audit 2026-12-17: 6 assumed Inputs, Steps not Build steps, assumed alert threshold and refresh schedule, generic Limits; ownbase wording defect. Canonical dashboard flow; cache-bust v334. Not live until pushed+propagated+verified.) */
 /* AICSL V333 (live Database Development audit 2026-12-17: 10 assumed Inputs, targets/backup/compliance/monitoring assumed, real records acceptance, generic Limits. Canonical database flow; cache-bust v333. Not live until pushed+propagated+verified.) */
 /* AICSL V332 (live Responsible AI Review audit 2026-12-17: 7 assumed Inputs, device formats/identifiers/users/roles/criteria assumed, sensor-calibration step assumed, generic Limits. Canonical responsible-AI review flow; cache-bust v332. Not live until pushed+propagated+verified.) */
 /* AICSL V331 (live V329 AI Agent Systems audit 2026-12-17: 7 assumed Inputs, systems/records/channels/formats/roles/thresholds assumed, internal tool names, sample wording, real-data testing, incomplete contact line, generic Limits. Canonical AI agent flow; cache-bust v331. Not live until pushed+propagated+verified.) */
@@ -94,6 +95,8 @@ var REPL=[[/^\s*with example/," with example"],[/^\s*for\b/," for"],[/for\s*$/,"
 [/sample demo/gi,"real service view"],[/\bPlanned\b/g,"Orderable now"],
 [/\bPrototype\b/g,"Orderable now"],[/\bplanned\b/g,"orderable"],
 [/\bfocused prototype\b/gi,"focused first version"],[/\bprototype scope\b/g,"review scope"],[/\bprototype\b/g,"first version"],
+[/sample databases?/gi,"example database you can replace with your own"],
+[/sample datasets?/gi,"example dataset you can replace with your own"],
 [/sample data/gi,"example records you can replace with your own"],
 [/working sample/gi,"working service view"],[/\(Sample\)/g,""],
 [/\s*\([^)]*(?:gate:|->)[^)]*\)/g,""],[/\bAI stack:/g,"Tools used:"],

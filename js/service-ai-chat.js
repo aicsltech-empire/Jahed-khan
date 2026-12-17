@@ -1,3 +1,4 @@
+/* AICSL V334 (live Data Dashboard audit 2026-12-17: 6 assumed Inputs, Steps not Build steps, assumed alert threshold and refresh schedule, generic Limits; ownbase wording defect. Canonical dashboard flow; cache-bust v334. Not live until pushed+propagated+verified.) */
 /* AICSL V333 (live Database Development audit 2026-12-17: 10 assumed Inputs, targets/backup/compliance/monitoring assumed, real records acceptance, generic Limits. Canonical database flow; cache-bust v333. Not live until pushed+propagated+verified.) */
 /* AICSL V332 (live Responsible AI Review audit 2026-12-17: 7 assumed Inputs, device formats/identifiers/users/roles/criteria assumed, sensor-calibration step assumed, generic Limits. Canonical responsible-AI review flow; cache-bust v332. Not live until pushed+propagated+verified.) */
 /* AICSL V331 (live V329 AI Agent Systems audit 2026-12-17: 7 assumed Inputs, systems/records/channels/formats/roles/thresholds assumed, internal tool names, sample wording, real-data testing, incomplete contact line, generic Limits. Canonical AI agent flow; cache-bust v331. Not live until pushed+propagated+verified.) */
@@ -443,6 +444,23 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V334: Data Dashboard answer with wrong Inputs/step
+       counts, missing Build steps heading, written sign-off,
+       owner lock or never-send warning, generic authorised-
+       access wording, assumed formats, identifiers, roles,
+       alert thresholds or refresh schedules. */
+    if ((/Data Dashboard (?:&|and) Business Intelligence service/i.test(r) || /business intelligence|(?:build|develop)(?:ing)? (?:a |the )?(?:data )?dashboard|dashboard (?:built|developed)/i.test(String(question || "")) || /^Data Dashboard (&|and) Business Intelligence$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /unique customer IDs|administrators, managers, analysts|10% increase in sales|every Monday morning/i.test(r))) return true;
     /* V333: Database Development answer with wrong Inputs/
        step counts, missing Build steps heading, written
        sign-off, owner lock or never-send warning, generic
@@ -5493,6 +5511,40 @@
         "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
         "",
         "Limits: A database can only store and protect the records, rules and uses you confirm, so a record type, rule or report that is never described cannot be promised correct, copies protect only against the failures and keeping rules you confirm, and moving existing information never fixes errors already in it unless that cleaning is confirmed in scope. Only the records, sources, roles, targets and duties you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V334: canonical Data Dashboard & Business Intelligence
+       flow for generic questions (live audit defects above).
+       Which numbers matter, where they come from, who may see
+       them and what counts as correct are confirmed first;
+       nothing about sources, formats, identifiers, roles,
+       thresholds or refresh times is assumed. */
+    if ((/Data Dashboard (?:&|and) Business Intelligence service/i.test(r) || /business intelligence|(?:build|develop)(?:ing)? (?:a |the )?(?:data )?dashboard|dashboard (?:built|developed)/i.test(String(question || "")) || /^Data Dashboard (&|and) Business Intelligence$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Data Dashboard & Business Intelligence service, where we build only the views, numbers and reports you confirm, from only the information you confirm, and prove every number against its source before anything goes live.",
+        "",
+        "Inputs:",
+        "- The decisions you confirm the dashboard must support: the questions it must answer, the numbers that matter most, and anything recorded as out of scope, with no measure or business area assumed for you",
+        "- The information sources you confirm, if any: where the numbers come from now, who owns each source and may authorise its use, whose permission is needed for any person whose information is included, and what must never be collected or sent, with no source or format assumed and no private data sent in this chat",
+        "- The number definitions you confirm: exactly how each number is counted, what is included or excluded, the time period it covers, and what happens when information is missing, late or conflicting, with no formula assumed for you",
+        "- The people and access rules you confirm: who may see each view or report, who may change definitions, and who gives written sign-off, with no role assumed for you",
+        "- The views and reports you confirm: the charts, tables, filters and exports your team needs, how current the information must be, and any device it must work on, with no refresh time assumed for you",
+        "- The warning rules you confirm, if any: which change in which number should raise a warning, who receives it, and what they should do next, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how long dashboard information is kept, how a wrong number is corrected and re-checked, how problems are reported, and any legal duty you confirm applies, with no law or standard assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished dashboard is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and number definitions: Confirm the decisions, numbers, definitions, sources and acceptance rules with you before building begins, and record them as the agreed scope.",
+        "2. Source connection, only as confirmed: Connect only the sources you confirmed through the authorised route, and check the received information matches the source counts before using it.",
+        "3. Dashboard build in a test area: Build the confirmed views, charts and filters away from live use first, so decisions are never made from an unproved number.",
+        "4. Number checks: Check every confirmed number against its source by an independent count, including empty, missing, late and conflicting cases, and report any difference instead of hiding it.",
+        "5. Access rules, only as confirmed: Apply only the viewing and changing rules you confirmed, and check that a person without confirmed access cannot see protected numbers.",
+        "6. Warnings and refresh, only as confirmed: Set only the warning rules and refresh times you confirmed, and test that a warning reaches the confirmed person and a refresh never replaces good information with incomplete information.",
+        "7. Error, correction and safety checks: Check that a wrong number can be corrected and re-checked as confirmed, problems are recorded, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: A dashboard can only show the numbers, definitions and sources you confirm, so a number that is never defined cannot be promised correct, a chart never fixes errors already in the source information unless that cleaning is confirmed in scope, and warnings only cover the changes you confirm. Only the sources, roles, thresholds and duties you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
