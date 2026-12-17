@@ -1,3 +1,4 @@
+/* AICSL V330 (live V329 Predictive Analytics audit 2026-12-17: 15 assumed Inputs, sensors/real-time/formats/systems/roles assumed, internal tool names, Steps 1-7 out of order, generic Limits, no written sign-off. Canonical predictive analytics flow; cache-bust v330. Not live until pushed+propagated+verified.) */
 /* AICSL V329 (live V328 Voice retest + Recommendation audit 2026-12-17: Voice answer not canonical live, Recommendation generic Inputs, assumed catalogue, internal tool names, threshold, out-of-stock alert, generic Limits. Canonical recommendation flow; cache-bust v329. Not live until pushed+propagated+verified.) */
 /* AICSL V328 (live V327 Voice AI audit 2026-12-17: two bullet Inputs lists, assumed records/devices/roles/formats/thresholds, internal tool names, grammar defect, no voice rights/capture/examples/human review, generic Limits. Canonical voice AI flow; cache-bust v328. Not live until pushed+propagated+verified.) */
 /* AICSL V325 (live V324 Computer Vision audit 2026-12-16: unnamed answer, 4 bullet Inputs, Steps heading, assumed records/devices/roles/sensors, internal tool names, real-device field test, generic Limits, no sign-off. Canonical computer vision flow; cache-bust v325. Not live until pushed+propagated+verified.) */
@@ -439,6 +440,25 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V330: Predictive Analytics / ML Model answer with wrong
+       Inputs/step counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning, generic
+       authorised-access wording, assumed records, sensors,
+       real-time data, formats, systems, identifiers, roles or
+       accuracy criteria, or internal ML tool names. */
+    if ((/Predictive Analytics/i.test(r) || /predictive analytics/i.test(String(question || "")) || /^Predictive Analytics \/ ML Model$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /current records, catalogue|Devices, interfaces and existing systems|Users, roles and authorised access|Real-time data|Sensors|Data formats \(CSV, JSON\)|Existing systems \(CRM, ERP\)|Identifier handling|business owner, data analyst|admin, viewer|Acceptance criteria \(accuracy, precision\)/i.test(r) ||
+         /scikit-learn|XGBoost|Prophet/i.test(r))) return true;
     /* V329: Recommendation System answer with wrong Inputs/
        step counts, missing Build steps heading, written sign-off,
        owner lock or never-send warning, generic authorised-access
@@ -5275,6 +5295,41 @@
         "8. Launch, acceptance testing and written sign-off: Run the acceptance checks with your team in the confirmed conditions, fix and retest defects found, hand over the documentation you confirmed and train your team on checking and reporting wrong suggestions, and release only after your written sign-off.",
         "",
         "Limits: Suggestion quality depends on the items, examples and data you confirm, so a person, item or situation that is never described cannot be promised a good suggestion, a new person or item with no history may get only general suggestions, and past behaviour can still produce unsuitable suggestions that need the human check you confirm; no sales or conversion result is promised. Only the items, audience, data, examples, outputs, roles and review rules you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V330: canonical Predictive Analytics / ML Model flow for
+       generic build questions (live V329 audit defects above).
+       What is predicted, from what confirmed data, for whom and
+       with what review rules are confirmed first; only what the
+       client confirms is built, nothing about the business is
+       assumed, and internal build tools are never client-facing
+       steps. */
+    if ((/Predictive Analytics/i.test(r) || /predictive analytics/i.test(String(question || "")) || /^Predictive Analytics \/ ML Model$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Predictive Analytics / ML Model service, where only the prediction you confirm is produced and a person reviews the result wherever you confirm a check is needed. The prediction, scope and acceptance criteria are agreed with you first, before anything is built.",
+        "",
+        "Inputs:",
+        "- Which outcome you confirm for the first version: what must be predicted, for which cases, how far ahead only if you confirm a horizon, what a correct prediction looks like, what it must never decide on its own, and anything recorded as out of scope, with no target, horizon or business area assumed for you",
+        "- The data source you confirm: which past records may be used, who owns them and may authorise their use, whose permission is needed for any person whose records are included, how complete and current they are, and what must never be collected or sent, with no history, sensor, live feed or record format assumed and no private data sent in this chat",
+        "- The details you confirm for each case: the facts that may be used to judge a prediction, which cases are excluded, and how new or changed cases are added later, with no catalogue, device or connected system assumed for you",
+        "- The examples you confirm: correct predictions, wrong predictions and difficult or unusual cases, including a case with little or no history, who checks those examples, and how new examples may be added later",
+        "- The output and action rules you confirm: what the system shows for each prediction, whether an uncertainty range or reason is shown, who is told and how, what action may follow, and what must happen when the data is missing or the prediction is unsure, with no alert or connected system assumed",
+        "- The users and access rules you confirm: who may see predictions and the data behind them, who may change the rules, what each person may view, and how each person signs in, with no role assumed for you",
+        "- The error and review rules you confirm: which mistakes matter most, such as predicting too high or too low, when a person must check a prediction before it is used, what happens when no one responds, and how wrong predictions are reported and corrected, with no accuracy level or threshold assumed for you",
+        "- Your acceptance rules: the test cases that must pass, including missing-data and unusual cases, the places and devices to check on, the documentation and training your team needs, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and prediction setup: Confirm what must be predicted, exclusions, data source and acceptance criteria with you before any building begins, and record them as the agreed scope.",
+        "2. Example set, only as confirmed: Gather and check only the examples you confirmed, check them with the person you confirmed, and agree the example set with you before the full build.",
+        "3. Prediction build, only as confirmed: Build the prediction flow for only the confirmed cases and data, keeping each prediction linked to the data and rules it came from so any prediction can be traced and questioned.",
+        "4. Output and alert setup, only if in scope: If showing, sending or alerting is in scope, set up only the outputs and actions you confirmed, and check that missing data or an unsure prediction follows your confirmed rule instead of being shown as certain.",
+        "5. Human review, only if in scope: If human review is in scope, hold only the predictions you confirmed for the person you confirmed, and check that a refused or corrected prediction is never used as if it had been approved.",
+        "6. Privacy and access checks, only as confirmed: Apply only the viewing, keeping and deletion rules you confirmed for the data behind predictions, and check that a person without confirmed access cannot see it.",
+        "7. Testing and security checks: Test your confirmed cases with test data, including missing-data, unusual and wrong-prediction cases, check that private data never appears where it should not, and fix and retest anything that fails.",
+        "8. Launch, acceptance testing and written sign-off: Run the acceptance checks with your team in the confirmed conditions, fix and retest defects found, hand over the documentation you confirmed and train your team on checking and reporting wrong predictions, and release only after your written sign-off.",
+        "",
+        "Limits: Prediction quality depends on the data, examples and conditions you confirm, so a case or situation that is never described cannot be promised a correct prediction, patterns can change over time so past results can become stale, and a prediction is an estimate that can still be wrong and needs the human check you confirm; no exact future result is promised. Only the prediction, data, examples, outputs, roles and review rules you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
