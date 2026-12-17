@@ -1,3 +1,4 @@
+/* AICSL V332 (live Responsible AI Review audit 2026-12-17: 7 assumed Inputs, device formats/identifiers/users/roles/criteria assumed, sensor-calibration step assumed, generic Limits. Canonical responsible-AI review flow; cache-bust v332. Not live until pushed+propagated+verified.) */
 /* AICSL V331 (live V329 AI Agent Systems audit 2026-12-17: 7 assumed Inputs, systems/records/channels/formats/roles/thresholds assumed, internal tool names, sample wording, real-data testing, incomplete contact line, generic Limits. Canonical AI agent flow; cache-bust v331. Not live until pushed+propagated+verified.) */
 /* AICSL V330 (live V329 Predictive Analytics audit 2026-12-17: 15 assumed Inputs, sensors/real-time/formats/systems/roles assumed, internal tool names, Steps 1-7 out of order, generic Limits, no written sign-off. Canonical predictive analytics flow; cache-bust v330. Not live until pushed+propagated+verified.) */
 /* AICSL V329 (live V328 Voice retest + Recommendation audit 2026-12-17: Voice answer not canonical live, Recommendation generic Inputs, assumed catalogue, internal tool names, threshold, out-of-stock alert, generic Limits. Canonical recommendation flow; cache-bust v329. Not live until pushed+propagated+verified.) */
@@ -441,6 +442,24 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V332: Responsible AI Review answer with wrong Inputs/
+       step counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning, generic
+       authorised-access wording, assumed device formats,
+       identifier records, sensors or calibration steps. */
+    if ((/Responsible AI Review/i.test(r) || /responsible ai/i.test(String(question || "")) || /^Responsible AI Review$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Device formats|Identifier handling records|AI model records\/catalogues|Existing AI system interfaces/i.test(r) ||
+         /Sensors Calibration|calibrate the AI system|device formats, such as cameras/i.test(r))) return true;
     /* V331: AI Agent Systems answer with wrong Inputs/step
        counts, missing Build steps heading, written sign-off,
        owner lock or never-send warning, generic authorised-
@@ -5386,6 +5405,40 @@
         "8. Launch, acceptance testing and written sign-off: Run the acceptance checks with your team in the confirmed conditions, fix and retest defects found, hand over the documentation you confirmed and train your team on approving, correcting and reporting wrong results, and release only after your written sign-off.",
         "",
         "Limits: An agent can still misunderstand a case or produce a wrong reply or action, so the approval, handover and review rules you confirm are part of the build, a case or situation that is never described cannot be promised correct handling, and the agent is given only the information and access you confirm, never wider access for convenience. Only the tasks, information, actions, roles and review rules you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V332: canonical Responsible AI Review flow for generic
+       questions (live audit defects above). What is reviewed,
+       against which rules, with whose permission and what a
+       finding may or may not claim are confirmed first;
+       nothing about devices, identifiers or criteria is
+       assumed, and a review never promises compliance. */
+    if ((/Responsible AI Review/i.test(r) || /responsible ai/i.test(String(question || "")) || /^Responsible AI Review$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Responsible AI Review service, where we examine only the AI system and uses you confirm, against only the rules and criteria you confirm, and report what we find with the evidence behind each finding.",
+        "",
+        "Inputs:",
+        "- The AI system you confirm for review: what it does, who it affects, where it is used, and anything recorded as out of scope, with no use, audience or business area assumed for you",
+        "- The rules and criteria you confirm: the policies, standards or legal duties the review must check against, who chose them, and what counts as a pass, a concern or a failure, with no criterion or threshold assumed for you",
+        "- The information you confirm we may examine: which documents, records, outputs or test cases we may look at, who owns them and may authorise their use, whose permission is needed for any person whose information is included, and what must never be collected or sent, with no record format assumed and no private data sent in this chat",
+        "- The people and decisions you confirm: who may see the findings, who decides what to fix, who may accept a risk instead of fixing it, and who gives written sign-off, with no role assumed for you",
+        "- The cases you confirm for checking: correct handling, wrong handling and difficult or unusual cases, including a case the system cannot answer, and who checks those cases with us",
+        "- The access rules you confirm: how reviewers sign in, what each reviewer may view, how long review material is kept, and when it is deleted, with no access route assumed for you",
+        "- The error and harm rules you confirm: which mistakes or harms matter most, how a person affected can complain or ask for a human decision, and how quickly findings must be acted on, with no response time assumed for you",
+        "- Your acceptance rules: the findings report format you need, the re-checks that must pass after fixes, the documentation and training your team needs, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and review setup: Confirm the system, uses, rules, criteria and acceptance rules with you before any review begins, and record them as the agreed scope.",
+        "2. Evidence gathering, only as confirmed: Collect and check only the documents, records and cases you confirmed, and record where each piece of evidence came from so every finding can be traced.",
+        "3. Criteria checks, only as confirmed: Check the system against only the rules and criteria you confirmed, using the confirmed cases, and record each result with its evidence instead of a general opinion.",
+        "4. People and decision checks, only if in scope: If human oversight is in scope, check who can see, override or stop the system, and check that a refused or corrected result is never applied as if it had been approved.",
+        "5. Privacy and access checks, only as confirmed: Apply only the viewing, keeping and deletion rules you confirmed for the review material, and check that a person without confirmed access cannot see it.",
+        "6. Findings and fixes: Report each finding with its evidence, how serious it is under your confirmed rules, and a fix or a recorded decision to accept the risk, agreed with the person you confirmed.",
+        "7. Re-checks after fixes: Re-run the confirmed cases after fixes, including cannot-answer and complaint cases, check that private data never appears where it should not, and fix and re-check anything that still fails.",
+        "8. Report, acceptance testing, training and written sign-off: Hand over the findings report and documentation you confirmed, train your team on acting on findings and handling complaints, and release only after your written sign-off.",
+        "",
+        "Limits: A review can only check the system, uses, evidence and criteria you confirm, so a use, case or rule that is never described cannot be promised correct or compliant, findings are evidence for your decision and not a legal guarantee, and reviewers are given only the information and access you confirm, never wider access for convenience. Only the system, rules, information, roles and criteria you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
