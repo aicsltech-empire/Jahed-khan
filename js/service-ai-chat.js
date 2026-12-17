@@ -1,3 +1,4 @@
+/* AICSL V335 (live Data Cleaning audit 2026-12-17: 7 assumed Inputs, Steps not Build steps, 9 out-of-order steps, assumed tools/threshold/schedule, generic Limits. Canonical cleaning flow; cache-bust v335. Not live until pushed+propagated+verified.) */
 /* AICSL V334 (live Data Dashboard audit 2026-12-17: 6 assumed Inputs, Steps not Build steps, assumed alert threshold and refresh schedule, generic Limits; ownbase wording defect. Canonical dashboard flow; cache-bust v334. Not live until pushed+propagated+verified.) */
 /* AICSL V333 (live Database Development audit 2026-12-17: 10 assumed Inputs, targets/backup/compliance/monitoring assumed, real records acceptance, generic Limits. Canonical database flow; cache-bust v333. Not live until pushed+propagated+verified.) */
 /* AICSL V332 (live Responsible AI Review audit 2026-12-17: 7 assumed Inputs, device formats/identifiers/users/roles/criteria assumed, sensor-calibration step assumed, generic Limits. Canonical responsible-AI review flow; cache-bust v332. Not live until pushed+propagated+verified.) */
@@ -444,6 +445,23 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V335: Data Cleaning answer with wrong Inputs/step
+       counts, missing Build steps heading, written sign-off,
+       owner lock or never-send warning, generic authorised-
+       access wording, assumed record types, identifiers,
+       tools, thresholds or monitoring schedules. */
+    if ((/Data Cleaning (?:&|and) Migration service/i.test(r) || /data cleaning|clean(?:ed|ing)? (?:and )?(?:migrat|mov)|migrat(?:e|ing|ion) (?:my |the )?data/i.test(String(question || "")) || /^Data Cleaning (&|and) Migration$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /national IDs|DuckDB|Metabase|Superset|more than 5 new duplicate|two clean weekly reports/i.test(r))) return true;
     /* V334: Data Dashboard answer with wrong Inputs/step
        counts, missing Build steps heading, written sign-off,
        owner lock or never-send warning, generic authorised-
@@ -5545,6 +5563,40 @@
         "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
         "",
         "Limits: A dashboard can only show the numbers, definitions and sources you confirm, so a number that is never defined cannot be promised correct, a chart never fixes errors already in the source information unless that cleaning is confirmed in scope, and warnings only cover the changes you confirm. Only the sources, roles, thresholds and duties you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V335: canonical Data Cleaning & Migration flow for
+       generic questions (live audit defects above). What
+       information exists, what counts as clean, where it must
+       go and who may see it are confirmed first; nothing
+       about record types, formats, identifiers, tools,
+       thresholds or schedules is assumed. */
+    if ((/Data Cleaning (?:&|and) Migration service/i.test(r) || /data cleaning|clean(?:ed|ing)? (?:and )?(?:migrat|mov)|migrat(?:e|ing|ion) (?:my |the )?data/i.test(String(question || "")) || /^Data Cleaning (&|and) Migration$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Data Cleaning & Migration service, where we clean and move only the information you confirm, by only the rules you confirm, into only the place you confirm, and prove the counts match before anything goes live.",
+        "",
+        "Inputs:",
+        "- The information you confirm is in scope: what kinds of records they are, where they are now, who owns them and may authorise their use, and anything recorded as out of scope, with no record type or source assumed for you",
+        "- The condition you confirm the information is in: what is wrong, duplicated, missing or conflicting, whose permission is needed for any person whose information is included, and what must never be collected, changed or sent, with no private data sent in this chat",
+        "- The cleaning rules you confirm: exactly what counts as correct, how duplicates are recognised and merged, what may be corrected automatically, and what must be reported to you instead of changed, with no rule assumed for you",
+        "- The destination you confirm: where the cleaned information must go, who owns that place and account, and what must never be overwritten or deleted there, with no system assumed for you",
+        "- The people and access rules you confirm: who may see, add, change or delete records before and after the move, who approves the cleaning rules, and who gives written sign-off, with no role assumed for you",
+        "- The checking rules you confirm: how counts and totals are compared before and after, what difference is acceptable, and how problems are reported and acted on, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: whether the original information is kept, for how long, how the move is undone if something is wrong, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the cleaned information is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and cleaning rules: Confirm the records, sources, destination, cleaning rules and acceptance rules with you before any information is touched, and record them as the agreed scope.",
+        "2. Source copy and profile, only as confirmed: Work on a copy of only the confirmed sources, count and profile the records, and report what is duplicated, missing or conflicting before changing anything.",
+        "3. Cleaning in a test area: Apply only the confirmed cleaning rules to the copy, keep a record of every change, and report anything the rules do not cover instead of guessing.",
+        "4. Destination mapping, only as confirmed: Agree exactly where each cleaned record goes and get your sign-off on that mapping before anything is loaded.",
+        "5. Trial move and reconciliation: Move the cleaned copy into a test area of the destination, compare counts and totals against the source, and explain every difference.",
+        "6. Access rules, only as confirmed: Apply only the viewing, adding, changing and deleting rules you confirmed, and check that a person without confirmed access cannot see protected records.",
+        "7. Error, undo and safety checks: Check that the original information is untouched until you approve, the move can be undone as confirmed, problems are recorded, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Cleaning can only apply the rules you confirm, so a record that is wrong in a way no rule covers cannot be promised correct, merging duplicates always risks merging two different people or items unless the matching rule you confirm prevents it, and moving information never creates information that was never recorded. Only the records, rules, destination and duties you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
