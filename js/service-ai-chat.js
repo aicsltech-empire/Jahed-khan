@@ -1,3 +1,4 @@
+/* AICSL V331 (live V329 AI Agent Systems audit 2026-12-17: 7 assumed Inputs, systems/records/channels/formats/roles/thresholds assumed, internal tool names, sample wording, real-data testing, incomplete contact line, generic Limits. Canonical AI agent flow; cache-bust v331. Not live until pushed+propagated+verified.) */
 /* AICSL V330 (live V329 Predictive Analytics audit 2026-12-17: 15 assumed Inputs, sensors/real-time/formats/systems/roles assumed, internal tool names, Steps 1-7 out of order, generic Limits, no written sign-off. Canonical predictive analytics flow; cache-bust v330. Not live until pushed+propagated+verified.) */
 /* AICSL V329 (live V328 Voice retest + Recommendation audit 2026-12-17: Voice answer not canonical live, Recommendation generic Inputs, assumed catalogue, internal tool names, threshold, out-of-stock alert, generic Limits. Canonical recommendation flow; cache-bust v329. Not live until pushed+propagated+verified.) */
 /* AICSL V328 (live V327 Voice AI audit 2026-12-17: two bullet Inputs lists, assumed records/devices/roles/formats/thresholds, internal tool names, grammar defect, no voice rights/capture/examples/human review, generic Limits. Canonical voice AI flow; cache-bust v328. Not live until pushed+propagated+verified.) */
@@ -440,6 +441,26 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V331: AI Agent Systems answer with wrong Inputs/step
+       counts, missing Build steps heading, written sign-off,
+       owner lock or never-send warning, generic authorised-
+       access wording, assumed systems, records, channels,
+       formats, identifiers, roles or acceptance thresholds,
+       internal tool names, sample wording, real-user/real-data
+       testing or an incomplete contact line. */
+    if ((/AI Agent Systems/i.test(r) || /ai agent/i.test(String(question || "")) || /^AI Agent Systems$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Existing systems to connect|Data records and catalogues|Interfaces and formats|Identifier handling|Users and roles:|within 5 seconds|resolves 80%|daily summary report/i.test(r) ||
+         /n8n|LangGraph|sample of|real users|real customer|real data|www\.aicsltech\.(?![a-z])/i.test(r))) return true;
     /* V330: Predictive Analytics / ML Model answer with wrong
        Inputs/step counts, missing Build steps heading, written
        sign-off, owner lock or never-send warning, generic
@@ -5330,6 +5351,41 @@
         "8. Launch, acceptance testing and written sign-off: Run the acceptance checks with your team in the confirmed conditions, fix and retest defects found, hand over the documentation you confirmed and train your team on checking and reporting wrong predictions, and release only after your written sign-off.",
         "",
         "Limits: Prediction quality depends on the data, examples and conditions you confirm, so a case or situation that is never described cannot be promised a correct prediction, patterns can change over time so past results can become stale, and a prediction is an estimate that can still be wrong and needs the human check you confirm; no exact future result is promised. Only the prediction, data, examples, outputs, roles and review rules you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V331: canonical AI Agent Systems flow for generic build
+       questions (live V329 audit defects above). Which tasks
+       the agent may do, what it may read or change, where a
+       person must approve and what it must never do are
+       confirmed first; only what the client confirms is
+       built, nothing about the business is assumed, and
+       internal build tools are never client-facing steps. */
+    if ((/AI Agent Systems/i.test(r) || /ai agent/i.test(String(question || "")) || /^AI Agent Systems$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the AI Agent Systems service, where the agent does only the tasks you confirm, a person approves anything you confirm needs approval, and nothing is sent or changed on its own outside the rules you agree first.",
+        "",
+        "Inputs:",
+        "- Which tasks you confirm for the first version: what the agent must handle, what a finished result looks like for each task, what it must never do, and anything recorded as out of scope, with no task, channel or business area assumed for you",
+        "- The information you confirm the agent may use: which documents, records or answers it may read, who owns them and may authorise their use, whose permission is needed for any person whose information is included, and what must never be collected or sent, with no connected system or record format assumed and no private data sent in this chat",
+        "- The actions you confirm the agent may take: what it may only draft for a person, what it may send or update by itself if anything, what always needs a person to approve first, and what it must never change, delete, promise or pay, with no action assumed for you",
+        "- The examples you confirm: correct handling, wrong handling and difficult or unusual cases, including a case the agent cannot answer, who checks those examples, and how new examples may be added later",
+        "- The handover rules you confirm: when the agent must stop and pass the case to a person, who receives it and how, what history is passed with it, and what happens when no one responds, with no response time or success rate assumed for you",
+        "- The users and access rules you confirm: who may see the agent's work and the information behind it, who may change its rules, what each person may view or approve, and how each person signs in, with no role assumed for you",
+        "- The error and review rules you confirm: which mistakes matter most, how wrong replies or actions are reported, corrected and undone where possible, and how rule changes are tested before they go live, with no accuracy level or threshold assumed for you",
+        "- Your acceptance rules: the test cases that must pass, including cannot-answer and handover cases, the places and devices to check on, the documentation and training your team needs, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and agent setup: Confirm the tasks, information, actions, handover rules and acceptance criteria with you before any building begins, and record them as the agreed scope.",
+        "2. Example set, only as confirmed: Gather and check only the examples you confirmed, check them with the person you confirmed, and agree the example set with you before the full build.",
+        "3. Agent build, only as confirmed: Build the agent for only the confirmed tasks and information, keeping each reply or action linked to the information and rules it came from so any result can be traced and questioned.",
+        "4. Approval and escalation setup, only if in scope: If approval or escalation is in scope, hold only the cases you confirmed for the person you confirmed, and check that a refused or corrected result is never sent or applied as if it had been approved.",
+        "5. Connected systems, only if in scope: If connecting another system is in scope, connect only what you confirmed with the least access needed, and check that the agent cannot read, send or change anything outside the confirmed rules.",
+        "6. Privacy and access checks, only as confirmed: Apply only the viewing, keeping and deletion rules you confirmed for the information behind the agent, and check that a person without confirmed access cannot see it.",
+        "7. Testing and security checks: Test your confirmed cases with test data, including cannot-answer, escalation and wrong-action cases, check that private data never appears where it should not, and fix and retest anything that fails.",
+        "8. Launch, acceptance testing and written sign-off: Run the acceptance checks with your team in the confirmed conditions, fix and retest defects found, hand over the documentation you confirmed and train your team on approving, correcting and reporting wrong results, and release only after your written sign-off.",
+        "",
+        "Limits: An agent can still misunderstand a case or produce a wrong reply or action, so the approval, handover and review rules you confirm are part of the build, a case or situation that is never described cannot be promised correct handling, and the agent is given only the information and access you confirm, never wider access for convenience. Only the tasks, information, actions, roles and review rules you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
