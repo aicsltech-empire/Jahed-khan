@@ -1,3 +1,4 @@
+/* AICSL V333 (live Database Development audit 2026-12-17: 10 assumed Inputs, targets/backup/compliance/monitoring assumed, real records acceptance, generic Limits. Canonical database flow; cache-bust v333. Not live until pushed+propagated+verified.) */
 /* AICSL V332 (live Responsible AI Review audit 2026-12-17: 7 assumed Inputs, device formats/identifiers/users/roles/criteria assumed, sensor-calibration step assumed, generic Limits. Canonical responsible-AI review flow; cache-bust v332. Not live until pushed+propagated+verified.) */
 /* AICSL V331 (live V329 AI Agent Systems audit 2026-12-17: 7 assumed Inputs, systems/records/channels/formats/roles/thresholds assumed, internal tool names, sample wording, real-data testing, incomplete contact line, generic Limits. Canonical AI agent flow; cache-bust v331. Not live until pushed+propagated+verified.) */
 /* AICSL V330 (live V329 Predictive Analytics audit 2026-12-17: 15 assumed Inputs, sensors/real-time/formats/systems/roles assumed, internal tool names, Steps 1-7 out of order, generic Limits, no written sign-off. Canonical predictive analytics flow; cache-bust v330. Not live until pushed+propagated+verified.) */
@@ -442,6 +443,25 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V333: Database Development answer with wrong Inputs/
+       step counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning, generic
+       authorised-access wording, assumed catalogue, sources,
+       identifiers, roles, targets, backup window, compliance
+       or monitoring thresholds, real-record acceptance. */
+    if ((/Database Development service/i.test(r) || /database (?:developed|development)|(?:develop|build)(?:ing)? (?:a |the )?database/i.test(String(question || "")) || /^Database Development$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Business entity catalog|Identifier strategy|Schema version baseline|Performance targets|Backup window|Compliance tags|Monitoring thresholds/i.test(r) ||
+         /<200ms|100k rows|02:00-04:00|15min RPO|GDPR retention 36|CPU >80%|real records and users/i.test(r))) return true;
     /* V332: Responsible AI Review answer with wrong Inputs/
        step counts, missing Build steps heading, written
        sign-off, owner lock or never-send warning, generic
@@ -5439,6 +5459,40 @@
         "8. Report, acceptance testing, training and written sign-off: Hand over the findings report and documentation you confirmed, train your team on acting on findings and handling complaints, and release only after your written sign-off.",
         "",
         "Limits: A review can only check the system, uses, evidence and criteria you confirm, so a use, case or rule that is never described cannot be promised correct or compliant, findings are evidence for your decision and not a legal guarantee, and reviewers are given only the information and access you confirm, never wider access for convenience. Only the system, rules, information, roles and criteria you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V333: canonical Database Development flow for generic
+       questions (live audit defects above). What information
+       is stored, who may see or change it, what must never be
+       lost and what counts as correct are confirmed first;
+       nothing about records, sources, identifiers, roles,
+       targets, backup times or legal duties is assumed. */
+    if ((/Database Development service/i.test(r) || /database (?:developed|development)|(?:develop|build)(?:ing)? (?:a |the )?database/i.test(String(question || "")) || /^Database Development$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Database Development service, where we design and build only the database you confirm, for only the information and uses you confirm, and prove it with the checks you confirm before anything goes live.",
+        "",
+        "Inputs:",
+        "- The information you confirm the database must store: what each kind of record is, what details each record needs, how records relate to each other, and anything recorded as out of scope, with no record type or business area assumed for you",
+        "- The existing information you confirm, if any: where it is now, who owns it and may authorise its use, whose permission is needed for any person whose information is included, and what must never be collected or sent, with no source or format assumed and no private data sent in this chat",
+        "- The correctness rules you confirm: what makes a record valid, what must never be duplicated, what may be left blank, and what happens when information is wrong, missing or conflicting, with no identifier scheme assumed for you",
+        "- The people and access rules you confirm: who may view, add, change or delete each kind of record, who approves changes to the structure, and who gives written sign-off, with no role assumed for you",
+        "- The finding and reporting needs you confirm: the searches, lists and reports your team needs, how current the information must be, and any speed or size target you have already decided, with no target assumed for you",
+        "- The keeping and recovery rules you confirm: how long records are kept, when they are deleted, how copies are made, and how quickly the database must be working again after a failure, with no backup time or recovery target assumed for you",
+        "- The error and safety rules you confirm: which mistakes or losses matter most, how a wrong change is undone, how problems are reported and acted on, and any legal duty you confirm applies, with no law or standard assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished database is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and record design: Confirm the records, details, relationships, correctness rules and acceptance rules with you before building begins, and record them as the agreed scope.",
+        "2. Structure build in a test area: Build the confirmed structure away from live use first, so nothing your business depends on is touched while it is being proved.",
+        "3. Existing information, only as confirmed: If moving existing information is in scope, copy only what you confirmed, check counts and details against the source, and report anything missing, duplicated or conflicting instead of silently changing it.",
+        "4. Access rules, only as confirmed: Apply only the viewing, adding, changing and deleting rules you confirmed, and check that a person without confirmed access cannot see or change protected records.",
+        "5. Finding and reporting checks: Build the confirmed searches, lists and reports, and check them against confirmed example records, including empty, wrong and duplicate cases.",
+        "6. Copy and recovery checks, only as confirmed: Make copies only on the schedule you confirmed, practise restoring a test copy, and check the restored records match before relying on the copy.",
+        "7. Error, undo and safety checks: Check that invalid records are refused, a wrong change can be undone as confirmed, problems are recorded, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: A database can only store and protect the records, rules and uses you confirm, so a record type, rule or report that is never described cannot be promised correct, copies protect only against the failures and keeping rules you confirm, and moving existing information never fixes errors already in it unless that cleaning is confirmed in scope. Only the records, sources, roles, targets and duties you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
