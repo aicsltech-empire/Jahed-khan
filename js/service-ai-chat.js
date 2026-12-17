@@ -1,3 +1,4 @@
+/* AICSL V338 (Batch 2 audit 2026-12-17: 9 security/cloud services PARTIAL - Steps not Build steps, assumed tools/thresholds/scope, fragments, no written sign-off. Combined canonical flows; SRE/SOC acronyms; cache-bust v338. Not live until pushed+propagated+verified.) */
 /* AICSL V337 (batch retest 2026-12-17: 9/9 canonical, but Backup intro pronoun 'my business' and panel title 'Devops Ci Cd' defects. Pronoun quoted as owner test; acronym map DevOps/CI/CD/ETL. Cache-bust v337. Not live until pushed+propagated+verified.) */
 /* AICSL V336 (batch audit 2026-12-17: Data Cleaning PASS; 9 services PARTIAL with generic/assumed Inputs, Steps not Build steps, assumed tools/thresholds, generic Limits. Combined canonical flows; cache-bust v336. Not live until pushed+propagated+verified.) */
 /* AICSL V335 (live Data Cleaning audit 2026-12-17: 7 assumed Inputs, Steps not Build steps, 9 out-of-order steps, assumed tools/threshold/schedule, generic Limits. Canonical cleaning flow; cache-bust v335. Not live until pushed+propagated+verified.) */
@@ -159,7 +160,7 @@
        escaped their canonical flow (live V323 Generative retest). */
     var slug324 = slugFromPath();
     if (slug324) {
-      var acro324 = { ai: "AI", api: "API", crm: "CRM", erp: "ERP", ios: "iOS", pwa: "PWA", saas: "SaaS", seo: "SEO", iot: "IoT", hr: "HR", ui: "UI", ux: "UX", gps: "GPS", rfid: "RFID", sms: "SMS", pos: "POS", mvp: "MVP", "3d": "3D", etl: "ETL", ci: "CI", cd: "CD", devops: "DevOps", gis: "GIS", ml: "ML", vr: "VR", ar: "AR", xr: "XR", ev: "EV", it: "IT" /* V337 acronyms */ };
+      var acro324 = { ai: "AI", api: "API", crm: "CRM", erp: "ERP", ios: "iOS", pwa: "PWA", saas: "SaaS", seo: "SEO", iot: "IoT", hr: "HR", ui: "UI", ux: "UX", gps: "GPS", rfid: "RFID", sms: "SMS", pos: "POS", mvp: "MVP", "3d": "3D", etl: "ETL", ci: "CI", cd: "CD", devops: "DevOps", gis: "GIS", ml: "ML", vr: "VR", ar: "AR", xr: "XR", ev: "EV", it: "IT", sre: "SRE", soc: "SOC" /* V338 acronyms */ };
       return slug324.split("-").map(function (w) {
         return acro324[w] || (w.charAt(0).toUpperCase() + w.slice(1));
       }).join(" ");
@@ -447,6 +448,120 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V338: batch badReply - 9 Batch 2 services from
+       the 2026-12-17 audit with wrong Inputs/step
+       counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning,
+       generic authorised-access wording, or assumed
+       tools, thresholds, schedules or scope. */
+    if ((/Container (?:&|and)? ?Kubernetes Support service/i.test(r) || /containers so it can grow|container (?:and|&) kubernetes|kubernetes support/i.test(String(question || "")) || /^Container (&|and) Kubernetes Support$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Docker Hub|Fluentd|Elasticsearch|99\.99%|50% CPU|provide (?:your |the )?access credentials/i.test(r))) return true;
+    if ((/Site Reliability Engineering (?:\(SRE\) )?service/i.test(r) || /kept reliable so customers|site reliability/i.test(String(question || "")) || /^Site Reliability Engineering \(SRE\)$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /80% over 5 minutes|Prometheus|Grafana/i.test(r))) return true;
+    if ((/Website Security Hardening service/i.test(r) || /website made harder to break into|security hardening/i.test(String(question || "")) || /^Website Security Hardening$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /5 attempts|lockout threshold|field calibration/i.test(r))) return true;
+    if ((/Vulnerability Assessment service/i.test(r) || /checked for security weaknesses|vulnerability assessment/i.test(String(question || "")) || /^Vulnerability Assessment$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /information:\.|compliance report|field calibration/i.test(r))) return true;
+    if ((/Security Monitoring (?:\/ )?Soc Support service|Security Monitoring \/ SOC Support service/i.test(r) || /watched for security attacks|security monitoring|soc support/i.test(String(question || "")) || /^Security Monitoring \/ SOC Support$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /cameras|motion detectors|video analytics|alarm systems|SIEM/i.test(r))) return true;
+    if ((/Incident Response Planning service/i.test(r) || /plan ready for when a security incident|incident response planning/i.test(String(question || "")) || /^Incident Response Planning$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /field testing and calibration|SIEM|annual|1-hour response/i.test(r))) return true;
+    if ((/Identity (?:&|and)? ?Access Management service/i.test(r) || /right people in my business to have the right access|identity (?:and|&) access/i.test(String(question || "")) || /^Identity (&|and) Access Management$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /biometrics|federation|support passwords meet|You can\./i.test(r))) return true;
+    if ((/Privacy (?:&|and)? ?Compliance Readiness service/i.test(r) || /ready to meet privacy rules|privacy (?:and|&) compliance/i.test(String(question || "")) || /^Privacy (&|and) Compliance Readiness$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /field calibration|support it complies|GDPR|PCI DSS/i.test(r))) return true;
+    if ((/Security Awareness Training service/i.test(r) || /staff trained so they do not fall for scams|security awareness training/i.test(String(question || "")) || /^Security Awareness Training$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /OWASP ZAP|Nuclei|Wazuh|field calibration/i.test(r))) return true;
     /* V336: batch badReply - 9 services from the
        2026-12-17 batch audit with wrong Inputs/step
        counts, missing Build steps heading, written
@@ -5970,6 +6085,263 @@
         "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
         "",
         "Limits: A backup can only restore what was actually copied before the failure, so work created after the last confirmed copy, or information outside the confirmed scope, cannot be promised back, and a copy that has never been proved by restoring it cannot be promised to work. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    /* V338: canonical Batch 2 flows for generic
+       questions (batch audit defects above). Scope,
+       rules, people and acceptance are confirmed
+       first; nothing about tools, thresholds,
+       schedules, laws or scope is assumed. */
+    if ((/Container (?:&|and)? ?Kubernetes Support service/i.test(r) || /containers so it can grow|container (?:and|&) kubernetes|kubernetes support/i.test(String(question || "")) || /^Container (&|and) Kubernetes Support$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Container & Kubernetes Support service, where we run only the software you confirm, in containers, on only the setup you confirm, so it can grow and recover reliably by only the rules you confirm.",
+        "",
+        "Inputs:",
+        "- The software you confirm is in scope: what must run in containers, what it does for your business, who owns it and may authorise changes, and what is out of scope, with no software part assumed for you",
+        "- The running place you confirm: whose account and setup the containers run on, who may approve spending there, and what must never be created or deleted, with no provider assumed for you",
+        "- The growth rules you confirm: how much use must be handled, when more copies must start, and what must never be allowed to grow without your approval, with no threshold assumed for you",
+        "- The recovery rules you confirm: what failures must be survived, how quickly service must return, and how much recent work may be lost, with no target assumed for you",
+        "- The people and access rules you confirm: who may see, change, release or stop the running software, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The updating rules you confirm: how new versions are released, who approves each release, and how a bad release is undone, with no schedule assumed for you",
+        "- The keeping and safety rules you confirm: how information is backed up and recovered, how long running records are kept, and any legal duty you confirm applies, with no law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the setup is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and running rules: Confirm the software, running place, growth and recovery rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed software and report what it depends on and what could break when it runs in containers, before changing anything.",
+        "3. Container build in a test area: Package only the confirmed software into containers in a test area, with a copy of its information, and keep the current running system untouched.",
+        "4. Trial running and recovery checks: Run the copy, check the confirmed work completes correctly, stop a copy on purpose in the test area, and check recovery reliably follows the confirmed rules.",
+        "5. Growth rules, only as confirmed: Apply only the growth rules you confirmed and check that extra copies start and stop as confirmed, never beyond your confirmed approval.",
+        "6. Release and undo rules, only as confirmed: Check that a release without confirmed approval cannot reach your users and a bad release can be undone as confirmed.",
+        "7. Access, cost and safety checks: Check that only confirmed people can change or stop the running software, spending stays inside the confirmed rules, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Containers can only run and recover the software inside the confirmed scope, so a part that depends on something outside that scope, or on a provider that itself fails, cannot be promised working, and running more copies always costs more in ways you confirm before anything grows. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Site Reliability Engineering (?:\(SRE\) )?service/i.test(r) || /kept reliable so customers|site reliability/i.test(String(question || "")) || /^Site Reliability Engineering \(SRE\)$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Site Reliability Engineering (SRE) service, where we keep only the online system you confirm reliable, by only the rules you confirm, so failures are noticed, handled and learned from before your customers are affected.",
+        "",
+        "Inputs:",
+        "- The system you confirm is in scope: what must stay reliable, what it does for your customers, who owns it and may authorise changes, and what is out of scope, with no system part assumed for you",
+        "- The reliability rules you confirm: how available and how fast it must be, how much failure is acceptable, and what must never be allowed to fail silently, with no target assumed for you",
+        "- The watching rules you confirm: what problems must be noticed, who is told, and how quickly, with no threshold or schedule assumed for you",
+        "- The response rules you confirm: who acts when something fails, what they may change without asking, and when you must be told, with no role assumed for you",
+        "- The change rules you confirm: how updates are released, who approves them, and how a bad change is undone, with no schedule assumed for you",
+        "- The people and access rules you confirm: who may see, change or approve the reliability setup, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The keeping and safety rules you confirm: how long failure records are kept, how the system is recovered if something goes badly wrong, and any legal duty you confirm applies, with no law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the setup is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and reliability rules: Confirm the system, reliability rules, watching rules and acceptance rules with you before anything is changed, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed system and its failure history, and report where customers can be affected, before changing anything.",
+        "3. Watching setup, only as confirmed: Apply only the problem reporting you confirmed and check that a noticed problem reaches the confirmed people.",
+        "4. Failure rehearsal in a test area: Cause confirmed kinds of failure in a test area, check the response follows the confirmed rules, and record what was unclear.",
+        "5. Change safety, only as confirmed: Apply only the release and approval rules you confirmed and check that a bad change can be undone as confirmed.",
+        "6. Learning routine, only as confirmed: Record every failure, what caused it and what will change, in only the form you confirmed, and check the record reaches the confirmed people.",
+        "7. Access, cost and safety checks: Check that only confirmed people can change the reliability setup, spending stays inside the confirmed rules, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Reliability work can only protect against the failures the confirmed rules actually cover, so a failure in a part outside the confirmed scope, or in a provider itself, cannot be promised prevented, and no watching rule can notice a problem it was not confirmed to watch for. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Website Security Hardening service/i.test(r) || /website made harder to break into|security hardening/i.test(String(question || "")) || /^Website Security Hardening$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Website Security Hardening service, where we make only the website you confirm harder to break into, by only the changes you approve, and prove each change did not break your website for real visitors.",
+        "",
+        "Inputs:",
+        "- The website you confirm is in scope: which website and parts must be hardened, who owns it and may authorise changes, and what is out of scope, with no part assumed for you",
+        "- The current state you confirm: where the website runs, what information it holds, and what must keep working for visitors, with no current setup assumed for you",
+        "- The protection rules you confirm: what attacks you are most worried about, what must be blocked, and what must never be blocked for real visitors, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change or approve the website and its protection, whose permission is needed for any person whose information is held there, and who gives written sign-off, with no role assumed for you",
+        "- The updating rules you confirm: what may be updated automatically, what needs your approval first, and how a bad update is undone, with no schedule assumed for you",
+        "- The watching rules you confirm: what attacks or problems must be noticed, who is told, and how quickly, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how the website is backed up and recovered, how long protection records are kept, and any legal duty you confirm applies, with no law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the hardened website is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and protection rules: Confirm the website, protection rules and acceptance rules with you before anything is changed, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed website with your written permission and report where it can be broken into, before changing anything.",
+        "3. Change proposals, only as confirmed: Propose each hardening change with what it protects, what it might break and how it is undone, and get your approval on each one before applying it.",
+        "4. Trial changes in a test area: Apply approved changes to a copy first where possible, check real visitor work still completes correctly, and explain every difference.",
+        "5. Approved changes, one by one: Apply only the changes you approved to the live website, check the website after each one, and undo any change that breaks the confirmed rules.",
+        "6. Watching setup, only as confirmed: Apply only the attack and problem reporting you confirmed and check that a noticed problem reaches the confirmed people.",
+        "7. Access, backup and safety checks: Check that only confirmed people can change the website or its protection, backups restore as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Hardening makes the confirmed website harder to break into but cannot promise it can never be attacked, because new weaknesses appear over time and a part outside the confirmed scope, or a password your own team shares, cannot be protected from inside the website. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Vulnerability Assessment service/i.test(r) || /checked for security weaknesses|vulnerability assessment/i.test(String(question || "")) || /^Vulnerability Assessment$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Vulnerability Assessment service, where we check only the systems you confirm, with your written permission, for security weaknesses, and report each weakness with how serious it is and what fixing it involves, for your decision.",
+        "",
+        "Inputs:",
+        "- The systems you confirm are in scope: exactly what may be checked, who owns each system and gives written permission to check it, and what must never be touched, with no system assumed for you",
+        "- The checking rules you confirm: what kinds of weakness must be looked for, when checking may happen, and what must never be done during checking, with no method assumed for you",
+        "- The seriousness rules you confirm: how weaknesses are ranked for your business, what must be reported to you immediately, and who receives the findings, with no ranking assumed for you",
+        "- The people and access rules you confirm: who may see the findings, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The safety rules you confirm: how checking avoids disturbing your real work, what happens if a weakness is found being used, and who is told first, with no rule assumed for you",
+        "- The fixing rules you confirm: whether fixes are only reported or also applied with your approval, and how a fix is proved, with no fix assumed for you",
+        "- The keeping rules you confirm: how long findings are kept, how they are protected, how they are deleted, and any legal duty you confirm applies, with no law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the findings are handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and written permission: Confirm the systems, checking rules and acceptance rules with you, and record written permission for exactly what may be checked, before anything is touched.",
+        "2. System review, only as confirmed: Examine only the confirmed systems and report what is running and reachable, before any weakness checking begins.",
+        "3. Weakness checking, only as confirmed: Check only the confirmed systems, only in the confirmed ways and times, and record every weakness found with its evidence.",
+        "4. Seriousness ranking, only as confirmed: Rank each weakness by the rules you confirmed and explain in plain words what an attacker could do with it.",
+        "5. Fix proposals, only as confirmed: Propose each fix with what it changes, what it might break and how it is undone, and get your approval before any fix is applied.",
+        "6. Approved fixes and re-checking: Apply only the fixes you approved, re-check each one, and report honestly which weaknesses remain.",
+        "7. Findings protection and safety checks: Check that findings reach only the confirmed people, checking never disturbed work outside the confirmed rules, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: An assessment can only report weaknesses that exist in the confirmed systems at the time of checking, so a weakness created later, or in a system outside the confirmed scope, cannot be promised found, and finding a weakness is not the same as fixing it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Security Monitoring (?:\/ )?Soc Support service|Security Monitoring \/ SOC Support service/i.test(r) || /watched for security attacks|security monitoring|soc support/i.test(String(question || "")) || /^Security Monitoring \/ SOC Support$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Security Monitoring / SOC Support service, where we watch only the systems you confirm for security attacks, by only the rules you confirm, and alert only the people you confirm so you can react quickly.",
+        "",
+        "Inputs:",
+        "- The systems you confirm are watched: exactly what is monitored, who owns each system and may authorise monitoring, and what is out of scope, with no system assumed for you",
+        "- The attack rules you confirm: what kinds of attack or suspicious activity must be noticed, and what normal activity must never raise an alert, with no rule assumed for you",
+        "- The alert rules you confirm: who is told about each kind of alert, how quickly, and what information each alert must contain, with no threshold or schedule assumed for you",
+        "- The response rules you confirm: what may be done automatically, what needs your approval first, and who decides during an attack, with no action assumed for you",
+        "- The people and access rules you confirm: who may see alerts and monitoring records, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The watching hours you confirm: when monitoring is active, what happens outside those hours, and how a monitoring failure itself is noticed, with no schedule assumed for you",
+        "- The keeping and safety rules you confirm: how long monitoring records are kept, how they are protected and deleted, and any legal duty you confirm applies, with no law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how monitoring is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and alert rules: Confirm the systems, attack rules, alert rules and acceptance rules with you before anything is watched, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed systems and report what activity they record and what they cannot see, before changing anything.",
+        "3. Watching setup, only as confirmed: Apply only the monitoring you confirmed, in a test area first where possible, and check that confirmed suspicious activity raises an alert.",
+        "4. Alert rehearsal: Practise confirmed alert kinds with the confirmed people, check each alert arrives with the confirmed information, and record what was unclear.",
+        "5. Response rules, only as confirmed: Apply only the automatic and approval-based responses you confirmed and check that nothing acts beyond your confirmed approval.",
+        "6. False-alert tuning, only as confirmed: Review alerts with you, adjust only the rules you confirm, and check that normal activity stops raising alerts without hiding real attacks.",
+        "7. Access, record and safety checks: Check that only confirmed people can see alerts and records, a monitoring failure is itself noticed as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Monitoring can only notice attacks that leave signs in the confirmed systems, so an attack on a system outside the confirmed scope, or one that leaves no recorded sign, cannot be promised noticed, and an alert still needs the confirmed people to act on it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Incident Response Planning service/i.test(r) || /plan ready for when a security incident|incident response planning/i.test(String(question || "")) || /^Incident Response Planning$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Incident Response Planning service, where we get only the response plan you confirm ready, for only the incidents you confirm, so your team knows exactly who does what when a security incident happens.",
+        "",
+        "Inputs:",
+        "- The incidents you confirm the plan covers: what kinds of security incident are in scope, what systems and information they could affect, and what is out of scope, with no incident assumed for you",
+        "- The decision rules you confirm: who decides an incident is happening, who leads the response, and who may approve shutting something down, with no role assumed for you",
+        "- The response rules you confirm: what must be protected first, what may be stopped or disconnected, and what must never be deleted during a response, with no action assumed for you",
+        "- The communication rules you confirm: who inside and outside the business is told, in what order, and what must never be said before facts are confirmed, with no audience assumed for you",
+        "- The people and access rules you confirm: who may see the plan, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The recovery rules you confirm: how normal work restarts, how backups are used, and how you decide the incident is over, with no target assumed for you",
+        "- The keeping and safety rules you confirm: how incident records are kept as evidence, how long they are kept, and any legal duty you confirm applies, with no law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the plan is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and decision rules: Confirm the incidents, decision rules and acceptance rules with you before anything is written, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed systems, backups and contact routes and report what would slow a response down, before writing the plan.",
+        "3. Plan drafting, only as confirmed: Write the plan step by step for each confirmed incident kind, naming only the confirmed people and actions, and get your sign-off on the draft.",
+        "4. Tabletop rehearsal: Walk through a confirmed incident kind with the confirmed people, using only the written plan, and record every step that was unclear or impossible.",
+        "5. Plan correction and readiness, only as confirmed: Fix the unclear steps you confirm, re-check the contact routes, and get your sign-off on the corrected plan so it is ready before any incident.",
+        "6. Access and evidence rules, only as confirmed: Apply only the plan-viewing and record-keeping rules you confirmed and check that evidence is preserved as confirmed.",
+        "7. Readiness and safety checks: Check that the confirmed people can find and follow the plan under pressure, backups restore as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: A plan can only prepare your team for the incident kinds inside the confirmed scope, so a completely different incident cannot be promised handled by the written steps alone, and a plan that is never rehearsed or updated cannot be promised to work on the day. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Identity (?:&|and)? ?Access Management service/i.test(r) || /right people in my business to have the right access|identity (?:and|&) access/i.test(String(question || "")) || /^Identity (&|and) Access Management$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Identity & Access Management service, where we give only the people you confirm access to only what you confirm, and remove access by only the rules you confirm, so nobody else can get in.",
+        "",
+        "Inputs:",
+        "- The people and systems you confirm are in scope: whose access is managed, which systems it covers, who owns each system and may authorise access, and what is out of scope, with no person or system assumed for you",
+        "- The access rules you confirm: what each kind of person may see, change, approve or delete, and what must never be accessible to anyone except named people, with no role assumed for you",
+        "- The joining and leaving rules you confirm: how access is given when someone starts, how quickly it is removed when someone leaves or changes job, and who approves each change, with no schedule assumed for you",
+        "- The sign-in rules you confirm: how people prove who they are, what happens when someone is locked out, and what must never be shared between people, with no method assumed for you",
+        "- The approval rules you confirm: who may request access, who may approve it, and what access needs your personal approval, with no approver assumed for you",
+        "- The checking rules you confirm: how often access is reviewed, who is told about unused or risky access, and what happens when a review finds a problem, with no schedule assumed for you",
+        "- The keeping and safety rules you confirm: how long access records are kept, how a wrong access change is undone, and any legal duty you confirm applies, with no law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how access management is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and access rules: Confirm the people, systems, access rules and acceptance rules with you before anything is changed, and record them as the agreed scope.",
+        "2. Current-access review, only as confirmed: Examine only the confirmed systems and report who can reach what today, including access nobody can explain, before changing anything.",
+        "3. Access design, only as confirmed: Design who may reach what under the confirmed rules and get your sign-off on that design before applying it.",
+        "4. Trial setup in a test area: Apply the design to a copy or test group first, check confirmed people can do their work and everyone else cannot, and explain every difference.",
+        "5. Joining, leaving and approval workflow, only as confirmed: Apply only the confirmed workflow and check that access without confirmed approval cannot be given and leaving removes access as confirmed.",
+        "6. Access review routine, only as confirmed: Apply only the review and reporting rules you confirmed and check that risky or unused access reaches the confirmed people.",
+        "7. Lockout, undo and safety checks: Check that a locked-out confirmed person can be restored safely, a wrong access change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Access management can only control the systems inside the confirmed scope, so access given outside those systems, or a password a confirmed person shares with someone else, cannot be promised controlled, and every access rule still depends on the confirmed approvers acting on requests. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Privacy (?:&|and)? ?Compliance Readiness service/i.test(r) || /ready to meet privacy rules|privacy (?:and|&) compliance/i.test(String(question || "")) || /^Privacy (&|and) Compliance Readiness$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Privacy & Compliance Readiness service, where we review only how your business handles the customer information you confirm, against only the privacy duties you confirm, and prepare the changes and records you approve.",
+        "",
+        "Inputs:",
+        "- The customer information you confirm is in scope: what kinds of information you collect, where it is kept, who owns it and may authorise its use, and what is out of scope, with no information type assumed for you",
+        "- The privacy duties you confirm apply: which rules or customer promises your business must meet, in which places, and who confirmed that for you, with no law assumed for you",
+        "- The use rules you confirm: why each kind of information is collected, what it may never be used for, and whose permission is needed before use, with no purpose assumed for you",
+        "- The people and access rules you confirm: who may see, change, share or delete customer information, and who gives written sign-off, with no role assumed for you",
+        "- The customer-rights rules you confirm: how a customer asks to see, correct or delete their information, who answers, and how quickly, with no schedule assumed for you",
+        "- The keeping rules you confirm: how long each kind of information is kept, how it is deleted, and how deletion is proved, with no period assumed for you",
+        "- The incident rules you confirm: what happens if customer information is exposed, who is told first, and what records are kept, with no rule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the readiness work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and duties: Confirm the information, privacy duties and acceptance rules with you before anything is reviewed, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed information handling and report where it does not meet the confirmed duties, before changing anything.",
+        "3. Change proposals, only as confirmed: Propose each change with what duty it meets, what it changes for your team and customers, and how it is undone, and get your approval before applying it.",
+        "4. Approved changes, one by one: Apply only the changes you approved, check customer-facing work still completes correctly after each one, and undo any change that breaks the confirmed rules.",
+        "5. Customer-rights workflow, only as confirmed: Apply only the confirmed workflow for seeing, correcting and deleting customer information and check a test request is handled correctly.",
+        "6. Records and evidence, only as confirmed: Prepare only the records you confirmed, so you can show what information you hold, why, and how it is protected.",
+        "7. Access, deletion and safety checks: Check that only confirmed people can reach customer information, deletion works as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Readiness work prepares your business against the duties you confirm but is not legal advice and cannot promise a regulator or customer will accept every judgement, because duties change over time and information handling outside the confirmed scope cannot be promised covered. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Security Awareness Training service/i.test(r) || /staff trained so they do not fall for scams|security awareness training/i.test(String(question || "")) || /^Security Awareness Training$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Security Awareness Training service, where we train only the staff you confirm, on only the scams and security tricks you confirm matter to your business, and check they can spot them afterwards.",
+        "",
+        "Inputs:",
+        "- The staff you confirm are trained: who takes part, what jobs they do, who may authorise their time, and who is out of scope, with no group assumed for you",
+        "- The tricks you confirm matter: what scams or security tricks your staff actually face, with examples you approve, and what must never be used in training, with no topic assumed for you",
+        "- The training rules you confirm: how training is delivered, in which languages, how long it may take from work, and when it happens, with no schedule assumed for you",
+        "- The checking rules you confirm: how you will know training worked, what checks or practice tests are acceptable, and what happens for staff who need more help, with no test assumed for you",
+        "- The people and access rules you confirm: who may see training results, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The reporting rules you confirm: what staff must do when they spot a real scam, who they tell, and how quickly, with no route assumed for you",
+        "- The keeping and safety rules you confirm: how long training records are kept, how they are protected, and any legal duty you confirm applies, with no law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training materials your team needs, how training is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and training rules: Confirm the staff, tricks, training rules and acceptance rules with you before anything is prepared, and record them as the agreed scope.",
+        "2. Current-risk review, only as confirmed: Examine only the confirmed scam examples and staff workflows and report where staff are most likely to be tricked, before preparing training.",
+        "3. Training preparation, only as confirmed: Prepare training only on the confirmed tricks, in only the confirmed languages and format, and get your sign-off on the material.",
+        "4. Pilot training: Train a small confirmed group first, check they can spot the confirmed tricks afterwards, and explain every gap.",
+        "5. Full training, only as confirmed: Train the remaining confirmed staff by the confirmed rules and record who completed it.",
+        "6. Reporting rehearsal, only as confirmed: Practise what staff do when they spot a real scam, check reports reach the confirmed people, and record what was unclear.",
+        "7. Results, record and safety checks: Check results reach only the confirmed people, staff who need more help are offered it as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Training can only prepare staff for the tricks inside the confirmed scope, so a completely new scam cannot be promised spotted, and no training can promise a person will never make a mistake under pressure, which is why the confirmed reporting route matters as much as the training. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
 ].join("\n");
     }
     return r;
