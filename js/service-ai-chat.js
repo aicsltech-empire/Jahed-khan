@@ -1,3 +1,4 @@
+/* AICSL V339 (Batch 2 retest: 9/9 answers PASS, panel intro name strips & / ( ) punctuation. Exact-title map for audited services; cache-bust v339. Not live until pushed+propagated+verified.) */
 /* AICSL V338 (Batch 2 audit 2026-12-17: 9 security/cloud services PARTIAL - Steps not Build steps, assumed tools/thresholds/scope, fragments, no written sign-off. Combined canonical flows; SRE/SOC acronyms; cache-bust v338. Not live until pushed+propagated+verified.) */
 /* AICSL V337 (batch retest 2026-12-17: 9/9 canonical, but Backup intro pronoun 'my business' and panel title 'Devops Ci Cd' defects. Pronoun quoted as owner test; acronym map DevOps/CI/CD/ETL. Cache-bust v337. Not live until pushed+propagated+verified.) */
 /* AICSL V336 (batch audit 2026-12-17: Data Cleaning PASS; 9 services PARTIAL with generic/assumed Inputs, Steps not Build steps, assumed tools/thresholds, generic Limits. Combined canonical flows; cache-bust v336. Not live until pushed+propagated+verified.) */
@@ -159,6 +160,26 @@
        canonical guard with the wrong name and unnamed raw answers
        escaped their canonical flow (live V323 Generative retest). */
     var slug324 = slugFromPath();
+    /* V339: exact catalogue titles - slug-derived names strip
+       & / ( ) punctuation (Batch 1 DevOps, Batch 2 five names). */
+    var exact339 = {
+      "container-kubernetes-support": "Container & Kubernetes Support",
+      "site-reliability-engineering-sre": "Site Reliability Engineering (SRE)",
+      "security-monitoring-soc-support": "Security Monitoring / SOC Support",
+      "identity-access-management": "Identity & Access Management",
+      "privacy-compliance-readiness": "Privacy & Compliance Readiness",
+      "devops-ci-cd": "DevOps & CI/CD",
+      "data-pipeline-etl": "Data Pipeline / ETL",
+      "data-warehouse-lakehouse-planning": "Data Warehouse / Lakehouse Planning",
+      "geospatial-map-data-application": "Geospatial / Map Data Application",
+      "data-governance-quality": "Data Governance & Quality",
+      "cloud-setup-migration": "Cloud Setup & Migration",
+      "server-hosting-management": "Server & Hosting Management",
+      "backup-disaster-recovery": "Backup & Disaster Recovery",
+      "data-cleaning-migration": "Data Cleaning & Migration",
+      "data-dashboard-business-intelligence": "Data Dashboard & Business Intelligence"
+    };
+    if (slug324 && exact339[slug324]) return exact339[slug324];
     if (slug324) {
       var acro324 = { ai: "AI", api: "API", crm: "CRM", erp: "ERP", ios: "iOS", pwa: "PWA", saas: "SaaS", seo: "SEO", iot: "IoT", hr: "HR", ui: "UI", ux: "UX", gps: "GPS", rfid: "RFID", sms: "SMS", pos: "POS", mvp: "MVP", "3d": "3D", etl: "ETL", ci: "CI", cd: "CD", devops: "DevOps", gis: "GIS", ml: "ML", vr: "VR", ar: "AR", xr: "XR", ev: "EV", it: "IT", sre: "SRE", soc: "SOC" /* V338 acronyms */ };
       return slug324.split("-").map(function (w) {
