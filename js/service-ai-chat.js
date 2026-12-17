@@ -1,3 +1,4 @@
+/* AICSL V340 (Batch 3 audit 2026-12-17: 10 robotics/IoT services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V339 bundle; exact panel titles; cache-bust v340. Not live until pushed+propagated+verified.) */
 /* AICSL V339 (Batch 2 retest: 9/9 answers PASS, panel intro name strips & / ( ) punctuation. Exact-title map for audited services; cache-bust v339. Not live until pushed+propagated+verified.) */
 /* AICSL V338 (Batch 2 audit 2026-12-17: 9 security/cloud services PARTIAL - Steps not Build steps, assumed tools/thresholds/scope, fragments, no written sign-off. Combined canonical flows; SRE/SOC acronyms; cache-bust v338. Not live until pushed+propagated+verified.) */
 /* AICSL V337 (batch retest 2026-12-17: 9/9 canonical, but Backup intro pronoun 'my business' and panel title 'Devops Ci Cd' defects. Pronoun quoted as owner test; acronym map DevOps/CI/CD/ETL. Cache-bust v337. Not live until pushed+propagated+verified.) */
@@ -177,7 +178,14 @@
       "server-hosting-management": "Server & Hosting Management",
       "backup-disaster-recovery": "Backup & Disaster Recovery",
       "data-cleaning-migration": "Data Cleaning & Migration",
-      "data-dashboard-business-intelligence": "Data Dashboard & Business Intelligence"
+      "data-dashboard-business-intelligence": "Data Dashboard & Business Intelligence",
+      "robotics-automation": "Robotics & Automation",
+      "industrial-automation-concept": "Industrial Automation Design",
+      "drone-software-mission-planning": "Drone Software & Mission Planning",
+      "computer-vision-for-robotics": "Computer Vision for Robotics",
+      "human-machine-interface-hmi": "Human-Machine Interface (HMI)",
+      "digital-twin-for-machines": "Digital Twin for Machines",
+      "embedded-systems-concept": "Embedded Systems Design"
     };
     if (slug324 && exact339[slug324]) return exact339[slug324];
     if (slug324) {
@@ -469,6 +477,132 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V340: batch badReply - 10 Batch 3 services from
+       the 2026-12-17 audit with wrong Inputs/step
+       counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning,
+       generic authorised-access wording, or assumed
+       tools, thresholds, schedules or scope. */
+    if ((/Robotics & Automation service/i.test(r) || /robotics automation for/i.test(String(question || "")) || /^Robotics (&|and) Automation$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /RTOS|temperature >40|daily\/weekly\/monthly/i.test(r))) return true;
+    if ((/Control Systems service/i.test(r) || /control system for my machines/i.test(String(question || "")) || /^Control Systems$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Ladder Logic|Modbus|temperature >80/i.test(r))) return true;
+    if ((/Industrial Automation (?:Design|Concept) service/i.test(r) || /industrial automation/i.test(String(question || "")) || /^Industrial Automation (Design|Concept)$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /SCADA|reduced downtime|quality control/i.test(r))) return true;
+    if ((/Warehouse Automation service/i.test(r) || /warehouse automation/i.test(String(question || "")) || /^Warehouse Automation$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /barcode\/RFID|ROS 2|Support they are compatible|www\.aicsltech\.$/i.test(r))) return true;
+    if ((/Drone Software (?:&|and)? ?Mission Planning service/i.test(r) || /drone software|mission planning/i.test(String(question || "")) || /^Drone Software (&|and) Mission Planning$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /ROS 2\/Gazebo|confirm the exact build steps|accuracy\/reliability\/safety/i.test(r))) return true;
+    if ((/Computer Vision for Robotics service/i.test(r) || /computer vision for (?:my |the )?robot/i.test(String(question || "")) || /^Computer Vision for Robotics$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /LiDAR|OpenCV\/CLIP|3D Point Cloud/i.test(r))) return true;
+    if ((/Human-Machine Interface (?:\(HMI\) )?service/i.test(r) || /human-machine interface|\bhmi\b/i.test(String(question || "")) || /^Human-Machine Interface \(HMI\)$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /PLC\/SCADA|XML\/JSON\/CSV|error-free|Support they are compatible/i.test(r))) return true;
+    if ((/Digital Twin for Machines service/i.test(r) || /digital twin/i.test(String(question || "")) || /^Digital Twin for Machines$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /ERP\/CRM|temperature >60|Please let us know\./i.test(r))) return true;
+    if ((/IoT Dashboard service/i.test(r) || /iot dashboard/i.test(String(question || "")) || /^IoT Dashboard$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Apache Superset|voltage >5|WiFi range|Support they are compatible/i.test(r))) return true;
+    if ((/Embedded Systems (?:Design|Concept) service/i.test(r) || /embedded system/i.test(String(question || "")) || /^Embedded Systems (Design|Concept)$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /MQTT|MAC addresses|every 5 minutes|-20°C to 50°C|build a system of the device/i.test(r))) return true;
     /* V338: batch badReply - 9 Batch 2 services from
        the 2026-12-17 audit with wrong Inputs/step
        counts, missing Build steps heading, written
@@ -6363,6 +6497,291 @@
         "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
         "",
         "Limits: Training can only prepare staff for the tricks inside the confirmed scope, so a completely new scam cannot be promised spotted, and no training can promise a person will never make a mistake under pressure, which is why the confirmed reporting route matters as much as the training. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    /* V340: canonical Batch 3 flows for generic
+       questions (batch audit defects above). Scope,
+       safety, people and acceptance are confirmed
+       first; nothing about tools, thresholds,
+       schedules, laws or scope is assumed. */
+    if ((/Robotics & Automation service/i.test(r) || /robotics automation for/i.test(String(question || "")) || /^Robotics (&|and) Automation$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Robotics & Automation service, where we plan and programme only the robot work you confirm, around only the equipment and safety rules you confirm, and prove it in a test area before it touches your real work.",
+        "",
+        "Inputs:",
+        "- The robot work you confirm is in scope: what task the robot must do, what it handles, who owns the equipment and may authorise changes, and what is out of scope, with no task assumed for you",
+        "- The place and equipment you confirm: where the robot works, what equipment it must work around, and what must never be moved or changed, with no layout assumed for you",
+        "- The movement rules you confirm: how the robot may move, how fast, what it must never touch, and what happens when something is in its way, with no speed or path assumed for you",
+        "- The safety rules you confirm: how people are kept safe near the robot, how it is stopped in an emergency, and who checks safety on the real equipment, with no guarding assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults must be noticed, who is told, how work restarts safely after a stop, and what must never restart by itself, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and safety rules: Confirm the robot task, place, movement rules, safety rules and acceptance rules with you before anything is programmed, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed equipment and place and report what the robot must work around and what could be unsafe, before changing anything.",
+        "3. Design and test-area build, only as confirmed: Design the robot work and build it in a test area first, so your real work is never the first test.",
+        "4. Movement checks, only as confirmed: Check every confirmed movement slowly first, then as confirmed, including what happens when something blocks the robot.",
+        "5. Safety checks, only as confirmed: Check emergency stopping, safe restart and people-protection rules with the confirmed people, and record anything that must be fixed on the real equipment.",
+        "6. Fault and reporting rules, only as confirmed: Apply only the fault noticing and reporting you confirmed and check a fault reaches the confirmed people and never restarts work by itself unless you confirmed it may.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change or start the robot work, a wrong programme change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Robot software can only control the equipment inside the confirmed scope, so worn parts, a blocked path or a person entering the work area cannot be promised handled by software alone, and physical guarding and safety checks on the real equipment by a competent person are always needed before production use. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Control Systems service/i.test(r) || /control system for my machines/i.test(String(question || "")) || /^Control Systems$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Control Systems service, where we control only the machines and readings you confirm, by only the rules you confirm, and prove every rule in a test area before it controls your real machines.",
+        "",
+        "Inputs:",
+        "- The machines you confirm are in scope: what must be controlled, what each machine does, who owns it and may authorise changes, and what is out of scope, with no machine assumed for you",
+        "- The readings you confirm: what must be measured, where each reading comes from, and what a wrong or missing reading must cause, with no sensor assumed for you",
+        "- The control rules you confirm: what the system must do in each situation, what limits must never be crossed, and what must never happen automatically, with no threshold assumed for you",
+        "- The safety rules you confirm: how machines are stopped in an emergency, who may restart them, and who checks safety on the real machines, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults must be noticed, who is told and how quickly, and how the system behaves when a reading or connection fails, with no schedule assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and control rules: Confirm the machines, readings, control rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed machines and readings and report what is already controlled and what could be unsafe, before changing anything.",
+        "3. Control build in a test area: Build the confirmed control rules away from your real machines first, so a wrong rule can never reach them untested.",
+        "4. Rule checks, only as confirmed: Check every confirmed rule, including missing, late and impossible readings, and explain every difference from what you confirmed.",
+        "5. Safety checks, only as confirmed: Check emergency stopping and safe restart with the confirmed people, and record anything that must be fixed on the real machines.",
+        "6. Fault and reporting rules, only as confirmed: Apply only the fault noticing and reporting you confirmed and check a fault reaches the confirmed people.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change control rules, a wrong rule change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: A control system can only act on the readings and rules you confirm, so a failed sensor, a machine fault outside the confirmed scope or a reading nobody confirmed cannot be promised handled correctly, and emergency stopping on the real machines must always work without the software. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Industrial Automation (?:Design|Concept) service/i.test(r) || /industrial automation/i.test(String(question || "")) || /^Industrial Automation (Design|Concept)$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Industrial Automation Design service, where we design automation for only the production work you confirm, stage by stage, with only the safety and quality rules you confirm, before anything is bought or changed on your line.",
+        "",
+        "Inputs:",
+        "- The production work you confirm is in scope: what your line makes, which stages are included, who owns the line and may authorise changes, and what is out of scope, with no stage assumed for you",
+        "- The current line you confirm: what equipment and people do each stage today, where work waits or goes wrong, and what must keep running, with no layout assumed for you",
+        "- The result rules you confirm: what improvement matters to you, how it will be measured, and what must never get worse, with no target assumed for you",
+        "- The safety and quality rules you confirm: how people are kept safe, how bad work is caught, and who checks safety on the real line, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The change rules you confirm: what may be changed in stages, what must never stop the whole line, and how a stage is returned to the old way if it fails, with no schedule assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and result rules: Confirm the production stages, result rules, safety rules and acceptance rules with you before anything is designed, and record them as the agreed scope.",
+        "2. Current-line review, only as confirmed: Examine only the confirmed stages and report where work waits, where quality is lost and what could be unsafe, before designing anything.",
+        "3. Stage-by-stage design, only as confirmed: Design automation for each confirmed stage, showing what equipment, software and people each stage needs and what it depends on.",
+        "4. Design checks, only as confirmed: Check the design against your confirmed result, safety and quality rules on paper and in a test area where possible, and explain every gap.",
+        "5. Staged change plan, only as confirmed: Plan changes stage by stage so the line keeps running as confirmed and each stage has a return-to-old-way plan.",
+        "6. Cost and dependency review, only as confirmed: List what must be bought, built or approved for each stage, without promising prices, so you can decide with full information.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the design, a wrong stage can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: A design can only cover the stages and rules you confirm, so equipment that behaves differently on the real line, or a stage outside the confirmed scope, cannot be promised to reach the result, and the design must be checked on the real line by competent people before production changes are made. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Warehouse Automation service/i.test(r) || /warehouse automation/i.test(String(question || "")) || /^Warehouse Automation$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Warehouse Automation service, where we automate only the warehouse work you confirm, around only the goods, places and safety rules you confirm, and prove it in a test area before it touches your real stock.",
+        "",
+        "Inputs:",
+        "- The warehouse work you confirm is in scope: what goods move, from where to where, who owns the stock and may authorise changes, and what is out of scope, with no task assumed for you",
+        "- The places and equipment you confirm: your storage areas, routes and equipment the automation must work around, and what must never be blocked, with no layout assumed for you",
+        "- The stock rules you confirm: how goods are identified and counted, what a wrong count must cause, and what must never be moved without approval, with no identification method assumed for you",
+        "- The safety rules you confirm: how people and moving equipment are kept apart, how everything is stopped in an emergency, and who checks safety in the real warehouse, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults or missing goods must be noticed, who is told, and how work continues safely when part of the system stops, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and safety rules: Confirm the warehouse work, places, stock rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed warehouse work and report where goods wait, where counts go wrong and what could be unsafe, before changing anything.",
+        "3. Design and test-area build, only as confirmed: Design the automation and build it in a test area first, with test goods, so your real stock is never the first test.",
+        "4. Movement and stock checks, only as confirmed: Check every confirmed route and count, including missing, damaged and wrongly placed goods, and explain every difference.",
+        "5. Safety checks, only as confirmed: Check emergency stopping and people-protection rules with the confirmed people, and record anything that must be fixed in the real warehouse.",
+        "6. Fault and reporting rules, only as confirmed: Apply only the fault and missing-goods reporting you confirmed and check it reaches the confirmed people.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change routes or stock rules, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Warehouse automation can only move and count the goods inside the confirmed scope and places, so goods stored where the system cannot reach, or counts that were already wrong, cannot be promised corrected, and people-safety in the real warehouse must always be checked by competent people, not software alone. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Drone Software (?:&|and)? ?Mission Planning service/i.test(r) || /drone software|mission planning/i.test(String(question || "")) || /^Drone Software (&|and) Mission Planning$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Drone Software & Mission Planning service, where we plan only the flights you confirm, over only the places you confirm, under only the rules you confirm apply, and check every plan before any real flight.",
+        "",
+        "Inputs:",
+        "- The flights you confirm are in scope: what each flight must achieve, what the drone carries or records, who owns it and may authorise flights, and what is out of scope, with no mission assumed for you",
+        "- The places you confirm: where flights may and may never go, whose permission is needed for each place, and what must never be recorded, with no area assumed for you",
+        "- The flight rules you confirm: height, distance, weather and safety limits you confirm apply, and what the drone must do if something goes wrong, with no limit assumed for you",
+        "- The people rules you confirm: who may plan, approve and fly, whose permission is needed for any person who may be recorded, and who gives written sign-off, with no role assumed for you",
+        "- The information rules you confirm: what flight records and recordings are kept, who may see them, how long they are kept and how they are deleted, with no period assumed for you",
+        "- The fault rules you confirm: what problems must stop a flight before it starts, what must bring the drone back, and who is told, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and flight rules: Confirm the flights, places, flight rules and acceptance rules with you before anything is planned, and record them as the agreed scope.",
+        "2. Place and permission review, only as confirmed: Check only the confirmed places and permissions and report anywhere a confirmed flight must not go, before planning routes.",
+        "3. Mission planning, only as confirmed: Plan each confirmed flight step by step, with take-off, route, recording points and return, inside only the confirmed rules.",
+        "4. Plan checks, only as confirmed: Check every plan against the confirmed limits and fault rules, including lost connection and bad weather cases, and explain every gap.",
+        "5. Pre-flight checks, only as confirmed: Build the checklist the confirmed people use before every flight, and check a flight cannot be approved when a confirmed check fails.",
+        "6. Records and reporting rules, only as confirmed: Apply only the flight-record and recording rules you confirmed and check records reach only the confirmed people.",
+        "7. Access, undo and safety checks: Check that only confirmed people can approve or change a flight plan, a wrong plan can be withdrawn as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Mission planning can only plan flights inside the places and rules you confirm, so weather, equipment faults or a rule change on the day cannot be promised handled by the plan alone, and the person flying always remains responsible for deciding whether a real flight is safe and allowed. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Computer Vision for Robotics service/i.test(r) || /computer vision for (?:my |the )?robot/i.test(String(question || "")) || /^Computer Vision for Robotics$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Computer Vision for Robotics service, where we teach only the robot you confirm to recognise only what you confirm, from only the views you confirm, and check what it does when it is unsure before it acts on real work.",
+        "",
+        "Inputs:",
+        "- The recognition work you confirm is in scope: what the robot must recognise, what it must do with each result, who owns the robot and may authorise changes, and what is out of scope, with no object assumed for you",
+        "- The views you confirm: where the robot sees from, what light and background it works in, and what may block its view, with no camera or sensor assumed for you",
+        "- The example rules you confirm: what examples may be used to teach and test recognition, whose permission is needed for any person or place shown, and what must never be recorded, with no example assumed for you",
+        "- The unsure rules you confirm: what the robot must do when it cannot recognise something, when a person must decide instead, and what must never happen automatically, with no accuracy target assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The safety rules you confirm: how people are kept safe when the robot acts on what it sees, how it is stopped in an emergency, and who checks safety on the real robot, with no rule assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and recognition rules: Confirm what the robot must recognise, the views, the unsure rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. View review, only as confirmed: Examine only the confirmed views and examples and report what will be hard to recognise and why, before building anything.",
+        "3. Recognition build in a test area: Build the recognition away from your real work first, using only the examples you confirmed may be used.",
+        "4. Recognition checks, only as confirmed: Check recognition on confirmed examples it was not taught with, including blocked, dark and confusing cases, and report mistakes honestly.",
+        "5. Unsure and human-decision rules, only as confirmed: Apply only the unsure rules you confirmed and check the robot stops or asks a person exactly as confirmed instead of guessing.",
+        "6. Robot-action checks, only as confirmed: Check the robot acts only on confirmed results, slowly first, and prove emergency stopping before real work.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change recognition rules, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Vision can only recognise what it was taught and tested on inside the confirmed views, so a new object, changed lighting or a blocked view cannot be promised recognised, and the robot must never act on an unsure result where a mistake could hurt someone or damage goods. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Human-Machine Interface (?:\(HMI\) )?service/i.test(r) || /human-machine interface|\bhmi\b/i.test(String(question || "")) || /^Human-Machine Interface \(HMI\)$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Human-Machine Interface (HMI) service, where we build only the operator screens you confirm, for only the machines and people you confirm, and check operators can use them safely under real working pressure.",
+        "",
+        "Inputs:",
+        "- The machines and screens you confirm are in scope: what operators must see and control, who owns each machine and may authorise changes, and what is out of scope, with no screen assumed for you",
+        "- The operator work you confirm: what each kind of operator does, in which languages, wearing what, and what must be possible quickly in an emergency, with no role assumed for you",
+        "- The information rules you confirm: what readings, warnings and history each screen shows, where they come from, and what a wrong or missing reading must look like, with no format assumed for you",
+        "- The control rules you confirm: what each screen may start, stop or change, what needs extra confirmation, and what must never be controllable from a screen, with no control assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The warning rules you confirm: which problems must be shown first, who else is told, and how an operator records what they did, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and operator rules: Confirm the machines, screens, operator work and acceptance rules with you before anything is designed, and record them as the agreed scope.",
+        "2. Operator-work review, only as confirmed: Examine only the confirmed operator work and report where screens could confuse, delay or endanger operators, before designing anything.",
+        "3. Screen design, only as confirmed: Design each confirmed screen with only the confirmed readings and controls, and get your sign-off on the design before building.",
+        "4. Screen build in a test area: Build the screens away from your real machines first, so a wrong control can never reach them untested.",
+        "5. Operator checks, only as confirmed: Check confirmed operators can complete their work, including emergency actions, without confusion, and fix every unclear screen.",
+        "6. Warning and record rules, only as confirmed: Apply only the warning and recording rules you confirmed and check warnings reach the confirmed people.",
+        "7. Access, undo and safety checks: Check that only confirmed people can use each control, a wrong screen change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Operator screens can only show the readings and controls you confirm, so a failed sensor or a machine fault outside the confirmed scope cannot be promised shown correctly, and emergency stopping on the real machines must always work without any screen. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Digital Twin for Machines service/i.test(r) || /digital twin/i.test(String(question || "")) || /^Digital Twin for Machines$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Digital Twin for Machines service, where we mirror only the machines you confirm, from only the readings you confirm, so you can see their state and test changes on the mirror before touching the real machines.",
+        "",
+        "Inputs:",
+        "- The machines you confirm are mirrored: which machines, what state matters for each, who owns them and may authorise the mirror, and what is out of scope, with no machine assumed for you",
+        "- The readings you confirm: what each mirror receives, where readings come from, how current they must be, and what missing or wrong readings must look like, with no sensor assumed for you",
+        "- The mirror rules you confirm: what the mirror may calculate or warn about, what it must never control on the real machine, and how differences are reported, with no threshold assumed for you",
+        "- The testing rules you confirm: what changes may be tried on the mirror, who approves trying them for real, and how a real change is undone, with no change assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what machine problems the mirror must notice, who is told and how quickly, and how mirror failures themselves are noticed, with no schedule assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and mirror rules: Confirm the machines, readings, mirror rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Machine and reading review, only as confirmed: Examine only the confirmed machines and readings and report what the mirror can and cannot know, before building anything.",
+        "3. Mirror build in a test area: Build the mirror away from live use first and check it follows confirmed readings correctly, including missing and wrong readings.",
+        "4. Difference checks, only as confirmed: Compare the mirror against the real machines by the rules you confirmed and explain every difference instead of hiding it.",
+        "5. Warning rules, only as confirmed: Apply only the warnings you confirmed and check a warning reaches the confirmed people and a mirror failure is itself noticed.",
+        "6. Change-testing rules, only as confirmed: Check changes can be tried on the mirror without touching real machines, and a real change needs the confirmed approval first.",
+        "7. Access, undo and safety checks: Check that only confirmed people can see or change the mirror, a wrong mirror change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: A mirror can only reflect the readings you confirm it receives, so a machine problem that no reading shows, or readings that stop arriving, cannot be promised noticed, and trying a change on the mirror never proves the real machine will behave the same way. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/IoT Dashboard service/i.test(r) || /iot dashboard/i.test(String(question || "")) || /^IoT Dashboard$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the IoT Dashboard service, where we show only the devices and readings you confirm, to only the people you confirm, and prove every reading against its device before anyone relies on it.",
+        "",
+        "Inputs:",
+        "- The devices you confirm are in scope: which devices are shown, what each one measures, who owns them and may authorise their use, and what is out of scope, with no device assumed for you",
+        "- The readings you confirm: what each dashboard number means, how current it must be, and what missing, late or wrong readings must look like, with no format assumed for you",
+        "- The views you confirm: what screens, lists, maps or reports your team needs, on which devices, and in which languages, with no view assumed for you",
+        "- The warning rules you confirm, if any: which change in which reading should warn whom, and what they should do next, with no threshold assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The device-fault rules you confirm: how a silent or broken device is noticed, who is told, and how it is returned to the dashboard, with no schedule assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and reading definitions: Confirm the devices, readings, views and acceptance rules with you before building begins, and record them as the agreed scope.",
+        "2. Device connection, only as confirmed: Connect only the devices you confirmed through the authorised route and check received readings match the devices before using them.",
+        "3. Dashboard build in a test area: Build the confirmed views away from live use first, so decisions are never made from an unproved reading.",
+        "4. Reading checks, only as confirmed: Check every confirmed reading against its device, including missing, late and impossible readings, and report any difference.",
+        "5. Warning rules, only as confirmed: Apply only the warnings you confirmed and check a warning reaches the confirmed people and normal readings raise no warning.",
+        "6. Device-fault rules, only as confirmed: Apply only the silent-device noticing you confirmed and check a broken device is reported instead of showing old readings as current.",
+        "7. Access, undo and safety checks: Check that only confirmed people can see each device, a wrong dashboard change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: A dashboard can only show readings the confirmed devices actually send, so a device that stops sending, or measures wrongly, cannot be promised shown correctly, and a warning only covers the changes in readings you confirm, never problems no device measures. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Embedded Systems (?:Design|Concept) service/i.test(r) || /embedded system/i.test(String(question || "")) || /^Embedded Systems (Design|Concept)$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Embedded Systems Design service, where we design the controller inside only the device you confirm, doing only the work you confirm, and prove the design in a test area before it is built into real devices.",
+        "",
+        "Inputs:",
+        "- The device you confirm is in scope: what the device must do, who owns it and may authorise changes, and what is out of scope, with no device assumed for you",
+        "- The work rules you confirm: what the controller must sense, decide and control, how quickly, and what must never happen, with no function assumed for you",
+        "- The conditions you confirm: where the device works, what power it has, what heat, water, dust or shaking it faces, and how long it must keep working, with no condition assumed for you",
+        "- The connection rules you confirm, if any: what the device sends or receives, to whom, how often, and what happens with no connection, with no method or schedule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults must be noticed, what the device does when a part fails, and how it is updated or repaired, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and work rules: Confirm the device, work rules, conditions and acceptance rules with you before anything is designed, and record them as the agreed scope.",
+        "2. Device review, only as confirmed: Examine only the confirmed device needs and conditions and report what the controller must survive and what could fail, before designing anything.",
+        "3. Controller design, only as confirmed: Design what the controller senses, decides and controls, with parts chosen only for the confirmed work and conditions, and get your sign-off on the design.",
+        "4. Test-area build and checks: Build the design in a test area first and check every confirmed function, including power loss, wrong readings and failed parts.",
+        "5. Condition checks, only as confirmed: Check the design under the confirmed conditions as far as a test area allows, and report honestly what only real-device testing can prove.",
+        "6. Update and repair rules, only as confirmed: Apply only the update and repair rules you confirmed and check a bad update can be undone as confirmed.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the controller, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: A design can only cover the work and conditions you confirm, so harsher conditions, worn parts or a part that behaves differently in real devices cannot be promised handled until real devices are tested, and safety-critical control must always be checked on the real device by competent people. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
 ].join("\n");
     }
     return r;
