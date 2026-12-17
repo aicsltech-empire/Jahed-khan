@@ -1,3 +1,4 @@
+/* AICSL V337 (batch retest 2026-12-17: 9/9 canonical, but Backup intro pronoun 'my business' and panel title 'Devops Ci Cd' defects. Pronoun quoted as owner test; acronym map DevOps/CI/CD/ETL. Cache-bust v337. Not live until pushed+propagated+verified.) */
 /* AICSL V336 (batch audit 2026-12-17: Data Cleaning PASS; 9 services PARTIAL with generic/assumed Inputs, Steps not Build steps, assumed tools/thresholds, generic Limits. Combined canonical flows; cache-bust v336. Not live until pushed+propagated+verified.) */
 /* AICSL V335 (live Data Cleaning audit 2026-12-17: 7 assumed Inputs, Steps not Build steps, 9 out-of-order steps, assumed tools/threshold/schedule, generic Limits. Canonical cleaning flow; cache-bust v335. Not live until pushed+propagated+verified.) */
 /* AICSL V334 (live Data Dashboard audit 2026-12-17: 6 assumed Inputs, Steps not Build steps, assumed alert threshold and refresh schedule, generic Limits; ownbase wording defect. Canonical dashboard flow; cache-bust v334. Not live until pushed+propagated+verified.) */
@@ -158,7 +159,7 @@
        escaped their canonical flow (live V323 Generative retest). */
     var slug324 = slugFromPath();
     if (slug324) {
-      var acro324 = { ai: "AI", api: "API", crm: "CRM", erp: "ERP", ios: "iOS", pwa: "PWA", saas: "SaaS", seo: "SEO", iot: "IoT", hr: "HR", ui: "UI", ux: "UX", gps: "GPS", rfid: "RFID", sms: "SMS", pos: "POS", mvp: "MVP", "3d": "3D" };
+      var acro324 = { ai: "AI", api: "API", crm: "CRM", erp: "ERP", ios: "iOS", pwa: "PWA", saas: "SaaS", seo: "SEO", iot: "IoT", hr: "HR", ui: "UI", ux: "UX", gps: "GPS", rfid: "RFID", sms: "SMS", pos: "POS", mvp: "MVP", "3d": "3D", etl: "ETL", ci: "CI", cd: "CD", devops: "DevOps", gis: "GIS", ml: "ML", vr: "VR", ar: "AR", xr: "XR", ev: "EV", it: "IT" /* V337 acronyms */ };
       return slug324.split("-").map(function (w) {
         return acro324[w] || (w.charAt(0).toUpperCase() + w.slice(1));
       }).join(" ");
@@ -5946,7 +5947,7 @@
     if ((/Backup (?:&|and)? ?Disaster Recovery service/i.test(r) || /backups and a recovery plan|disaster recovery|recovery plan so my business can restart/i.test(String(question || "")) || /^Backup (&|and) Disaster Recovery$/i.test(String(service || "").trim())) &&
         /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
       r = [
-        "What we will build for you is the Backup & Disaster Recovery service, where we protect only the information and systems you confirm, keep copies only where you confirm, and prove the restart works before you ever need it, so my business can restart after a failure.",
+        "What we will build for you is the Backup & Disaster Recovery service, where we protect only the information and systems you confirm, keep copies only where you confirm, and prove the restart works before you ever need it, so your business can restart after a failure.",
         "",
         "Inputs:",
         "- What you confirm must be protected: which information and systems are in scope, who owns them and may authorise copies, and what is out of scope, with nothing assumed for you",
@@ -5963,7 +5964,7 @@
         "2. Current-state review, only as confirmed: Examine only the confirmed information and systems and report what is unprotected or already at risk, before changing anything.",
         "3. Copy setup, only as confirmed: Make copies only as confirmed, into only the confirmed places, and check each first copy is complete against its source.",
         "4. Restore proof in a test area: Restore a copy into a test area, compare counts and totals against the source, run the confirmed work on it, and explain every difference.",
-        "5. Restart rehearsal, only as confirmed: Practise the confirmed restart order with the confirmed people, so my business can restart after a failure, without touching the live system, and record what was unclear.",
+        "5. Restart rehearsal, only as confirmed: Practise the confirmed restart order with the confirmed people, without touching the live system, and record what was unclear, checking your own test in your words: so my business can restart after a failure.",
         "6. Access rules, only as confirmed: Apply only the viewing, restoring and deleting rules you confirmed, and check that a person without confirmed access cannot reach or delete protected copies.",
         "7. Failure, undo and safety checks: Check that a failed copy reaches the confirmed people, a wrong restore can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
         "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
