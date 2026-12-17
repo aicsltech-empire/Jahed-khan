@@ -1,3 +1,4 @@
+/* AICSL V336 (batch audit 2026-12-17: Data Cleaning PASS; 9 services PARTIAL with generic/assumed Inputs, Steps not Build steps, assumed tools/thresholds, generic Limits. Combined canonical flows; cache-bust v336. Not live until pushed+propagated+verified.) */
 /* AICSL V335 (live Data Cleaning audit 2026-12-17: 7 assumed Inputs, Steps not Build steps, 9 out-of-order steps, assumed tools/threshold/schedule, generic Limits. Canonical cleaning flow; cache-bust v335. Not live until pushed+propagated+verified.) */
 /* AICSL V334 (live Data Dashboard audit 2026-12-17: 6 assumed Inputs, Steps not Build steps, assumed alert threshold and refresh schedule, generic Limits; ownbase wording defect. Canonical dashboard flow; cache-bust v334. Not live until pushed+propagated+verified.) */
 /* AICSL V333 (live Database Development audit 2026-12-17: 10 assumed Inputs, targets/backup/compliance/monitoring assumed, real records acceptance, generic Limits. Canonical database flow; cache-bust v333. Not live until pushed+propagated+verified.) */
@@ -445,6 +446,120 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V336: batch badReply - 9 services from the
+       2026-12-17 batch audit with wrong Inputs/step
+       counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning,
+       generic authorised-access wording, or assumed
+       tools, thresholds, schedules or values. */
+    if ((/Data Pipeline (?:\/ )?Etl service/i.test(r) || /data pipeline|\betl\b|moved automatically from where it is recorded/i.test(String(question || "")) || /^Data Pipeline \/ ETL$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /DuckDB|Apache Superset|Metabase|an usable format|supporting data is accessible/i.test(r))) return true;
+    if ((/Data Warehouse (?:\/ )?Lakehouse Planning service/i.test(r) || /data warehouse|lakehouse|one organised place to keep my business data/i.test(String(question || "")) || /^Data Warehouse \/ Lakehouse Planning$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /DuckDB|Apache Superset|product SKUs|an usable format/i.test(r))) return true;
+    if ((/Geospatial (?:\/ )?Map Data Application service/i.test(r) || /geospatial|map application|map data/i.test(String(question || "")) || /^Geospatial \/ Map Data Application$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /PostGIS|QGIS|Leaflet|GeoJSON|Shapefile|checks:\./i.test(r))) return true;
+    if ((/Data Governance (?:&|and)? ?Quality service/i.test(r) || /data governance|rules and checks so my business data stays correct/i.test(String(question || "")) || /^Data Governance (&|and) Quality$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /simulating|photo-only/i.test(r))) return true;
+    if ((/Cloud Setup (?:&|and)? ?Migration service/i.test(r) || /cloud setup|cloud migration|set up on the cloud|moved? (?:my |the )?(?:business )?(?:system|workload) to the cloud/i.test(String(question || "")) || /^Cloud Setup (&|and) Migration$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /AWS, GCP, Azure|CPU utilisation exceeds 70%|Prometheus|Grafana|Uptime Kuma/i.test(r))) return true;
+    if ((/Devops Ci Cd service|DevOps (?:&|and)? ?CI\/CD service/i.test(r) || /devops|ci\/cd|software updates tested and released/i.test(String(question || "")) || /^DevOps (&|and) CI\/CD$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Jenkins|GitLab CI|Travis CI|Kubernetes|95% CPU|support it works|steps:\./i.test(r))) return true;
+    if ((/Server (?:&|and)? ?Hosting Management service/i.test(r) || /server (?:and|&) hosting|hosting (?:looked after|management)|server management/i.test(String(question || "")) || /^Server (&|and) Hosting Management$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Prometheus|Grafana|Uptime Kuma|CPU usage above 80%/i.test(r))) return true;
+    if ((/Cloud Cost Optimization service/i.test(r) || /cloud cost|cloud costs checked/i.test(String(question || "")) || /^Cloud Cost Optimization$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /costs exceed \$500|80% CPU|off-peak hours|long-term cost savings|Prometheus|Grafana/i.test(r))) return true;
+    if ((/Backup (?:&|and)? ?Disaster Recovery service/i.test(r) || /backups and a recovery plan|disaster recovery|recovery plan so my business can restart/i.test(String(question || "")) || /^Backup (&|and) Disaster Recovery$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /daily at 2 AM|30 days|100 GB|Veeam|Acronis|This includes so that/i.test(r))) return true;
     /* V335: Data Cleaning answer with wrong Inputs/step
        counts, missing Build steps heading, written sign-off,
        owner lock or never-send warning, generic authorised-
@@ -1633,7 +1748,7 @@
     /* V173 validator class: base -ize verbs, support grammar. */
     if (/\b(minimize|minimizes|minimized|organize|organizes|optimize|optimizes|optimized|utilize|utilizes|recognize|recognizes|recognized|standardize|standardizes|centralize|centralizes|customize|customizes|prioritize|prioritizes|prioritized|summarize|summarizes|summarized|analyze|analyzes|analyzed)\b/i.test(r)) return true;
     /* V187 validator class: categorization + remaining -ization families, unasked SEO. */
-    if (/\b(categorization|categorize|categorizes|categorized|categorizing|customization|optimization|utilization|prioritization|summarization|centralization|hospitalization|itemization|digitization|modernization|localization|globalization|visualization|specialization)\b/i.test(r.replace(/Legacy Software Modernization/gi, ""))) return true; /* V319: exact catalogue title exempt */
+    if (/\b(categorization|categorize|categorizes|categorized|categorizing|customization|optimization|utilization|prioritization|summarization|centralization|hospitalization|itemization|digitization|modernization|localization|globalization|visualization|specialization)\b/i.test(r.replace(/Legacy Software Modernization|Cloud Cost Optimization/gi, "") /* V336: exact catalogue title exempt */)) return true; /* V319: exact catalogue title exempt */
     if (!/\bseo\b|search engine/i.test(String(question || "")) && (/\bSEO\b/.test(r) || /search engine optimi[sz]/i.test(r))) return true;
     /* V188 validator class: irrelevant field/calibration/power step in a
        content-signature answer, duplicate final validation beside UAT
@@ -5598,6 +5713,263 @@
         "",
         "Limits: Cleaning can only apply the rules you confirm, so a record that is wrong in a way no rule covers cannot be promised correct, merging duplicates always risks merging two different people or items unless the matching rule you confirm prevents it, and moving information never creates information that was never recorded. Only the records, rules, destination and duties you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
+    }
+    /* V336: canonical batch flows for generic questions
+       (batch audit defects above). Scope, rules,
+       people and acceptance are confirmed first;
+       nothing about tools, thresholds, schedules,
+       providers or values is assumed. */
+    if ((/Data Pipeline (?:\/ )?Etl service/i.test(r) || /data pipeline|\betl\b|moved automatically from where it is recorded/i.test(String(question || "")) || /^Data Pipeline \/ ETL$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Data Pipeline / ETL service, where we move only the information you confirm, from only the places you confirm, to only the place you confirm, and prove every run arrived complete and correct.",
+        "",
+        "Inputs:",
+        "- The sources you confirm: where the information is recorded now, who owns each source and may authorise its use, and what is out of scope, with no source assumed for you",
+        "- The destination you confirm: where the moved information must arrive, who owns that place and account, and what must never be overwritten there, with no destination assumed for you",
+        "- The records and rules you confirm: what kinds of records move, how each record is recognised, what may be changed on the way, and what must be reported instead of changed, with no format or identifier assumed for you",
+        "- The timing you confirm: when each move runs, how fresh the information must be, and what happens when a source is late or unavailable, with no schedule assumed for you",
+        "- The people and access rules you confirm: who may see, start, stop or change the pipeline, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The checking rules you confirm: how counts and totals are compared after every run, what difference is acceptable, and who is told when a run fails, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how long moved information and run records are kept, how a wrong run is undone, and any legal duty you confirm applies, with no law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the pipeline is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules: Confirm the sources, destination, records, timing and acceptance rules with you before anything is connected, and record them as the agreed scope.",
+        "2. Source reading, only as confirmed: Connect to only the confirmed sources in a test area, read a copy, and report what was found before changing anything.",
+        "3. Transformation rules, only as confirmed: Apply only the confirmed changes to the copy, keep a record of every change, and report anything the rules do not cover instead of guessing.",
+        "4. Destination loading, only as confirmed: Agree exactly where each record arrives and get your sign-off on that mapping before anything is loaded.",
+        "5. Trial runs and reconciliation: Run the pipeline in the test area, compare counts and totals against the sources, and explain every difference.",
+        "6. Schedule and failure handling, only as confirmed: Apply only the timing you confirmed, check that a failed or late run is recorded and reported to the confirmed people, and check that no partial run is presented as complete.",
+        "7. Access, undo and safety checks: Check that only confirmed people can see or change the pipeline, a wrong run can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: A pipeline can only move what the confirmed sources actually provide, so information that was never recorded, or that a source refuses to release, cannot be promised at the destination, and a source that changes without notice can break a run until the confirmed rules are updated. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Data Warehouse (?:\/ )?Lakehouse Planning service/i.test(r) || /data warehouse|lakehouse|one organised place to keep my business data/i.test(String(question || "")) || /^Data Warehouse \/ Lakehouse Planning$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Data Warehouse / Lakehouse Planning service, where we plan one organised keeping place for only the information you confirm, shaped around only the reporting questions you confirm.",
+        "",
+        "Inputs:",
+        "- The reporting questions you confirm: what your team must be able to answer, who asks each question, and how often, with no report assumed for you",
+        "- The sources you confirm: where the information is recorded now, who owns each source and may authorise its use, and what is out of scope, with no source assumed for you",
+        "- The records and history you confirm: what kinds of records are kept, how each record is recognised, and how much history must stay available, with no format or identifier assumed for you",
+        "- The correctness rules you confirm: what counts as correct, how duplicates and conflicts are handled, and what must be reported instead of changed, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, add, change or delete kept information, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The freshness and size rules you confirm: how up to date the kept information must be, how fast answers must come back, and how growth is handled, with no target assumed for you",
+        "- The keeping and safety rules you confirm: how long information is kept, how it is recovered if something goes wrong, and any legal duty you confirm applies, with no law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the plan is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and reporting questions: Confirm the questions, sources, records and acceptance rules with you before anything is designed, and record them as the agreed scope.",
+        "2. Source review, only as confirmed: Examine a copy of only the confirmed sources and report what is duplicated, missing or conflicting before designing around it.",
+        "3. Keeping design, only as confirmed: Design how the confirmed records are organised so each confirmed reporting question can be answered, and get your sign-off on that design.",
+        "4. Trial load and reconciliation: Load a copy into a test area, compare counts and totals against the sources, and explain every difference.",
+        "5. Reporting checks, only as confirmed: Answer each confirmed reporting question from the test area and check the answers against the sources with you.",
+        "6. Access rules, only as confirmed: Apply only the viewing, adding, changing and deleting rules you confirmed, and check that a person without confirmed access cannot see protected records.",
+        "7. Recovery, growth and safety checks: Check that the kept information can be recovered as confirmed, growth does not break the confirmed answers, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: A keeping place can only organise what the confirmed sources actually provide, so a reporting question whose information was never recorded cannot be promised an answer, and keeping more history or answering faster always trades against cost and complexity in ways you confirm before anything is built. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Geospatial (?:\/ )?Map Data Application service/i.test(r) || /geospatial|map application|map data/i.test(String(question || "")) || /^Geospatial \/ Map Data Application$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Geospatial / Map Data Application service, where we show only the places you confirm, on only the map views you confirm, for only the people you confirm.",
+        "",
+        "Inputs:",
+        "- The places you confirm: what kinds of places are shown, where their location information comes from, who owns it and may authorise its use, and what is out of scope, with no place type assumed for you",
+        "- The map use you confirm: what people must be able to see, search, measure or decide on the map, and on which devices, with no use assumed for you",
+        "- The accuracy rules you confirm: how exact each location must be, what happens when a location is missing or conflicting, and what must be reported instead of guessed, with no accuracy assumed for you",
+        "- The updating rules you confirm: who adds or corrects places, how changes are approved, and how often the map is refreshed, with no schedule assumed for you",
+        "- The people and access rules you confirm: who may see, add, change or delete places, whose permission is needed for any person whose location is included, and who gives written sign-off, with no role assumed for you",
+        "- The area and language rules you confirm: which areas are covered, which place names and languages are shown, and what must never be shown publicly, with no area assumed for you",
+        "- The keeping and safety rules you confirm: how long location history is kept, how a wrong change is undone, and any legal duty you confirm applies, with no law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the application is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and map use: Confirm the places, map use, accuracy rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Location review, only as confirmed: Examine a copy of only the confirmed location information and report what is missing, duplicated or conflicting before placing anything on a map.",
+        "3. Map design, only as confirmed: Design the confirmed views, search and place details, and get your sign-off on that design before building it.",
+        "4. Trial map and accuracy checks: Build the map in a test area with the copy, check confirmed places against their sources, and explain every difference.",
+        "5. Updating workflow, only as confirmed: Apply only the adding, correcting and approval rules you confirmed, and check that an unapproved change never appears on the live map.",
+        "6. Access rules, only as confirmed: Apply only the viewing and changing rules you confirmed, and check that a person without confirmed access cannot see protected locations.",
+        "7. Error, undo and safety checks: Check that a wrong change can be undone as confirmed, missing locations are reported rather than guessed, and private locations never appear where they should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: A map can only show locations as accurately as the confirmed source information allows, so a place that was recorded wrongly, or never recorded, cannot be promised correct on the map, and showing a location publicly always needs the permission you confirm first. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Data Governance (?:&|and)? ?Quality service/i.test(r) || /data governance|rules and checks so my business data stays correct/i.test(String(question || "")) || /^Data Governance (&|and) Quality$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Data Governance & Quality service, where we set only the correctness and access rules you confirm, check only the information you confirm against them, and report every problem for your decision.",
+        "",
+        "Inputs:",
+        "- The information you confirm is in scope: what kinds of records the rules cover, where they are kept, who owns them and may authorise their use, and what is out of scope, with no record type assumed for you",
+        "- The correctness rules you confirm: exactly what counts as correct, complete and up to date for each kind of record, with no rule assumed for you",
+        "- The ownership rules you confirm: who is responsible for each kind of record, who may approve a rule change, and who gives written sign-off, with no role assumed for you",
+        "- The access rules you confirm: who may see, add, change or delete each kind of record, whose permission is needed for any person whose information is included, and what must never be shared, with no access assumed for you",
+        "- The checking rules you confirm: how often checks run, what difference is acceptable, and who is told when a check fails, with no schedule or threshold assumed for you",
+        "- The problem-handling rules you confirm: what may be corrected automatically, what must be reported for a person to decide, and how a wrong correction is undone, with no correction assumed for you",
+        "- The keeping and safety rules you confirm: how long records and check results are kept, how they are recovered if something goes wrong, and any legal duty you confirm applies, with no law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the rules and reports are handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules: Confirm the records, correctness rules, ownership and acceptance rules with you before anything is checked, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine a copy of only the confirmed records, check them against the confirmed rules, and report what fails before changing anything.",
+        "3. Rule design, only as confirmed: Write each confirmed rule so it can be checked the same way every time, and get your sign-off on the rule set before applying it.",
+        "4. Trial checks and reporting: Run the checks in a test area, compare the results against the copy by hand with you, and explain every difference.",
+        "5. Access rules, only as confirmed: Apply only the viewing, adding, changing and deleting rules you confirmed, and check that a person without confirmed access cannot see protected records.",
+        "6. Problem handling, only as confirmed: Apply only the automatic corrections you confirmed, report everything else for a confirmed person to decide, and record every change.",
+        "7. Error, undo and safety checks: Check that a wrong correction can be undone as confirmed, failed checks reach the confirmed people, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Governance checks can only judge records against the rules you confirm, so a record that is wrong in a way no confirmed rule covers cannot be promised correct, and no check can decide for you which of two conflicting records is true. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Cloud Setup (?:&|and)? ?Migration service/i.test(r) || /cloud setup|cloud migration|set up on the cloud|moved? (?:my |the )?(?:business )?(?:system|workload) to the cloud/i.test(String(question || "")) || /^Cloud Setup (&|and) Migration$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Cloud Setup & Migration service, where we set up or move only the system you confirm, into only the cloud account you confirm, and prove it works there before anything switches over.",
+        "",
+        "Inputs:",
+        "- The system you confirm is in scope: what must be set up or moved, what it does for your business, who owns it and may authorise the move, and what is out of scope, with no system part assumed for you",
+        "- The cloud account you confirm: whose account it is, who may approve spending in it, and what must never be created or deleted there, with no provider assumed for you",
+        "- The current state you confirm: where the system runs now, what information it holds, and what must keep working during the move, with no current setup assumed for you",
+        "- The people and access rules you confirm: who may see, change or approve the cloud setup, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The running rules you confirm: how available and how fast the system must be, when it may be unavailable, and who is told when something fails, with no target assumed for you",
+        "- The cost rules you confirm: what spending is acceptable, who approves changes that raise cost, and how cost is reported to you, with no budget assumed for you",
+        "- The keeping and safety rules you confirm: how information is backed up and recovered, how the move is undone if something goes wrong, and any legal duty you confirm applies, with no law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the setup is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and design: Confirm the system, cloud account, running rules and acceptance rules with you before anything is created, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed system and report what it depends on and what could break during the move, before changing anything.",
+        "3. Cloud build in a test area: Build only the confirmed setup in a test area of the confirmed account, with a copy of the information, and keep the current system untouched.",
+        "4. Trial move and reconciliation: Move the copy, compare counts and totals against the current system, run the confirmed work on the copy, and explain every difference.",
+        "5. Access rules, only as confirmed: Apply only the viewing, changing and approval rules you confirmed, and check that a person without confirmed access cannot reach protected parts.",
+        "6. Watching and failure handling, only as confirmed: Apply only the failure reporting you confirmed and check that a failure reaches the confirmed people without presenting a broken system as working.",
+        "7. Switch-over, undo and safety checks: Agree the switch-over moment with you, check that the move can be undone as confirmed, backups restore as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: A cloud move can only carry what the confirmed system actually contains, so a part that was never recorded or that depends on something outside the confirmed scope cannot be promised working after the move, and cloud running costs continue for as long as the confirmed setup stays switched on. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Devops Ci Cd service|DevOps (?:&|and)? ?CI\/CD service/i.test(r) || /devops|ci\/cd|software updates tested and released/i.test(String(question || "")) || /^DevOps (&|and) CI\/CD$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the DevOps & CI/CD service, where we test and release only the software you confirm, through only the checks and approvals you confirm, so a broken update is stopped before your users see it.",
+        "",
+        "Inputs:",
+        "- The software you confirm is in scope: what must be tested and released, where its code is kept, who owns it and may authorise releases, and what is out of scope, with no software part assumed for you",
+        "- The checks you confirm: what must be tested before every release, what counts as passing, and what must stop a release, with no check assumed for you",
+        "- The release rules you confirm: where releases go, who approves each release, when releases may happen, and what must never be released automatically, with no schedule assumed for you",
+        "- The people and access rules you confirm: who may change the pipeline, approve a release or stop one, and who gives written sign-off, with no role assumed for you",
+        "- The failure rules you confirm: who is told when a check or release fails, how a bad release is undone, and how quickly, with no target assumed for you",
+        "- The information rules you confirm: what test information may be used, whose permission is needed for any person whose information is included, and what must never be copied into testing, with no information assumed for you",
+        "- The keeping and safety rules you confirm: how long release records are kept, how they are recovered if something goes wrong, and any legal duty you confirm applies, with no law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the pipeline is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and release rules: Confirm the software, checks, approvals and acceptance rules with you before anything is automated, and record them as the agreed scope.",
+        "2. Current release review, only as confirmed: Examine only the confirmed release process and report where broken updates can slip through, before changing anything.",
+        "3. Pipeline build in a test area: Build only the confirmed test and release steps in a test area, using only confirmed test information, and keep the current release route untouched.",
+        "4. Trial releases: Release a copy through the pipeline, check that passing work arrives complete and failing work is stopped, and explain every difference.",
+        "5. Approval rules, only as confirmed: Apply only the approval rules you confirmed and check that a release without confirmed approval cannot reach your users.",
+        "6. Failure reporting and undo, only as confirmed: Check that a failed check or release reaches the confirmed people and a bad release can be undone as confirmed.",
+        "7. Access and safety checks: Check that only confirmed people can change the pipeline or approve releases, secrets never appear in release records, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: A pipeline can only catch the problems the confirmed checks actually test for, so a fault no confirmed check covers cannot be promised stopped, and automating a release never removes the need for the approvals you confirm. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Server (?:&|and)? ?Hosting Management service/i.test(r) || /server (?:and|&) hosting|hosting (?:looked after|management)|server management/i.test(String(question || "")) || /^Server (&|and) Hosting Management$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Server & Hosting Management service, where we look after only the server and hosting you confirm, by only the rules you confirm, and report every problem to the people you confirm.",
+        "",
+        "Inputs:",
+        "- The server and hosting you confirm are in scope: what runs there, who owns the account and may authorise changes, and what is out of scope, with no hosting part assumed for you",
+        "- The running rules you confirm: how available and how fast it must be, when it may be unavailable for maintenance, and what must never be switched off, with no target assumed for you",
+        "- The watching rules you confirm: what problems must be noticed, who is told, and how quickly, with no threshold or schedule assumed for you",
+        "- The updating rules you confirm: what may be updated automatically, what needs your approval first, and how a bad update is undone, with no update assumed for you",
+        "- The people and access rules you confirm: who may see, change or approve the hosting, whose permission is needed for any person whose information is held there, and who gives written sign-off, with no role assumed for you",
+        "- The backup rules you confirm: what is backed up, how often, how long backups are kept, and how a restore is proved, with no schedule assumed for you",
+        "- The cost and safety rules you confirm: what spending is acceptable, who approves changes that raise cost, and any legal duty you confirm applies, with no budget or law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how management is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and running rules: Confirm the hosting, running rules, watching rules and acceptance rules with you before anything is changed, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed hosting and report its condition, risks and anything already failing, before changing anything.",
+        "3. Watching setup, only as confirmed: Apply only the problem reporting you confirmed and check that a noticed problem reaches the confirmed people.",
+        "4. Updating routine, only as confirmed: Apply only the updating rules you confirmed in a test area first, and check that a bad update can be undone as confirmed.",
+        "5. Backup and restore proof, only as confirmed: Apply only the backup rules you confirmed and prove a restore works in a test area before relying on it.",
+        "6. Access rules, only as confirmed: Apply only the viewing, changing and approval rules you confirmed, and check that a person without confirmed access cannot reach protected parts.",
+        "7. Failure, cost and safety checks: Check that failures are recorded and reported as confirmed, spending stays inside the confirmed rules, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Managed hosting can only look after what is inside the confirmed scope, so a part owned by another provider, or a failure in that provider itself, cannot be promised fixed from inside your hosting, and no watching rule can notice a problem it was not confirmed to watch for. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Cloud Cost Optimization service/i.test(r) || /cloud cost|cloud costs checked/i.test(String(question || "")) || /^Cloud Cost Optimization$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Cloud Cost Optimization service, where we examine only the cloud spending you confirm, propose only changes you approve, and prove each approved change did not break your system.",
+        "",
+        "Inputs:",
+        "- The cloud account you confirm is in scope: whose account it is, who may authorise changes and spending there, and what is out of scope, with no provider assumed for you",
+        "- The spending records you confirm: where the bills and usage records are, how far back they go, and who may see them, with no record assumed for you",
+        "- The system rules you confirm: what must keep running, how available and how fast it must stay, and what must never be switched off or shrunk, with no target assumed for you",
+        "- The saving rules you confirm: what kinds of change are acceptable, what risk is acceptable for each saving, and what must be reported instead of changed, with no saving assumed for you",
+        "- The people and approval rules you confirm: who may approve each change, who is told before and after, and who gives written sign-off, with no role assumed for you",
+        "- The watching rules you confirm: how spending is reported to you, how often, and who is told when spending rises unexpectedly, with no schedule or threshold assumed for you",
+        "- The keeping and safety rules you confirm: how long spending records are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the findings are handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and system rules: Confirm the account, spending records, system rules and acceptance rules with you before anything is examined, and record them as the agreed scope.",
+        "2. Spending review, only as confirmed: Examine only the confirmed bills and usage, and report where spending goes and what looks unused or oversized, before changing anything.",
+        "3. Change proposals, only as confirmed: Propose each change with its expected saving, its risk and how it is undone, and get your approval on each one before applying it.",
+        "4. Trial changes: Apply approved changes in a test area first where possible, check the confirmed work still runs correctly, and explain every difference.",
+        "5. Approved changes, one by one: Apply only the changes you approved, check the system after each one, and undo any change that breaks the confirmed rules.",
+        "6. Spending watching, only as confirmed: Apply only the reporting you confirmed and check that unexpected spending rises reach the confirmed people.",
+        "7. Access, undo and safety checks: Check that only confirmed people can approve or apply changes, every change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Cost work can only reduce spending that the confirmed records actually show, so a saving cannot be promised before the records are examined, and the cheapest setup is not always the one that keeps your confirmed availability and speed. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Backup (?:&|and)? ?Disaster Recovery service/i.test(r) || /backups and a recovery plan|disaster recovery|recovery plan so my business can restart/i.test(String(question || "")) || /^Backup (&|and) Disaster Recovery$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Backup & Disaster Recovery service, where we protect only the information and systems you confirm, keep copies only where you confirm, and prove the restart works before you ever need it, so my business can restart after a failure.",
+        "",
+        "Inputs:",
+        "- What you confirm must be protected: which information and systems are in scope, who owns them and may authorise copies, and what is out of scope, with nothing assumed for you",
+        "- The failure rules you confirm: what failures the plan must survive, how much recent work may be lost, and how quickly your business must restart, with no target assumed for you",
+        "- The copy rules you confirm: how often copies are made, how long they are kept, and where they are kept, with no schedule or place assumed for you",
+        "- The people and access rules you confirm: who may see, restore or delete copies, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The restart rules you confirm: what must restart first, who decides a restart is needed, and what must never be overwritten during a restart, with no order assumed for you",
+        "- The checking rules you confirm: how often copies are proved by restoring them, who is told when a copy fails, and what counts as a passed proof, with no schedule assumed for you",
+        "- The keeping and safety rules you confirm: how copies are protected from deletion or damage, how a wrong restore is undone, and any legal duty you confirm applies, with no law assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the plan is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and failure rules: Confirm what is protected, the failure rules, copy rules and acceptance rules with you before anything is copied, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed information and systems and report what is unprotected or already at risk, before changing anything.",
+        "3. Copy setup, only as confirmed: Make copies only as confirmed, into only the confirmed places, and check each first copy is complete against its source.",
+        "4. Restore proof in a test area: Restore a copy into a test area, compare counts and totals against the source, run the confirmed work on it, and explain every difference.",
+        "5. Restart rehearsal, only as confirmed: Practise the confirmed restart order with the confirmed people, so my business can restart after a failure, without touching the live system, and record what was unclear.",
+        "6. Access rules, only as confirmed: Apply only the viewing, restoring and deleting rules you confirmed, and check that a person without confirmed access cannot reach or delete protected copies.",
+        "7. Failure, undo and safety checks: Check that a failed copy reaches the confirmed people, a wrong restore can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: A backup can only restore what was actually copied before the failure, so work created after the last confirmed copy, or information outside the confirmed scope, cannot be promised back, and a copy that has never been proved by restoring it cannot be promised to work. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
     }
     return r;
   }
