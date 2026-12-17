@@ -1,3 +1,4 @@
+/* AICSL V329 (live V328 Voice retest + Recommendation audit 2026-12-17: Voice answer not canonical live, Recommendation generic Inputs, assumed catalogue, internal tool names, threshold, out-of-stock alert, generic Limits. Canonical recommendation flow; cache-bust v329. Not live until pushed+propagated+verified.) */
 /* AICSL V328 (live V327 Voice AI audit 2026-12-17: two bullet Inputs lists, assumed records/devices/roles/formats/thresholds, internal tool names, grammar defect, no voice rights/capture/examples/human review, generic Limits. Canonical voice AI flow; cache-bust v328. Not live until pushed+propagated+verified.) */
 /* AICSL V325 (live V324 Computer Vision audit 2026-12-16: unnamed answer, 4 bullet Inputs, Steps heading, assumed records/devices/roles/sensors, internal tool names, real-device field test, generic Limits, no sign-off. Canonical computer vision flow; cache-bust v325. Not live until pushed+propagated+verified.) */
 /* AICSL V324 (live V323 Generative retest 2026-12-16: unnamed raw answer, canonical missed because serviceName read hero h1 not service slug. Slug-first serviceName, name recomputed per send, trigger from question/service. Cache-bust v324. Not live until pushed+verified.) */
@@ -438,6 +439,25 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V329: Recommendation System answer with wrong Inputs/
+       step counts, missing Build steps heading, written sign-off,
+       owner lock or never-send warning, generic authorised-access
+       wording, assumed catalogue, profiles, interactions, alerts
+       or thresholds, real device check, or internal ML tool
+       names. */
+    if ((/Recommendation System/i.test(r) || /recommendation system/i.test(String(question || "")) || /^Recommendation System$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /current records, catalogue|Devices, interfaces and existing systems|Users, roles and authorised access|product catalog|user profile data|user-item interaction|out-of-stock|similarity threshold|Real Device Check|real device check/i.test(r) ||
+         /scikit-learn|XGBoost|Prophet/i.test(r))) return true;
     /* V328: Voice AI & Speech Tools answer with wrong Inputs/
        step counts, missing Build steps heading, written sign-off,
        owner lock or never-send warning, generic authorised-access
@@ -5220,6 +5240,41 @@
         "8. Launch, acceptance testing and written sign-off: Run the acceptance checks with your team in the confirmed conditions, fix and retest defects found, hand over the documentation you confirmed and train your team on checking and reporting wrong results, and release only after your written sign-off.",
         "",
         "Limits: Speech results depend on the voices, languages, accents, noise and examples you confirm, so a language, place, device or condition that is never described cannot be promised to work, and unclear speech or similar-sounding names and numbers can still produce wrong results that need the human check you confirm. Only the task, voice source, capture conditions, examples, outputs, roles and review rules you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+      ].join("\n");
+    }
+    /* V329: canonical Recommendation System flow for generic
+       build questions (live V328 audit defects above). What is
+       recommended, to whom, from what confirmed data and with
+       what review rules are confirmed first; only what the
+       client confirms is built, nothing about the business is
+       assumed, and internal build tools are never client-facing
+       steps. */
+    if ((/Recommendation System/i.test(r) || /recommendation system/i.test(String(question || "")) || /^Recommendation System$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Recommendation System service, where only the suggestions you confirm are shown and a person reviews the result wherever you confirm a check is needed. The items, audience, scope and acceptance criteria are agreed with you first, before anything is built.",
+        "",
+        "Inputs:",
+        "- Which outcome you confirm for the first version: what may be suggested, to whom, in which situation, what a correct suggestion looks like, what it must never suggest or decide on its own, and anything recorded as out of scope, with no product, catalogue or audience assumed for you",
+        "- The data source you confirm: which records or lists may be used, who owns them and may authorise their use, whose permission is needed for any person whose behaviour is recorded, and what must never be collected or sent, with no history or record format assumed and no private data sent in this chat",
+        "- The item details you confirm: the names, categories and facts about each item that may be used to judge a match, which items are excluded, and how new or changed items are added later, with no catalogue assumed for you",
+        "- The examples you confirm: correct suggestions, wrong suggestions and difficult cases, including a new person or new item with no history, who checks those examples, and how new examples may be added later",
+        "- The output and action rules you confirm: what the system shows for each suggestion, whether a reason is shown, who is told and how, what action may follow, and what must happen when no good suggestion exists, with no alert or connected system assumed",
+        "- The users and access rules you confirm: who may see suggestions and the data behind them, who may change the rules, what each person may view, and how each person signs in, with no role assumed for you",
+        "- The error and review rules you confirm: which mistakes matter most, such as suggesting an excluded or unsuitable item, when a person must check a suggestion before it is used, what happens when no one responds, and how wrong suggestions are reported and corrected, with no accuracy level or threshold assumed for you",
+        "- Your acceptance rules: the test cases that must pass, including new-person and no-good-suggestion cases, the places and devices to check on, the documentation and training your team needs, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and suggestion setup: Confirm what may be suggested, to whom, exclusions, data source and acceptance criteria with you before any building begins, and record them as the agreed scope.",
+        "2. Example set, only as confirmed: Gather and check only the examples you confirmed, check them with the person you confirmed, and agree the example set with you before the full build.",
+        "3. Recommendation build, only as confirmed: Build the suggestion flow for only the confirmed items, audience and data, keeping each suggestion linked to the items and rules it came from so any suggestion can be traced and questioned.",
+        "4. Output and alert setup, only if in scope: If showing, sending or alerting is in scope, set up only the outputs and actions you confirmed, and check that having no good suggestion follows your confirmed rule instead of showing a weak one as certain.",
+        "5. Human review, only if in scope: If human review is in scope, hold only the suggestions you confirmed for the person you confirmed, and check that a refused or corrected suggestion is never used as if it had been approved.",
+        "6. Privacy and access checks, only as confirmed: Apply only the viewing, keeping and deletion rules you confirmed for the data behind suggestions, and check that a person without confirmed access cannot see it.",
+        "7. Testing and security checks: Test your confirmed cases with test data, including new-person, excluded-item and wrong-suggestion cases, check that private data never appears where it should not, and fix and retest anything that fails.",
+        "8. Launch, acceptance testing and written sign-off: Run the acceptance checks with your team in the confirmed conditions, fix and retest defects found, hand over the documentation you confirmed and train your team on checking and reporting wrong suggestions, and release only after your written sign-off.",
+        "",
+        "Limits: Suggestion quality depends on the items, examples and data you confirm, so a person, item or situation that is never described cannot be promised a good suggestion, a new person or item with no history may get only general suggestions, and past behaviour can still produce unsuitable suggestions that need the human check you confirm; no sales or conversion result is promised. Only the items, audience, data, examples, outputs, roles and review rules you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     return r;
