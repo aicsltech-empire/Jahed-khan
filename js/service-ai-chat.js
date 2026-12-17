@@ -1,3 +1,4 @@
+/* AICSL V342 (Batch 5 audit 2026-12-18: 10 games/blockchain services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, generic Limits, intro mangling; VR simulated wording polish. Combined canonical flows on V341 bundle; exact panel titles; cache-bust v342. Not live until pushed+propagated+verified.) */
 /* AICSL V341 (Batch 4 audit 2026-12-18: 10 IoT/spatial services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V340 bundle; exact panel titles; cache-bust v341. Not live until pushed+propagated+verified.) */
 /* AICSL V340 (Batch 3 audit 2026-12-17: 10 robotics/IoT services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V339 bundle; exact panel titles; cache-bust v340. Not live until pushed+propagated+verified.) */
 /* AICSL V339 (Batch 2 retest: 9/9 answers PASS, panel intro name strips & / ( ) punctuation. Exact-title map for audited services; cache-bust v339. Not live until pushed+propagated+verified.) */
@@ -189,7 +190,14 @@
       "embedded-systems-concept": "Embedded Systems Design",
       "smart-home-building-automation": "Smart Home / Building Automation",
       "wearable-health-device-software": "Wearable / Health-device Software",
-      "virtual-showroom-tour": "Virtual Showroom / Tour"
+      "virtual-showroom-tour": "Virtual Showroom / Tour",
+      "2d-3d-game-prototype": "2D / 3D Game Prototype",
+      "gamification-for-business": "Gamification for Business",
+      "interactive-simulation-serious-game": "Interactive Simulation / Serious Game",
+      "game-ui-ux": "Game UI / UX",
+      "multiplayer-live-game-backend": "Multiplayer / Live Game Backend",
+      "blockchain-prototype-proof-of-concept": "Blockchain Prototype / Proof of Concept",
+      "nft-digital-collectible-platform": "NFT / Digital Collectible Platform"
     };
     if (slug324 && exact339[slug324]) return exact339[slug324];
     if (slug324) {
@@ -481,6 +489,132 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V342: batch badReply - 10 Batch 5 services from
+       the 2026-12-18 audit with wrong Inputs/step
+       counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning,
+       generic authorised-access wording, or assumed
+       tools, thresholds, schedules or scope. */
+    if ((/Spatial Computing Prototype service/i.test(r) || /spatial computing/i.test(String(question || "")) || /^Spatial Computing Prototype$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /MediaPipe|Three\.js|depth map|AR \(augmented|VR and AR environments/i.test(r))) return true;
+    if ((/2D (?:\/ )?3D Game Prototype service/i.test(r) || /2d (?:\/ |and )?3d game|game prototype/i.test(String(question || "")) || /^2D \/ 3D Game Prototype$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Godot|Phaser|controllers, keyboards|concept document|mockup/i.test(r))) return true;
+    if ((/Mobile Game Development service/i.test(r) || /mobile game/i.test(String(question || "")) || /^Mobile Game Development$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Godot|Phaser|C#, Java|simulating user|launch stages/i.test(r))) return true;
+    if ((/Gamification for Business service/i.test(r) || /gamification/i.test(String(question || "")) || /^Gamification for Business$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /leaderboard|points\/badges|photo-only check|hardware-sensor|rewards thresholds/i.test(r))) return true;
+    if ((/Interactive Simulation (?:\/ )?Serious Game service/i.test(r) || /serious game|interactive simulation/i.test(String(question || "")) || /^Interactive Simulation \/ Serious Game$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Godot|Phaser|physics engine|AI\/ML|sensors|gaming consoles/i.test(r))) return true;
+    if ((/Game UI (?:\/ )?UX service/i.test(r) || /game ui|game ux/i.test(String(question || "")) || /^Game UI \/ UX$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Stable Diffusion|Penpot|admins, moderators|large number of users/i.test(r))) return true;
+    if ((/Multiplayer (?:\/ )?Live Game Backend service/i.test(r) || /multiplayer|live game backend/i.test(String(question || "")) || /^Multiplayer \/ Live Game Backend$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Node\.js|Express|WebSockets|store player passwords|Admin, Moderator/i.test(r))) return true;
+    if ((/Blockchain Prototype (?:\/ )?Proof of Concept service/i.test(r) || /blockchain (?:prototype|proof of concept)/i.test(String(question || "")) || /^Blockchain Prototype \/ Proof of Concept$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Solidity|Hardhat|SHA-256|within 10 seconds|1MB|100 requests per minute|shipment/i.test(r))) return true;
+    if ((/Smart Contract Development Support service/i.test(r) || /smart contract/i.test(String(question || "")) || /^Smart Contract Development Support$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Solidity|Hardhat|ethers\.js|mainnet|block explorer|shipment/i.test(r))) return true;
+    if ((/NFT (?:\/ )?Digital Collectible Platform service/i.test(r) || /nft|digital collectible/i.test(String(question || "")) || /^NFT \/ Digital Collectible Platform$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /rarity calculation|popular digital wallets|simulating|Starting point values|shipment/i.test(r))) return true;
     /* V341: batch badReply - 10 Batch 4 services from
        the 2026-12-18 audit with wrong Inputs/step
        counts, missing Build steps heading, written
@@ -7098,7 +7232,7 @@
         "- The learner rules you confirm: who trains, in which languages, with what support needs, and whose confirmed consent is needed for any recording of learners, with no learner assumed for you",
         "- The headset and place rules you confirm: which headsets must work, where training happens, how much clear space learners have, and what happens when a headset cannot show the experience, with no headset assumed for you",
         "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
-        "- The comfort and safety rules you confirm: session length, breaks, how a learner stops immediately, who supervises, and what must never be simulated, with no session rule assumed for you",
+        "- The comfort and safety rules you confirm: session length, breaks, how a learner stops immediately, who supervises, and what must never be practised in a virtual setting, with no session rule assumed for you",
         "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
         "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
         "",
@@ -7197,6 +7331,291 @@
         "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
         "",
         "Limits: The configurator can only offer the options and models you confirm, so a model or screen colour that differs from the real product cannot be promised shown exactly, and a finished configuration never proves the product can be supplied until you confirm it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    /* V342: canonical Batch 5 flows for generic
+       questions (batch audit defects above). Scope,
+       safety, people and acceptance are confirmed
+       first; nothing about tools, thresholds,
+       schedules, laws or scope is assumed. */
+    if ((/Spatial Computing Prototype service/i.test(r) || /spatial computing/i.test(String(question || "")) || /^Spatial Computing Prototype$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Spatial Computing Prototype service, where we build a working spatial experience for only the place, content and interactions you confirm, and prove alignment and safety in a test setup before live use.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which place or space is included, what a person should see and do there, and what must never be shown, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which models, images, text or guidance you provide, in what format, and how accurate position and size must be, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how shown content must align with the real place, what happens when alignment is lost, and which devices it must work on, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how people move safely while using it, how use stops immediately, and who supervises first use, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, lost tracking or wrong content must be noticed, who is told, and how the experience behaves when connection fails, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules first: Confirm the scope, content, rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed scope and materials and report what can and cannot be done faithfully, before building anything.",
+        "3. Design before building, only as confirmed: Design the confirmed experience and rules on paper first, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build the confirmed work away from live use first, using only the materials you confirmed may be used.",
+        "5. Rule and content checks, only as confirmed: Check every confirmed rule and item, including wrong, missing and forbidden cases, and explain every difference from what you confirmed.",
+        "6. Safety and fairness checks, only as confirmed: Check the confirmed safety and fairness rules with the confirmed people, including stopping and undoing, and fix anything that fails.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the work, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The experience can only show the content you confirm in the place you confirm, so a changed place, poor light or a device that judges position badly cannot be promised aligned correctly, and shown content never replaces a person's own judgement about real hazards. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/2D (?:\/ )?3D Game Prototype service/i.test(r) || /2d (?:\/ |and )?3d game|game prototype/i.test(String(question || "")) || /^2D \/ 3D Game Prototype$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the 2D / 3D Game Prototype service, where we build a playable early version of only the game idea, scenes and rules you confirm, so you can judge the idea before a full game is built.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which game idea is included, what a player should be able to do, and what is deliberately left for later, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which artwork, sound, text or levels you provide, in what format, and what must be created for you, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how the game is played, how winning, losing and difficulty work, and which devices it must run on, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how play stays fair and age-appropriate for the audience you confirm, and what content must never appear, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults or stuck states must be noticed, who is told, and how a player recovers from them, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules first: Confirm the scope, content, rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed scope and materials and report what can and cannot be done faithfully, before building anything.",
+        "3. Design before building, only as confirmed: Design the confirmed experience and rules on paper first, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build the confirmed work away from live use first, using only the materials you confirmed may be used.",
+        "5. Rule and content checks, only as confirmed: Check every confirmed rule and item, including wrong, missing and forbidden cases, and explain every difference from what you confirmed.",
+        "6. Safety and fairness checks, only as confirmed: Check the confirmed safety and fairness rules with the confirmed people, including stopping and undoing, and fix anything that fails.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the work, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: A prototype proves only the idea and rules you confirm, so fun, difficulty and performance on devices nobody confirmed cannot be promised, and a playable early version is not a finished, publishable game until you confirm the full scope. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Mobile Game Development service/i.test(r) || /mobile game/i.test(String(question || "")) || /^Mobile Game Development$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Mobile Game Development service, where we build only the game, levels and player features you confirm for the phones you confirm, and check it on real devices before release.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which game is included, what a player should be able to do, and which phones it must work on, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which artwork, sound, text or levels you provide, in what format, and what must be created for you, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how the game is played, how progress, rewards and difficulty work, and whether anything is sold inside the game, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how play stays fair and age-appropriate for the audience you confirm, how player information is protected, and what content must never appear, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, crashes or lost progress must be noticed, who is told, and how a player recovers, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules first: Confirm the scope, content, rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed scope and materials and report what can and cannot be done faithfully, before building anything.",
+        "3. Design before building, only as confirmed: Design the confirmed experience and rules on paper first, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build the confirmed work away from live use first, using only the materials you confirmed may be used.",
+        "5. Rule and content checks, only as confirmed: Check every confirmed rule and item, including wrong, missing and forbidden cases, and explain every difference from what you confirmed.",
+        "6. Safety and fairness checks, only as confirmed: Check the confirmed safety and fairness rules with the confirmed people, including stopping and undoing, and fix anything that fails.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the work, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The game can only work as confirmed on the phones you confirm, so store approval, player numbers and income cannot be promised, and a phone or store rule nobody confirmed can still require changes before release. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Gamification for Business service/i.test(r) || /gamification/i.test(String(question || "")) || /^Gamification for Business$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Gamification for Business service, where we add only the goals, rewards and recognition you confirm to the business activity you confirm, and check the rules cannot be gamed unfairly.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which business activity is included, what behaviour you want to encourage, and who takes part, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing system, records or content you provide, and what must be created for you, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how goals, points, rewards and recognition work, when they are given, and what must never be rewarded, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how the rules stay fair, how cheating or favouritism is prevented, and how a participant questions a result, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, wrong scores or missing records must be noticed, who is told, and how a wrong reward is corrected, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules first: Confirm the scope, content, rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed scope and materials and report what can and cannot be done faithfully, before building anything.",
+        "3. Design before building, only as confirmed: Design the confirmed experience and rules on paper first, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build the confirmed work away from live use first, using only the materials you confirmed may be used.",
+        "5. Rule and content checks, only as confirmed: Check every confirmed rule and item, including wrong, missing and forbidden cases, and explain every difference from what you confirmed.",
+        "6. Safety and fairness checks, only as confirmed: Check the confirmed safety and fairness rules with the confirmed people, including stopping and undoing, and fix anything that fails.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the work, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Gamification can only reward the activity and records you confirm, so changed behaviour, sales or loyalty cannot be promised, and rewards based on records nobody confirmed can still be unfair until those records are checked. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Interactive Simulation (?:\/ )?Serious Game service/i.test(r) || /serious game|interactive simulation/i.test(String(question || "")) || /^Interactive Simulation \/ Serious Game$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Interactive Simulation / Serious Game service, where we build a practise experience for only the situation, decisions and learning goals you confirm, and check it teaches the right lesson.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which situation is included, what decisions a learner practises, and what learning goal must be met, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which scenarios, text, images or records you provide, and whose expert review confirms they are correct, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how the practise situation responds to each decision, how success and failure are judged, and which devices it must run on, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: what must never be practised in a virtual setting, how a learner stops immediately, and who supervises first use, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults or wrong feedback must be noticed, who is told, and how a learner recovers from a stuck state, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules first: Confirm the scope, content, rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed scope and materials and report what can and cannot be done faithfully, before building anything.",
+        "3. Design before building, only as confirmed: Design the confirmed experience and rules on paper first, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build the confirmed work away from live use first, using only the materials you confirmed may be used.",
+        "5. Rule and content checks, only as confirmed: Check every confirmed rule and item, including wrong, missing and forbidden cases, and explain every difference from what you confirmed.",
+        "6. Safety and fairness checks, only as confirmed: Check the confirmed safety and fairness rules with the confirmed people, including stopping and undoing, and fix anything that fails.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the work, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The experience can only practise the situation and rules you confirm, so real-world competence cannot be promised from virtual practise alone, and a situation nobody confirmed can still behave differently in real life. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Game UI (?:\/ )?UX service/i.test(r) || /game ui|game ux/i.test(String(question || "")) || /^Game UI \/ UX$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Game UI / UX service, where we design only the screens, controls and player journeys you confirm, and check real players can use them without confusion.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which game and screens are included, what a player must be able to do on each, and what is out of scope, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which artwork, text, branding or existing screens you provide, and what must be created for you, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how screens flow, how controls behave on the devices you confirm, and which languages are included, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how the design stays readable and usable for the players you confirm, including accessibility needs you confirm, and what must never confuse or mislead a player, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what usability faults must be noticed in testing, who is told, and how a confusing screen is corrected, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules first: Confirm the scope, content, rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed scope and materials and report what can and cannot be done faithfully, before building anything.",
+        "3. Design before building, only as confirmed: Design the confirmed experience and rules on paper first, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build the confirmed work away from live use first, using only the materials you confirmed may be used.",
+        "5. Rule and content checks, only as confirmed: Check every confirmed rule and item, including wrong, missing and forbidden cases, and explain every difference from what you confirmed.",
+        "6. Safety and fairness checks, only as confirmed: Check the confirmed safety and fairness rules with the confirmed people, including stopping and undoing, and fix anything that fails.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the work, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The design can only cover the screens and devices you confirm, so player enjoyment and sales cannot be promised, and a device or language nobody confirmed can still need its own design pass. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Multiplayer (?:\/ )?Live Game Backend service/i.test(r) || /multiplayer|live game backend/i.test(String(question || "")) || /^Multiplayer \/ Live Game Backend$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Multiplayer / Live Game Backend service, where we build only the player accounts, matching and live-play rules you confirm, and check fairness and recovery before live players join.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which game is included, how players join and play together, and how many players you confirm it must support, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing game, records or content you provide, and what must be created for you, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how matching, scoring, disconnection and rejoining work, and what must never be allowed in live play, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how cheating, abuse and account misuse are prevented and handled, how player information is protected, and who may act on a player account, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, disconnects or unfair results must be noticed, who is told, and how a match recovers, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules first: Confirm the scope, content, rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed scope and materials and report what can and cannot be done faithfully, before building anything.",
+        "3. Design before building, only as confirmed: Design the confirmed experience and rules on paper first, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build the confirmed work away from live use first, using only the materials you confirmed may be used.",
+        "5. Rule and content checks, only as confirmed: Check every confirmed rule and item, including wrong, missing and forbidden cases, and explain every difference from what you confirmed.",
+        "6. Safety and fairness checks, only as confirmed: Check the confirmed safety and fairness rules with the confirmed people, including stopping and undoing, and fix anything that fails.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the work, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The backend can only support the players and rules you confirm, so player numbers, uptime on services nobody confirmed and freedom from cheating cannot be promised, and live play always needs the moderation you confirm. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Blockchain Prototype (?:\/ )?Proof of Concept service/i.test(r) || /blockchain (?:prototype|proof of concept)/i.test(String(question || "")) || /^Blockchain Prototype \/ Proof of Concept$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Blockchain Prototype / Proof of Concept service, where we prove only the record-keeping idea you confirm on a test setup, with no real assets and no public launch promised.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which idea is included, what records must be proved, and what decision the proof must help you make, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which example records you provide, and confirmation that no real assets or real customer records are used in the proof, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: who may add and check records, how a wrong record is handled, and what the proof must show to count as success, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how test records stay clearly separate from real records, and what must never be put on a public network during the proof, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults or failed checks must be noticed, who is told, and how the proof is restarted cleanly, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules first: Confirm the scope, content, rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed scope and materials and report what can and cannot be done faithfully, before building anything.",
+        "3. Design before building, only as confirmed: Design the confirmed experience and rules on paper first, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build the confirmed work away from live use first, using only the materials you confirmed may be used.",
+        "5. Rule and content checks, only as confirmed: Check every confirmed rule and item, including wrong, missing and forbidden cases, and explain every difference from what you confirmed.",
+        "6. Safety and fairness checks, only as confirmed: Check the confirmed safety and fairness rules with the confirmed people, including stopping and undoing, and fix anything that fails.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the work, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: A proof of concept proves only the idea you confirm on a test setup, so cost, speed and suitability for real use cannot be promised, and nothing in the proof is a public launch or a place for real assets. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Smart Contract Development Support service/i.test(r) || /smart contract/i.test(String(question || "")) || /^Smart Contract Development Support$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Smart Contract Development Support service, where we help build and check only the contract rules you confirm on a test setup first, with any public deployment only as you confirm in writing.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which contract rules are included, what each rule must do, and what must never happen, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing code or documents you provide, and whose permission covers their use, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: who may use each contract function, how mistakes are handled, and what checks must pass before any wider use, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how funds and records stay protected during testing, what independent review you confirm, and what must never be deployed without your written confirmation, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults or failed checks must be noticed, who is told, and how testing stops safely, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules first: Confirm the scope, content, rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed scope and materials and report what can and cannot be done faithfully, before building anything.",
+        "3. Design before building, only as confirmed: Design the confirmed experience and rules on paper first, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build the confirmed work away from live use first, using only the materials you confirmed may be used.",
+        "5. Rule and content checks, only as confirmed: Check every confirmed rule and item, including wrong, missing and forbidden cases, and explain every difference from what you confirmed.",
+        "6. Safety and fairness checks, only as confirmed: Check the confirmed safety and fairness rules with the confirmed people, including stopping and undoing, and fix anything that fails.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the work, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Contract support can only check the rules you confirm, so freedom from every flaw, future network costs and legal effect cannot be promised, and a deployed contract can be hard or impossible to undo. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/NFT (?:\/ )?Digital Collectible Platform service/i.test(r) || /nft|digital collectible/i.test(String(question || "")) || /^NFT \/ Digital Collectible Platform$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the NFT / Digital Collectible Platform service, where we build only the collectible, ownership and transfer rules you confirm, and check buyers understand exactly what they receive.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which collectibles are included, what a buyer receives, and what must never be promised about value, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which artwork, media or text you provide, who owns them, and whose permission covers their use, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how collectibles are issued, transferred and shown, how many exist, and what happens if a buyer loses access, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how buyers are protected from misleading claims, how ownership records are checked, and what must never be sold, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, failed transfers or wrong ownership records must be noticed, who is told, and how they are corrected, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules first: Confirm the scope, content, rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed scope and materials and report what can and cannot be done faithfully, before building anything.",
+        "3. Design before building, only as confirmed: Design the confirmed experience and rules on paper first, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build the confirmed work away from live use first, using only the materials you confirmed may be used.",
+        "5. Rule and content checks, only as confirmed: Check every confirmed rule and item, including wrong, missing and forbidden cases, and explain every difference from what you confirmed.",
+        "6. Safety and fairness checks, only as confirmed: Check the confirmed safety and fairness rules with the confirmed people, including stopping and undoing, and fix anything that fails.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the work, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The platform can only record the collectibles and rules you confirm, so resale value, buyer demand and legal treatment cannot be promised, and owning a record is not the same as owning the underlying artwork unless you confirm that right. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
 ].join("\n");
     }
     return r;
