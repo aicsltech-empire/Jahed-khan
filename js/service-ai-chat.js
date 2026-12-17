@@ -1,3 +1,4 @@
+/* AICSL V341 (Batch 4 audit 2026-12-18: 10 IoT/spatial services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V340 bundle; exact panel titles; cache-bust v341. Not live until pushed+propagated+verified.) */
 /* AICSL V340 (Batch 3 audit 2026-12-17: 10 robotics/IoT services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V339 bundle; exact panel titles; cache-bust v340. Not live until pushed+propagated+verified.) */
 /* AICSL V339 (Batch 2 retest: 9/9 answers PASS, panel intro name strips & / ( ) punctuation. Exact-title map for audited services; cache-bust v339. Not live until pushed+propagated+verified.) */
 /* AICSL V338 (Batch 2 audit 2026-12-17: 9 security/cloud services PARTIAL - Steps not Build steps, assumed tools/thresholds/scope, fragments, no written sign-off. Combined canonical flows; SRE/SOC acronyms; cache-bust v338. Not live until pushed+propagated+verified.) */
@@ -185,7 +186,10 @@
       "computer-vision-for-robotics": "Computer Vision for Robotics",
       "human-machine-interface-hmi": "Human-Machine Interface (HMI)",
       "digital-twin-for-machines": "Digital Twin for Machines",
-      "embedded-systems-concept": "Embedded Systems Design"
+      "embedded-systems-concept": "Embedded Systems Design",
+      "smart-home-building-automation": "Smart Home / Building Automation",
+      "wearable-health-device-software": "Wearable / Health-device Software",
+      "virtual-showroom-tour": "Virtual Showroom / Tour"
     };
     if (slug324 && exact339[slug324]) return exact339[slug324];
     if (slug324) {
@@ -477,6 +481,132 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V341: batch badReply - 10 Batch 4 services from
+       the 2026-12-18 audit with wrong Inputs/step
+       counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning,
+       generic authorised-access wording, or assumed
+       tools, thresholds, schedules or scope. */
+    if ((/Smart Home (?:\/ )?Building Automation service/i.test(r) || /smart home|building automation/i.test(String(question || "")) || /^Smart Home (?:\/ )?Building Automation$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /MQTT|Mosquitto|JSON\/CSV|22-25|500W|occupancy|\badmin\b/i.test(r))) return true;
+    if ((/Sensor Data Collection service/i.test(r) || /sensor data collection/i.test(String(question || "")) || /^Sensor Data Collection$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /ESP32|Mosquitto|MQTT|TensorFlow Lite Micro|0-50|0-1000|sample data|cloud dashboard|real-time alerts/i.test(r))) return true;
+    if ((/Wearable (?:\/ )?Health-?device Software service/i.test(r) || /wearable health/i.test(String(question || "")) || /^Wearable (?:\/ )?Health-?device Software$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /ECG|ESP32|MQTT|140\/90|>100|\bpatient\b|\bdoctor\b/i.test(r))) return true;
+    if ((/Edge Computing service/i.test(r) || /edge computing/i.test(String(question || "")) || /^Edge Computing$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /MQTT|ESP32|TensorFlow Lite Micro|TFLM|real-time/i.test(r))) return true;
+    if ((/IoT Security Review service/i.test(r) || /iot security review/i.test(String(question || "")) || /^IoT Security Review$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /real-time alerts|\badmin\b|\boperator\b|\blaunch\b/i.test(r))) return true;
+    if ((/AR Product Viewer service/i.test(r) || /ar product viewer/i.test(String(question || "")) || /^AR Product Viewer$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /MediaPipe|QR code|barcode|NFC|scanner|material filter|You can\./i.test(r))) return true;
+    if ((/VR Training Experience service/i.test(r) || /vr training/i.test(String(question || "")) || /^VR Training Experience$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Three\.js|A-Frame|Blender|MediaPipe|sensors/i.test(r))) return true;
+    if ((/Virtual Showroom (?:\/ )?Tour service/i.test(r) || /virtual showroom/i.test(String(question || "")) || /^Virtual Showroom (?:\/ )?Tour$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Artefacts|support it's scalable|e-commerce|VR headset/i.test(r))) return true;
+    if ((/Mixed Reality Work Tools service/i.test(r) || /mixed reality work/i.test(String(question || "")) || /^Mixed Reality Work Tools$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Three\.js|A-Frame|Blender|MediaPipe|Alert Rules and Device\.|80%|real-time/i.test(r))) return true;
+    if ((/3D Product Configurator service/i.test(r) || /3d product configurator/i.test(String(question || "")) || /^3D Product Configurator$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /MediaPipe|real-time|sensors|cameras|hardware interfaces|alert thresholds|developer API|field tests/i.test(r))) return true;
     /* V340: batch badReply - 10 Batch 3 services from
        the 2026-12-17 audit with wrong Inputs/step
        counts, missing Build steps heading, written
@@ -6782,6 +6912,291 @@
         "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
         "",
         "Limits: A design can only cover the work and conditions you confirm, so harsher conditions, worn parts or a part that behaves differently in real devices cannot be promised handled until real devices are tested, and safety-critical control must always be checked on the real device by competent people. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    /* V341: canonical Batch 4 flows for generic
+       questions (batch audit defects above). Scope,
+       safety, people and acceptance are confirmed
+       first; nothing about tools, thresholds,
+       schedules, laws or scope is assumed. */
+    if ((/Smart Home (?:\/ )?Building Automation service/i.test(r) || /smart home|building automation/i.test(String(question || "")) || /^Smart Home (?:\/ )?Building Automation$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Smart Home / Building Automation service, where we automate only the rooms, devices and rules you confirm, and prove every rule in a test setup before it controls your real home or building.",
+        "",
+        "Inputs:",
+        "- The place and work you confirm are in scope: which home or building areas are included, what must be automated in each, who owns the place and may authorise changes, and what is out of scope, with no room or device assumed for you",
+        "- The devices you confirm: which lights, heating, cooling, locks or other devices are included, who owns them, and what must never be controlled automatically, with no device assumed for you",
+        "- The automation rules you confirm: what should happen in each situation, when it may happen, and what must always need a person to decide, with no schedule or threshold assumed for you",
+        "- The safety rules you confirm: how electrical and physical safety is checked on the real installation, how everything is stopped or returned to manual control, and who may do that, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults or missing devices must be noticed, who is told, and how the place behaves when power or connection fails, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and safety rules: Confirm the areas, devices, automation rules, safety rules and acceptance rules with you before anything is configured, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed areas and devices and report what can be controlled safely and what must stay manual, before changing anything.",
+        "3. Design before configuration, only as confirmed: Design each confirmed automation rule on paper first, showing what triggers it, what it changes and how a person overrides it, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build and configure the confirmed rules away from live use first, so a wrong rule never controls your real place untested.",
+        "5. Rule and reading checks, only as confirmed: Check every confirmed rule, including wrong, late and missing readings, and explain every difference from what you confirmed.",
+        "6. Safety and manual-override checks, only as confirmed: Check stopping, manual override and behaviour when power or connection fails with the confirmed people, and record anything that must be fixed on the real installation.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change automation rules, a wrong rule change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Automation can only control the devices and rules you confirm, so faulty wiring, a failed device or a situation nobody confirmed cannot be promised handled by software alone, and electrical work and physical-safety checks on the real installation by a competent person are always needed before live use. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Sensor Data Collection service/i.test(r) || /sensor data collection/i.test(String(question || "")) || /^Sensor Data Collection$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Sensor Data Collection service, where we collect only the readings you confirm, from only the devices you confirm, and prove every reading against its device before anyone relies on it.",
+        "",
+        "Inputs:",
+        "- The readings you confirm are in scope: what must be measured, where, how often you confirm readings are needed, who owns the devices and may authorise their use, and what is out of scope, with no reading or schedule assumed for you",
+        "- The devices you confirm: which measuring devices are included, where each one sits, and what each device cannot measure well, with no device assumed for you",
+        "- The accuracy rules you confirm: how close readings must be, how each device is checked against a known reference, and what a wrong, late or missing reading must cause, with no range or threshold assumed for you",
+        "- The keeping rules you confirm: where readings are stored, who may see them, how long they are kept and how they are recovered or deleted, with no period assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The warning rules you confirm, if any: which change in which reading should warn whom, and what they should do next, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and reading definitions: Confirm the readings, devices, accuracy rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Device and place review, only as confirmed: Examine only the confirmed devices and places and report what each device can and cannot measure there, before collecting anything.",
+        "3. Collection design, only as confirmed: Design how each confirmed reading is collected, checked, stored and shown, and get your sign-off on the design before building.",
+        "4. Collection build in a test setup: Build the confirmed collection away from live use first, so decisions are never made from an unproved reading.",
+        "5. Calibration first, only as confirmed: Check and adjust each confirmed device against the confirmed reference before validation, and record any device that cannot be made accurate enough.",
+        "6. Reading checks, only as confirmed: Validate collected readings against the devices and reference, including missing, late and impossible readings, and report every difference honestly.",
+        "7. Access, undo and safety checks: Check that only confirmed people can see or change collection rules, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Collection can only record what the confirmed devices actually measure, so a device that drifts, breaks or measures the wrong place cannot be promised accurate, and readings are only as trustworthy as the calibration and checks you confirm. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Wearable (?:\/ )?Health-?device Software service/i.test(r) || /wearable health/i.test(String(question || "")) || /^Wearable (?:\/ )?Health-?device Software$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Wearable / Health-device Software service, where we build software for only the wearable device and readings you confirm, for only the wearers who confirm their consent, and check what it shows when a reading is missing or unsure.",
+        "",
+        "Inputs:",
+        "- The device and readings you confirm are in scope: which wearable device is included, what it measures, who owns it and may authorise changes, and what is out of scope, with no device or reading assumed for you",
+        "- The wearer rules you confirm: who wears the device, whose confirmed consent is needed before any health information is collected, and how a wearer stops collection or withdraws consent, with no wearer assumed for you",
+        "- The display rules you confirm: what the wearer and any confirmed people may see, what wording is used, and what must never be presented as a medical conclusion, with no threshold assumed for you",
+        "- The accuracy rules you confirm: how readings are checked against a known reference, what a wrong, late or missing reading must look like, and when the wearer is told to seek qualified help instead, with no accuracy target assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The health-information rules you confirm: where health information is kept, who may see it, how long it is kept, and how it is deleted, with no period assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope, consent and privacy rules: Confirm the device, readings, wearer consent, privacy rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Device and reading review, only as confirmed: Examine only the confirmed device and readings and report what it can and cannot measure reliably, before building anything.",
+        "3. Design before integration, only as confirmed: Design what the wearer sees, what confirmed people see and how consent is given and withdrawn, and get your sign-off on the design.",
+        "4. Software build in a test setup: Build the confirmed software away from live use first, using only information you confirmed may be used for testing.",
+        "5. Calibration first, only as confirmed: Check readings against the confirmed reference before validation, then validate what the software shows, including missing and unsure readings.",
+        "6. Consent and privacy checks, only as confirmed: Check collection starts only with confirmed consent, stops when consent is withdrawn, and health information reaches only the confirmed people.",
+        "7. Access, undo and safety checks: Check that only confirmed people can see health information, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: This software makes no medical diagnosis claim and cannot replace qualified medical advice, a wearable reading can be wrong when the device fits badly or the wearer moves, and health information is collected and shared only with the wearer's confirmed consent and only as you confirm. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Edge Computing service/i.test(r) || /edge computing/i.test(String(question || "")) || /^Edge Computing$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Edge Computing service, where we process only the information you confirm, on only the local devices you confirm, and prove what happens when connection, power or a device fails before it is relied on.",
+        "",
+        "Inputs:",
+        "- The local work you confirm is in scope: what must be processed near where it happens, why it cannot wait for a distant system, who owns the devices and may authorise changes, and what is out of scope, with no task assumed for you",
+        "- The devices and places you confirm: which local devices are included, where they sit, what power and connection they have, and what conditions they face, with no device assumed for you",
+        "- The decision rules you confirm: what the local system may decide by itself, what must be sent elsewhere, and what must never happen automatically, with no model or threshold assumed for you",
+        "- The failure rules you confirm: what happens when connection, power or a device fails, what is kept locally, and how work catches up afterwards, with no schedule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The accuracy rules you confirm: how local decisions are checked, how devices are checked against a known reference where readings are involved, and what a wrong decision must cause, with no target assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and decision rules: Confirm the local work, devices, decision rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Device and place review, only as confirmed: Examine only the confirmed devices and places and report their power, connection and processing limits, before designing anything.",
+        "3. Design before deployment, only as confirmed: Design what is processed locally, what is sent elsewhere and what happens on failure, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build the confirmed local processing away from live use first, so a wrong decision never affects real work untested.",
+        "5. Calibration and decision checks, only as confirmed: Check readings against the confirmed reference where readings are involved, then check every confirmed local decision, including missing and impossible information.",
+        "6. Deployment and field checks, only as confirmed: Deploy to the confirmed devices only after test checks pass, then check behaviour in the real place, including lost connection and power failure.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change local rules, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Local processing can only decide from the information and rules you confirm, so a failed device, lost power or information nobody confirmed cannot be promised handled correctly, and a local decision is only as good as the device accuracy and checks you confirm. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/IoT Security Review service/i.test(r) || /iot security review/i.test(String(question || "")) || /^IoT Security Review$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will carry out for you is the IoT Security Review service, where we review only the devices and systems you authorise in writing, test only within the scope you confirm, and report findings with retest so you can decide what to fix.",
+        "",
+        "Inputs:",
+        "- Your written authorisation and scope: which devices and systems may be reviewed, who owns them and may authorise testing, what testing is allowed, and what is out of scope, with no device or test assumed for you",
+        "- The inventory you confirm: which devices, connections and accounts exist in the confirmed scope, where they are, and what each one is for, with no inventory assumed for you",
+        "- The testing rules you confirm: when testing may happen, what must never be disrupted, how testing stops immediately if something goes wrong, and who is contacted, with no schedule assumed for you",
+        "- The information rules you confirm: what review evidence may be collected, where it is kept, who may see it, and how it is deleted afterwards, with no period assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The reporting rules you confirm: who receives findings, how severity is explained, what remediation guidance you need, and how retest is requested, with no audience assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the report and retest checks that must pass, the documentation your team needs, how findings are handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Written authorisation and scope first: Confirm your written authorisation, the devices and systems in scope, allowed testing and acceptance rules with you before any testing, and record them as the agreed scope; nothing outside that scope is tested.",
+        "2. Inventory, only as confirmed: List only the confirmed devices, connections and accounts and report anything in scope that cannot be identified, before testing anything.",
+        "3. Review plan, only as confirmed: Plan each authorised check, what it could disrupt and how it stops safely, and get your sign-off on the plan before testing.",
+        "4. Authorised testing only, only as confirmed: Carry out only the checks you authorised in writing, inside the confirmed scope and rules, and stop immediately if a confirmed stop rule is met.",
+        "5. Findings review, only as confirmed: Check each finding is real and explained in plain language, remove anything unproved, and keep evidence only as you confirmed.",
+        "6. Remediation guidance, only as confirmed: Explain what to fix first and why, what each fix should achieve, and what must be decided by you or your suppliers, without promising a fix we have not made.",
+        "7. Retest, only as confirmed: Retest only the fixed findings you confirm are ready, inside the same written authorisation, and report honestly what is fixed and what remains.",
+        "8. Report, documentation and written sign-off: Hand over the confirmed report and documentation, explain the findings to the confirmed people, and close the review only after your written sign-off.",
+        "",
+        "Limits: A review can only cover the devices, systems and checks you authorise in writing, so anything outside that scope, changed after the review, or hidden from the inventory cannot be promised found, no unauthorised testing is ever done, and a review reduces risk but can never guarantee a system is secure. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/AR Product Viewer service/i.test(r) || /ar product viewer/i.test(String(question || "")) || /^AR Product Viewer$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the AR Product Viewer service, where we show only the products you confirm, at only the size and placement you confirm, on only the viewing devices you confirm, and check the view matches the real product before anyone relies on it.",
+        "",
+        "Inputs:",
+        "- The products you confirm are in scope: which products are shown, who owns them and may authorise their use, and what is out of scope, with no product assumed for you",
+        "- The model rules you confirm: what product models or images you provide, in what format, how accurate size, colour and detail must be, and whose permission covers their use, with no format assumed for you",
+        "- The placement rules you confirm: where the product may appear in the viewer's space, how its size is set, and what happens when placement cannot be judged, with no placement assumed for you",
+        "- The viewing-device rules you confirm: which phones or other viewing devices must work, what happens when a device cannot show the view, and which languages are shown, with no device assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The interaction rules you confirm: what the viewer may turn, open, change or compare, what information is shown with the product, and what must never be promised about the real product, with no interaction assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and product rules: Confirm the products, model rules, placement rules, viewing devices and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Model review, only as confirmed: Examine only the confirmed product models and report what size, colour or detail cannot be shown faithfully, before building anything.",
+        "3. Viewer design, only as confirmed: Design how the product is placed, turned and described on the confirmed viewing devices, and get your sign-off on the design.",
+        "4. Viewer build in a test setup: Build the confirmed viewer away from live use first, using only the product models you confirmed may be used.",
+        "5. Size and placement checks, only as confirmed: Check the shown product against the real product size and confirmed placement rules, including poor light and crowded spaces, and report every difference.",
+        "6. Viewing-device checks, only as confirmed: Check every confirmed viewing device, including what a viewer sees when their device cannot support the view.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change products or models, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The viewer can only show the product models you confirm, so a model that differs from the real product, poor light or a viewing device that judges placement badly cannot be promised shown at true size, and the view never proves the real product will fit a particular space. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/VR Training Experience service/i.test(r) || /vr training/i.test(String(question || "")) || /^VR Training Experience$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the VR Training Experience service, where we build only the training scenario you confirm, for only the learners and headsets you confirm, with comfort and safety rules checked before anyone trains in it.",
+        "",
+        "Inputs:",
+        "- The training you confirm is in scope: what skill is trained, what scenario learners practise, who owns the training material and may authorise changes, and what is out of scope, with no scenario assumed for you",
+        "- The learning rules you confirm: what learners must be able to do afterwards, how success is assessed, what feedback they receive, and what must never be assessed inside the experience, with no objective assumed for you",
+        "- The learner rules you confirm: who trains, in which languages, with what support needs, and whose confirmed consent is needed for any recording of learners, with no learner assumed for you",
+        "- The headset and place rules you confirm: which headsets must work, where training happens, how much clear space learners have, and what happens when a headset cannot show the experience, with no headset assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The comfort and safety rules you confirm: session length, breaks, how a learner stops immediately, who supervises, and what must never be simulated, with no session rule assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and learning rules: Confirm the scenario, learning rules, assessment, headset rules, comfort and safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Scenario review, only as confirmed: Examine only the confirmed training material and report what can and cannot be practised faithfully in a headset, before building anything.",
+        "3. Experience design, only as confirmed: Design the scenario, learner actions, feedback and assessment, and get your sign-off on the design before building.",
+        "4. Experience build in a test setup: Build the confirmed experience away from live training first, so learners never meet an unproved scenario.",
+        "5. Comfort and safety checks, only as confirmed: Check session length, breaks, immediate stopping and supervision rules with the confirmed people, and fix anything that causes discomfort.",
+        "6. Learning and headset checks, only as confirmed: Check confirmed learners can complete the scenario and assessment on every confirmed headset, and report honestly what the experience cannot teach.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the scenario or see learner records, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The experience can only practise the scenario you confirm, so it cannot promise a learner is ready for real work, comfort varies by person and headset, and training runs only under the confirmed session, supervision and stopping rules, with no assumption about any learner. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Virtual Showroom (?:\/ )?Tour service/i.test(r) || /virtual showroom/i.test(String(question || "")) || /^Virtual Showroom (?:\/ )?Tour$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Virtual Showroom / Tour service, where we build a visitable showroom of only the place and items you confirm, for only the viewing devices you confirm, and check visitors can find their way before it opens.",
+        "",
+        "Inputs:",
+        "- The place and items you confirm are in scope: which showroom areas and items are included, who owns them and may authorise their use, and what is out of scope, with no area or item assumed for you",
+        "- The material rules you confirm: what images, models or descriptions you provide, how accurate they must be, and whose permission covers their use, with no format assumed for you",
+        "- The visitor rules you confirm: who may visit, in which languages, on which viewing devices, and what a visitor on an unsupported device sees instead, with no visitor or device assumed for you",
+        "- The tour rules you confirm: the route visitors follow, what they may open or compare, what information is shown with each item, and what must never be promised, with no route assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The update rules you confirm: how items and areas are added, changed or removed, who approves changes, and how a wrong change is undone, with no schedule assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and tour rules: Confirm the areas, items, material rules, visitor rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Material review, only as confirmed: Examine only the confirmed images, models and descriptions and report what cannot be shown faithfully, before building anything.",
+        "3. Showroom design, only as confirmed: Design the layout, tour route and item views early, before building, and get your sign-off on the design.",
+        "4. Showroom build in a test setup: Build the confirmed showroom away from live visitors first, using only the material you confirmed may be used.",
+        "5. Visitor journey checks, only as confirmed: Check confirmed visitors can enter, follow the route, open items and leave without confusion on every confirmed viewing device.",
+        "6. Accuracy and update checks, only as confirmed: Check shown items against the confirmed material and check updates appear only after the confirmed approval.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the showroom, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The showroom can only show the place and items in the material you confirm, so anything changed since that material was made, or shown on an unsupported viewing device, cannot be promised shown faithfully, and a virtual visit never proves an item suits a visitor's real space. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Mixed Reality Work Tools service/i.test(r) || /mixed reality work/i.test(String(question || "")) || /^Mixed Reality Work Tools$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Mixed Reality Work Tools service, where we build only the work guidance you confirm, shown on only the headsets or devices you confirm, and check workers can follow it safely in the real workplace before it is relied on.",
+        "",
+        "Inputs:",
+        "- The work you confirm is in scope: which tasks the tools guide, where the work happens, who owns the workplace and may authorise changes, and what is out of scope, with no task assumed for you",
+        "- The guidance rules you confirm: what steps, warnings or information are shown, in which languages, and what must always be decided by a person instead, with no guidance assumed for you",
+        "- The device rules you confirm: which headsets or devices must work, how the guidance aligns with the real workplace, and what happens when alignment cannot be judged, with no device assumed for you",
+        "- The safety rules you confirm: how workers stay aware of real hazards while using the tools, how guidance is stopped immediately, and who supervises first use, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The accuracy rules you confirm: how shown guidance is checked against the real workplace, how often you confirm it is rechecked, and what a wrong or misaligned guide must cause, with no threshold or schedule assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and safety rules: Confirm the tasks, guidance rules, device rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Workplace review, only as confirmed: Examine only the confirmed tasks and workplace and report what guidance can and cannot be shown faithfully there, before building anything.",
+        "3. Tool design, only as confirmed: Design what the worker sees at each confirmed step, including warnings and immediate stopping, and get your sign-off on the design.",
+        "4. Tool build in a test setup: Build the confirmed tools away from live work first, so a wrong guide never reaches real work untested.",
+        "5. Alignment checks first, only as confirmed: Check shown guidance aligns with the real workplace before validation, then validate confirmed workers can follow each task, including misaligned and missing guidance cases.",
+        "6. Safety checks, only as confirmed: Check hazard awareness, immediate stopping and supervision rules with the confirmed people in the real workplace, and fix anything unsafe.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change guidance, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The tools can only show the guidance you confirm on the devices you confirm, so a changed workplace, poor light or a device that judges alignment badly cannot be promised guided correctly, and shown guidance never replaces a worker's own judgement about real hazards. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/3D Product Configurator service/i.test(r) || /3d product configurator/i.test(String(question || "")) || /^3D Product Configurator$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the 3D Product Configurator service, where we let buyers configure only the product options you confirm, from only the product models you confirm, and check every allowed combination matches what you can really supply.",
+        "",
+        "Inputs:",
+        "- The products you confirm are in scope: which products can be configured, who owns them and may authorise changes, and what is out of scope, with no product assumed for you",
+        "- The option rules you confirm: which sizes, colours, parts or finishes buyers may choose, which combinations are allowed or forbidden, and what must never be offered, with no option assumed for you",
+        "- The model rules you confirm: what product models or images you provide, in what format, how accurate size, colour and detail must be, and whose permission covers their use, with no format assumed for you",
+        "- The buyer rules you confirm: who may configure, in which languages, on which devices, and what a buyer on an unsupported device sees instead, with no buyer or device assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The order rules you confirm: what happens after a buyer finishes configuring, what summary they receive, who checks it, and what must never be promised about supply, with no order step assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and option rules: Confirm the products, option rules, model rules, buyer rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Model and option review, only as confirmed: Examine only the confirmed models and options and report which combinations cannot be shown or supplied faithfully, before building anything.",
+        "3. Configurator design, only as confirmed: Design how buyers choose options and see the result on the confirmed devices, and get your sign-off on the design.",
+        "4. Configurator build in a test setup: Build the confirmed configurator away from live buyers first, using only the models you confirmed may be used.",
+        "5. Combination checks, only as confirmed: Check every confirmed allowed combination can be chosen and shown, and every forbidden combination is refused with a clear explanation.",
+        "6. Accuracy and summary checks, only as confirmed: Check the shown product and the buyer summary against the confirmed options, including colour and size differences the screen cannot show faithfully.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change products or options, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The configurator can only offer the options and models you confirm, so a model or screen colour that differs from the real product cannot be promised shown exactly, and a finished configuration never proves the product can be supplied until you confirm it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
 ].join("\n");
     }
     return r;
