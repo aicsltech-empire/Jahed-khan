@@ -1,4 +1,4 @@
-/* AICSL V352 (Batch 11 audit 2026-12-18: 10 govtech/mobility/energy services PARTIAL - Steps not Build steps, assumed thresholds/platforms, fragments, generic Limits, intro mangling. Combined canonical flows on V351 bundle; exact panel titles; cache-bust v352. Not live until pushed+propagated+verified.) */
+/* AICSL V353 (Batch 12 audit 2026-12-18: 10 energy/telecom/consumer/developer services PARTIAL - Steps not Build steps, assumed tools/thresholds, fragments, generic Limits, intro mangling. Combined canonical flows on V352 bundle; exact panel titles; cache-bust v353. Not live until pushed+propagated+verified.) */
 /* AICSL V342 (Batch 5 audit 2026-12-18: 10 games/blockchain services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, generic Limits, intro mangling; VR simulated wording polish. Combined canonical flows on V341 bundle; exact panel titles; cache-bust v342. Not live until pushed+propagated+verified.) */
 /* AICSL V341 (Batch 4 audit 2026-12-18: 10 IoT/spatial services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V340 bundle; exact panel titles; cache-bust v341. Not live until pushed+propagated+verified.) */
 /* AICSL V340 (Batch 3 audit 2026-12-17: 10 robotics/IoT services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V339 bundle; exact panel titles; cache-bust v340. Not live until pushed+propagated+verified.) */
@@ -256,7 +256,17 @@
       "mobility-transport-route-planning-optimisation": "Route Planning & Optimisation",
       "energy-climate-solar-plant-monitoring-dashboard": "Solar Plant Monitoring Dashboard",
       "energy-climate-energy-usage-analytics": "Energy Usage Analytics",
-      "energy-climate-esg-carbon-reporting": "ESG & Carbon Reporting"
+      "energy-climate-esg-carbon-reporting": "ESG & Carbon Reporting",
+      "energy-climate-smart-meter-data-platform": "Smart Meter Data Platform",
+      "telecom-isp-billing-customer-portal": "ISP Billing & Customer Portal",
+      "telecom-network-monitoring-system": "Network Monitoring System",
+      "telecom-hotspot-voucher-management": "Hotspot & Voucher Management",
+      "telecom-tower-site-asset-tracking": "Tower & Site Asset Tracking",
+      "consumer-products-smart-device-companion-app": "Smart Device Companion App",
+      "consumer-products-iot-device-management-platform": "IoT Device Management Platform",
+      "consumer-products-firmware-update-system": "Firmware Update System",
+      "consumer-products-product-support-warranty-portal": "Product Support & Warranty Portal",
+      "developer-platform-api-platform-developer-portal": "API Platform & Developer Portal"
     };
     if (slug324 && exact339[slug324]) return exact339[slug324];
     if (slug324) {
@@ -558,6 +568,73 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V353: batch badReply - 10 Batch 12 services from
+       the 2026-12-18 Batch 12 audit, wrong Inputs/step
+       counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning,
+       generic authorised-access wording, assumed
+       tools, thresholds, compliance or scope, or a
+       wrong-service answer. */
+    if ((/Smart Meter Data Platform service/i.test(r) || /smart meter data/i.test(String(question || "")) || /^Smart Meter Data Platform$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Energy Climate Smart Meter|Modbus|BACnet|within 10%|weather feed|to support it can handle/i.test(r))) return true;
+    if ((/ISP Billing (?:& )?Customer Portal service/i.test(r) || /isp billing/i.test(String(question || "")) || /^ISP Billing & Customer Portal$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Telecom ISP Billing|React|Angular|3-month trend|thresholds:\./i.test(r))) return true;
+    if ((/Network Monitoring System service/i.test(r) || /network monitoring system/i.test(String(question || "")) || /^Network Monitoring System$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Telecom Network Monitoring|Prometheus|Grafana|Uptime Kuma|SNMP/i.test(r))) return true;
+    if ((/Hotspot (?:& )?Voucher Management service/i.test(r) || /hotspot (?:&|and)? ?voucher/i.test(String(question || "")) || /^Hotspot & Voucher Management$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Telecom Hotspot|30-day package|5 users|QR or barcode/i.test(r))) return true;
+    if ((/API Platform (?:& )?Developer Portal service/i.test(r) || /api platform (?:&|and)? ?developer portal/i.test(String(question || "")) || /^API Platform & Developer Portal$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Developer Platform API Platform|Swagger|API Blueprint|Postman|OAuth or JWT/i.test(r))) return true;
     /* V352: batch badReply - 10 Batch 11 services from
        the 2026-12-18 Batch 11 audit, wrong Inputs/step
        counts, missing Build steps heading, written
@@ -4609,12 +4686,12 @@
       ];
       var specifics217 = "Privacy: device identifiers and update telemetry are restricted to authorised users with least-privilege access, encryption in transit and at rest, and retention rules you agree. Security: never send private signing keys, passwords or secrets in this chat; key custody and any access are arranged through a secure channel after owner review. Update limits: signing cannot protect a device whose private key is compromised or whose hardware and bootloader do not support secure boot, update success depends on connectivity and power at each device, and no update of every device in the field is promised.";
       var lim217 = r.search(/\n+Limits:/);
-      var limits217 = lim217 >= 0 ? r.slice(lim217).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      var limits217 = "Limits: The system can only deliver the updates you confirm to the devices you confirm, so no update of every device can be promised by software, and an offline device can still stay on an old version until it reconnects. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat. Final delivery stays locked until the owner confirms payment and releases it.";
       if (!/only by quotation/i.test(limits217)) limits217 += " Price and deadline come only by quotation after owner review.";
       if (!/final delivery stays locked/i.test(limits217)) limits217 += " Final delivery stays locked until the owner confirms payment and releases it.";
       r = "For AICSL's Firmware Update System service, the inputs, build steps and limits are:\nInputs:\n" +
         inputs217.map(function (t) { return "- " + t; }).join("\n") +
-        "\n\nSteps:\n" + steps217.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nBuild steps:\n" + steps217.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics217 +
         "\n\n" + limits217;
     })();
@@ -4650,12 +4727,12 @@
       ];
       var specifics218 = "Privacy: device identifiers, location and telemetry are restricted to authorised users with least-privilege access, encryption in transit and at rest, and retention rules you agree. Security: never send private keys, passwords or secrets in this chat; key custody and any access are arranged through a secure channel after owner review. Platform limits: monitoring and remote control depend on each device having power and connectivity, sensor readings are only as accurate as the installed and calibrated hardware, and no platform can promise that every device stays online or that a command reaches a device that is offline.";
       var lim218 = r.search(/\n+Limits:/);
-      var limits218 = lim218 >= 0 ? r.slice(lim218).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      var limits218 = "Limits: The platform can only manage the devices you confirm are connected, so the state of a silent device and hardware faults cannot be promised by software, and an unregistered device can still be missed until it is added. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat. Final delivery stays locked until the owner confirms payment and releases it.";
       if (!/only by quotation/i.test(limits218)) limits218 += " Price and deadline come only by quotation after owner review.";
       if (!/final delivery stays locked/i.test(limits218)) limits218 += " Final delivery stays locked until the owner confirms payment and releases it.";
       r = "For AICSL's IoT Device Management Platform service, the inputs, build steps and limits are:\nInputs:\n" +
         inputs218.map(function (t) { return "- " + t; }).join("\n") +
-        "\n\nSteps:\n" + steps218.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nBuild steps:\n" + steps218.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics218 +
         "\n\n" + limits218;
     })();
@@ -4691,12 +4768,12 @@
       ];
       var specifics219 = "Privacy: customer contact details, serial numbers, proof of purchase and repair evidence are restricted to authorised users with least-privilege access, encryption in transit and at rest, and the consent and retention rules you agree. Security: never send passwords or secrets in this chat; any system access is arranged through a secure channel after owner review. Eligibility limits: warranty status is only as accurate as the serial-number, purchase and warranty-rule data supplied, borderline or disputed claims need human review, and the portal does not promise that any individual claim will be approved.";
       var lim219 = r.search(/\n+Limits:/);
-      var limits219 = lim219 >= 0 ? r.slice(lim219).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      var limits219 = "Limits: The portal can only process the claims and warranty rules you confirm, so the outcome of a claim, repair time and parts availability cannot be promised by software, and a product nobody registered can still be missed until it is added. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat. Final delivery stays locked until the owner confirms payment and releases it.";
       if (!/only by quotation/i.test(limits219)) limits219 += " Price and deadline come only by quotation after owner review.";
       if (!/final delivery stays locked/i.test(limits219)) limits219 += " Final delivery stays locked until the owner confirms payment and releases it.";
       r = "For AICSL's Product Support & Warranty Portal service, the inputs, build steps and limits are:\nInputs:\n" +
         inputs219.map(function (t) { return "- " + t; }).join("\n") +
-        "\n\nSteps:\n" + steps219.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nBuild steps:\n" + steps219.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics219 +
         "\n\n" + limits219;
     })();
@@ -4733,12 +4810,12 @@
       ];
       var specifics221 = "Privacy: account details, device identifiers, Wi-Fi network names and usage history are restricted to authorised users with least-privilege access, encryption in transit and at rest, and the consent and retention rules you agree. Security: never send passwords, Wi-Fi passwords, signing keys or secrets in this chat; Wi-Fi credentials are entered by the user in the app and passed to the device through the secure setup flow, never stored in plain text. Hardware limits: pairing and control depend on the real device, its firmware, radio range and phone operating-system permissions, app-store review is decided by each store and is not promised, and no app can control a device that is powered off or out of reach.";
       var lim221 = r.search(/\n+Limits:/);
-      var limits221 = lim221 >= 0 ? r.slice(lim221).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      var limits221 = "Limits: The app can only control the devices you confirm it may reach, so device behaviour, connection quality and hardware faults cannot be promised by software, and a device nobody paired can still stay unreachable until it is added. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat. Final delivery stays locked until the owner confirms payment and releases it.";
       if (!/only by quotation/i.test(limits221)) limits221 += " Price and deadline come only by quotation after owner review.";
       if (!/final delivery stays locked/i.test(limits221)) limits221 += " Final delivery stays locked until the owner confirms payment and releases it.";
       r = "For AICSL's Smart Device Companion App service, the inputs, build steps and limits are:\nInputs:\n" +
         inputs221.map(function (t) { return "- " + t; }).join("\n") +
-        "\n\nSteps:\n" + steps221.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
+        "\n\nBuild steps:\n" + steps221.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics221 +
         "\n\n" + limits221;
     })();
@@ -5330,7 +5407,7 @@
       ];
       var specifics262 = "Privacy and confidentiality: site coordinates, asset, alert and work-order records stay permission-controlled by role and region, with logged viewing, exporting and deleting, and retention following the rules you agree. Security: never send passwords, API keys, one-time codes or confidential network records in this chat; each user creates their own login after owner review, and access is revoked when staff or contractors leave. Confirm the alert thresholds and delays, status list, update source, priority rules and acceptance criteria during owner review; no threshold, response target or live-tracking capability is assumed or promised for you, and live location or status depends on the hardware or data source you confirm.";
       var lim262 = r.search(/\n+Limits:/);
-      var limits262 = lim262 >= 0 ? r.slice(lim262).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
+      var limits262 = "Limits: The system can only track the sites and assets you confirm, so the physical condition of equipment nobody inspected and the safety of a site cannot be promised by software, and an unrecorded asset can still be missed until it is added. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat. Final delivery stays locked until the owner confirms payment and releases it.";
       if (!/final delivery stays locked/i.test(limits262)) limits262 = limits262.replace(/delivery stays locked until the owner confirms payment and releases it/i, "final delivery stays locked until the owner confirms payment and releases it");
       limits262 = limits262.replace(/\bfinal final delivery\b/gi, "final delivery");
       if (!/only by quotation/i.test(limits262)) limits262 += " Price and deadline come only by quotation after owner review.";
@@ -5338,9 +5415,10 @@
       limits262 = limits262.replace(/delivery remains locked until the owner confirms payment and releases it/i, "final delivery stays locked until the owner confirms payment and releases it");
       limits262 = limits262.replace(/\. final delivery stays locked/i, ". Final delivery stays locked");
       limits262 = limits262.replace(/(final delivery stays locked until the owner confirms payment and releases it\.)\s*Final delivery stays locked until the owner confirms payment and releases it\./i, "$1");
+      steps262 = steps262.slice(0,7).concat([steps262[7] + " " + steps262[8]]);
       r = "For AICSL's Tower & Site Asset Tracking service, the inputs, build steps and limits are:\nInputs:\n" +
         inputs262.map(function (x) { return "- " + x; }).join("\n") +
-        "\n\nSteps:\n" + steps262.map(function (x, i) { return (i + 1) + ". " + x; }).join("\n") +
+        "\n\nBuild steps:\n" + steps262.map(function (x, i) { return (i + 1) + ". " + x; }).join("\n") +
         "\n\nSpecifics (starting examples only, confirm them for your case during owner review before the build starts): " + specifics262 +
         "\n\n" + limits262;
     })();
@@ -10167,6 +10245,154 @@
         "8. Acceptance Testing, Training and Written Sign-Off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off, before launch.",
         "",
         "Limits: Reporting can only use the boundary, records and rules you confirm, so official acceptance of a disclosure and future emissions cannot be promised by software, and activity nobody recorded can still change a figure until it is added. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    /* V353: canonical Batch 12 flows for generic
+       questions (batch audit defects above). Scope,
+       safety, people and acceptance are confirmed
+       first; nothing about tools, thresholds,
+       compliance, laws or scope is assumed, and
+       energy, telecom, device and developer
+       responsibility stays with the people the
+       client confirms. */
+    if ((/Smart Meter Data Platform service/i.test(r) || /smart meter data/i.test(String(question || "")) || /^Smart Meter Data Platform$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Smart Meter Data Platform service, where we build only the meter reading, validation, reporting and alert workflows you confirm, and check every figure against the readings you confirm are actually received.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which meters, sites and reading workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing meter records, reading examples or site lists you provide, with no meter passwords sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how readings are received, checked, stored, reported and corrected under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how meter and customer information is protected, whose permission each reading type needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, missing readings or wrong figures must be noticed, who is told, and how a figure is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules first: Confirm the scope, content, rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed scope and materials and report what can and cannot be done faithfully, before building anything.",
+        "3. Design before building, only as confirmed: Design the confirmed experience and rules on paper first, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build the confirmed work away from live use first, using only the materials you confirmed may be used.",
+        "5. Rule and content checks, only as confirmed: Check every confirmed rule and item, including wrong, missing and forbidden cases, and explain every difference from what you confirm.",
+        "6. Safety and fairness checks, only as confirmed: Check the confirmed safety and fairness rules with the confirmed people, including stopping and undoing, and fix anything that fails.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the work, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The platform can only use the readings you confirm are received, so consumption nobody recorded, meter accuracy and savings cannot be promised by software, and a missing reading can still change a figure until it is added. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/ISP Billing (?:& )?Customer Portal service/i.test(r) || /isp billing/i.test(String(question || "")) || /^ISP Billing & Customer Portal$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the ISP Billing & Customer Portal service, where we build only the customer, plan, billing and support workflows you confirm, and check every bill against the plan rules you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which customers, plans and billing workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing customer, plan or example bill records you provide, with no customer passwords sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how customers are registered, plans are assigned, bills are produced and payments are recorded under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how customer information is protected, how customers are treated fairly, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, wrong bills or missed payments must be noticed, who is told, and how a bill is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules first: Confirm the scope, content, rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed scope and materials and report what can and cannot be done faithfully, before building anything.",
+        "3. Design before building, only as confirmed: Design the confirmed experience and rules on paper first, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build the confirmed work away from live use first, using only the materials you confirmed may be used.",
+        "5. Rule and content checks, only as confirmed: Check every confirmed rule and item, including wrong, missing and forbidden cases, and explain every difference from what you confirm.",
+        "6. Safety and fairness checks, only as confirmed: Check the confirmed safety and fairness rules with the confirmed people, including stopping and undoing, and fix anything that fails.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the work, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The portal can only bill from the plans and records you confirm, so payment by every customer and the accuracy of records nobody provided cannot be promised by software, and a wrong plan record can still produce a wrong bill until it is corrected. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Network Monitoring System service/i.test(r) || /network monitoring system/i.test(String(question || "")) || /^Network Monitoring System$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Network Monitoring System service, where we build only the device, link, alert and report workflows you confirm, and check every status against the sources you confirm actually report it.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which devices, links and monitoring workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing device lists, network records or example alerts you provide, with no device passwords sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how status is collected, alerts are raised, incidents are tracked and reports are produced under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how network information is protected, whose permission each device needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, silent devices or wrong statuses must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules first: Confirm the scope, content, rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed scope and materials and report what can and cannot be done faithfully, before building anything.",
+        "3. Design before building, only as confirmed: Design the confirmed experience and rules on paper first, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build the confirmed work away from live use first, using only the materials you confirmed may be used.",
+        "5. Rule and content checks, only as confirmed: Check every confirmed rule and item, including wrong, missing and forbidden cases, and explain every difference from what you confirm.",
+        "6. Safety and fairness checks, only as confirmed: Check the confirmed safety and fairness rules with the confirmed people, including stopping and undoing, and fix anything that fails.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the work, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only report the status your confirmed sources provide, so the cause of an outage, repair time and the state of a device nobody connected cannot be promised by software, and a silent source can still hide a fault until it reports again. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Hotspot (?:& )?Voucher Management service/i.test(r) || /hotspot (?:&|and)? ?voucher/i.test(String(question || "")) || /^Hotspot & Voucher Management$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Hotspot & Voucher Management service, where we build only the voucher, session, sales and report workflows you confirm, and check every voucher against the rules you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which venues, voucher types and sales workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing voucher, venue or example sales records you provide, with no hotspot passwords sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how vouchers are created, sold, redeemed, expired and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how customer information is protected, how buyers are treated fairly, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, reused vouchers or wrong sessions must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules first: Confirm the scope, content, rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed scope and materials and report what can and cannot be done faithfully, before building anything.",
+        "3. Design before building, only as confirmed: Design the confirmed experience and rules on paper first, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build the confirmed work away from live use first, using only the materials you confirmed may be used.",
+        "5. Rule and content checks, only as confirmed: Check every confirmed rule and item, including wrong, missing and forbidden cases, and explain every difference from what you confirm.",
+        "6. Safety and fairness checks, only as confirmed: Check the confirmed safety and fairness rules with the confirmed people, including stopping and undoing, and fix anything that fails.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the work, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only manage the vouchers and sessions you confirm, so connection quality, venue coverage and sales cannot be promised by software, and a voucher shared outside your confirmed rules can still be misused until it is stopped. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/API Platform (?:& )?Developer Portal service/i.test(r) || /api platform (?:&|and)? ?developer portal/i.test(String(question || "")) || /^API Platform & Developer Portal$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the API Platform & Developer Portal service, where we build only the documentation, access, usage and support workflows you confirm, and check them with the developers you confirm before regular use.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which interfaces, developers and portal workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing interface descriptions, guides or example usage records you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how developers are registered, access is approved, usage is recorded and changes are announced under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how developer information is protected, whose approval each access level needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, wrong usage figures or broken examples must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Scope and rules first: Confirm the scope, content, rules, safety rules and acceptance rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current-state review, only as confirmed: Examine only the confirmed scope and materials and report what can and cannot be done faithfully, before building anything.",
+        "3. Design before building, only as confirmed: Design the confirmed experience and rules on paper first, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Build in a test setup, only as confirmed: Build the confirmed work away from live use first, using only the materials you confirmed may be used.",
+        "5. Rule and content checks, only as confirmed: Check every confirmed rule and item, including wrong, missing and forbidden cases, and explain every difference from what you confirm.",
+        "6. Safety and fairness checks, only as confirmed: Check the confirmed safety and fairness rules with the confirmed people, including stopping and undoing, and fix anything that fails.",
+        "7. Access, undo and safety checks: Check that only confirmed people can change the work, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The portal can only present the interfaces and records you confirm, so another system working correctly, developer adoption and usage nobody recorded cannot be promised by software, and an undocumented change can still break an integration until it is announced. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
 ].join("\n");
     }
     return r;
