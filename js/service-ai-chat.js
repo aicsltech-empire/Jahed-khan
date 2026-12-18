@@ -1,4 +1,4 @@
-/* AICSL V355 (Batch 13 audit 2026-12-18: 10 developer/semiconductor/agritech services PARTIAL - wrong intro names, Steps not Build steps, assumed tools/sensors/thresholds, generic Limits. Canonical flows with service-specific steps; exact panel titles; cache-bust v355. Not live until pushed+propagated+verified.) */
+/* AICSL V356 (Batch 14 audit 2026-12-19: 10 agritech/proptech/retailtech/media services PARTIAL - missing or wrong intros, Steps not Build steps, assumed tools/thresholds/roles, generic Limits, three wrong-service POS answers. Canonical flows with service-specific steps; exact panel titles; cache-bust v356. Not live until pushed+propagated+verified.) */
 /* AICSL V342 (Batch 5 audit 2026-12-18: 10 games/blockchain services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, generic Limits, intro mangling; VR simulated wording polish. Combined canonical flows on V341 bundle; exact panel titles; cache-bust v342. Not live until pushed+propagated+verified.) */
 /* AICSL V341 (Batch 4 audit 2026-12-18: 10 IoT/spatial services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V340 bundle; exact panel titles; cache-bust v341. Not live until pushed+propagated+verified.) */
 /* AICSL V340 (Batch 3 audit 2026-12-17: 10 robotics/IoT services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V339 bundle; exact panel titles; cache-bust v340. Not live until pushed+propagated+verified.) */
@@ -276,7 +276,17 @@
       "semiconductor-hardware-component-inventory-management": "Component Inventory Management",
       "agritech-smart-farm-monitoring": "Smart Farm Monitoring",
       "agritech-fish-pond-management-system": "Fish Pond Management System",
-      "agritech-crop-advisory-weather-alerts": "Crop Advisory & Weather Alerts"
+      "agritech-crop-advisory-weather-alerts": "Crop Advisory & Weather Alerts",
+      "agritech-food-supply-chain-tracking": "Food Supply Chain Tracking",
+      "proptech-property-listing-rental-platform": "Property Listing & Rental Platform",
+      "proptech-construction-project-management": "Construction Project Management",
+      "proptech-building-maintenance-system": "Building Maintenance System",
+      "proptech-land-plot-management": "Land & Plot Management",
+      "retailtech-retail-pos-inventory-system": "Retail POS & Inventory System",
+      "retailtech-wholesale-order-management": "Wholesale Order Management",
+      "retailtech-loyalty-campaign-platform": "Loyalty & Campaign Platform",
+      "retailtech-price-comparison-platform": "Price Comparison Platform",
+      "media-entertainment-video-streaming-platform": "Video Streaming Platform"
     };
     if (slug324 && exact339[slug324]) return exact339[slug324];
     if (slug324) {
@@ -578,6 +588,133 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V356: batch badReply - 10 Batch 14 services from
+       the 2026-12-19 Batch 14 audit, wrong Inputs/step
+       counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning,
+       generic authorised-access wording, assumed
+       tools, thresholds, roles or scope, or a
+       wrong-service answer. */
+    if ((/Food Supply Chain Tracking service/i.test(r) || /food supply chain/i.test(String(question || "")) || /^Food Supply Chain Tracking$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Agritech Food Supply|soil moisture|drones|7-day average/i.test(r))) return true;
+    if ((/Property Listing (?:& )? Rental Platform service/i.test(r) || /property listing (?:&|and)? ?rental/i.test(String(question || "")) || /^Property Listing & Rental Platform$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Proptech Property Listing|Stripe|PayPal|sensors|calibration/i.test(r))) return true;
+    if ((/Construction Project Management service/i.test(r) || /construction project management/i.test(String(question || "")) || /^Construction Project Management$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Proptech Construction|GPS tracking, sensors, cameras|CAD drawings|Site Engineer/i.test(r))) return true;
+    if ((/Building Maintenance System service/i.test(r) || /building maintenance/i.test(String(question || "")) || /^Building Maintenance System$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Proptech Building Maintenance|BIM|25°C|60%|Owner, Manager, Technician/i.test(r))) return true;
+    if ((/Land (?:& )? Plot Management service/i.test(r) || /land (?:&|and)? ?plot/i.test(String(question || "")) || /^Land & Plot Management$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Proptech Land Plot|geofencing|Admin, Landowner, Buyer/i.test(r))) return true;
+    if ((/Retail POS (?:& )? Inventory System service/i.test(r) || /retail pos (?:&|and)? ?inventory/i.test(String(question || "")) || /^Retail POS & Inventory System$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Restaurant \/ Retail POS|table and kitchen|kitchen stations/i.test(r))) return true;
+    if ((/Wholesale Order Management service/i.test(r) || /wholesale order/i.test(String(question || "")) || /^Wholesale Order Management$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Retailtech Wholesale|barcode scanners|supplier APIs|within 3 days/i.test(r))) return true;
+    if ((/Loyalty (?:& )? Campaign Platform service/i.test(r) || /loyalty (?:&|and)? ?campaign/i.test(String(question || "")) || /^Loyalty & Campaign Platform$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Restaurant \/ Retail POS|table and kitchen|kitchen stations|Retailtech Loyalty/i.test(r))) return true;
+    if ((/Price Comparison Platform service/i.test(r) || /price comparison/i.test(String(question || "")) || /^Price Comparison Platform$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Restaurant \/ Retail POS|table and kitchen|kitchen stations|Retailtech Price/i.test(r))) return true;
+    if ((/Video Streaming Platform service/i.test(r) || /video streaming/i.test(String(question || "")) || /^Video Streaming Platform$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Media Entertainment Video|MP4, AVI, MOV|smart TVs|admin, moderator, viewer/i.test(r))) return true;
     /* V355: batch badReply - 10 Batch 13 services from
        the 2026-12-18 Batch 13 audit, wrong Inputs/step
        counts, missing Build steps heading, written
@@ -10789,6 +10926,292 @@
         "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
         "",
         "Limits: The service can only alert from the sources and rules you confirm, so weather itself, crop yield and advice for a field nobody described cannot be promised by software, and a wrong source reading can still raise a wrong alert until it is corrected. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    /* V356: canonical Batch 14 flows for generic
+       questions (batch audit defects above). Scope,
+       safety, people and acceptance are confirmed
+       first; nothing about tools, thresholds, roles,
+       laws or scope is assumed, and responsibility
+       stays with the people the client confirms. */
+    if ((/Food Supply Chain Tracking service/i.test(r) || /food supply chain/i.test(String(question || "")) || /^Food Supply Chain Tracking$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Food Supply Chain Tracking service, where we track only the food lots, shipment transfers and reports you confirm, and check every record against the sources you confirm actually report it.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which food lots, places, transfers and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing lot lists, transfer examples or example reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how a lot is recorded, handed over, checked and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how supplier and buyer information is protected, whose approval each record needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what missing transfers, wrong lots or broken records must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Lot and transfer scope: Confirm which food lots, places, transfers and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed lot lists and transfer examples and report what is covered and what is missing, before building anything.",
+        "3. Tracking and report design and sign-off: Design how lots are recorded, handed over, checked and reported, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Lot build in a test setup: Build how lots are recorded, handed over, checked and reported away from live use first, using only the materials you confirmed.",
+        "5. Lot tracking and transfer checks: Check that lot tracking and transfer works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. A missing transfer or wrong lot checks: Check that a missing transfer or wrong lot is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can record or change each lot and transfer and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only show the transfers your confirmed sources record, so the condition of food nobody recorded and the cause of a loss cannot be promised by software, and a missing transfer can still hide a gap until it is recorded. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Property Listing (?:& )? Rental Platform service/i.test(r) || /property listing (?:&|and)? ?rental/i.test(String(question || "")) || /^Property Listing & Rental Platform$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Property Listing & Rental Platform service, where we build only the listing, enquiry and rental workflows you confirm, and publish only the property details the owner you confirm has approved.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which properties, listings, enquiries and rental workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing listing examples, property details or example enquiries you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how a listing is created, approved, published, enquired about and taken down under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how owner and enquirer information is protected, whose approval each listing needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what wrong listings, missed enquiries or stale rentals must be noticed, who is told, and how a listing is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Listing and rental scope: Confirm which properties, listings, enquiries and rental workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed listing examples and property details and report what is covered and what is missing, before building anything.",
+        "3. Listing and enquiry design and sign-off: Design how listings are approved, published, enquired about and taken down, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Listing build in a test setup: Build how listings are approved, published, enquired about and taken down away from live use first, using only the materials you confirmed.",
+        "5. Listing, enquiry and rental checks: Check that listing, enquiry and rental works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. A wrong listing or missed enquiry checks: Check that a wrong listing or missed enquiry is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can publish, change or take down each listing and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The platform can only publish the listings and details you confirm, so a property being available, its condition and any agreement between owner and renter cannot be promised by software, and a stale listing can still mislead until it is corrected. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Construction Project Management service/i.test(r) || /construction project management/i.test(String(question || "")) || /^Construction Project Management$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Construction Project Management service, where we build only the project, task, progress and report workflows you confirm, and check every progress record against the evidence you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which projects, tasks, progress records and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing project lists, task examples or example progress reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how a task is planned, assigned, reported, checked and closed under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how project and worker information is protected, whose approval each change needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what delayed tasks, wrong progress or missing reports must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Project and task scope: Confirm which projects, tasks, progress records and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed project lists and task examples and report what is covered and what is missing, before building anything.",
+        "3. Task and progress design and sign-off: Design how tasks are planned, assigned, reported, checked and closed, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Project build in a test setup: Build how tasks are planned, assigned, reported, checked and closed away from live use first, using only the materials you confirmed.",
+        "5. Task, progress and report checks: Check that task, progress and report works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. A delayed task or wrong progress record checks: Check that a delayed task or wrong progress record is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change each project, task or progress record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only show the progress your confirmed people record, so work on site, its quality and any completion date cannot be promised by software, and an unrecorded delay can still hide a problem until it is reported. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Building Maintenance System service/i.test(r) || /building maintenance/i.test(String(question || "")) || /^Building Maintenance System$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Building Maintenance System service, where we build only the request, job, schedule and report workflows you confirm, and check every job against the completion evidence you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which buildings, requests, jobs and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing request examples, job lists or example reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how a request is raised, approved, assigned, completed and checked under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how resident and worker information is protected, whose approval each job needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what urgent faults, missed jobs or wrong completions must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Request and job scope: Confirm which buildings, requests, jobs and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed request examples and job lists and report what is covered and what is missing, before building anything.",
+        "3. Request and job design and sign-off: Design how requests are raised, approved, assigned, completed and checked, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Request build in a test setup: Build how requests are raised, approved, assigned, completed and checked away from live use first, using only the materials you confirmed.",
+        "5. Request, job and completion checks: Check that request, job and completion works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. An urgent fault or missed job checks: Check that an urgent fault or missed job is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can raise, assign or close each maintenance job and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only manage the requests and jobs you confirm, so a fault being fixed, its cause and any repair time cannot be promised by software, and an unreported fault can still cause harm until somebody records it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Land (?:& )? Plot Management service/i.test(r) || /land (?:&|and)? ?plot/i.test(String(question || "")) || /^Land & Plot Management$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Land & Plot Management service, where we build only the plot, document, status and report workflows you confirm, and check every record against the documents you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which plots, documents, statuses and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing plot lists, document examples or example reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how a plot is recorded, checked, reserved, transferred and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how owner and buyer information is protected, whose approval each change needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what wrong boundaries, missing documents or disputed records must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Plot and document scope: Confirm which plots, documents, statuses and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed plot lists and document examples and report what is covered and what is missing, before building anything.",
+        "3. Plot and document design and sign-off: Design how plots are recorded, checked, reserved, transferred and reported, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Plot build in a test setup: Build how plots are recorded, checked, reserved, transferred and reported away from live use first, using only the materials you confirmed.",
+        "5. Plot, document and status checks: Check that plot, document and status works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. A missing document or disputed record checks: Check that a missing document or disputed record is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change each plot, document or status record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only manage the plot records and documents you confirm, so ownership, boundary truth and any official approval cannot be promised by software, and a wrong document can still mislead until the confirmed check catches it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Retail POS (?:& )? Inventory System service/i.test(r) || /retail pos (?:&|and)? ?inventory/i.test(String(question || "")) || /^Retail POS & Inventory System$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Retail POS & Inventory System service, where we build only the sale, stock, receipt and report workflows you confirm for your shop, and check every stock figure against the sales and stock records you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which products, sales, stock and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing product lists, price examples or example stock reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how a sale is recorded, paid for, receipted, stocked out and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how customer and sales information is protected, whose approval each price or stock change needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what wrong prices, missing stock or failed sales must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Sale and stock scope: Confirm which products, sales, stock and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed product lists and stock examples and report what is covered and what is missing, before building anything.",
+        "3. Sale and stock design and sign-off: Design how sales are recorded, receipted, stocked out and reported, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Sale build in a test setup: Build how sales are recorded, receipted, stocked out and reported away from live use first, using only the materials you confirmed.",
+        "5. Sale, receipt and stock checks: Check that sale, receipt and stock works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. A wrong price or missing stock record checks: Check that a wrong price or missing stock record is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change each price, sale or stock record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only record the sales and stock movements you confirm, so cash in hand, stock on the shelf and any payment provider result cannot be promised by software, and an unrecorded sale can still make stock wrong until it is counted. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Wholesale Order Management service/i.test(r) || /wholesale order/i.test(String(question || "")) || /^Wholesale Order Management$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Wholesale Order Management service, where we build only the order, stock, dispatch and payment-status workflows you confirm, and check every order against the prices and stock you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which buyers, orders, stock and dispatch workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing order examples, price lists or example dispatch records you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how an order is placed, confirmed, picked, dispatched and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how buyer and price information is protected, whose approval each order needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what wrong orders, short stock or missed dispatches must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Order and dispatch scope: Confirm which buyers, orders, stock and dispatch workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed order examples and price lists and report what is covered and what is missing, before building anything.",
+        "3. Order and dispatch design and sign-off: Design how orders are placed, confirmed, picked, dispatched and reported, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Order build in a test setup: Build how orders are placed, confirmed, picked, dispatched and reported away from live use first, using only the materials you confirmed.",
+        "5. Order, stock and dispatch checks: Check that order, stock and dispatch works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. A wrong order or short stock record checks: Check that a wrong order or short stock record is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can confirm, change or dispatch each order and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only manage the orders and stock you confirm, so goods arriving, a buyer paying and any delivery time cannot be promised by software, and a wrong stock record can still promise goods that are not there until it is counted. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Loyalty (?:& )? Campaign Platform service/i.test(r) || /loyalty (?:&|and)? ?campaign/i.test(String(question || "")) || /^Loyalty & Campaign Platform$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Loyalty & Campaign Platform service, where we build only the member, points, offer and campaign workflows you confirm, and check every points balance against the earning and spending rules you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which members, points, offers and campaign workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing member examples, offer examples or example campaign reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how points are earned, spent, expired and reported, and how a campaign is approved and sent, under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how member information is protected, whose approval each offer needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what wrong points, missed offers or failed campaigns must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Member and points scope: Confirm which members, points, offers and campaign workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed member and offer examples and report what is covered and what is missing, before building anything.",
+        "3. Points and campaign design and sign-off: Design how points are earned, spent and reported and campaigns are approved and sent, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Member build in a test setup: Build how points are earned, spent and reported and campaigns are approved and sent away from live use first, using only the materials you confirmed.",
+        "5. Points, offer and campaign checks: Check that points, offer and campaign works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. A wrong points balance or failed campaign checks: Check that a wrong points balance or failed campaign is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change each member, points or campaign record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The platform can only apply the points and offer rules you confirm, so members returning, sales rising and any message reaching a member cannot be promised by software, and a wrong points record can still disappoint a member until it is corrected. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Price Comparison Platform service/i.test(r) || /price comparison/i.test(String(question || "")) || /^Price Comparison Platform$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Price Comparison Platform service, where we build only the product, seller, price and report workflows you confirm, and check every compared price against the source and time you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which products, sellers, prices and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing product lists, seller examples or example price reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how a price is collected, checked, compared, shown and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how seller and visitor information is protected, whose approval each source needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what stale prices, wrong matches or missing sellers must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Product and seller scope: Confirm which products, sellers, prices and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed product lists and seller examples and report what is covered and what is missing, before building anything.",
+        "3. Price and comparison design and sign-off: Design how prices are collected, checked, compared, shown and reported, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Product build in a test setup: Build how prices are collected, checked, compared, shown and reported away from live use first, using only the materials you confirmed.",
+        "5. Price, match and comparison checks: Check that price, match and comparison works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. A stale price or wrong product match checks: Check that a stale price or wrong product match is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change each product, seller or price record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The platform can only compare the prices your confirmed sources report, so a seller honouring a price, stock being available and the cheapest true cost cannot be promised by software, and a stale price can still mislead until its source updates. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Video Streaming Platform service/i.test(r) || /video streaming/i.test(String(question || "")) || /^Video Streaming Platform$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Video Streaming Platform service, where we build only the catalogue, playback, access and report workflows you confirm, and publish only the videos the owner you confirm has approved.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which videos, catalogue, playback and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing video lists, catalogue examples or example viewing reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how a video is added, approved, published, played and taken down under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how viewer information is protected, whose approval each video needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what failed playback, wrong videos or missed takedowns must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Catalogue and playback scope: Confirm which videos, catalogue, playback and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed video lists and catalogue examples and report what is covered and what is missing, before building anything.",
+        "3. Catalogue and playback design and sign-off: Design how videos are added, approved, published, played and taken down, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Catalogue build in a test setup: Build how videos are added, approved, published, played and taken down away from live use first, using only the materials you confirmed.",
+        "5. Catalogue, playback and access checks: Check that catalogue, playback and access works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. A failed playback or wrong published video checks: Check that a failed playback or wrong published video is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can publish, change or take down each video and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The platform can only publish and play the videos you confirm, so viewing quality on every connection, audience size and any right to show a video cannot be promised by software, and an unapproved video must stay unpublished until the confirmed owner approves it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
 ].join("\n");
     }
     return r;
