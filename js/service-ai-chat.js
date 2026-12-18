@@ -1,4 +1,4 @@
-/* AICSL V344 (Batch 5+6 retest 2026-12-18 on live V343: Batch 4 complete 10/10, Batch 5 6/10, Batch 6 4/10; 10 PARTIAL all duplicated Input clause / practise noun / intro title mismatch. Whole-class fix on V343 bundle; cache-bust v344. Not live until pushed+propagated+verified.) */
+/* AICSL V345 (Batch 5+6 retest 2026-12-18 on live V344: Batch 5 1/4, Batch 6 5/6; 4 PARTIAL duplicated-clause variants / practise noun / Game UI/UX trigger spacing. Whole-class fix on V344 bundle; cache-bust v345. Not live until pushed+propagated+verified.) */
 /* AICSL V342 (Batch 5 audit 2026-12-18: 10 games/blockchain services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, generic Limits, intro mangling; VR simulated wording polish. Combined canonical flows on V341 bundle; exact panel titles; cache-bust v342. Not live until pushed+propagated+verified.) */
 /* AICSL V341 (Batch 4 audit 2026-12-18: 10 IoT/spatial services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V340 bundle; exact panel titles; cache-bust v341. Not live until pushed+propagated+verified.) */
 /* AICSL V340 (Batch 3 audit 2026-12-17: 10 robotics/IoT services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V339 bundle; exact panel titles; cache-bust v340. Not live until pushed+propagated+verified.) */
@@ -406,6 +406,10 @@
     if (/whose permission covers their use, who owns them, and whose permission covers their use/i.test(r)) return true;
     if (/what is out of scope, who owns it and may authorise changes, and what is out of scope/i.test(r)) return true;
     if (/virtual practise\b/i.test(r)) return true;
+    /* V345: duplicated ownership/permission variants + practise noun + game trigger. */
+    if (/who owns them, and who owns them/i.test(r)) return true;
+    if (/whose permission covers[^.]*whose permission covers/i.test(r)) return true;
+    if (/\b(?:a|the) practise (?:experience|situation)\b/i.test(r)) return true;
     if (unrelatedLimit(r, question)) return true;
     /* V229: raw unavailable/rate-limit fallback must not carry generic
        specifics or omit quotation-only/delivery-lock (live V228). */
@@ -694,7 +698,7 @@
          !/never send passwords, API keys or one-time codes/i.test(r) ||
          /your authorised access and data/i.test(r) ||
          /Godot|Phaser|physics engine|AI\/ML|sensors|gaming consoles/i.test(r))) return true;
-    if ((/Game UI (?:\/ )?UX service/i.test(r) || /game ui|game ux/i.test(String(question || "")) || /^Game UI \/ UX$/i.test(String(service || "").trim())) &&
+    if ((/Game UI (?:\/ )?UX service/i.test(r) || /game ui|game ux/i.test(String(question || "")) || /^Game UI\s*\/\s*UX$/i.test(String(service || "").trim())) &&
         /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
         (((r.match(/^- /gm) || []).length !== 8) ||
          ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
@@ -7592,12 +7596,12 @@
     if ((/Interactive Simulation (?:\/ )?Serious Game service/i.test(r) || /serious game|interactive simulation/i.test(String(question || "")) || /^Interactive Simulation \/ Serious Game$/i.test(String(service || "").trim())) &&
         /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
       r = [
-        "What we will build for you is the Interactive Simulation / Serious Game service, where we build a practise experience for only the situation, decisions and learning goals you confirm, and check it teaches the right lesson.",
+        "What we will build for you is the Interactive Simulation / Serious Game service, where we build a practice experience for only the situation, decisions and learning goals you confirm, and check it teaches the right lesson.",
         "",
         "Inputs:",
         "- The scope you confirm: which situation is included, what decisions a learner practises, and what learning goal must be met, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
         "- The content and materials you confirm: which scenarios, text, images or records you provide, and whose expert review confirms they are correct, who owns them, and whose permission covers their use, with no material assumed for you",
-        "- The rules you confirm: how the practise situation responds to each decision, how success and failure are judged, and which devices it must run on, with no rule, threshold or schedule assumed for you",
+        "- The rules you confirm: how the practice situation responds to each decision, how success and failure are judged, and which devices it must run on, with no rule, threshold or schedule assumed for you",
         "- The safety and fairness rules you confirm: what must never be practised in a virtual setting, how a learner stops immediately, and who supervises first use, with no rule assumed for you",
         "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
         "- The fault rules you confirm: what faults or wrong feedback must be noticed, who is told, and how a learner recovers from a stuck state, with no threshold assumed for you",
@@ -7617,7 +7621,7 @@
         "Limits: The experience can only practise the situation and rules you confirm, so real-world competence cannot be promised from virtual practice alone, and a situation nobody confirmed can still behave differently in real life. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
 ].join("\n");
     }
-    if ((/Game UI (?:\/ )?UX service/i.test(r) || /game ui|game ux/i.test(String(question || "")) || /^Game UI \/ UX$/i.test(String(service || "").trim())) &&
+    if ((/Game UI (?:\/ )?UX service/i.test(r) || /game ui|game ux/i.test(String(question || "")) || /^Game UI\s*\/\s*UX$/i.test(String(service || "").trim())) &&
         /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
       r = [
         "What we will build for you is the Game UI/UX service, where we design only the screens, controls and player journeys you confirm, and check real players can use them without confusion.",
@@ -7736,7 +7740,7 @@
         "",
         "Inputs:",
         "- The scope you confirm: which collectibles are included, what a buyer receives, and what must never be promised about value, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
-        "- The content and materials you confirm: which artwork, media or text you provide, who owns them, and who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The content and materials you confirm: which artwork, media or text you provide, who owns them, and whose permission covers their use, with no material assumed for you",
         "- The rules you confirm: how collectibles are issued, transferred and shown, how many exist, and what happens if a buyer loses access, with no rule, threshold or schedule assumed for you",
         "- The safety and fairness rules you confirm: how buyers are protected from misleading claims, how ownership records are checked, and what must never be sold, with no rule assumed for you",
         "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
@@ -8021,7 +8025,7 @@
         "",
         "Inputs:",
         "- The scope you confirm: which podcast or audio work is included, what each episode must contain, and where it will be published, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
-        "- The content and materials you confirm: which recordings, scripts, music or references you provide, and whose permission covers every voice and track used, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The content and materials you confirm: which recordings, scripts, music or references you provide, who owns them, and whose permission covers every voice and track used, with no material assumed for you",
         "- The rules you confirm: how episodes are recorded, edited, described and published, what formats you confirm, and how quality is judged, with no rule, threshold or schedule assumed for you",
         "- The safety and fairness rules you confirm: how voices are used only with consent, what must never be imitated or published, and how mistakes are corrected or withdrawn, with no rule assumed for you",
         "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
