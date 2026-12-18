@@ -1,4 +1,4 @@
-/* AICSL V358 (Batch 16 audit 2026-12-19: 10 biotech/manufacturing/smart-city/research services PARTIAL - missing or wrong intros, Steps not Build steps, assumed tools/thresholds/roles, generic Limits, quality inspection as Computer Vision. Canonical flows with service-specific steps; exact panel titles; cache-bust v358. Not live until pushed+propagated+verified.) */
+/* AICSL V359 (Batch 17 audit 2026-12-19: 10 research/marketing/brand services PARTIAL - prefixed or missing intros, Inputs/steps not 8/8, Steps not Build steps, assumed tools/thresholds/roles, generic Limits. Canonical flows with service-specific steps; exact panel titles; cache-bust v359. Not live until pushed+propagated+verified.) */
 /* AICSL V342 (Batch 5 audit 2026-12-18: 10 games/blockchain services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, generic Limits, intro mangling; VR simulated wording polish. Combined canonical flows on V341 bundle; exact panel titles; cache-bust v342. Not live until pushed+propagated+verified.) */
 /* AICSL V341 (Batch 4 audit 2026-12-18: 10 IoT/spatial services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V340 bundle; exact panel titles; cache-bust v341. Not live until pushed+propagated+verified.) */
 /* AICSL V340 (Batch 3 audit 2026-12-17: 10 robotics/IoT services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V339 bundle; exact panel titles; cache-bust v340. Not live until pushed+propagated+verified.) */
@@ -306,7 +306,17 @@
       "smart-city-traffic-monitoring-system": "Traffic Monitoring System",
       "smart-city-waste-collection-management": "Waste Collection Management",
       "smart-city-street-lighting-control-system": "Street Lighting Control System",
-      "research-innovation-research-project-platform": "Research Project Platform"
+      "research-innovation-research-project-platform": "Research Project Platform",
+      "research-innovation-experiment-data-management": "Experiment Data Management",
+      "research-innovation-quantum-readiness-education": "Quantum Readiness Education",
+      "research-innovation-innovation-lab-management": "Innovation Lab Management",
+      "digital-marketing-seo-content-growth-system": "SEO & Content Growth System",
+      "digital-marketing-social-media-management": "Social Media Management",
+      "digital-marketing-ads-campaign-dashboard": "Ads Campaign Dashboard",
+      "digital-marketing-whatsapp-business-automation": "WhatsApp Business Automation",
+      "brand-content-brand-identity-design": "Brand Identity Design",
+      "brand-content-content-production-system": "Content Production System",
+      "brand-content-multilingual-localisation": "Multilingual Localisation"
     };
     if (slug324 && exact339[slug324]) return exact339[slug324];
     if (slug324) {
@@ -500,6 +510,16 @@
   }
   function badReply(reply, question, service) {
     var r = String(reply || "").trim();
+    /* V359: canonical Batch 17 generic answers (exact intro,
+       8 conditional Inputs, 8 Build steps, sign-off, lock,
+       never-send) are not bad; legacy facet rules below still
+       apply to facet questions, which the trig guard excludes. */
+    if (/What we will build for you is the (?:Experiment Data Management|Quantum Readiness Education|Innovation Lab Management|SEO & Content Growth System|Social Media Management|Ads Campaign Dashboard|WhatsApp Business Automation|Brand Identity Design|Content Production System|Multilingual Localisation) service/i.test(r) &&
+        ((r.match(/^- /gm) || []).length === 8) &&
+        ((r.match(/^\d+[.)]\s+/gm) || []).length === 8) &&
+        /^Build steps:$/m.test(r) && /written sign-off/i.test(r) &&
+        /owner confirms payment and releases it/i.test(r) &&
+        !/covering|cover:|glossary|content calendar|idea intake|learner levels|platform connections/i.test(String(question || ""))) return false;
     /* V314: panel service name seeds canonical guards when the raw reply omits it. */
     if (service && /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) && r.toLowerCase().indexOf(String(service).toLowerCase()) < 0) r = service + " service. " + r;
     /* V344: duplicated Input clause + practise-as-noun (Batch 5+6 retest). */
@@ -608,6 +628,133 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V359: batch badReply - 10 Batch 17 services from
+       the 2026-12-19 Batch 17 audit, wrong Inputs/step
+       counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning,
+       generic authorised-access wording, assumed
+       tools, thresholds, roles or scope, or a
+       wrong-service answer. */
+    if (((/Experiment Data Management service/i.test(r) || /experiment data management/i.test(String(question || "")) || /^Experiment Data Management$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Research Innovation Experiment|researcher, analyst|sensors and devices/i.test(r))) return true;
+    if (((/Quantum Readiness Education service/i.test(r) || /quantum readiness education/i.test(String(question || "")) || /^Quantum Readiness Education$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Research Innovation Quantum|simulators|certification rules/i.test(r))) return true;
+    if (((/Innovation Lab Management service/i.test(r) || /innovation lab management/i.test(String(question || "")) || /^Innovation Lab Management$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Research Innovation Innovation|rooms and equipment|intellectual property rules/i.test(r))) return true;
+    if (((/SEO (?:& )? Content Growth System service/i.test(r) || /seo (?:&|and)? ?content growth/i.test(String(question || "")) || /^SEO & Content Growth System$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Digital Marketing SEO|500 visitors|six-month/i.test(r))) return true;
+    if (((/Social Media Management service/i.test(r) || /social media management/i.test(String(question || "")) || /^Social Media Management$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Digital Marketing Social|posting schedule assumed/i.test(r))) return true;
+    if (((/Ads Campaign Dashboard service/i.test(r) || /ads campaign dashboard/i.test(String(question || "")) || /^Ads Campaign Dashboard$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Digital Marketing Ads|attribution window assumed/i.test(r))) return true;
+    if (((/WhatsApp Business Automation service/i.test(r) || /whatsapp business automation/i.test(String(question || "")) || /^WhatsApp Business Automation$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Digital Marketing Whatsapp|chatbot flows assumed/i.test(r))) return true;
+    if (((/Brand Identity Design service/i.test(r) || /brand identity design/i.test(String(question || "")) || /^Brand Identity Design$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Brand Content Brand|existing website and social/i.test(r))) return true;
+    if (((/Content Production System service/i.test(r) || /content production system/i.test(String(question || "")) || /^Content Production System$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Brand Content Content|editorial roles assumed/i.test(r))) return true;
+    if (((/Multilingual Localisation service/i.test(r) || /multilingual localisation/i.test(String(question || "")) || /^Multilingual Localisation$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Brand Content Multilingual|native reviewer assumed|CMS publishing assumed/i.test(r))) return true;
     /* V358: batch badReply - 10 Batch 16 services from
        the 2026-12-19 Batch 16 audit, wrong Inputs/step
        counts, missing Build steps heading, written
@@ -12058,6 +12205,292 @@
         "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, launch with ongoing support, and release only after your written sign-off.",
         "",
         "Limits: The platform can only track the projects and rules you confirm, so research succeeding, funding being granted and any official acceptance cannot be promised by software, and a wrong milestone record can still hide delay until it is corrected. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    /* V359: canonical Batch 17 flows for generic
+       questions (batch audit defects above). Scope,
+       safety, people and acceptance are confirmed
+       first; nothing about tools, thresholds, roles,
+       laws or scope is assumed, and responsibility
+       stays with the people the client confirms. */
+    if (((/Experiment Data Management service/i.test(r) || /experiment data management/i.test(String(question || "")) || /^Experiment Data Management$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Experiment Data Management service, where we build only the experiment, measurement, result and report workflows you confirm, and check every record against the source and owner you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which experiments, measurements, results and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing experiment examples, measurement lists or example reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how an experiment is recorded, checked, reported and closed under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how experiment and owner information is protected, whose approval each share needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what missing measurements, wrong results or unauthorised shares must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Experiment and measurement scope: Confirm which experiments, measurements, results and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed experiment examples and measurement lists and report what is covered and what is missing, before building anything.",
+        "3. Experiment and result design and sign-off: Design how experiments are recorded, checked, reported and closed, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Experiment build in a test setup: Build how experiments are recorded, checked, reported and closed away from live use first, using only the materials you confirmed.",
+        "5. Experiment, measurement and result checks: Check that experiment, measurement and result works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. A missing measurement or wrong result checks: Check that a missing measurement or wrong result is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can add, share or close each experiment record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, launch with ongoing support, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only manage the records and rules you confirm, so an experiment being correct, a result nobody checked and any official acceptance cannot be promised by software, and a wrong measurement can still mislead until the confirmed owner corrects it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if (((/Quantum Readiness Education service/i.test(r) || /quantum readiness education/i.test(String(question || "")) || /^Quantum Readiness Education$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Quantum Readiness Education service, where we build only the lesson, practice, assessment and report workflows you confirm, and judge progress only under the rules you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which lessons, practice activities, assessments and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing lesson examples, topic lists or example reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how a learner starts, practises, is assessed and is reported on under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how learner information is protected, whose approval each result needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what stalled progress, wrong results or missing lessons must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Lesson and assessment scope: Confirm which lessons, practice activities, assessments and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed lesson examples and topic lists and report what is covered and what is missing, before building anything.",
+        "3. Lesson and practice design and sign-off: Design how learners start, practise, are assessed and are reported on, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Lesson build in a test setup: Build how learners start, practise, are assessed and are reported on away from live use first, using only the materials you confirmed.",
+        "5. Lesson, practice and assessment checks: Check that lesson, practice and assessment works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. Stalled progress or a wrong result checks: Check that stalled progress or a wrong result is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change each lesson, assessment or result record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, launch with ongoing support, and release only after your written sign-off.",
+        "",
+        "Limits: The programme can only teach the material and rules you confirm, so a learner mastering a topic, any job outcome and any official recognition cannot be promised by software, and a wrong assessment can still mislead until the confirmed reviewer corrects it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if (((/Innovation Lab Management service/i.test(r) || /innovation lab management/i.test(String(question || "")) || /^Innovation Lab Management$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Innovation Lab Management service, where we build only the idea, booking, project and report workflows you confirm, and approve a stage only under the rules you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which ideas, bookings, projects and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing idea examples, booking lists or example reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how an idea is received, reviewed, booked in, tracked and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how idea and owner information is protected, whose approval each stage needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what overdue reviews, double bookings or missing reports must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Idea and booking scope: Confirm which ideas, bookings, projects and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed idea examples and booking lists and report what is covered and what is missing, before building anything.",
+        "3. Idea and booking design and sign-off: Design how ideas are received, reviewed, booked in, tracked and reported, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Idea build in a test setup: Build how ideas are received, reviewed, booked in, tracked and reported away from live use first, using only the materials you confirmed.",
+        "5. Idea, booking and project checks: Check that idea, booking and project works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. An overdue review or double booking checks: Check that an overdue review or double booking is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change or approve each idea, booking or project record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, launch with ongoing support, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only manage the bookings and rules you confirm, so an idea succeeding, space being free and any official acceptance cannot be promised by software, and a wrong booking record can still cause a clash until it is corrected. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if (((/SEO (?:& )? Content Growth System service/i.test(r) || /seo (?:&|and)? ?content growth/i.test(String(question || "")) || /^SEO & Content Growth System$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the SEO & Content Growth System service, where we build only the topic, page, content and report workflows you confirm, and judge progress only from the sources you confirm actually report it.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which topics, pages, content items and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing page examples, topic lists or example reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how content is planned, reviewed, published, checked and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how business and visitor information is protected, whose approval each publication needs, and what must never be published or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what falling visibility, wrong figures or overdue content must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Topic and content scope: Confirm which topics, pages, content items and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed page examples and topic lists and report what is covered and what is missing, before building anything.",
+        "3. Topic and page design and sign-off: Design how content is planned, reviewed, published, checked and reported, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Topic build in a test setup: Build how content is planned, reviewed, published, checked and reported away from live use first, using only the materials you confirmed.",
+        "5. Content, publication and report checks: Check that content, publication and report works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. Falling visibility or a wrong figure checks: Check that falling visibility or a wrong figure is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change or publish each topic, page or content record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, launch with ongoing support, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only work on the content and rules you confirm, so search position, visitor numbers and sales cannot be promised by software, and a wrong figure can still mislead until the confirmed source corrects it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if (((/Social Media Management service/i.test(r) || /social media management/i.test(String(question || "")) || /^Social Media Management$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Social Media Management service, where we build only the post, approval, reply and report workflows you confirm, and publish nothing without the approval you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which accounts, posts, replies and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing post examples, account lists or example reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how a post is drafted, approved, published, replied to and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how account and audience information is protected, whose approval each post needs, and what must never be published or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what missed posts, wrong replies or unauthorised publications must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Account and post scope: Confirm which accounts, posts, replies and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed post examples and account lists and report what is covered and what is missing, before building anything.",
+        "3. Post and approval design and sign-off: Design how posts are drafted, approved, published, replied to and reported, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Account build in a test setup: Build how posts are drafted, approved, published, replied to and reported away from live use first, using only the materials you confirmed.",
+        "5. Post, approval and reply checks: Check that post, approval and reply works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. A missed post or wrong reply checks: Check that a missed post or wrong reply is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change, approve or publish each post or reply record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, launch with ongoing support, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only manage the posts and rules you confirm, so audience growth, sales and any platform decision cannot be promised by software, and a wrong post can still be seen until the confirmed owner removes or corrects it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if (((/Ads Campaign Dashboard service/i.test(r) || /ads campaign dashboard/i.test(String(question || "")) || /^Ads Campaign Dashboard$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Ads Campaign Dashboard service, where we build only the campaign, spend, result and report workflows you confirm, and check every figure against the sources you confirm actually report it.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which campaigns, spend records, results and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing campaign examples, spend lists or example reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how figures are received, checked, shown, alerted on and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how business and customer information is protected, whose approval each change needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what silent campaigns, wrong spend figures or missed results must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Campaign and spend scope: Confirm which campaigns, spend records, results and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed campaign examples and spend lists and report what is covered and what is missing, before building anything.",
+        "3. Campaign and result design and sign-off: Design how figures are received, checked, shown, alerted on and reported, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Campaign build in a test setup: Build how figures are received, checked, shown, alerted on and reported away from live use first, using only the materials you confirmed.",
+        "5. Campaign, spend and result checks: Check that campaign, spend and result works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. A silent campaign or wrong spend figure checks: Check that a silent campaign or wrong spend figure is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change each campaign, spend or report record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, launch with ongoing support, and release only after your written sign-off.",
+        "",
+        "Limits: The dashboard can only show the figures your confirmed sources send, so sales, return on spend and any platform decision cannot be promised by software, and a missing record can still hide overspend until it arrives. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if (((/WhatsApp Business Automation service/i.test(r) || /whatsapp business automation/i.test(String(question || "")) || /^WhatsApp Business Automation$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the WhatsApp Business Automation service, where we build only the message, reply, handover and report workflows you confirm, and send nothing without the approval and consent you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which message types, replies, handovers and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing message examples, contact lists or example reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how a message is prepared, approved, sent, handed over and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how customer information and consent are protected, whose approval each message needs, and what must never be sent or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what failed messages, wrong replies or missing consent must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Message and reply scope: Confirm which message types, replies, handovers and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed message examples and contact lists and report what is covered and what is missing, before building anything.",
+        "3. Message and handover design and sign-off: Design how messages are prepared, approved, sent, handed over and reported, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Message build in a test setup: Build how messages are prepared, approved, sent, handed over and reported away from live use first, using only the materials you confirmed.",
+        "5. Message, consent and handover checks: Check that message, consent and handover works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. A failed message or missing consent checks: Check that a failed message or missing consent is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change, approve or send each message or reply record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, launch with ongoing support, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only send the messages and rules you confirm, so a customer replying, buying or staying subscribed cannot be promised by software, and a wrong message can still reach a customer until the confirmed owner stops or corrects it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if (((/Brand Identity Design service/i.test(r) || /brand identity design/i.test(String(question || "")) || /^Brand Identity Design$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Brand Identity Design service, where we build only the name, mark, colour, type and guideline workflows you confirm, and finalise nothing without your confirmed approval.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which brand elements, uses and guideline workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing brand examples, name lists or example guidelines you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how options are prepared, reviewed, refined, approved and handed over under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how brand and owner information is protected, whose approval each final element needs, and what must never be used or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what clashing elements, wrong files or unapproved uses must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Brand element scope: Confirm which brand elements, uses and guideline workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed brand examples and name lists and report what is covered and what is missing, before building anything.",
+        "3. Mark and colour design and sign-off: Design how options are prepared, reviewed, refined, approved and handed over, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Brand element scope build in a test setup: Build how options are prepared, reviewed, refined, approved and handed over away from live use first, using only the materials you confirmed.",
+        "5. Option, refinement and guideline checks: Check that option, refinement and guideline works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. A clashing element or wrong file checks: Check that a clashing element or wrong file is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change or approve each brand element or guideline record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, launch with ongoing support, and release only after your written sign-off.",
+        "",
+        "Limits: The design can only follow the brief and rules you confirm, so customers liking it, sales rising and any official registration cannot be promised by design work, and a wrong file can still be used until the confirmed owner replaces it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if (((/Content Production System service/i.test(r) || /content production system/i.test(String(question || "")) || /^Content Production System$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Content Production System service, where we build only the brief, draft, review, publish and report workflows you confirm, and publish nothing without the approval you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which content types, drafts, reviews and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing content examples, brief lists or example reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how content is briefed, drafted, reviewed, published and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how brand and audience information is protected, whose approval each publication needs, and what must never be published or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what overdue drafts, wrong versions or unauthorised publications must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Content and draft scope: Confirm which content types, drafts, reviews and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed content examples and brief lists and report what is covered and what is missing, before building anything.",
+        "3. Brief and draft design and sign-off: Design how content is briefed, drafted, reviewed, published and reported, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Content build in a test setup: Build how content is briefed, drafted, reviewed, published and reported away from live use first, using only the materials you confirmed.",
+        "5. Draft, review and publication checks: Check that draft, review and publication works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. An overdue draft or wrong version checks: Check that an overdue draft or wrong version is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change, approve or publish each draft or content record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, launch with ongoing support, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only manage the content and rules you confirm, so audience response, sales and any platform decision cannot be promised by software, and a wrong version can still be published until the confirmed owner corrects it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if (((/Multilingual Localisation service/i.test(r) || /multilingual localisation/i.test(String(question || "")) || /^Multilingual Localisation$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|native\/human|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Multilingual Localisation service, where we build only the language, text, review and handover workflows you confirm, and approve a version only under the quality rules you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which languages, texts, reviews and handover workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing source texts, term lists or example versions you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how text is prepared, translated, reviewed, checked and handed over under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how source and owner information is protected, whose approval each version needs, and what must never be published or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what missing text, wrong meaning or layout faults must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Language and text scope: Confirm which languages, texts, reviews and handover workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed source texts and term lists and report what is covered and what is missing, before building anything.",
+        "3. Text and version design and sign-off: Design how text is prepared, translated, reviewed, checked and handed over, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Language build in a test setup: Build how text is prepared, translated, reviewed, checked and handed over away from live use first, using only the materials you confirmed.",
+        "5. Translation, review and handover checks: Check that translation, review and handover works exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. Missing text or a wrong meaning checks: Check that missing text or a wrong meaning is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change or approve each text or version record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, launch with ongoing support, and release only after your written sign-off.",
+        "",
+        "Limits: The work can only follow the texts and rules you confirm, so every reader understanding it, sales rising and any official acceptance cannot be promised by translation work, and a wrong meaning can still mislead until the confirmed reviewer corrects it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
 ].join("\n");
     }
     return r;
