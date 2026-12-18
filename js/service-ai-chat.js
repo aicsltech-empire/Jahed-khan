@@ -1,4 +1,4 @@
-/* AICSL V347 (Batch 8 audit 2026-12-18: 10 support/consulting services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits, intro mangling. Combined canonical flows on V346 bundle; exact panel titles; cache-bust v347. Not live until pushed+propagated+verified.) */
+/* AICSL V348 (Batch 8 retest 2026-12-18: 9 PASS / 1 PARTIAL - Software License scope Input duplicated ownership clause. Whole-class fix + general duplicated-ownership guard on V347 bundle; cache-bust v348. Not live until pushed+propagated+verified.) */
 /* AICSL V342 (Batch 5 audit 2026-12-18: 10 games/blockchain services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, generic Limits, intro mangling; VR simulated wording polish. Combined canonical flows on V341 bundle; exact panel titles; cache-bust v342. Not live until pushed+propagated+verified.) */
 /* AICSL V341 (Batch 4 audit 2026-12-18: 10 IoT/spatial services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V340 bundle; exact panel titles; cache-bust v341. Not live until pushed+propagated+verified.) */
 /* AICSL V340 (Batch 3 audit 2026-12-17: 10 robotics/IoT services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V339 bundle; exact panel titles; cache-bust v340. Not live until pushed+propagated+verified.) */
@@ -428,6 +428,8 @@
     if (/virtual practise\b/i.test(r)) return true;
     /* V345: duplicated ownership/permission variants + practise noun + game trigger. */
     if (/who owns them, and who owns them/i.test(r)) return true;
+    /* V348: duplicated ownership clause, any variant. */
+    if (/who owns [^,.]*, who owns/i.test(r)) return true;
     if (/whose permission covers[^.]*whose permission covers/i.test(r)) return true;
     if (/\b(?:a|the) practise (?:experience|situation)\b/i.test(r)) return true;
     if (unrelatedLimit(r, question)) return true;
@@ -8670,7 +8672,7 @@
         "What we will build for you is the Software License & Asset Management service, where we record only the software, licences, assets and renewal rules you confirm, and check every record against what you confirm is actually in use.",
         "",
         "Inputs:",
-        "- The scope you confirm: which software, licences, devices and places are included, and who owns each record, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The scope you confirm: which software, licences, devices and places are included, who owns each record and may authorise changes, and what is out of scope, with nothing assumed for you",
         "- The content and materials you confirm: which existing licence records, purchase records or asset lists you provide, with no licence keys sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
         "- The rules you confirm: how records are added, checked, renewed, retired and reported, and what warning rules you confirm, with no rule, threshold or schedule assumed for you",
         "- The safety and fairness rules you confirm: how licence terms are respected, what must never be shared beyond its terms, and what permission each use needs, with no rule assumed for you",
