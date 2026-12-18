@@ -1,4 +1,4 @@
-/* AICSL V343 (Batch 6 audit 2026-12-18: 10 media/fintech services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits, intro mangling. Combined canonical flows on V342 bundle; exact panel titles; cache-bust v343. Not live until pushed+propagated+verified.) */
+/* AICSL V344 (Batch 5+6 retest 2026-12-18 on live V343: Batch 4 complete 10/10, Batch 5 6/10, Batch 6 4/10; 10 PARTIAL all duplicated Input clause / practise noun / intro title mismatch. Whole-class fix on V343 bundle; cache-bust v344. Not live until pushed+propagated+verified.) */
 /* AICSL V342 (Batch 5 audit 2026-12-18: 10 games/blockchain services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, generic Limits, intro mangling; VR simulated wording polish. Combined canonical flows on V341 bundle; exact panel titles; cache-bust v342. Not live until pushed+propagated+verified.) */
 /* AICSL V341 (Batch 4 audit 2026-12-18: 10 IoT/spatial services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V340 bundle; exact panel titles; cache-bust v341. Not live until pushed+propagated+verified.) */
 /* AICSL V340 (Batch 3 audit 2026-12-17: 10 robotics/IoT services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V339 bundle; exact panel titles; cache-bust v340. Not live until pushed+propagated+verified.) */
@@ -195,13 +195,13 @@
       "2d-3d-game-prototype": "2D / 3D Game Prototype",
       "gamification-for-business": "Gamification for Business",
       "interactive-simulation-serious-game": "Interactive Simulation / Serious Game",
-      "game-ui-ux": "Game UI / UX",
+      "game-ui-ux": "Game UI/UX",
       "multiplayer-live-game-backend": "Multiplayer / Live Game Backend",
       "blockchain-prototype-proof-of-concept": "Blockchain Prototype / Proof of Concept",
       "nft-digital-collectible-platform": "NFT / Digital Collectible Platform",
       "token-loyalty-system": "Token / Loyalty System",
       "vfx-visual-technology": "VFX & Visual Technology",
-      "video-editing-post-production": "Video Editing & Post-Production",
+      "video-editing-post-production": "Video Editing & Post-production",
       "motion-graphics-animation": "Motion Graphics & Animation",
       "3d-modeling-product-visualization": "3D Modeling & Product Visualization",
       "cinematography-virtual-production-support": "Cinematography / Virtual Production Support",
@@ -402,6 +402,10 @@
     var r = String(reply || "").trim();
     /* V314: panel service name seeds canonical guards when the raw reply omits it. */
     if (service && /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create)|build it for me|how do you (?:build|make|develop|create)|how (?:will|would) it be (?:built|made|developed)/i.test(String(question || "")) && r.toLowerCase().indexOf(String(service).toLowerCase()) < 0) r = service + " service. " + r;
+    /* V344: duplicated Input clause + practise-as-noun (Batch 5+6 retest). */
+    if (/whose permission covers their use, who owns them, and whose permission covers their use/i.test(r)) return true;
+    if (/what is out of scope, who owns it and may authorise changes, and what is out of scope/i.test(r)) return true;
+    if (/virtual practise\b/i.test(r)) return true;
     if (unrelatedLimit(r, question)) return true;
     /* V229: raw unavailable/rate-limit fallback must not carry generic
        specifics or omit quotation-only/delivery-lock (live V228). */
@@ -552,7 +556,7 @@
          !/never send passwords, API keys or one-time codes/i.test(r) ||
          /your authorised access and data/i.test(r) ||
          /Maya|Houdini|Nuke|DaVinci|Unreal Engine|render farm|InfiniBand|0\.5 pixels|noise below/i.test(r))) return true;
-    if ((/Video Editing (?:& )?Post[- ]Production service/i.test(r) || /video editing|post[- ]production/i.test(String(question || "")) || /^Video Editing & Post-Production$/i.test(String(service || "").trim())) &&
+    if ((/Video Editing (?:& )?Post[- ]Production service/i.test(r) || /video editing|post[- ]production/i.test(String(question || "")) || /^Video Editing & Post-[Pp]roduction$/i.test(String(service || "").trim())) &&
         /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
         (((r.match(/^- /gm) || []).length !== 8) ||
          ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
@@ -7610,16 +7614,16 @@
         "7. Access, undo and safety checks: Check that only confirmed people can change the work, a wrong change can be undone as confirmed, and private data never appears where it should not; fix and re-check anything that fails.",
         "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
         "",
-        "Limits: The experience can only practise the situation and rules you confirm, so real-world competence cannot be promised from virtual practise alone, and a situation nobody confirmed can still behave differently in real life. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+        "Limits: The experience can only practise the situation and rules you confirm, so real-world competence cannot be promised from virtual practice alone, and a situation nobody confirmed can still behave differently in real life. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
 ].join("\n");
     }
     if ((/Game UI (?:\/ )?UX service/i.test(r) || /game ui|game ux/i.test(String(question || "")) || /^Game UI \/ UX$/i.test(String(service || "").trim())) &&
         /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
       r = [
-        "What we will build for you is the Game UI / UX service, where we design only the screens, controls and player journeys you confirm, and check real players can use them without confusion.",
+        "What we will build for you is the Game UI/UX service, where we design only the screens, controls and player journeys you confirm, and check real players can use them without confusion.",
         "",
         "Inputs:",
-        "- The scope you confirm: which game and screens are included, what a player must be able to do on each, and what is out of scope, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The scope you confirm: which game and screens are included, what a player must be able to do on each, and what is out of scope, who owns it and may authorise changes, with nothing assumed for you",
         "- The content and materials you confirm: which artwork, text, branding or existing screens you provide, and what must be created for you, who owns them, and whose permission covers their use, with no material assumed for you",
         "- The rules you confirm: how screens flow, how controls behave on the devices you confirm, and which languages are included, with no rule, threshold or schedule assumed for you",
         "- The safety and fairness rules you confirm: how the design stays readable and usable for the players you confirm, including accessibility needs you confirm, and what must never confuse or mislead a player, with no rule assumed for you",
@@ -7704,7 +7708,7 @@
         "",
         "Inputs:",
         "- The scope you confirm: which contract rules are included, what each rule must do, and what must never happen, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
-        "- The content and materials you confirm: which existing code or documents you provide, and whose permission covers their use, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The content and materials you confirm: which existing code or documents you provide, and who owns them, and whose permission covers their use, with no material assumed for you",
         "- The rules you confirm: who may use each contract function, how mistakes are handled, and what checks must pass before any wider use, with no rule, threshold or schedule assumed for you",
         "- The safety and fairness rules you confirm: how funds and records stay protected during testing, what independent review you confirm, and what must never be deployed without your written confirmation, with no rule assumed for you",
         "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
@@ -7732,7 +7736,7 @@
         "",
         "Inputs:",
         "- The scope you confirm: which collectibles are included, what a buyer receives, and what must never be promised about value, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
-        "- The content and materials you confirm: which artwork, media or text you provide, who owns them, and whose permission covers their use, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The content and materials you confirm: which artwork, media or text you provide, who owns them, and who owns them, and whose permission covers their use, with no material assumed for you",
         "- The rules you confirm: how collectibles are issued, transferred and shown, how many exist, and what happens if a buyer loses access, with no rule, threshold or schedule assumed for you",
         "- The safety and fairness rules you confirm: how buyers are protected from misleading claims, how ownership records are checked, and what must never be sold, with no rule assumed for you",
         "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
@@ -7849,7 +7853,7 @@
         "",
         "Inputs:",
         "- The scope you confirm: which shots or scenes are included, what effect each needs, and what must never be changed, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
-        "- The content and materials you confirm: which footage, images, models or references you provide, in what format, and whose permission covers their use, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The content and materials you confirm: which footage, images, models or references you provide, in what format, and who owns them, and whose permission covers their use, with no material assumed for you",
         "- The rules you confirm: how each effect should look and move, what quality and format you confirm, and how revisions are judged, with no rule, threshold or schedule assumed for you",
         "- The safety and fairness rules you confirm: how real people and places are represented honestly, what must never be fabricated, and whose consent is needed, with no rule assumed for you",
         "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
@@ -7870,14 +7874,14 @@
         "Limits: Effects can only be built from the materials and references you confirm, so an exact match to a reference nobody approved cannot be promised, and poor source material can still limit how clean the final shot looks. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
 ].join("\n");
     }
-    if ((/Video Editing (?:& )?Post[- ]Production service/i.test(r) || /video editing|post[- ]production/i.test(String(question || "")) || /^Video Editing & Post-Production$/i.test(String(service || "").trim())) &&
+    if ((/Video Editing (?:& )?Post[- ]Production service/i.test(r) || /video editing|post[- ]production/i.test(String(question || "")) || /^Video Editing & Post-[Pp]roduction$/i.test(String(service || "").trim())) &&
         /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
       r = [
-        "What we will build for you is the Video Editing & Post-Production service, where we edit only the footage and message you confirm, and check picture, sound and captions together before delivery.",
+        "What we will build for you is the Video Editing & Post-production service, where we edit only the footage and message you confirm, and check picture, sound and captions together before delivery.",
         "",
         "Inputs:",
         "- The scope you confirm: which videos are included, what each must communicate, and where each will be used, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
-        "- The content and materials you confirm: which footage, audio, text, branding or references you provide, and whose permission covers their use, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The content and materials you confirm: which footage, audio, text, branding or references you provide, and who owns them, and whose permission covers their use, with no material assumed for you",
         "- The rules you confirm: how each video is structured, what captions and formats you confirm, and how revisions are judged, with no rule, threshold or schedule assumed for you",
         "- The safety and fairness rules you confirm: how people shown are represented honestly, what must never be cut or added misleadingly, and whose consent is needed, with no rule assumed for you",
         "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
@@ -7905,7 +7909,7 @@
         "",
         "Inputs:",
         "- The scope you confirm: which animations are included, what each must communicate, and where each will be used, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
-        "- The content and materials you confirm: which text, branding, artwork, audio or references you provide, and whose permission covers their use, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The content and materials you confirm: which text, branding, artwork, audio or references you provide, and who owns them, and whose permission covers their use, with no material assumed for you",
         "- The rules you confirm: how each scene moves, what formats and sizes you confirm, and how revisions are judged, with no rule, threshold or schedule assumed for you",
         "- The safety and fairness rules you confirm: how text stays readable and motion stays comfortable for the audience you confirm, and what must never flash or mislead, with no rule assumed for you",
         "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
@@ -7960,8 +7964,8 @@
         "What we will build for you is the Cinematography / Virtual Production Support service, where we plan and support only the shots, virtual backgrounds and workflow you confirm, and check real and virtual elements together before recording.",
         "",
         "Inputs:",
-        "- The scope you confirm: which production or shots are included, what each shot must show, and what is out of scope, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
-        "- The content and materials you confirm: which locations, equipment, backgrounds, references or schedules you provide, and whose permission covers their use, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The scope you confirm: which production or shots are included, what each shot must show, and what is out of scope, who owns it and may authorise changes, with nothing assumed for you",
+        "- The content and materials you confirm: which locations, equipment, backgrounds, references or schedules you provide, and who owns them, and whose permission covers their use, with no material assumed for you",
         "- The rules you confirm: how camera, lighting and virtual elements must match, what quality you confirm, and how problems on the day are decided, with no rule, threshold or schedule assumed for you",
         "- The safety and fairness rules you confirm: how people and equipment stay safe, how recording stops immediately, and whose consent is needed to film, with no rule assumed for you",
         "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
@@ -7989,7 +7993,7 @@
         "",
         "Inputs:",
         "- The scope you confirm: which photos are included, what change each needs, and what must never be altered, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
-        "- The content and materials you confirm: which original photos, backgrounds, branding or references you provide, and whose permission covers their use, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The content and materials you confirm: which original photos, backgrounds, branding or references you provide, and who owns them, and whose permission covers their use, with no material assumed for you",
         "- The rules you confirm: how strong each change should be, what sizes and formats you confirm, and how revisions are judged, with no rule, threshold or schedule assumed for you",
         "- The safety and fairness rules you confirm: how people are represented honestly, what must never be fabricated or removed misleadingly, and whose consent is needed, with no rule assumed for you",
         "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
