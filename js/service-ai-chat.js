@@ -1,4 +1,4 @@
-/* AICSL V354 (Batch 11+12 retest 2026-12-18 on live V353: 14 services PARTIAL for generic template Build steps; service-specific steps for those 14; cache-bust v354. Not live until pushed+propagated+verified.) */
+/* AICSL V355 (Batch 13 audit 2026-12-18: 10 developer/semiconductor/agritech services PARTIAL - wrong intro names, Steps not Build steps, assumed tools/sensors/thresholds, generic Limits. Canonical flows with service-specific steps; exact panel titles; cache-bust v355. Not live until pushed+propagated+verified.) */
 /* AICSL V342 (Batch 5 audit 2026-12-18: 10 games/blockchain services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, generic Limits, intro mangling; VR simulated wording polish. Combined canonical flows on V341 bundle; exact panel titles; cache-bust v342. Not live until pushed+propagated+verified.) */
 /* AICSL V341 (Batch 4 audit 2026-12-18: 10 IoT/spatial services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V340 bundle; exact panel titles; cache-bust v341. Not live until pushed+propagated+verified.) */
 /* AICSL V340 (Batch 3 audit 2026-12-17: 10 robotics/IoT services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V339 bundle; exact panel titles; cache-bust v340. Not live until pushed+propagated+verified.) */
@@ -266,7 +266,17 @@
       "consumer-products-iot-device-management-platform": "IoT Device Management Platform",
       "consumer-products-firmware-update-system": "Firmware Update System",
       "consumer-products-product-support-warranty-portal": "Product Support & Warranty Portal",
-      "developer-platform-api-platform-developer-portal": "API Platform & Developer Portal"
+      "developer-platform-api-platform-developer-portal": "API Platform & Developer Portal",
+      "developer-platform-cloud-cost-optimisation": "Cloud Cost Optimisation",
+      "developer-platform-ci-cd-pipeline-setup": "CI/CD Pipeline Setup",
+      "developer-platform-observability-log-platform": "Observability & Log Platform",
+      "semiconductor-hardware-pcb-design-support": "PCB Design Support",
+      "semiconductor-hardware-embedded-firmware-development": "Embedded Firmware Development",
+      "semiconductor-hardware-hardware-testing-qa-system": "Hardware Testing & QA System",
+      "semiconductor-hardware-component-inventory-management": "Component Inventory Management",
+      "agritech-smart-farm-monitoring": "Smart Farm Monitoring",
+      "agritech-fish-pond-management-system": "Fish Pond Management System",
+      "agritech-crop-advisory-weather-alerts": "Crop Advisory & Weather Alerts"
     };
     if (slug324 && exact339[slug324]) return exact339[slug324];
     if (slug324) {
@@ -568,6 +578,133 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V355: batch badReply - 10 Batch 13 services from
+       the 2026-12-18 Batch 13 audit, wrong Inputs/step
+       counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning,
+       generic authorised-access wording, assumed
+       tools, sensors, thresholds or scope, or a
+       wrong-service answer. */
+    if ((/Cloud Cost Optimi[sz]ation service/i.test(r) || /cloud cost/i.test(String(question || "")) || /^Cloud Cost Optimisation$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Cloud Cost Optimization/i.test(r))) return true;
+    if ((/CI\/CD Pipeline Setup service/i.test(r) || /ci\/cd pipeline/i.test(String(question || "")) || /^CI\/CD Pipeline Setup$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /DevOps & CI\/CD service|Devops Ci Cd/i.test(r))) return true;
+    if ((/Observability (?:& )?Log Platform service/i.test(r) || /observability (?:&|and)? ?log/i.test(String(question || "")) || /^Observability & Log Platform$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Developer Platform Observability|ELK Stack|Splunk|Log4j|10GB\/day|1000 queries/i.test(r))) return true;
+    if ((/PCB Design Support service/i.test(r) || /pcb design/i.test(String(question || "")) || /^PCB Design Support$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Semiconductor Hardware PCB|Gerber files/i.test(r))) return true;
+    if ((/Embedded Firmware Development service/i.test(r) || /embedded firmware/i.test(String(question || "")) || /^Embedded Firmware Development$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Semiconductor Hardware Embedded|temperature, humidity, pressure/i.test(r))) return true;
+    if ((/Hardware Testing (?:& )?QA System service/i.test(r) || /hardware testing (?:&|and)? ?qa/i.test(String(question || "")) || /^Hardware Testing & QA System$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Semiconductor Hardware Hardware|Environmental Test Chamber|Hardware Testing Qa/i.test(r))) return true;
+    if ((/Component Inventory Management service/i.test(r) || /component inventory/i.test(String(question || "")) || /^Component Inventory Management$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Semiconductor Hardware Component|barcode scanners|ESD-controlled storage/i.test(r))) return true;
+    if ((/Smart Farm Monitoring service/i.test(r) || /smart farm monitoring/i.test(String(question || "")) || /^Smart Farm Monitoring$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Agritech Smart Farm|weather station|automated irrigation/i.test(r))) return true;
+    if ((/Fish Pond Management System service/i.test(r) || /fish pond management/i.test(String(question || "")) || /^Fish Pond Management System$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) && !/photo|image|picture/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Agritech Fish Pond|20-30|Dissolved Oxygen: 5|pH Level: 6/i.test(r))) return true;
+    if ((/Crop Advisory (?:& )?Weather Alerts service/i.test(r) || /crop advisory (?:&|and)? ?weather/i.test(String(question || "")) || /^Crop Advisory & Weather Alerts$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /Agritech Crop Advisory|Weather Station|Soil Moisture Sensors|35°C|photo-only limit/i.test(r))) return true;
     /* V353: batch badReply - 10 Batch 12 services from
        the 2026-12-18 Batch 12 audit, wrong Inputs/step
        counts, missing Build steps heading, written
@@ -1978,7 +2115,7 @@
          !/never send passwords, API keys or one-time codes/i.test(r) ||
          /your authorised access and data/i.test(r) ||
          /Prometheus|Grafana|Uptime Kuma|CPU usage above 80%/i.test(r))) return true;
-    if ((/Cloud Cost Optimization service/i.test(r) || /cloud cost|cloud costs checked/i.test(String(question || "")) || /^Cloud Cost Optimization$/i.test(String(service || "").trim())) &&
+    if ((/Cloud Cost Optimisation service/i.test(r) || /cloud cost|cloud costs checked/i.test(String(question || "")) || /^Cloud Cost Optimisation$/i.test(String(service || "").trim())) &&
         /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
         (((r.match(/^- /gm) || []).length !== 8) ||
          ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
@@ -3190,7 +3327,7 @@
     /* V173 validator class: base -ize verbs, support grammar. */
     if (/\b(minimize|minimizes|minimized|organize|organizes|optimize|optimizes|optimized|utilize|utilizes|recognize|recognizes|recognized|standardize|standardizes|centralize|centralizes|customize|customizes|prioritize|prioritizes|prioritized|summarize|summarizes|summarized|analyze|analyzes|analyzed)\b/i.test(r)) return true;
     /* V187 validator class: categorization + remaining -ization families, unasked SEO. */
-    if (/\b(categorization|categorize|categorizes|categorized|categorizing|customization|optimization|utilization|prioritization|summarization|centralization|hospitalization|itemization|digitization|modernization|localization|globalization|visualization|specialization)\b/i.test(r.replace(/Legacy Software Modernization|Cloud Cost Optimization|Product Visualization/gi, "") /* V336: exact catalogue title exempt */)) return true; /* V319: exact catalogue title exempt */
+    if (/\b(categorization|categorize|categorizes|categorized|categorizing|customization|optimization|utilization|prioritization|summarization|centralization|hospitalization|itemization|digitization|modernization|localization|globalization|visualization|specialization)\b/i.test(r.replace(/Legacy Software Modernization|Cloud Cost Optimisation|Product Visualization/gi, "") /* V336: exact catalogue title exempt */)) return true; /* V319: exact catalogue title exempt */
     if (!/\bseo\b|search engine/i.test(String(question || "")) && (/\bSEO\b/.test(r) || /search engine optimi[sz]/i.test(r))) return true;
     /* V188 validator class: irrelevant field/calibration/power step in a
        content-signature answer, duplicate final validation beside UAT
@@ -3317,7 +3454,7 @@
     if (/\b(certain threshold|significant number|no values are assumed|confirm the exact[^.]*before anything is fixed)\b/i.test(r)) return true;
     var ql2 = String(question || "").toLowerCase().replace(/[-_]+/g, " ");
     var longReply = r.length > 400;
-    if (/threshold|alert rule/.test(ql2) && r.length > 400 && !/\d/.test(r.replace(/(?:^|\s)[1-8][.)]\s/g, " "))) return true;
+    if (!/do not assume|don't assume|not assume/.test(ql2) && /threshold|alert rule/.test(ql2) && r.length > 400 && !/\d/.test(r.replace(/(?:^|\s)[1-8][.)]\s/g, " "))) return true;
     if (longReply && /photos?[- ]only|photos? alone|from an? (photo|image)/.test(ql2) && r.length > 400 && !/(photos? alone cannot|cannot (accurately )?(measure|establish|detect)|photo[^.]{0,40}cannot)/i.test(r)) return true;
     if (longReply && /\b(photos?|images?|pictures?)\b/.test(ql2) && !/\b(photos?|images?|pictures?)\b/i.test(r)) return true;
     if (longReply && !/do not assume|don't assume|not assume/.test(ql2) && /dissolved oxygen/.test(ql2) && /threshold|alert/.test(ql2) && r.length > 400 && !/\d+(\.\d+)?\s*mg\/l/i.test(r)) return true;
@@ -7358,10 +7495,10 @@
         "Limits: Managed hosting can only look after what is inside the confirmed scope, so a part owned by another provider, or a failure in that provider itself, cannot be promised fixed from inside your hosting, and no watching rule can notice a problem it was not confirmed to watch for. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
 ].join("\n");
     }
-    if ((/Cloud Cost Optimization service/i.test(r) || /cloud cost|cloud costs checked/i.test(String(question || "")) || /^Cloud Cost Optimization$/i.test(String(service || "").trim())) &&
+    if ((/Cloud Cost Optimisation service/i.test(r) || /cloud cost|cloud costs checked/i.test(String(question || "")) || /^Cloud Cost Optimisation$/i.test(String(service || "").trim())) &&
         /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
       r = [
-        "What we will build for you is the Cloud Cost Optimization service, where we examine only the cloud spending you confirm, propose only changes you approve, and prove each approved change did not break your system.",
+        "What we will build for you is the Cloud Cost Optimisation service, where we examine only the cloud spending you confirm, propose only changes you approve, and prove each approved change did not break your system.",
         "",
         "Inputs:",
         "- The cloud account you confirm is in scope: whose account it is, who may authorise changes and spending there, and what is out of scope, with no provider assumed for you",
@@ -10393,6 +10530,265 @@
         "8. Acceptance testing, training and written sign-off: Run your confirmed acceptance checks end to end, train your support team, and release only after your written sign-off.",
         "",
         "Limits: The portal can only present the interfaces and records you confirm, so another system working correctly, developer adoption and usage nobody recorded cannot be promised by software, and an undocumented change can still break an integration until it is announced. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    /* V355: canonical Batch 13 flows for generic
+       questions (batch audit defects above). Scope,
+       safety, people and acceptance are confirmed
+       first; nothing about tools, sensors,
+       thresholds, laws or scope is assumed, and
+       developer, hardware and farm responsibility
+       stays with the people the client confirms. */
+    if ((/CI\/CD Pipeline Setup service/i.test(r) || /ci\/cd pipeline/i.test(String(question || "")) || /^CI\/CD Pipeline Setup$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the CI/CD Pipeline Setup service, where we test and release only the software you confirm, through only the checks and approvals you confirm, so a broken update is stopped before your users see it.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which software, environments and release workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing code, test or example release records you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how a change is built, tested, approved, released and undone under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how code and release information is protected, whose approval each release needs, and what must never be released automatically, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what failed checks, broken builds or bad releases must be noticed, who is told, and how a release is undone with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Pipeline scope and release rules: Confirm the software, environments, checks, approvals and undo rules with you before anything is built, and record them as the agreed scope.",
+        "2. Current release review, only as confirmed: Examine only the confirmed code and release records and report how changes reach users today, before building anything.",
+        "3. Pipeline design and sign-off: Design how a change is built, tested, approved and released, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Pipeline build in a test setup: Build the confirmed build, test and release stages away from live use first, using only the materials you confirmed.",
+        "5. Check and approval testing: Check that a passing change is released as confirmed and a failing or unapproved change is stopped, including wrong and missing cases.",
+        "6. Failure and undo checks: Check that a failed build or bad release is reported to the confirmed people and can be undone exactly as you confirmed.",
+        "7. Access and secret safety checks: Check that only confirmed people can change the pipeline or approve a release, and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The pipeline can only test and release the software and checks you confirm, so a fault no confirmed check covers and another provider failing cannot be promised caught by software, and a skipped approval can still release a fault until it is undone. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Observability (?:& )?Log Platform service/i.test(r) || /observability (?:&|and)? ?log/i.test(String(question || "")) || /^Observability & Log Platform$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Observability & Log Platform service, where we build only the log, search, alert and report workflows you confirm, and check every figure against the sources you confirm actually report it.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which systems, log sources and search workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing log examples, system lists or example alerts you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how records are received, stored, searched, alerted on and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how log information is protected, whose permission each source needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, silent sources or wrong records must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Log scope and source rules: Confirm the systems, sources, searches, alerts and reports with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed log examples and system lists and report what is recorded and what is missing, before building anything.",
+        "3. Search and alert design: Design how records are searched, how alerts are raised and what each confirmed person sees, and get your sign-off on the design.",
+        "4. Platform build in a test setup: Build receiving, storage, search and alert workflows away from live use first, using only the records you confirmed.",
+        "5. Search and alert checks: Check that confirmed records can be found and confirmed alerts fire exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. Silent source and fault checks: Check that a source that stops reporting is noticed as confirmed and the confirmed people are told and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can search each source and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The platform can only show the records your confirmed sources send, so the cause of a fault nobody recorded and the state of a silent system cannot be promised by software, and a missing record can still hide a problem until it arrives. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/PCB Design Support service/i.test(r) || /pcb design/i.test(String(question || "")) || /^PCB Design Support$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the PCB Design Support service, where we support only the board design, review and fabrication-file workflows you confirm, and check every design against the requirements you confirm before anything is made.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which boards, design stages and review workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing schematics, board files or example requirements you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how a design is drawn, reviewed, corrected and prepared for fabrication under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how design information is protected, whose approval each board needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what design faults, missing parts or wrong files must be noticed, who is told, and how a design is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Board scope and requirement rules: Confirm the boards, requirements, design stages and approvals with you before anything is designed, and record them as the agreed scope.",
+        "2. Existing design review, only as confirmed: Examine only the confirmed schematics and board files and report gaps against your requirements, before designing anything.",
+        "3. Schematic and layout design: Design the confirmed circuit and board layout, showing each confirmed part and connection, and get your sign-off on the design.",
+        "4. Design checks in a test setup: Check the design against your confirmed rules away from fabrication first, including wrong, missing and forbidden cases.",
+        "5. Fabrication file preparation: Prepare only the fabrication and parts files you confirm, from the signed-off design, and check every file against that design.",
+        "6. Correction and revision checks: Check that a wrong design or file can be corrected with its history kept and no old version is sent by mistake.",
+        "7. Access and privacy checks: Check that only confirmed people can view, change or release each design and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Design support can only check the requirements and files you confirm, so a board working in every condition and a fabricator's result cannot be promised from design files alone, and an unconfirmed requirement can still force a redesign until it is added. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Embedded Firmware Development service/i.test(r) || /embedded firmware/i.test(String(question || "")) || /^Embedded Firmware Development$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Embedded Firmware Development service, where we build only the device behaviour, interface and update workflows you confirm, and check them on the hardware you confirm before regular use.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which devices, behaviours and update workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing device details, example behaviours or test records you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how the device starts, responds, reports faults and is updated under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how device information is protected, whose approval each release needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, wrong responses or failed updates must be noticed, who is told, and how a device is recovered with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Device scope and behaviour rules: Confirm the devices, behaviours, interfaces and update rules with you before anything is built, and record them as the agreed scope.",
+        "2. Hardware review, only as confirmed: Examine only the confirmed device details and example behaviours and report what the hardware can and cannot do, before building anything.",
+        "3. Firmware design and sign-off: Design how the device starts, responds, reports faults and updates, showing each confirmed behaviour, and get your sign-off on the design.",
+        "4. Firmware build in a test setup: Build the confirmed firmware away from regular use first, using only the materials you confirmed.",
+        "5. Behaviour checks on confirmed hardware: Check every confirmed behaviour on the hardware you confirm, including wrong, missing and forbidden cases.",
+        "6. Fault and recovery checks: Check that a fault is reported as confirmed and a device can be recovered or rolled back exactly as you confirmed.",
+        "7. Access and update safety checks: Check that only confirmed people can release firmware and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: Firmware can only control the hardware you confirm it runs on, so behaviour on unconfirmed hardware, battery life and hardware faults cannot be promised by software, and a device nobody tested can still behave differently until it is checked. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Hardware Testing (?:& )?QA System service/i.test(r) || /hardware testing (?:&|and)? ?qa/i.test(String(question || "")) || /^Hardware Testing & QA System$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Hardware Testing & QA System service, where we build only the test, record, pass and fail workflows you confirm, and check every result against the test rules you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which products, tests and record workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing product lists, test examples or example results you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how a unit is tested, passed, failed, retested and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how test information is protected, whose approval each result needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, missing results or wrong decisions must be noticed, who is told, and how a result is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Test scope and pass rules: Confirm the products, tests, pass and fail rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current testing review, only as confirmed: Examine only the confirmed product lists and example results and report what is tested and what is missing, before building anything.",
+        "3. Test workflow design: Design how a unit is tested, recorded, passed, failed and retested, showing what each confirmed person sees, and get your sign-off.",
+        "4. System build in a test setup: Build test, record and report workflows away from live use first, using only the materials you confirmed.",
+        "5. Pass, fail and retest checks: Check that passing, failing and retested units are handled exactly under your rules, including wrong and missing results.",
+        "6. Fault and correction checks: Check that a wrong result can be corrected with its history kept and a faulty unit cannot be passed by mistake.",
+        "7. Access and privacy checks: Check that only confirmed people can change results and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only record the tests you confirm are run, so a fault no confirmed test covers and the condition of an untested unit cannot be promised by software, and a skipped test can still pass a faulty unit until it is run. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Component Inventory Management service/i.test(r) || /component inventory/i.test(String(question || "")) || /^Component Inventory Management$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Component Inventory Management service, where we build only the component, stock, issue and report workflows you confirm, and check every figure against the stock records you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which components, stores and stock workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing component lists, stock records or example issues you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how components are received, stored, issued, returned and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how stock information is protected, whose approval each issue needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, missing stock or wrong figures must be noticed, who is told, and how a figure is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Part Numbers and Manufacturers: Confirm the components, part numbers, manufacturers, stores and issue rules with you before anything is built, and record them as the agreed scope.",
+        "2. Stock Levels and Reorder Alerts: Build stock levels and reorder alerts only as confirmed, using only the thresholds you confirm and assuming no reorder day count for you.",
+        "3. Lot, Batch and Date-Code Traceability: Build lot/batch and date-code traceability only as confirmed, so a component can be traced from receiving to issue and a wrong record corrected with its history kept.",
+        "4. ESD and Moisture-Sensitivity Handling: Build ESD and moisture-sensitivity handling only under the rules you confirm, and check wrong, missing and forbidden handling before regular use.",
+        "5. BOM Linkage, Supplier and Lead-Time Records: Build BOM linkage, supplier and lead-time records only as confirmed, so shortages are visible before a build starts.",
+        "6. Barcode Labels, Roles and Permissions: Build barcode labels, roles and permissions only as confirmed, so only confirmed people can receive, issue or change stock.",
+        "7. Privacy and Acceptance Testing: Protect stock, supplier and pricing records under your confirmed privacy rules and run acceptance testing on confirmed records, including wrong and missing cases.",
+        "8. Training, Written Sign-Off, Launch and Support: Train your team on their own workflows, release only after your written sign-off, then launch with ongoing support for corrections after launch.",
+        "",
+        "Limits: The system can only track the components and movements you confirm are recorded, so stock nobody recorded and a supplier delivering on time cannot be promised by software, and an unrecorded issue can still make a figure wrong until it is added. Never send passwords or confidential records in this chat. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Smart Farm Monitoring service/i.test(r) || /smart farm monitoring/i.test(String(question || "")) || /^Smart Farm Monitoring$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Smart Farm Monitoring service, where we build only the field, reading, alert and report workflows you confirm, and check every figure against the readings you confirm are actually received.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which fields, crops and monitoring workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing field lists, reading examples or example alerts you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how readings are received, checked, alerted on and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how farm information is protected, whose permission each field needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, missing readings or wrong figures must be noticed, who is told, and how a figure is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Field scope and monitoring rules: Confirm the fields, crops, readings, alerts and reports with you before anything is built, and record them as the agreed scope.",
+        "2. Current field review, only as confirmed: Examine only the confirmed field lists and reading examples and report what is measured and what is missing, before building anything.",
+        "3. Reading and alert design: Design how readings are shown, how alerts are raised and what each confirmed person sees, and get your sign-off on the design.",
+        "4. System build in a test setup: Build reading, alert and report workflows away from live use first, using only the records you confirmed.",
+        "5. Reading and alert checks: Check that confirmed readings are shown correctly and confirmed alerts fire exactly under your rules, including missing readings.",
+        "6. Fault and correction checks: Check that a silent source is noticed as confirmed and a wrong figure can be corrected with its history kept.",
+        "7. Access and privacy checks: Check that only confirmed people can see each field and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only use the readings you confirm are received, so crop yield, weather and conditions nobody measured cannot be promised by software, and a missing reading can still hide a problem until it arrives. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Fish Pond Management System service/i.test(r) || /fish pond management/i.test(String(question || "")) || /^Fish Pond Management System$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) && !/photo|image|picture/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Fish Pond Management System service, where we build only the pond, feeding, water-check and report workflows you confirm, and check every figure against the records you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which ponds, fish and daily workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing pond lists, feeding records or example water checks you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how feeding, water checks, growth records and harvest plans are kept under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how pond information is protected, whose permission each pond needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, missed feedings or wrong figures must be noticed, who is told, and how a figure is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Pond Records: Confirm the ponds, fish and daily rules with you and build pond records only as confirmed, so every later record belongs to the right pond.",
+        "2. Water Quality Monitoring: Build water quality monitoring only as confirmed, using only the values and reading methods you confirm and assuming no alert threshold for you.",
+        "3. Feeding Schedules: Build feeding schedules only as confirmed, with daily tasks and worker confirmation, and check missed or wrong entries before regular use.",
+        "4. Fish Stock and Health Records: Build fish stock and health records only as confirmed, tracking stocked numbers, treatments and harvest records for every pond.",
+        "5. Mortality Alerts: Build mortality alerts only from the thresholds you confirm, telling the confirmed people when a threshold is crossed and keeping its history.",
+        "6. Sensors and Connectivity: Build sensors and connectivity only where you confirm power and network allow, keeping manual entry as the confirmed fallback.",
+        "7. Roles, Permissions and Reporting: Build roles, permissions and reporting only as confirmed, so each person sees only their ponds and actions.",
+        "8. Privacy, Security and Acceptance Testing, Training, Written Sign-Off, Launch and Support: Protect pond records under your confirmed privacy rules, run acceptance testing end to end, train your team, release only after your written sign-off, then launch with ongoing support for corrections after launch.",
+        "",
+        "Limits: The system can only use the records you confirm are kept, so fish growth, survival and water conditions nobody checked cannot be promised by software, and a missing record can still hide a problem until it is added. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if ((/Crop Advisory (?:& )?Weather Alerts service/i.test(r) || /crop advisory (?:&|and)? ?weather/i.test(String(question || "")) || /^Crop Advisory & Weather Alerts$/i.test(String(service || "").trim())) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Crop Advisory & Weather Alerts service, where we build only the crop, alert, advice and report workflows you confirm, and check every alert against the sources and rules you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which crops, fields and alert workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing crop lists, advice examples or example alerts you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how alerts are raised, advice is approved, sent and recorded under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how farmer information is protected, whose approval each advice needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what faults, missed alerts or wrong advice must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Crop scope and alert rules: Confirm the crops, fields, alert rules, advice approvals and reports with you before anything is built, and record them as the agreed scope.",
+        "2. Current advice review, only as confirmed: Examine only the confirmed crop lists and advice examples and report what is covered and what is missing, before building anything.",
+        "3. Alert and advice design: Design how alerts are raised, how advice is approved and sent, and what each confirmed person sees, and get your sign-off.",
+        "4. System build in a test setup: Build alert, advice and report workflows away from live use first, using only the materials you confirmed.",
+        "5. Alert and advice checks: Check that confirmed alerts fire and approved advice is sent exactly under your rules, including wrong and missing cases.",
+        "6. Fault and correction checks: Check that a missed alert is noticed as confirmed and wrong advice can be corrected with its history kept.",
+        "7. Access and privacy checks: Check that only confirmed people can approve advice and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, and release only after your written sign-off.",
+        "",
+        "Limits: The service can only alert from the sources and rules you confirm, so weather itself, crop yield and advice for a field nobody described cannot be promised by software, and a wrong source reading can still raise a wrong alert until it is corrected. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
 ].join("\n");
     }
     return r;
