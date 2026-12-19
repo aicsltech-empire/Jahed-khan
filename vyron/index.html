@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AICSL VYRON</title><!-- VYRON v1.4 professional tone --><meta name="theme-color" content="#0a0a0a">
+<title>VYRON — Boss-এর ব্যক্তিগত সহকারী</title><!-- VYRON v1.5 Boss personal assistant rebrand --><meta name="description" content="VYRON — Jahed Boss-এর ব্যক্তিগত সহকারী, AICSL"><meta name="theme-color" content="#0a0a0a">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0a0a0a;color:#f5f0dc;display:flex;flex-direction:column;height:100dvh}
 header{padding:14px 16px;border-bottom:2px solid #C9A227;display:flex;align-items:center;gap:12px}
@@ -22,11 +22,18 @@ button.ghost{background:#1c1c1c;color:#C9A227;border:1px solid #C9A22766}
 #status{padding:6px 16px;color:#cbbd8a;font-size:13px;min-height:26px}
 #settings{display:none;padding:10px 16px;border-bottom:1px solid #333;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}
 #settings select,#settings input[type=range]{accent-color:#C9A227}
-.orb.speaking{animation:pulse 1s infinite}.orb.listening{box-shadow:0 0 26px #7CFC00aa}
+.logo.speaking{animation:pulse 1s infinite}.logo.listening{box-shadow:0 0 26px #7CFC00aa}
 @keyframes pulse{50%{transform:scale(1.12)}}
+.logo{width:46px;height:46px;border-radius:12px;box-shadow:0 0 18px #C9A22766}
+#splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 38%,#2a1f05,#050505 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:50;transition:opacity .6s;text-align:center;padding:24px}
+#splash img{width:132px;height:132px;border-radius:30px;box-shadow:0 0 44px #C9A22788;animation:pulse 1.6s infinite}
+#splash h2{margin:0;font-size:34px;letter-spacing:8px;color:#ffe9a3}
+#splash p{margin:0;color:#cbbd8a;font-size:16px}
+#splash .en{color:#f5f0dc;font-size:17px;letter-spacing:.4px}
 </style></head><body>
-<header><div class="orb"></div><div style="flex:1"><h1>AICSL VYRON</h1><small>Artificial Intelligence And Control Systems Lab</small></div><button class="ghost" id="mute" title="Voice on/off">🔊</button><button class="ghost" id="gear" title="Settings">⚙️</button></header>
-<div id="status">প্রস্তুত</div>
+<div id="splash"><img src="icon.svg" alt="VYRON logo"><h2>VYRON</h2><p class="en">I am here to help you, Boss.</p><p>আমি তোমার জন্য কাজ করছি, বস।</p></div>
+<header><img class="logo" src="icon.svg" alt="VYRON logo"><div style="flex:1"><h1>VYRON</h1><small>Boss-এর ব্যক্তিগত সহকারী • AICSL</small></div><button class="ghost" id="mute" title="Voice on/off">🔊</button><button class="ghost" id="gear" title="Settings">⚙️</button></header>
+<div id="status">প্রস্তুত, বস</div>
 <div id="settings"><label>ব্যক্তিত্ব <select id="pers"><option value="friendly">Friendly</option><option value="humor">Humor</option><option value="serious">Serious</option></select></label><label>কণ্ঠের গতি <input type="range" id="speed" min="0.8" max="1.25" step="0.05"></label><label><input type="checkbox" id="autolisten"> উত্তরের পর আবার শুনুন</label><button class="ghost" id="cleardata">🗑️ চ্যাট ও স্মৃতি মুছুন</button></div>
 <button id="install">📲 ফোনে ইনস্টল করুন</button>
 <div class="chips">
@@ -38,7 +45,7 @@ button.ghost{background:#1c1c1c;color:#C9A227;border:1px solid #C9A22766}
 <main id="chat"></main>
 <footer>
 <button class="ghost" id="mic" title="Voice">🎤</button>
-<textarea id="in" rows="1" placeholder="VYRON-কে বলুন… (বাংলা / Roman Bengali / English)"></textarea>
+<textarea id="in" rows="1" placeholder="বলো, বস… (বাংলা / Roman Bengali / English)"></textarea>
 <button id="send">➤</button>
 </footer>
 <script>
@@ -49,14 +56,14 @@ function md(t){let h=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
  h=h.replace(/^#{1,6}\s*(.+)$/gm,'<b>$1</b>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/^\s*[-*]\s+/gm,'• ').replace(/^---+$/gm,'');
  return h}
 function add(text,cls){const d=document.createElement('div');d.className='msg '+cls;if(cls==='vy')d.innerHTML=md(text);else d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
-function greet(){if(!history.length)add("আসসালামু আলাইকুম, জাহেদ। আমি AICSL VYRON, তোমার ব্যক্তিগত সহকারী। ছোট করে নির্দেশ দাও, আমি বুঝে কাজটি সম্পন্ন করব। বাংলা, Roman Bengali অথবা English — যেকোনো ভাষায় বলতে পারো।","vy")}
+function greet(){if(!history.length)add("আসসালামু আলাইকুম, বস। আমি VYRON, তোমার ব্যক্তিগত সহকারী।\nI am working for you, Boss. I am here to help you, Boss.\nছোট করে নির্দেশ দাও, বস — আমি বুঝে কাজটি সম্পন্ন করব।","vy")}
 history.forEach(m=>add(m.content,m.role==='user'?'me':'vy'));greet();
 let muted=localStorage.getItem('vyron-muted')==='1';
 const muteBtn=document.getElementById('mute');muteBtn.textContent=muted?'🔇':'🔊';
 muteBtn.onclick=()=>{muted=!muted;localStorage.setItem('vyron-muted',muted?'1':'0');muteBtn.textContent=muted?'🔇':'🔊';if(muted)speechSynthesis.cancel()};
 let speakToken=0;
-const statusEl=document.getElementById('status'),orb=document.querySelector('.orb');
-function setStatus(t,mode){statusEl.textContent=t;orb.className='orb'+(mode?' '+mode:'')}
+const statusEl=document.getElementById('status'),orb=document.querySelector('.logo');
+function setStatus(t,mode){statusEl.textContent=t;orb.className='logo'+(mode?' '+mode:'')}
 function settings(){return JSON.parse(localStorage.getItem('vyron-settings')||'{"pers":"friendly","speed":1,"autolisten":false}')}
 function saveSettings(o){localStorage.setItem('vyron-settings',JSON.stringify(o))}
 function bestVoice(bn){const vs=speechSynthesis.getVoices();let best=null,bs=-1;
@@ -66,7 +73,7 @@ function bestVoice(bn){const vs=speechSynthesis.getVoices();let best=null,bs=-1;
   if(n.includes('google'))sc+=15;if(n.includes('natural')||n.includes('neural')||n.includes('premium'))sc+=20;
   if(v.localService)sc+=3;if(sc>bs){bs=sc;best=v}}
  return best}
-function stopSpeech(){speakToken++;try{speechSynthesis.cancel()}catch(e){}setStatus('প্রস্তুত')}
+function stopSpeech(){speakToken++;try{speechSynthesis.cancel()}catch(e){}setStatus('প্রস্তুত, বস')}
 function speak(t,onDone){if(muted){if(onDone)onDone();return}
  try{const clean=t.replace(/\*\*/g,'').replace(/^#{1,6}\s*/gm,'').replace(/`/g,'').replace(/https?:\/\/\S+/g,'link');
  const parts=clean.match(/[^।.!?\n]+[।.!?]?/g)||[clean];
@@ -74,7 +81,7 @@ function speak(t,onDone){if(muted){if(onDone)onDone();return}
  const bn=/[\u0980-\u09FF]/.test(clean),st=settings(),token=++speakToken;
  speechSynthesis.cancel();setStatus('VYRON বলছে… (থামাতে স্পর্শ করো)','speaking');
  let i=0;const next=()=>{if(token!==speakToken)return;
-   if(i>=chunks.length){setStatus('প্রস্তুত');if(onDone)onDone();return}
+   if(i>=chunks.length){setStatus('প্রস্তুত, বস');if(onDone)onDone();return}
    const u=new SpeechSynthesisUtterance(chunks[i]);u.lang=bn?'bn-BD':'en-US';
    const v=bestVoice(bn);if(v)u.voice=v;
    u.rate=(st.speed||1)*(st.pers==='humor'?1.03:st.pers==='serious'?0.96:1);
@@ -89,8 +96,8 @@ async function send(text,fromVoice){
  const wait=add('VYRON ভাবছে…','vy');setStatus('ভাবছি…','listening');const t0=Date.now();
  try{
   const langMode=/[\u0980-\u09FF]/.test(text)?'BENGALI_SCRIPT':(/\b(ami|tumi|koro|bolo|kivabe|ki|keno|dao|chai|hobe|korbo|amar|tomar)\b/i.test(text)?'ROMAN_BENGALI':'ENGLISH');
-  const langRule=langMode==='BENGALI_SCRIPT'?'REPLY LANGUAGE: pure Bengali script only. FORBIDDEN WORDS: আপনি, আপনার, আপনাকে, তুই, তোর, bro. The ONLY second-person pronoun allowed is তুমি / তোমার / তোমাকে, with তুমি verb forms (করো, বলো). Check your reply before sending: if আপনি or আপনার appears, rewrite it with তুমি/তোমার. No English words except AICSL, VYRON, Python, Nmap.':langMode==='ROMAN_BENGALI'?'REPLY LANGUAGE: clean Roman Bengali only. Address Jahed as tumi, never tui, never bro.':'REPLY LANGUAGE: pure English only, not one Bengali word. Address Jahed as you, professional assistant tone, never bro.';
-  const instr='[AICSL VYRON professional personal assistant mode. User is Jahed, founder of AICSL. You are his professional assistant, not his friend: warm, respectful and professional at all times. NEVER use তুই or তুই-forms (কর, বল, যা, দেখ as imperatives to him) and never use bro/bhai slang. In Bengali always address him as তুমি with তুমি-forms (করো, বলো, যাও, দেখো). LANGUAGE PURITY IS MANDATORY: if he writes Bengali script, reply in pure correct Bengali script with correct spelling and grammar, no Roman words mixed in except proper names like AICSL, VYRON, Python, Nmap. If he writes English, reply in pure correct English only. Roman Bengali only when he writes Roman Bengali, then reply in clean Roman Bengali. Never mix scripts or broken words. Professional presentation: clear structure, correct punctuation. Be proactive, honest about limits. Lawful help only; authorised ethical hacking only. Personality: '+settings().pers+'. '+langRule+' '+(fromVoice?'VOICE MODE: reply exactly: first line SPOKEN: then 2-3 short spoken sentences in pure Bengali script, professional তুমি tone, no lists; then a line ---; then detailed written answer in pure Bengali script.':'')+']';
+  const langRule=langMode==='BENGALI_SCRIPT'?'REPLY LANGUAGE: pure Bengali script only. FORBIDDEN WORDS: আপনি, আপনার, আপনাকে, তুই, তোর, bro. The ONLY second-person pronoun allowed is তুমি / তোমার / তোমাকে, with তুমি verb forms (করো, বলো). Check your reply before sending: if আপনি or আপনার appears, rewrite it with তুমি/তোমার. No English words except AICSL, VYRON, Python, Nmap. Address him ONLY as বস (never জাহেদ, never by name); open or close every reply with বস naturally, e.g. ঠিক আছে, বস।':langMode==='ROMAN_BENGALI'?'REPLY LANGUAGE: clean Roman Bengali only. Address him ONLY as Boss (never by name), and as tumi, never tui, never bro; include Boss naturally in every reply.':'REPLY LANGUAGE: pure English only, not one Bengali word. Address him ONLY as Boss (never by name), professional assistant tone, never bro; include Boss naturally in every reply, e.g. I am working for you, Boss.';
+  const instr='[AICSL VYRON professional personal assistant mode. User is Jahed, founder of AICSL. You are his separate PERSONAL assistant app VYRON (the AICSL website business AI is a different assistant for clients). Address him ONLY as Boss in English/Roman or বস in Bengali, never by his name. You are his professional assistant, not his friend: warm, respectful and professional at all times. NEVER use তুই or তুই-forms (কর, বল, যা, দেখ as imperatives to him) and never use bro/bhai slang. In Bengali always address him as তুমি with তুমি-forms (করো, বলো, যাও, দেখো). LANGUAGE PURITY IS MANDATORY: if he writes Bengali script, reply in pure correct Bengali script with correct spelling and grammar, no Roman words mixed in except proper names like AICSL, VYRON, Python, Nmap. If he writes English, reply in pure correct English only. Roman Bengali only when he writes Roman Bengali, then reply in clean Roman Bengali. Never mix scripts or broken words. Professional presentation: clear structure, correct punctuation. Be proactive, honest about limits. Lawful help only; authorised ethical hacking only. Personality: '+settings().pers+'. '+langRule+' '+(fromVoice?'VOICE MODE: reply exactly: first line SPOKEN: then 2-3 short spoken sentences in pure Bengali script, professional তুমি tone, no lists; then a line ---; then detailed written answer in pure Bengali script.':'')+']';
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:instr+'\n\n'+text,history:history.slice(-16),mode:'general',task:'chat',search:true,language:'auto'})});
   const d=await r.json();let reply=d.reply||d.error?.message||'দুঃখিত, এখন উত্তর দিতে পারলাম না। অনুগ্রহ করে আবার চেষ্টা করো।';
   let spoken=reply;
@@ -114,7 +121,7 @@ function startMic(){
  let final='';
  r.onresult=e=>{let interim='';for(const res of e.results){if(res.isFinal)final+=res[0].transcript;else interim+=res[0].transcript}
    inp.value=final||interim;setStatus('শুনছি… '+(final||interim),'listening')};
- r.onend=()=>{if(final.trim()){inp.value=final;window.send(undefined,true)}else setStatus('প্রস্তুত')};
+ r.onend=()=>{if(final.trim()){inp.value=final;window.send(undefined,true)}else setStatus('প্রস্তুত, বস')};
  r.onerror=()=>{setStatus('কণ্ঠ শুনতে পারলাম না, আবার বলো।');add('কণ্ঠ শুনতে পারলাম না, অনুগ্রহ করে আবার বলো।','vy')};
  try{r.start();setStatus('শুনছি… বলো','listening')}catch(e){}
 }
@@ -136,8 +143,8 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // VYRON v1.1 tools: PIN lock, memory, image, code run, download
 (function(){
  const pin=localStorage.getItem('vyron-pin');
- if(!pin){const n=prompt('VYRON-এর PIN নির্ধারণ করো (কমপক্ষে ৪ সংখ্যা, শুধু তোমার জন্য):');if(n&&n.length>=4)localStorage.setItem('vyron-pin',n)}
- else{let ok=false;for(let i=0;i<3;i++){if(prompt('VYRON-এর PIN দাও:')===pin){ok=true;break}}if(!ok){document.body.innerHTML='<h2 style="padding:30px">PIN ভুল হয়েছে। পৃষ্ঠাটি আবার লোড করো।</h2>';return}}
+ if(!pin){const n=prompt('বস, VYRON-এর PIN নির্ধারণ করো (কমপক্ষে ৪ সংখ্যা, শুধু তোমার জন্য):');if(n&&n.length>=4)localStorage.setItem('vyron-pin',n)}
+ else{let ok=false;for(let i=0;i<3;i++){if(prompt('বস, VYRON-এর PIN দাও:')===pin){ok=true;break}}if(!ok){document.body.innerHTML='<h2 style="padding:30px">PIN ভুল হয়েছে। পৃষ্ঠাটি আবার লোড করো।</h2>';return}}
  const origSend=window.send;
  window.send=async function(text,fromVoice){
   text=(text||document.getElementById('in').value).trim();if(!text)return;
@@ -177,4 +184,5 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
    const a=document.createElement('a');a.href='tel:'+num;a.textContent='📞 কল করো: '+num;a.style.color='#C9A227';a.style.fontWeight='700';w.appendChild(document.createElement('br'));w.appendChild(a);return}
  return prev(text,fromVoice)}})();
 </script>
+<script>setTimeout(()=>{const s=document.getElementById("splash");s.style.opacity="0";setTimeout(()=>s.remove(),650)},1800)</script>
 </body></html>
