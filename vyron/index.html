@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>VYRON — Boss-এর ব্যক্তিগত সহকারী</title><!-- VYRON v1.6.0 separate PWA identity Boss personal assistant rebrand --><meta name="description" content="VYRON — Jahed Boss-এর ব্যক্তিগত সহকারী, AICSL"><meta name="theme-color" content="#0a0a0a">
+<title>VYRON — Boss-এর ব্যক্তিগত সহকারী</title><!-- VYRON v1.7.0 Idea Plan Confirm Build workflow learning queue --><meta name="description" content="VYRON — Jahed Boss-এর ব্যক্তিগত সহকারী, AICSL"><meta name="theme-color" content="#0a0a0a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
 <style>
@@ -34,9 +34,10 @@ button.ghost{background:#1c1c1c;color:#C9A227;border:1px solid #C9A22766}
 <div id="splash"><img src="icon.svg" alt="VYRON logo"><h2>VYRON</h2><p class="en">I am here to help you, Boss.</p><p>আমি তোমার জন্য কাজ করছি, বস।</p></div>
 <header><img class="logo" src="icon.svg" alt="VYRON logo"><div style="flex:1"><h1>VYRON</h1><small>Boss-এর ব্যক্তিগত সহকারী • AICSL</small></div><button class="ghost" id="mute" title="Voice on/off">🔊</button><button class="ghost" id="gear" title="Settings">⚙️</button></header>
 <div id="status">প্রস্তুত, বস</div>
-<div id="settings"><label>ব্যক্তিত্ব <select id="pers"><option value="friendly">Friendly</option><option value="humor">Humor</option><option value="serious">Serious</option></select></label><label>কণ্ঠের গতি <input type="range" id="speed" min="0.8" max="1.25" step="0.05"></label><label><input type="checkbox" id="autolisten"> উত্তরের পর আবার শুনুন</label><button class="ghost" id="cleardata">🗑️ চ্যাট ও স্মৃতি মুছুন</button></div>
+<div id="settings"><label>ব্যক্তিত্ব <select id="pers"><option value="friendly">Friendly</option><option value="humor">Humor</option><option value="serious">Serious</option></select></label><label>কণ্ঠের গতি <input type="range" id="speed" min="0.8" max="1.25" step="0.05"></label><label><input type="checkbox" id="autolisten"> উত্তরের পর আবার শুনুন</label><span id="learnlist"></span><button class="ghost" id="cleardata">🗑️ চ্যাট ও স্মৃতি মুছুন</button></div>
 <button id="install">📲 ফোনে ইনস্টল করুন</button>
 <div class="chips">
+<button class="chip" id="ideabtn">💡 আইডিয়া দাও, বস</button>
 <button class="chip" onclick="quick(this)">আজকের পরিকল্পনা সাজিয়ে দাও</button>
 <button class="chip" onclick="quick(this)">আমার ওয়েবসাইটের নিরাপত্তা কীভাবে পরীক্ষা করব?</button>
 <button class="chip" onclick="quick(this)">Python দিয়ে হিসাবের কোড লেখো</button>
@@ -183,6 +184,75 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:
    const w=add('ডায়ালার খুলছি: '+num+' — কল বোতামটি তুমি নিজে স্পর্শ করো। SIM-এর মিনিট কাটবে।','vy');
    const a=document.createElement('a');a.href='tel:'+num;a.textContent='📞 কল করো: '+num;a.style.color='#C9A227';a.style.fontWeight='700';w.appendChild(document.createElement('br'));w.appendChild(a);return}
  return prev(text,fromVoice)}})();
+</script>
+
+<script>
+// VYRON v1.7 Idea -> Plan -> Confirm -> Build + learning queue (checklist §13)
+(function(){
+ const API2="https://aicsl-api.www-aicsltech-empire.workers.dev/api/v1/assistant/chat";
+ let pendingPlan=null;
+ function clean(t){return (t||'').replace(/আপনাকে/g,'তোমাকে').replace(/আপনার/g,'তোমার').replace(/আপনি/g,'তুমি').replace(/তুই/g,'তুমি').replace(/তোর/g,'তোমার').replace(/বলুন/g,'বলো').replace(/করুন/g,'করো').replace(/দেখুন/g,'দেখো').replace(/\bJahed,/g,'Boss,')}
+ async function ask(prompt){
+  const instr='[AICSL VYRON, Boss-এর ব্যক্তিগত সহকারী। শুধু বস বলে সম্বোধন করো, তুমি রূপ ব্যবহার করো; আপনি/তুই/bro সম্পূর্ণ নিষিদ্ধ। Boss যে ভাষায় লিখেছেন সেই ভাষাতেই শুদ্ধভাবে উত্তর দাও: বাংলা হলে শুদ্ধ বাংলা অক্ষর, English হলে শুদ্ধ English, Roman Bengali হলে পরিষ্কার Roman Bengali। পেশাদার সহকারীর ভঙ্গি। সীমা সততার সঙ্গে জানাও। বৈধ কাজই শুধু।]';
+  const r=await fetch(API2,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:instr+'\n\n'+prompt,history:history.slice(-10),mode:'general',task:'chat',search:true,language:'auto'})});
+  const d=await r.json();return clean(d.reply||d.error?.message||'দুঃখিত, বস, এখন উত্তর দিতে পারলাম না।');
+ }
+ function buttons(planText,idea){
+  const w=add('বস, পরিকল্পনাটি দেখে সিদ্ধান্ত দাও।','vy');
+  const c=document.createElement('button');c.textContent='✅ Confirm — তৈরি করো';c.style.margin='8px 8px 0 0';
+  const ch=document.createElement('button');ch.textContent='✏️ বদল চাই';ch.className='ghost';ch.style.marginTop='8px';
+  c.onclick=async()=>{c.disabled=ch.disabled=true;add('✅ Confirm','me');
+    const wait=add('ঠিক আছে, বস। পরিকল্পনা অনুযায়ী তৈরি করছি…','vy');setStatus('তৈরি করছি…','listening');
+    try{const out=await ask('Boss নিচের পরিকল্পনা Confirm করেছেন। এখন যতটা এই app-এর ভিতরে সম্ভব নিজে সম্পন্ন করো: প্রয়োজনীয় গবেষণা (search ব্যবহার করো), লেখা/নথি/কোডের সম্পূর্ণ খসড়া তৈরি করে দাও। যা সরাসরি করতে পারবে না, online resource থেকে শিখে সঠিক পথ ও পরবর্তী ধাপ সততার সঙ্গে জানাও। শেষে "প্রমাণ/প্রতিবেদন" অংশে কী তৈরি হলো তা লেখো।\n\nআইডিয়া: '+idea+'\n\nপরিকল্পনা:\n'+planText);
+    wait.innerHTML=md(out);history.push({role:'assistant',content:out});
+    const dl=document.createElement('button');dl.textContent='⬇️ ফলাফল ডাউনলোড করো';dl.style.marginTop='8px';
+    dl.onclick=()=>{const b=new Blob([out],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='vyron-deliverable.txt';a.click()};
+    wait.appendChild(document.createElement('br'));wait.appendChild(dl);
+    add('বস, কাজের প্রতিবেদন উপরে দেওয়া হলো। ছবি লাগলে /image, কোড চালাতে /run ব্যবহার করতে পারো।','vy');
+    }catch(e){wait.textContent='দুঃখিত, বস, তৈরির সময় সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করো।'}
+    setStatus('প্রস্তুত, বস');pendingPlan=null;chat.scrollTop=chat.scrollHeight};
+  ch.onclick=()=>{add('✏️ বদল চাই','me');add('ঠিক আছে, বস। কী বদল চাও বলো, আমি পরিকল্পনা আবার সাজিয়ে দেব।','vy');document.getElementById('in').focus()};
+  w.appendChild(document.createElement('br'));w.appendChild(c);w.appendChild(ch);chat.scrollTop=chat.scrollHeight;
+ }
+ async function ideaFlow(idea){
+  add('/idea '+idea,'me');const wait=add('বস, তোমার আইডিয়া নিয়ে পরিকল্পনা সাজাচ্ছি…','vy');setStatus('পরিকল্পনা সাজাচ্ছি…','listening');
+  try{const plan=await ask('Boss একটি আইডিয়া দিয়েছেন। শুধু পরিকল্পনা তৈরি করো, এখনই তৈরি শুরু করো না। কাঠামো: ১) লক্ষ্য ২) ধাপসমূহ ৩) প্রয়োজনীয় resource ৪) ঝুঁকি ও সীমা ৫) শেষে Boss যা পাবেন (deliverable)। যা তুমি নিজে পারবে না, online resource থেকে শিখে কীভাবে করবে তা উল্লেখ করো। একদম শেষ লাইনে লেখো: বস, দেখতে পারেন।\n\nআইডিয়া: '+idea);
+  wait.innerHTML=md(plan);history.push({role:'user',content:'/idea '+idea},{role:'assistant',content:plan});
+  localStorage.setItem('vyron-history',JSON.stringify(history.slice(-40)));
+  pendingPlan={idea:idea,plan:plan};buttons(plan,idea);
+  }catch(e){wait.textContent='দুঃখিত, বস, পরিকল্পনা সাজাতে সংযোগে সমস্যা হয়েছে।'}
+  setStatus('প্রস্তুত, বস');chat.scrollTop=chat.scrollHeight;
+ }
+ function learnList(){const q=JSON.parse(localStorage.getItem('vyron-learn-queue')||'[]');
+  const el=document.getElementById('learnlist');if(el)el.textContent=q.length?('📚 শেখার তালিকা: '+q.join(', ')):'📚 শেখার তালিকা খালি';}
+ async function learnFlow(topic){
+  add('/learn '+topic,'me');
+  const q=JSON.parse(localStorage.getItem('vyron-learn-queue')||'[]');if(!q.includes(topic))q.push(topic);
+  localStorage.setItem('vyron-learn-queue',JSON.stringify(q));learnList();
+  const wait=add('ঠিক আছে, বস। "'+topic+'" শেখার তালিকায় রেখে এখনই পড়াশোনা শুরু করছি…','vy');
+  try{const sum=await ask('নিচের বিষয়টি online resource (search) থেকে শিখে সংক্ষিপ্ত, নির্ভুল সারাংশ দাও: মূল ধারণা, গুরুত্বপূর্ণ ধাপ/কৌশল, সাধারণ ভুল, Boss-এর কাজে কীভাবে লাগবে। শেষে লেখো: বস, শেখা সম্পন্ন করে স্মৃতিতে রেখেছি।\n\nবিষয়: '+topic);
+  wait.innerHTML=md(sum);
+  const mem=JSON.parse(localStorage.getItem('vyron-memory')||'[]');mem.push('শেখা ('+topic+'): '+sum.slice(0,500));
+  localStorage.setItem('vyron-memory',JSON.stringify(mem));
+  const q2=q.filter(x=>x!==topic);localStorage.setItem('vyron-learn-queue',JSON.stringify(q2));learnList();
+  history.push({role:'assistant',content:sum});
+  }catch(e){wait.textContent='বস, বিষয়টি শেখার তালিকায় আছে; সংযোগের সমস্যায় এখন পড়া শেষ হয়নি।'}
+  chat.scrollTop=chat.scrollHeight;
+ }
+ const prev=window.send;
+ window.send=async function(text,fromVoice){
+  text=(text||document.getElementById('in').value).trim();if(!text)return;
+  const low=text.toLowerCase();
+  if(low.startsWith('/idea ')){document.getElementById('in').value='';return ideaFlow(text.slice(6).trim())}
+  if(low.startsWith('/learn ')){document.getElementById('in').value='';return learnFlow(text.slice(7).trim())}
+  if(low==='/learn'){document.getElementById('in').value='';add(text,'me');const q=JSON.parse(localStorage.getItem('vyron-learn-queue')||'[]');
+    add(q.length?('বস, শেখার তালিকায় আছে: '+q.join(', ')):'বস, শেখার তালিকা খালি। /learn লিখে বিষয় দাও।','vy');return}
+  return prev(text,fromVoice);
+ };
+ document.getElementById('send').onclick=()=>window.send();
+ document.getElementById('ideabtn').onclick=()=>{const i=document.getElementById('in');i.value='/idea ';i.focus()};
+ learnList();
+})();
 </script>
 <script>setTimeout(()=>{const s=document.getElementById("splash");s.style.opacity="0";setTimeout(()=>s.remove(),650)},1800)</script>
 </body></html>
