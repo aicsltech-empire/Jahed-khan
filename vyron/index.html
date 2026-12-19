@@ -104,4 +104,15 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
  document.getElementById('send').onclick=()=>window.send();
 })();
 </script>
+
+<script>
+// /call [number] opens phone dialer; Jahed taps call himself (SIM minute his)
+(function(){const prev=window.send;window.send=async function(text){
+ text=(text||document.getElementById('in').value).trim();
+ if(text.toLowerCase().startsWith('/call ')){
+   const num=text.slice(6).replace(/[^+0-9]/g,'');document.getElementById('in').value='';add(text,'me');
+   const w=add('Dialer khulchi: '+num+' — call button tumi nije tap koro. SIM minute katbe.','vy');
+   const a=document.createElement('a');a.href='tel:'+num;a.textContent='📞 Call koro: '+num;a.style.color='#C9A227';a.style.fontWeight='700';w.appendChild(document.createElement('br'));w.appendChild(a);return}
+ return prev(text)}})();
+</script>
 </body></html>
