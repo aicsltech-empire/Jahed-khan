@@ -69,4 +69,39 @@ chat.addEventListener('dblclick',e=>{if(e.target.classList.contains('vy'))speak(
 let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;document.getElementById('install').style.display='block'});
 document.getElementById('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;document.getElementById('install').style.display='none'}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+</script>
+<script>
+// VYRON v1.1 tools: PIN lock, memory, image, code run, download
+(function(){
+ const pin=localStorage.getItem('vyron-pin');
+ if(!pin){const n=prompt('VYRON PIN set koro (4 digit, sudhu tomar jonno):');if(n&&n.length>=4)localStorage.setItem('vyron-pin',n)}
+ else{let ok=false;for(let i=0;i<3;i++){if(prompt('VYRON PIN dao:')===pin){ok=true;break}}if(!ok){document.body.innerHTML='<h2 style="padding:30px">PIN bhul. Page reload koro.</h2>';return}}
+ const origSend=window.send;
+ window.send=async function(text){
+  text=(text||document.getElementById('in').value).trim();if(!text)return;
+  const low=text.toLowerCase();
+  if(low.startsWith('/image ')||low.startsWith('image:')){
+    document.getElementById('in').value='';add(text,'me');const w=add('Image banacchi…','vy');
+    try{const r=await fetch('https://aicsl-api.www-aicsltech-empire.workers.dev/api/v1/assistant/image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:text.replace(/^\/image |^image:/i,'')})});
+    const d=await r.json();if(d.image){w.innerHTML='';const im=document.createElement('img');im.src=d.image;im.style.maxWidth='100%';im.style.borderRadius='12px';w.appendChild(im)}else w.textContent='Image holo na, abar cheshta koro.'}catch(e){w.textContent='Image holo na, abar cheshta koro.'}
+    return}
+  if(low.startsWith('/run ')){
+    document.getElementById('in').value='';add(text,'me');
+    try{const out=Function('"use strict";return ('+text.slice(5)+')')();add('Result: '+out,'vy')}catch(e){add('Code error: '+e.message,'vy')}
+    return}
+  if(low.startsWith('/mone ')||low.startsWith('/remember ')){
+    const note=text.replace(/^\/(mone|remember) /i,'');const mem=JSON.parse(localStorage.getItem('vyron-memory')||'[]');mem.push(note);localStorage.setItem('vyron-memory',JSON.stringify(mem));
+    document.getElementById('in').value='';add(text,'me');add('Mone rekhechi: '+note,'vy');return}
+  if(low==='/memory'||low==='/mone-ache'){
+    document.getElementById('in').value='';add(text,'me');const mem=JSON.parse(localStorage.getItem('vyron-memory')||'[]');
+    add(mem.length?('Ja ja mone ache:\n- '+mem.join('\n- ')):'Ekhono kichu mone rakhi ni. /mone likhe bolo.','vy');return}
+  if(low==='/download'){
+    document.getElementById('in').value='';const blob=new Blob([history.map(m=>m.role+': '+m.content).join('\n\n')],{type:'text/plain'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vyron-chat.txt';a.click();add('Chat download hoyeche.','vy');return}
+  const mem=JSON.parse(localStorage.getItem('vyron-memory')||'[]');
+  return origSend(mem.length?text+'\n[Jahed somporke mone rakha tothyo: '+mem.join('; ')+']':text);
+ };
+ document.getElementById('send').onclick=()=>window.send();
+})();
+</script>
+</body></html>
