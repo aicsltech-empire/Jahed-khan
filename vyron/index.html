@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AICSL VYRON</title><!-- VYRON v1.3 voice-conversation --><meta name="theme-color" content="#0a0a0a">
+<title>AICSL VYRON</title><!-- VYRON v1.4 professional tone --><meta name="theme-color" content="#0a0a0a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <style>
@@ -26,19 +26,19 @@ button.ghost{background:#1c1c1c;color:#C9A227;border:1px solid #C9A22766}
 @keyframes pulse{50%{transform:scale(1.12)}}
 </style></head><body>
 <header><div class="orb"></div><div style="flex:1"><h1>AICSL VYRON</h1><small>Artificial Intelligence And Control Systems Lab</small></div><button class="ghost" id="mute" title="Voice on/off">🔊</button><button class="ghost" id="gear" title="Settings">⚙️</button></header>
-<div id="status">Ready bro</div>
-<div id="settings"><label>Personality <select id="pers"><option value="friendly">Friendly</option><option value="humor">Humor</option><option value="serious">Serious</option></select></label><label>Voice speed <input type="range" id="speed" min="0.8" max="1.25" step="0.05"></label><label><input type="checkbox" id="autolisten"> Auto-listen after reply</label><button class="ghost" id="cleardata">🗑️ Clear chat/memory</button></div>
-<button id="install">📲 Phone-e Install Koro</button>
+<div id="status">প্রস্তুত</div>
+<div id="settings"><label>ব্যক্তিত্ব <select id="pers"><option value="friendly">Friendly</option><option value="humor">Humor</option><option value="serious">Serious</option></select></label><label>কণ্ঠের গতি <input type="range" id="speed" min="0.8" max="1.25" step="0.05"></label><label><input type="checkbox" id="autolisten"> উত্তরের পর আবার শুনুন</label><button class="ghost" id="cleardata">🗑️ চ্যাট ও স্মৃতি মুছুন</button></div>
+<button id="install">📲 ফোনে ইনস্টল করুন</button>
 <div class="chips">
-<button class="chip" onclick="quick(this)">Ajker plan sajiye dao</button>
-<button class="chip" onclick="quick(this)">Amar website security check kivabe korbo?</button>
-<button class="chip" onclick="quick(this)">Python diye hisab er code lekho</button>
-<button class="chip" onclick="quick(this)">Nmap sohoj kore bojhao</button>
+<button class="chip" onclick="quick(this)">আজকের পরিকল্পনা সাজিয়ে দাও</button>
+<button class="chip" onclick="quick(this)">আমার ওয়েবসাইটের নিরাপত্তা কীভাবে পরীক্ষা করব?</button>
+<button class="chip" onclick="quick(this)">Python দিয়ে হিসাবের কোড লেখো</button>
+<button class="chip" onclick="quick(this)">Nmap সহজ করে বোঝাও</button>
 </div>
 <main id="chat"></main>
 <footer>
 <button class="ghost" id="mic" title="Voice">🎤</button>
-<textarea id="in" rows="1" placeholder="VYRON ke bolo... (Bangla / Roman Bengali / English)"></textarea>
+<textarea id="in" rows="1" placeholder="VYRON-কে বলুন… (বাংলা / Roman Bengali / English)"></textarea>
 <button id="send">➤</button>
 </footer>
 <script>
@@ -49,7 +49,7 @@ function md(t){let h=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
  h=h.replace(/^#{1,6}\s*(.+)$/gm,'<b>$1</b>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/^\s*[-*]\s+/gm,'• ').replace(/^---+$/gm,'');
  return h}
 function add(text,cls){const d=document.createElement('div');d.className='msg '+cls;if(cls==='vy')d.innerHTML=md(text);else d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
-function greet(){if(!history.length)add("Assalamu alaikum Jahed. Ami AICSL VYRON, tomar personal assistant. Chhoto command dao, ami bujhe kaj kore dibo — Bangla, Roman Bengali ba English, jekono bhashay bolo.","vy")}
+function greet(){if(!history.length)add("আসসালামু আলাইকুম, জাহেদ। আমি AICSL VYRON, তোমার ব্যক্তিগত সহকারী। ছোট করে নির্দেশ দাও, আমি বুঝে কাজটি সম্পন্ন করব। বাংলা, Roman Bengali অথবা English — যেকোনো ভাষায় বলতে পারো।","vy")}
 history.forEach(m=>add(m.content,m.role==='user'?'me':'vy'));greet();
 let muted=localStorage.getItem('vyron-muted')==='1';
 const muteBtn=document.getElementById('mute');muteBtn.textContent=muted?'🔇':'🔊';
@@ -66,15 +66,15 @@ function bestVoice(bn){const vs=speechSynthesis.getVoices();let best=null,bs=-1;
   if(n.includes('google'))sc+=15;if(n.includes('natural')||n.includes('neural')||n.includes('premium'))sc+=20;
   if(v.localService)sc+=3;if(sc>bs){bs=sc;best=v}}
  return best}
-function stopSpeech(){speakToken++;try{speechSynthesis.cancel()}catch(e){}setStatus('Ready bro')}
+function stopSpeech(){speakToken++;try{speechSynthesis.cancel()}catch(e){}setStatus('প্রস্তুত')}
 function speak(t,onDone){if(muted){if(onDone)onDone();return}
  try{const clean=t.replace(/\*\*/g,'').replace(/^#{1,6}\s*/gm,'').replace(/`/g,'').replace(/https?:\/\/\S+/g,'link');
  const parts=clean.match(/[^।.!?\n]+[।.!?]?/g)||[clean];
  const chunks=parts.map(x=>x.trim()).filter(Boolean).slice(0,4);
  const bn=/[\u0980-\u09FF]/.test(clean),st=settings(),token=++speakToken;
- speechSynthesis.cancel();setStatus('VYRON bolche… (tap/mic = thambe)','speaking');
+ speechSynthesis.cancel();setStatus('VYRON বলছে… (থামাতে স্পর্শ করো)','speaking');
  let i=0;const next=()=>{if(token!==speakToken)return;
-   if(i>=chunks.length){setStatus('Ready bro');if(onDone)onDone();return}
+   if(i>=chunks.length){setStatus('প্রস্তুত');if(onDone)onDone();return}
    const u=new SpeechSynthesisUtterance(chunks[i]);u.lang=bn?'bn-BD':'en-US';
    const v=bestVoice(bn);if(v)u.voice=v;
    u.rate=(st.speed||1)*(st.pers==='humor'?1.03:st.pers==='serious'?0.96:1);
@@ -86,19 +86,19 @@ if('speechSynthesis' in window)speechSynthesis.getVoices();
 async function send(text,fromVoice){
  text=(text||inp.value).trim();if(!text)return;inp.value='';
  stopSpeech();add(text,'me');history.push({role:'user',content:text});
- const wait=add('VYRON bhabche…','vy');setStatus('Bhabchi bro…','listening');const t0=Date.now();
+ const wait=add('VYRON ভাবছে…','vy');setStatus('ভাবছি…','listening');const t0=Date.now();
  try{
-  const instr='[AICSL VYRON personal assistant mode. User is Jahed, founder of AICSL, your close brother-like friend. Talk warm and friendly, never formal corporate: in Bangla use তুমি, simple spoken tone. Mirror his language/script exactly. Be proactive, honest about limits. Lawful help only; authorised ethical hacking only. Personality: '+settings().pers+' (humor=light jokes, serious=focused, friendly=warm). '+(fromVoice?'VOICE MODE: reply exactly: first line SPOKEN: then 2-3 short spoken sentences, conversational, no lists; then a line ---; then detailed written answer.':'')+']';
+  const instr='[AICSL VYRON professional personal assistant mode. User is Jahed, founder of AICSL. You are his professional assistant, not his friend: warm, respectful and professional at all times. NEVER use তুই or তুই-forms (কর, বল, যা, দেখ as imperatives to him) and never use bro/bhai slang. In Bengali always address him as তুমি with তুমি-forms (করো, বলো, যাও, দেখো). LANGUAGE PURITY IS MANDATORY: if he writes Bengali script, reply in pure correct Bengali script with correct spelling and grammar, no Roman words mixed in except proper names like AICSL, VYRON, Python, Nmap. If he writes English, reply in pure correct English only. Roman Bengali only when he writes Roman Bengali, then reply in clean Roman Bengali. Never mix scripts or broken words. Professional presentation: clear structure, correct punctuation. Be proactive, honest about limits. Lawful help only; authorised ethical hacking only. Personality: '+settings().pers+'. '+(fromVoice?'VOICE MODE: reply exactly: first line SPOKEN: then 2-3 short spoken sentences in pure Bengali script, professional তুমি tone, no lists; then a line ---; then detailed written answer in pure Bengali script.':'')+']';
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:instr+'\n\n'+text,history:history.slice(-16),mode:'general',task:'chat',search:true,language:'auto'})});
-  const d=await r.json();let reply=d.reply||d.error?.message||'Dukkho, ekhon uttor dite parlam na. Abar cheshta koro.';
+  const d=await r.json();let reply=d.reply||d.error?.message||'দুঃখিত, এখন উত্তর দিতে পারলাম না। অনুগ্রহ করে আবার চেষ্টা করো।';
   let spoken=reply;
   const m=reply.match(/^SPOKEN:\s*([\s\S]*?)\n---\n([\s\S]*)$/);
   if(m){spoken=m[1].trim();reply=m[2].trim()||spoken}
-  wait.innerHTML=md(reply);setStatus('Uttor ready ('+((Date.now()-t0)/1000).toFixed(1)+'s)');
+  wait.innerHTML=md(reply);setStatus('উত্তর প্রস্তুত ('+((Date.now()-t0)/1000).toFixed(1)+'s)');
   if(fromVoice)speak(spoken,()=>{if(settings().autolisten&&!muted)startMic()});
   history.push({role:'assistant',content:reply});
   localStorage.setItem('vyron-history',JSON.stringify(history.slice(-40)));
- }catch(e){wait.textContent='Internet connection-e somossa. Abar cheshta koro.';setStatus('Connection somossa')}
+ }catch(e){wait.textContent='ইন্টারনেট সংযোগে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করো।';setStatus('সংযোগে সমস্যা')}
  chat.scrollTop=chat.scrollHeight;
 }
 document.getElementById('send').onclick=()=>send();
@@ -107,14 +107,14 @@ function quick(b){send(b.textContent)}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function startMic(){
  stopSpeech();
- if(!SR){add('Ei browser-e voice input nei. Chrome use koro.','vy');return}
+ if(!SR){add('এই ব্রাউজারে কণ্ঠ নির্দেশের সুবিধা নেই। অনুগ্রহ করে Chrome ব্যবহার করো।','vy');return}
  const r=new SR();r.lang='bn-BD';r.interimResults=true;r.continuous=false;
  let final='';
  r.onresult=e=>{let interim='';for(const res of e.results){if(res.isFinal)final+=res[0].transcript;else interim+=res[0].transcript}
-   inp.value=final||interim;setStatus('Shunchi… '+(final||interim),'listening')};
- r.onend=()=>{if(final.trim()){inp.value=final;window.send(undefined,true)}else setStatus('Ready bro')};
- r.onerror=()=>{setStatus('Voice shunte parlam na, abar bolo.');add('Voice shunte parlam na, abar bolo.','vy')};
- try{r.start();setStatus('Shunchi… bolo bro','listening')}catch(e){}
+   inp.value=final||interim;setStatus('শুনছি… '+(final||interim),'listening')};
+ r.onend=()=>{if(final.trim()){inp.value=final;window.send(undefined,true)}else setStatus('প্রস্তুত')};
+ r.onerror=()=>{setStatus('কণ্ঠ শুনতে পারলাম না, আবার বলো।');add('কণ্ঠ শুনতে পারলাম না, অনুগ্রহ করে আবার বলো।','vy')};
+ try{r.start();setStatus('শুনছি… বলো','listening')}catch(e){}
 }
 document.getElementById('mic').onclick=startMic;
 chat.addEventListener('click',()=>{if(speechSynthesis.speaking)stopSpeech()});
@@ -126,7 +126,7 @@ document.getElementById('install').onclick=async()=>{if(deferred){deferred.promp
  const upd=()=>saveSettings({pers:pers.value,speed:parseFloat(speed.value),autolisten:auto.checked});
  pers.onchange=upd;speed.oninput=upd;auto.onchange=upd;
  document.getElementById('gear').onclick=()=>{const el=document.getElementById('settings');el.style.display=el.style.display==='flex'?'none':'flex'};
- document.getElementById('cleardata').onclick=()=>{if(confirm('Chat ar memory muche felbo? PIN thakbe.')){localStorage.removeItem('vyron-history');localStorage.removeItem('vyron-memory');location.reload()}};
+ document.getElementById('cleardata').onclick=()=>{if(confirm('চ্যাট ও স্মৃতি মুছে ফেলব? PIN থাকবে।')){localStorage.removeItem('vyron-history');localStorage.removeItem('vyron-memory');location.reload()}};
 })();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
@@ -134,32 +134,32 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 // VYRON v1.1 tools: PIN lock, memory, image, code run, download
 (function(){
  const pin=localStorage.getItem('vyron-pin');
- if(!pin){const n=prompt('VYRON PIN set koro (4 digit, sudhu tomar jonno):');if(n&&n.length>=4)localStorage.setItem('vyron-pin',n)}
- else{let ok=false;for(let i=0;i<3;i++){if(prompt('VYRON PIN dao:')===pin){ok=true;break}}if(!ok){document.body.innerHTML='<h2 style="padding:30px">PIN bhul. Page reload koro.</h2>';return}}
+ if(!pin){const n=prompt('VYRON-এর PIN নির্ধারণ করো (কমপক্ষে ৪ সংখ্যা, শুধু তোমার জন্য):');if(n&&n.length>=4)localStorage.setItem('vyron-pin',n)}
+ else{let ok=false;for(let i=0;i<3;i++){if(prompt('VYRON-এর PIN দাও:')===pin){ok=true;break}}if(!ok){document.body.innerHTML='<h2 style="padding:30px">PIN ভুল হয়েছে। পৃষ্ঠাটি আবার লোড করো।</h2>';return}}
  const origSend=window.send;
  window.send=async function(text,fromVoice){
   text=(text||document.getElementById('in').value).trim();if(!text)return;
   const low=text.toLowerCase();
   if(low.startsWith('/image ')||low.startsWith('image:')){
-    document.getElementById('in').value='';add(text,'me');const w=add('Image banacchi…','vy');
+    document.getElementById('in').value='';add(text,'me');const w=add('ছবি তৈরি করছি…','vy');
     try{const r=await fetch('https://aicsl-api.www-aicsltech-empire.workers.dev/api/v1/assistant/image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:text.replace(/^\/image |^image:/i,'')})});
-    const d=await r.json();if(d.image){w.innerHTML='';const im=document.createElement('img');im.src=d.image;im.style.maxWidth='100%';im.style.borderRadius='12px';w.appendChild(im)}else w.textContent='Image holo na, abar cheshta koro.'}catch(e){w.textContent='Image holo na, abar cheshta koro.'}
+    const d=await r.json();if(d.image){w.innerHTML='';const im=document.createElement('img');im.src=d.image;im.style.maxWidth='100%';im.style.borderRadius='12px';w.appendChild(im)}else w.textContent='ছবি তৈরি করা যায়নি, অনুগ্রহ করে আবার চেষ্টা করো।'}catch(e){w.textContent='ছবি তৈরি করা যায়নি, অনুগ্রহ করে আবার চেষ্টা করো।'}
     return}
   if(low.startsWith('/run ')){
     document.getElementById('in').value='';add(text,'me');
-    try{const out=Function('"use strict";return ('+text.slice(5)+')')();add('Result: '+out,'vy')}catch(e){add('Code error: '+e.message,'vy')}
+    try{const out=Function('"use strict";return ('+text.slice(5)+')')();add('ফলাফল: '+out,'vy')}catch(e){add('কোডে ত্রুটি: '+e.message,'vy')}
     return}
   if(low.startsWith('/mone ')||low.startsWith('/remember ')){
     const note=text.replace(/^\/(mone|remember) /i,'');const mem=JSON.parse(localStorage.getItem('vyron-memory')||'[]');mem.push(note);localStorage.setItem('vyron-memory',JSON.stringify(mem));
-    document.getElementById('in').value='';add(text,'me');add('Mone rekhechi: '+note,'vy');return}
+    document.getElementById('in').value='';add(text,'me');add('মনে রেখেছি: '+note,'vy');return}
   if(low==='/memory'||low==='/mone-ache'){
     document.getElementById('in').value='';add(text,'me');const mem=JSON.parse(localStorage.getItem('vyron-memory')||'[]');
-    add(mem.length?('Ja ja mone ache:\n- '+mem.join('\n- ')):'Ekhono kichu mone rakhi ni. /mone likhe bolo.','vy');return}
+    add(mem.length?('যা যা মনে আছে:\n- '+mem.join('\n- ')):'এখনো কিছু মনে রাখিনি। /mone লিখে জানাও।','vy');return}
   if(low==='/download'){
     document.getElementById('in').value='';const blob=new Blob([history.map(m=>m.role+': '+m.content).join('\n\n')],{type:'text/plain'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vyron-chat.txt';a.click();add('Chat download hoyeche.','vy');return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vyron-chat.txt';a.click();add('চ্যাট ডাউনলোড হয়েছে।','vy');return}
   const mem=JSON.parse(localStorage.getItem('vyron-memory')||'[]');
-  return origSend(mem.length?text+'\n[Jahed somporke mone rakha tothyo: '+mem.join('; ')+']':text,fromVoice);
+  return origSend(mem.length?text+'\n[জাহেদ সম্পর্কে মনে রাখা তথ্য: '+mem.join('; ')+']':text,fromVoice);
  };
  document.getElementById('send').onclick=()=>window.send();
 })();
@@ -171,8 +171,8 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
  text=(text||document.getElementById('in').value).trim();
  if(text.toLowerCase().startsWith('/call ')){
    const num=text.slice(6).replace(/[^+0-9]/g,'');document.getElementById('in').value='';add(text,'me');
-   const w=add('Dialer khulchi: '+num+' — call button tumi nije tap koro. SIM minute katbe.','vy');
-   const a=document.createElement('a');a.href='tel:'+num;a.textContent='📞 Call koro: '+num;a.style.color='#C9A227';a.style.fontWeight='700';w.appendChild(document.createElement('br'));w.appendChild(a);return}
+   const w=add('ডায়ালার খুলছি: '+num+' — কল বোতামটি তুমি নিজে স্পর্শ করো। SIM-এর মিনিট কাটবে।','vy');
+   const a=document.createElement('a');a.href='tel:'+num;a.textContent='📞 কল করো: '+num;a.style.color='#C9A227';a.style.fontWeight='700';w.appendChild(document.createElement('br'));w.appendChild(a);return}
  return prev(text,fromVoice)}})();
 </script>
 </body></html>
