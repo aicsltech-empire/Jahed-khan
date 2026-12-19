@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AICSL VYRON</title><meta name="theme-color" content="#0a0a0a">
+<title>AICSL VYRON</title><!-- VYRON v1.2 friendly-voice --><meta name="theme-color" content="#0a0a0a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <style>
@@ -20,7 +20,7 @@ button.ghost{background:#1c1c1c;color:#C9A227;border:1px solid #C9A22766}
 .chips{display:flex;gap:8px;padding:8px 16px;overflow-x:auto}
 .chip{white-space:nowrap;background:#1c1c1c;color:#f5f0dc;border:1px solid #C9A22755;border-radius:999px;padding:8px 12px;font-size:13px}
 </style></head><body>
-<header><div class="orb"></div><div><h1>AICSL VYRON</h1><small>Artificial Intelligence And Control Systems Lab</small></div></header>
+<header><div class="orb"></div><div style="flex:1"><h1>AICSL VYRON</h1><small>Artificial Intelligence And Control Systems Lab</small></div><button class="ghost" id="mute" title="Voice on/off">🔊</button></header>
 <button id="install">📲 Phone-e Install Koro</button>
 <div class="chips">
 <button class="chip" onclick="quick(this)">Ajker plan sajiye dao</button>
@@ -38,18 +38,29 @@ button.ghost{background:#1c1c1c;color:#C9A227;border:1px solid #C9A22766}
 const API="https://aicsl-api.www-aicsltech-empire.workers.dev/api/v1/assistant/chat";
 const chat=document.getElementById('chat'),inp=document.getElementById('in');
 let history=JSON.parse(localStorage.getItem('vyron-history')||'[]');
-function add(text,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function md(t){let h=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ h=h.replace(/^#{1,6}\s*(.+)$/gm,'<b>$1</b>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/^\s*[-*]\s+/gm,'• ').replace(/^---+$/gm,'');
+ return h}
+function add(text,cls){const d=document.createElement('div');d.className='msg '+cls;if(cls==='vy')d.innerHTML=md(text);else d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
 function greet(){if(!history.length)add("Assalamu alaikum Jahed. Ami AICSL VYRON, tomar personal assistant. Chhoto command dao, ami bujhe kaj kore dibo — Bangla, Roman Bengali ba English, jekono bhashay bolo.","vy")}
 history.forEach(m=>add(m.content,m.role==='user'?'me':'vy'));greet();
-function speak(t){try{const u=new SpeechSynthesisUtterance(t.slice(0,600));u.lang=/[\u0980-\u09FF]/.test(t)?'bn-BD':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-async function send(text){
+let muted=localStorage.getItem('vyron-muted')==='1';
+const muteBtn=document.getElementById('mute');muteBtn.textContent=muted?'🔇':'🔊';
+muteBtn.onclick=()=>{muted=!muted;localStorage.setItem('vyron-muted',muted?'1':'0');muteBtn.textContent=muted?'🔇':'🔊';if(muted)speechSynthesis.cancel()};
+function speak(t){if(muted)return;try{const clean=t.replace(/\*\*/g,'').replace(/^#{1,6}\s*/gm,'').replace(/`/g,'');
+ const u=new SpeechSynthesisUtterance(clean.slice(0,900));const bn=/[\u0980-\u09FF]/.test(clean);
+ u.lang=bn?'bn-BD':'en-US';const vs=speechSynthesis.getVoices();
+ const v=vs.find(x=>bn?/^bn/i.test(x.lang):/^en/i.test(x.lang));if(v)u.voice=v;
+ u.rate=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+async function send(text,fromVoice){
  text=(text||inp.value).trim();if(!text)return;inp.value='';
  add(text,'me');history.push({role:'user',content:text});
  const wait=add('VYRON bhabche…','vy');
  try{
-  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:"[AICSL VYRON personal assistant mode. User is Jahed, founder of AICSL. Reply in the same language/script the user used (Bangla script, Roman Bengali, or English). Be direct, proactive, step-by-step when needed. Lawful help only; authorised ethical hacking only.]\n\n"+text,history:history.slice(-10),mode:'general',task:'chat',search:true,language:'auto'})});
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:"[AICSL VYRON personal assistant mode. User is Jahed, founder of AICSL, your close brother-like friend. Talk like a warm friendly brother, never formal corporate: in Bangla use তুমি (never আপনি), simple spoken tone, short natural sentences, like chatting with a friend. Mirror his language/script exactly (Bangla script, Roman Bengali, or English). Be proactive, step-by-step when needed, honest about limits. Lawful help only; authorised ethical hacking only.]\n\n"+text,history:history.slice(-10),mode:'general',task:'chat',search:true,language:'auto'})});
   const d=await r.json();const reply=d.reply||d.error?.message||'Dukkho, ekhon uttor dite parlam na. Abar cheshta koro.';
-  wait.textContent=reply;history.push({role:'assistant',content:reply});
+  wait.innerHTML=md(reply);if(fromVoice)speak(reply);history.push({role:'assistant',content:reply});
   localStorage.setItem('vyron-history',JSON.stringify(history.slice(-40)));
  }catch(e){wait.textContent='Internet connection-e somossa. Abar cheshta koro.'}
  chat.scrollTop=chat.scrollHeight;
@@ -61,7 +72,7 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 document.getElementById('mic').onclick=()=>{
  if(!SR){add('Ei browser-e voice input nei. Chrome use koro.','vy');return}
  const r=new SR();r.lang='bn-BD';r.interimResults=false;
- r.onresult=e=>{inp.value=e.results[0][0].transcript;send()};
+ r.onresult=e=>{inp.value=e.results[0][0].transcript;window.send(undefined,true)};
  r.onerror=()=>add('Voice shunte parlam na, abar bolo.','vy');
  r.start();add('Shunchi… bolo','vy');
 };
@@ -77,7 +88,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
  if(!pin){const n=prompt('VYRON PIN set koro (4 digit, sudhu tomar jonno):');if(n&&n.length>=4)localStorage.setItem('vyron-pin',n)}
  else{let ok=false;for(let i=0;i<3;i++){if(prompt('VYRON PIN dao:')===pin){ok=true;break}}if(!ok){document.body.innerHTML='<h2 style="padding:30px">PIN bhul. Page reload koro.</h2>';return}}
  const origSend=window.send;
- window.send=async function(text){
+ window.send=async function(text,fromVoice){
   text=(text||document.getElementById('in').value).trim();if(!text)return;
   const low=text.toLowerCase();
   if(low.startsWith('/image ')||low.startsWith('image:')){
@@ -99,7 +110,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
     document.getElementById('in').value='';const blob=new Blob([history.map(m=>m.role+': '+m.content).join('\n\n')],{type:'text/plain'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vyron-chat.txt';a.click();add('Chat download hoyeche.','vy');return}
   const mem=JSON.parse(localStorage.getItem('vyron-memory')||'[]');
-  return origSend(mem.length?text+'\n[Jahed somporke mone rakha tothyo: '+mem.join('; ')+']':text);
+  return origSend(mem.length?text+'\n[Jahed somporke mone rakha tothyo: '+mem.join('; ')+']':text,fromVoice);
  };
  document.getElementById('send').onclick=()=>window.send();
 })();
@@ -107,12 +118,12 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 
 <script>
 // /call [number] opens phone dialer; Jahed taps call himself (SIM minute his)
-(function(){const prev=window.send;window.send=async function(text){
+(function(){const prev=window.send;window.send=async function(text,fromVoice){
  text=(text||document.getElementById('in').value).trim();
  if(text.toLowerCase().startsWith('/call ')){
    const num=text.slice(6).replace(/[^+0-9]/g,'');document.getElementById('in').value='';add(text,'me');
    const w=add('Dialer khulchi: '+num+' — call button tumi nije tap koro. SIM minute katbe.','vy');
    const a=document.createElement('a');a.href='tel:'+num;a.textContent='📞 Call koro: '+num;a.style.color='#C9A227';a.style.fontWeight='700';w.appendChild(document.createElement('br'));w.appendChild(a);return}
- return prev(text)}})();
+ return prev(text,fromVoice)}})();
 </script>
 </body></html>
