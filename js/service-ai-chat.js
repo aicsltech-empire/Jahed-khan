@@ -1,4 +1,4 @@
-/* AICSL V362 (Batch 18 grammar/role polish 2026-12-19: compound-subject information-protection wording and assumed accountant role fixed whole class; cache-bust v362. Not live until pushed+propagated+verified.) */
+/* AICSL V364 (Batch 19 audit 2026-12-19: final 3 legal services PARTIAL - Steps heading, generic Limits, category-prefix intro, 12 Inputs, assumed thresholds, wrong-service CRM answer. Canonical flows with exact titles on V363; cache-bust v364. Not live until pushed+propagated+verified.) */
 /* AICSL V359 (Batch 17 audit 2026-12-19: 10 research/marketing/brand services PARTIAL - prefixed or missing intros, Inputs/steps not 8/8, Steps not Build steps, assumed tools/thresholds/roles, generic Limits. Canonical flows with service-specific steps; exact panel titles; cache-bust v359. Not live until pushed+propagated+verified.) */
 /* AICSL V342 (Batch 5 audit 2026-12-18: 10 games/blockchain services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, generic Limits, intro mangling; VR simulated wording polish. Combined canonical flows on V341 bundle; exact panel titles; cache-bust v342. Not live until pushed+propagated+verified.) */
 /* AICSL V341 (Batch 4 audit 2026-12-18: 10 IoT/spatial services PARTIAL - Steps not Build steps, assumed tools/thresholds/roles, fragments, generic Limits. Combined canonical flows on V340 bundle; exact panel titles; cache-bust v341. Not live until pushed+propagated+verified.) */
@@ -327,7 +327,10 @@
       "hrtech-hr-payroll-management": "HR & Payroll Management",
       "hrtech-attendance-leave-system": "Attendance & Leave System",
       "hrtech-employee-training-platform": "Employee Training Platform",
-      "legaltech-case-matter-management": "Case & Matter Management"
+      "legaltech-case-matter-management": "Case & Matter Management",
+      "legaltech-contract-document-automation": "Contract Document Automation",
+      "legaltech-compliance-tracking-system": "Compliance Tracking System",
+      "legaltech-registration-trademark-support": "Registration & Trademark Support"
     };
     if (slug324 && exact339[slug324]) return exact339[slug324];
     if (slug324) {
@@ -639,6 +642,59 @@
     if (/\bwith a Specialist AI:[^\n]*\bdraft\b/i.test(r)) return true;
     if (/^\d+[.)]\s+(Specialist AI:)/im.test(r)) return true;
     if (/\b(school|clinic)\/(school|clinic)\b/i.test(r)) return true;
+    /* V364: batch badReply - final 3 Batch 19 legal
+       services from the 2026-12-19 audit, wrong Inputs/
+       step counts, missing Build steps heading, written
+       sign-off, owner lock or never-send warning,
+       generic authorised-access wording, assumed
+       thresholds, unavailable fallback, or a
+       wrong-service answer. */
+    if (((/Contract Document Automation service/i.test(r) || /contract document automation/i.test(String(question || "")) || /^Contract Document Automation$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring|conflict check|deduction|payslip|barcode|chain of custody|opening balance|clause library/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /temporarily unavailable/i.test(r) ||
+         /Specifics \(starting examples|opening request questionnaire/i.test(r))) return true;
+    if (((/Compliance Tracking System service/i.test(r) || /compliance tracking system/i.test(String(question || "")) || /^Compliance Tracking System$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring|conflict check|deduction|payslip|barcode|chain of custody|opening balance|clause library/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /temporarily unavailable/i.test(r) ||
+         /Legaltech Compliance|Build Build|more than 500 units|within 1 day/i.test(r))) return true;
+    if (((/Registration (?:& )? Trademark Support service/i.test(r) || /registration (?:&|and)? ?trademark/i.test(String(question || "")) || /^Registration & Trademark Support$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring|conflict check|deduction|payslip|barcode|chain of custody|opening balance|clause library/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || "")) &&
+        (((r.match(/^- /gm) || []).length !== 8) ||
+         ((r.match(/^\d+[.)]\s+/gm) || []).length !== 8) ||
+         !/^Inputs:$/m.test(r) ||
+         !/^Build steps:$/m.test(r) ||
+         !/written sign-off/i.test(r) ||
+         !/only by quotation after owner review/i.test(r) ||
+         !/owner confirms payment and releases it/i.test(r) ||
+         !/never send passwords, API keys or one-time codes/i.test(r) ||
+         /your authorised access and data/i.test(r) ||
+         /temporarily unavailable/i.test(r) ||
+         /CRM & Sales Pipeline|temporarily unavailable/i.test(r))) return true;
+    /* V364: canonical Batch 19 generic answers are not bad. */
+    if (/What we will build for you is the (?:Contract Document Automation|Compliance Tracking System|Registration & Trademark Support) service/i.test(r) &&
+        ((r.match(/^- /gm) || []).length === 8) &&
+        ((r.match(/^\d+[.)]\s+/gm) || []).length === 8) &&
+        /^Build steps:$/m.test(r) && /written sign-off/i.test(r) &&
+        /owner confirms payment and releases it/i.test(r) &&
+        !/clause library/i.test(String(question || ""))) return false;
     /* V361: batch badReply - 10 Batch 18 services from
        the 2026-12-19 Batch 18 audit, wrong Inputs/step
        counts, missing Build steps heading, written
@@ -4225,7 +4281,7 @@
        rate-limit/backend failure up with generic specifics bullets, and
        never omit quotation-only + delivery-lock. No invented plan. */
     if (/(ai assistant is temporarily unavailable|temporarily unavailable|rate[- ]limited|backend error|could not answer just now|connection problem reaching)/i.test(r) &&
-        !(/^(?:Pitch Deck & Company Profile|ERP & Business Management Suite|Accounting & Invoice Software|CRM & Sales Pipeline|Document Digitisation & Archive|Recruitment & Job Portal|HR & Payroll Management|Attendance & Leave System|Employee Training Platform|Case & Matter Management)$/i.test(String(service || "").trim()) &&
+        !(/^(?:Pitch Deck & Company Profile|ERP & Business Management Suite|Accounting & Invoice Software|CRM & Sales Pipeline|Document Digitisation & Archive|Recruitment & Job Portal|HR & Payroll Management|Attendance & Leave System|Employee Training Platform|Case & Matter Management|Contract Document Automation|Compliance Tracking System|Registration & Trademark Support)$/i.test(String(service || "").trim()) &&
           /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) &&
         ((r.match(/(?:^|\n)\d+[.)]\s+/g) || []).length < 1)) {
       return "The AI Assistant is temporarily unavailable, so I cannot give a complete answer right now and I will not guess. Please try again shortly. Price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
@@ -5470,7 +5526,7 @@
         "Configure Backup, Restore and Audit Trails: Set up scheduled backups with a tested restore, export of your data in open formats, retention rules and audit trails for sensitive changes.",
         "Acceptance Testing, Training and Written Sign-Off: Run acceptance testing with your own transactions across inventory, sales, purchase, accounts, HR, reports, permissions and backup, fix defects found and retest, train your team, and release only after your written sign-off."
       ];
-      var specifics216 = "Privacy: company, customer and employee data are restricted to authorised users with least-privilege access, encryption in transit and at rest, and audit trails. Security: never send passwords or sensitive employee records in this chat; any access is arranged through a secure channel after owner review. Data accuracy limits: reports are only as accurate as the data entered and migrated, opening balances need your reconciliation, and no error-free system, tax outcome or compliance result is promised; your accountant reviews tax and payroll rules before go-live.";
+      var specifics216 = "Privacy: company, customer and employee data are restricted to authorised users with least-privilege access, encryption in transit and at rest, and audit trails. Security: never send passwords or sensitive employee records in this chat; any access is arranged through a secure channel after owner review. Data accuracy limits: reports are only as accurate as the data entered and migrated, opening balances need your reconciliation, and no error-free system, tax outcome or compliance result is promised; the reviewer you confirm reviews tax and payroll rules before go-live.";
       var lim216 = r.search(/\n+Limits:/);
       var limits216 = lim216 >= 0 ? r.slice(lim216).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
       if (!/only by quotation/i.test(limits216)) limits216 += " Price and deadline come only by quotation after owner review.";
@@ -5828,7 +5884,7 @@
         "Employee records and organisation structure: employee fields you require, departments, branches, designations, managers, employment types and joining or leaving rules, supplied as agreed templates or exports (never send passwords or sensitive employee records in this chat)",
         "Attendance rules and sources: shifts, working days, grace and overtime rules you confirm, attendance devices or manual entry you use, and how corrections are requested and approved",
         "Leave policies: leave types, entitlements, accrual, carry-forward, holiday calendar and approval chain you confirm (no entitlement is assumed for you)",
-        "Payroll calculation rules: pay cycle, salary components, allowances, deductions, tax and provident or pension treatment, overtime and unpaid-leave rules, all confirmed by you and your accountant (no rate, threshold or tax rule is invented for you)",
+        "Payroll calculation rules: pay cycle, salary components, allowances, deductions, tax and provident or pension treatment, overtime and unpaid-leave rules, all confirmed by you and the reviewer you confirm (no rate, threshold or tax rule is invented for you)",
         "Payslips and payment outputs: payslip format and language, payment method and bank-file format your bank requires, and who may view or download payslips (bank details are arranged through a secure channel, never sent in this chat)",
         "Existing data and migration needs: current employee, attendance, leave-balance and payroll records, their format and quality, opening balances, and the parallel-run period you want before go-live",
         "Roles, permissions and approvals: who may view salary data, prepare, check and approve payroll, manage leave and attendance, and how accounts are created and revoked when staff leave (each user creates their own login)",
@@ -5844,7 +5900,7 @@
         "Configure Roles, Permissions, Privacy and Audit Trails: Configure roles and permissions so salary data is visible only to authorised users, with privacy limits for employee records, least-privilege access, encryption in transit and at rest, and audit trails for record changes, payroll preparation, approvals, exports and payslip downloads; each user creates their own login.",
         "Acceptance Testing, Training and Written Sign-Off: Run acceptance testing and a parallel payroll run on your pilot department or pay cycle, compare calculated payslips against your expected results, test attendance and leave edge cases, wrong-role salary access and locked-period correction cases, fix defects found and retest, train your HR and payroll users, and release only after your written sign-off."
       ];
-      var specifics228 = "Privacy: employee and salary records are restricted to authorised users with least-privilege access, encryption in transit and at rest, and the retention and deletion rules you agree; employees see only their own payslips and leave data. Security: never send passwords, bank details or sensitive employee records in this chat; each user creates their own login after owner review, and access is revoked when staff leave. Payroll limits: calculations are only as accurate as the rules and data you confirm, tax and labour-law treatment for your country is confirmed with your accountant before go-live, and no tax, compliance or error-free payroll outcome is promised; a parallel run is used to check results before the system becomes the record.";
+      var specifics228 = "Privacy: employee and salary records are restricted to authorised users with least-privilege access, encryption in transit and at rest, and the retention and deletion rules you agree; employees see only their own payslips and leave data. Security: never send passwords, bank details or sensitive employee records in this chat; each user creates their own login after owner review, and access is revoked when staff leave. Payroll limits: calculations are only as accurate as the rules and data you confirm, tax and labour-law treatment for your country is confirmed with the reviewer you confirm before go-live, and no tax, compliance or error-free payroll outcome is promised; a parallel run is used to check results before the system becomes the record.";
       var lim228 = r.search(/\n+Limits:/);
       var limits228 = lim228 >= 0 ? r.slice(lim228).trim() : "Limits: This needs your authorised access/data and human review where relevant; price and deadline come only by quotation after owner review, and final delivery stays locked until the owner confirms payment and releases it.";
       if (!/only by quotation/i.test(limits228)) limits228 += " Price and deadline come only by quotation after owner review.";
@@ -7447,7 +7503,7 @@
         "- Which modules are in the first version, chosen from areas such as inventory, sales, purchase, accounts and HR, with anything not chosen recorded as out of scope, plus your company structure only as it really is: legal and trading names, and branches, warehouses and departments only if you have them, with currencies, financial year and the tax rules you confirm",
         "- Your current process and approval rules for each confirmed module, including who approves discounts, purchase orders, payments and leave where those apply, so the system follows your authority limits instead of assuming them",
         "- The master records each confirmed module must keep, such as items, customers and suppliers, with their fields, categories, units, price lists, tax rates and credit terms only where they are relevant; only the record types you confirm are built, nothing is assumed",
-        "- Whether HR and payroll are in scope: if they are, the employee fields, attendance, leave, payroll components and payslip rules you confirm, reviewed by your accountant, without sending sensitive employee records in this chat; if they are not, that is recorded and no HR module is built",
+        "- Whether HR and payroll are in scope: if they are, the employee fields, attendance, leave, payroll components and payslip rules you confirm, reviewed by the reviewer you confirm, without sending sensitive employee records in this chat; if they are not, that is recorded and no HR module is built",
         "- Whether opening balances, existing data or connected systems are involved: if you start with opening stock or customer, supplier and account balances, their as-of date and who reconciles them; if existing data must migrate, its file format, such as CSV or Excel, field mapping and which history carries over; if another system must connect, which one and the authorised access scope, arranged through a secure channel after owner review and never by sending keys in this chat; if none of this applies, that is recorded and none of it is built",
         "- The people, roles and devices you confirm: each role by department and what it may view, create, change, export and approve, the devices your team will use, and test accounts only, never real passwords in this chat",
         "- The reports, dashboard, alerts and exports you need: the exact sales, stock, receivables, payables, profit and HR reports for your confirmed modules, their filters and who may see each one, alert thresholds only if alerts are confirmed, and the export formats you need, with no figure or threshold assumed for you",
@@ -7463,7 +7519,7 @@
         "7. Privacy, security and recovery checks: Check role limits, export permission, audit history, retention and deletion rules, and backup and restore on test data, and fix and retest anything that fails your confirmed rules.",
         "8. Acceptance testing, training and written sign-off: Test with your team on the devices you confirmed, using test transactions across your confirmed modules, reports, permissions and backup, fix and retest defects found, train your team, and release only after your written sign-off.",
         "",
-        "Limits: The system can only match the modules, records and rules you confirm, so a module, field or rule that is never described cannot be built or checked, and anything outside the agreed scope needs a separate agreement. Reports are only as accurate as the data entered and migrated, opening balances need your reconciliation, and no error-free system, tax outcome or compliance result is promised; your accountant reviews tax and payroll rules before go-live. Only the opening data, migrations and integrations you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user creates their own login through the authorised sign-in route. Final delivery stays locked until the owner confirms payment and releases it."
+        "Limits: The system can only match the modules, records and rules you confirm, so a module, field or rule that is never described cannot be built or checked, and anything outside the agreed scope needs a separate agreement. Reports are only as accurate as the data entered and migrated, opening balances need your reconciliation, and no error-free system, tax outcome or compliance result is promised; the reviewer you confirm reviews tax and payroll rules before go-live. Only the opening data, migrations and integrations you confirm are used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; each user creates their own login through the authorised sign-in route. Final delivery stays locked until the owner confirms payment and releases it."
       ].join("\n");
     }
     /* V318: canonical API Development & Integration flow for
@@ -12854,6 +12910,94 @@
         "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, launch with ongoing support, and release only after your written sign-off.",
         "",
         "Limits: The system can only manage the records and rules you confirm, so a case outcome, a court decision and any official acceptance cannot be promised by software, and a wrong deadline record can still mislead until the confirmed owner corrects it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    /* V364: canonical Batch 19 flows for generic
+       questions (batch audit defects above); inserted
+       last so a wrong-service canonical answer is
+       replaced by this service's own plan. */
+    if (((/Contract Document Automation service/i.test(r) || /contract document automation/i.test(String(question || "")) || /^Contract Document Automation$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring|conflict check|deduction|payslip|barcode|chain of custody|opening balance|clause library/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Contract Document Automation service, where we build only the template, draft, approval and signing workflows you confirm, and approve a draft only under the rules you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which document types, templates, drafts, approvals, signing steps and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing template examples, clause lists or example drafts you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how a document is requested, drafted, reviewed, approved, signed, stored and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how information about parties and contracts is protected, whose approval each clause change needs, and what must never be shared or signed without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what missing fields, wrong clauses or unapproved changes must be noticed, who is told, and how a draft is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Template and draft scope: Confirm which document types, templates, drafts, approvals, signing steps and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed template examples and clause lists and report what is covered and what is missing, before building anything.",
+        "3. Template and approval design and sign-off: Design how documents are requested, drafted, reviewed, approved, signed and stored, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Template build in a test setup: Build how documents are requested, drafted, reviewed, approved, signed and stored away from live use first, using only the materials you confirmed.",
+        "5. Template, draft and approval checks: Check that template, draft and approval work exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. A missing field or unapproved clause change checks: Check that a missing field or unapproved clause change is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change, approve or sign each document record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, launch with ongoing support, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only draft from the templates and rules you confirm, so a contract being legally enforceable, a party signing and any official acceptance cannot be promised by software, and a wrong clause can still mislead until the confirmed reviewer corrects it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if (((/Compliance Tracking System service/i.test(r) || /compliance tracking system/i.test(String(question || "")) || /^Compliance Tracking System$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring|conflict check|deduction|payslip|barcode|chain of custody|opening balance|clause library/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Compliance Tracking System service, where we build only the obligation, deadline, evidence and report workflows you confirm, and close a record only under the rules you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which obligations, deadlines, evidence records, reminders, reports and record workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing obligation examples, deadline lists or example reports you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how an obligation is recorded, tracked, evidenced, reminded, reported and closed under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how information about the business and people is protected, whose approval each closure needs, and what must never be shown or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what approaching deadlines, missing evidence or wrong statuses must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Obligation and deadline scope: Confirm which obligations, deadlines, evidence records, reminders, reports and record workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed obligation examples and deadline lists and report what is covered and what is missing, before building anything.",
+        "3. Obligation and evidence design and sign-off: Design how obligations are recorded, tracked, evidenced, reminded, reported and closed, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Obligation build in a test setup: Build how obligations are recorded, tracked, evidenced, reminded, reported and closed away from live use first, using only the materials you confirmed.",
+        "5. Obligation, deadline and evidence checks: Check that obligation, deadline and evidence work exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. An approaching deadline or missing evidence checks: Check that an approaching deadline or missing evidence is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change, approve or close each obligation record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, launch with ongoing support, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only track the obligations and rules you confirm, so being compliant, an audit passing and any official acceptance cannot be promised by software, and a wrong deadline record can still mislead until the confirmed owner corrects it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
+].join("\n");
+    }
+    if (((/Registration (?:& )? Trademark Support service/i.test(r) || /registration (?:&|and)? ?trademark/i.test(String(question || "")) || /^Registration & Trademark Support$/i.test(String(service || "").trim())) && !/covering|cover:|glossary|native-speaker|RTL|content calendar|idea intake|learner levels|platform connections|UTM|brand guidelines and tone|hands-on labs|evaluation and scoring|conflict check|deduction|payslip|barcode|chain of custody|opening balance|clause library/i.test(String(question || ""))) &&
+        /complete plan|inputs (?:do )?you need|what you need from me|step[ -]by[ -]step|(?:what|how) (?:will|would) you (?:build|make|develop|create|do|carry out|review)|build it for me|how do you (?:build|make|develop|create|do)|how (?:will|would) it be (?:built|made|developed|done)/i.test(String(question || ""))) {
+      r = [
+        "What we will build for you is the Registration & Trademark Support service, where we build only the name-check, application, filing and watch workflows you confirm, and submit a step only under the rules you confirm.",
+        "",
+        "Inputs:",
+        "- The scope you confirm: which names, marks, applications, filing steps, watch records and report workflows are included, and what each confirmed person must be able to do, who owns it and may authorise changes, and what is out of scope, with nothing assumed for you",
+        "- The content and materials you confirm: which existing name examples, mark examples or example application records you provide, with no access secrets sent in this chat, who owns them, and whose permission covers their use, with no material assumed for you",
+        "- The rules you confirm: how a name is checked, an application is prepared, reviewed, filed, watched and reported under the rules you confirm, with no rule, threshold or schedule assumed for you",
+        "- The safety and fairness rules you confirm: how information about owners and applications is protected, whose approval each filing needs, and what must never be submitted or shared without authority, with no rule assumed for you",
+        "- The people and access rules you confirm: who may see, change, approve or stop the system, whose permission is needed for any person whose information is included, and who gives written sign-off, with no role assumed for you",
+        "- The fault rules you confirm: what clashing names, missing documents or approaching deadlines must be noticed, who is told, and how a record is corrected with its history kept, with no threshold assumed for you",
+        "- The keeping and safety rules you confirm: how records are kept and recovered, how long they are kept, how a wrong change is undone, and any legal duty you confirm applies, with no law or schedule assumed for you",
+        "- Your acceptance rules: the checks that must pass, the documentation and training your team needs, how the finished work is handed over, and the person who gives written sign-off",
+        "",
+        "Build steps:",
+        "1. Name and application scope: Confirm which names, marks, applications, filing steps, watch records and report workflows are included, the rules and approvals with you before anything is built, and record them as the agreed scope.",
+        "2. Current record review, only as confirmed: Examine only the confirmed name examples and application records and report what is covered and what is missing, before building anything.",
+        "3. Name check and filing design and sign-off: Design how names are checked and applications are prepared, reviewed, filed, watched and reported, showing what each confirmed person sees and does, and get your sign-off on the design.",
+        "4. Name build in a test setup: Build how names are checked and applications are prepared, reviewed, filed, watched and reported away from live use first, using only the materials you confirmed.",
+        "5. Name, application and filing checks: Check that name, application and filing work exactly under your rules, including wrong, missing and forbidden cases.",
+        "6. A clashing name or missing document checks: Check that a clashing name or missing document is noticed as confirmed, the confirmed people are told, and its history is kept.",
+        "7. Access and privacy checks: Check that only confirmed people can change, approve or file each application record and private data never appears where it should not.",
+        "8. Acceptance testing, documentation, training and written sign-off: Run your confirmed acceptance checks end to end, hand over the documentation you confirmed, train your team on their own workflows, launch with ongoing support, and release only after your written sign-off.",
+        "",
+        "Limits: The system can only prepare and track the steps and rules you confirm, so a name being available, a registration being granted and any official acceptance cannot be promised by software, and a wrong filing record can still mislead until the confirmed owner corrects it. Only what you confirm is used. Price and deadline come only by quotation after owner review. Never send passwords, API keys or one-time codes in this chat; credentials are exchanged only through the secure channel agreed after owner review. Final delivery stays locked until the owner confirms payment and releases it."
 ].join("\n");
     }
     return r;
