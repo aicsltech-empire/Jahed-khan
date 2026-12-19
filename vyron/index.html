@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AICSL VYRON</title><!-- VYRON v1.2 friendly-voice --><meta name="theme-color" content="#0a0a0a">
+<title>AICSL VYRON</title><!-- VYRON v1.3 voice-conversation --><meta name="theme-color" content="#0a0a0a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <style>
@@ -19,8 +19,15 @@ button.ghost{background:#1c1c1c;color:#C9A227;border:1px solid #C9A22766}
 #install{display:none;margin:10px 16px 0}
 .chips{display:flex;gap:8px;padding:8px 16px;overflow-x:auto}
 .chip{white-space:nowrap;background:#1c1c1c;color:#f5f0dc;border:1px solid #C9A22755;border-radius:999px;padding:8px 12px;font-size:13px}
+#status{padding:6px 16px;color:#cbbd8a;font-size:13px;min-height:26px}
+#settings{display:none;padding:10px 16px;border-bottom:1px solid #333;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}
+#settings select,#settings input[type=range]{accent-color:#C9A227}
+.orb.speaking{animation:pulse 1s infinite}.orb.listening{box-shadow:0 0 26px #7CFC00aa}
+@keyframes pulse{50%{transform:scale(1.12)}}
 </style></head><body>
-<header><div class="orb"></div><div style="flex:1"><h1>AICSL VYRON</h1><small>Artificial Intelligence And Control Systems Lab</small></div><button class="ghost" id="mute" title="Voice on/off">🔊</button></header>
+<header><div class="orb"></div><div style="flex:1"><h1>AICSL VYRON</h1><small>Artificial Intelligence And Control Systems Lab</small></div><button class="ghost" id="mute" title="Voice on/off">🔊</button><button class="ghost" id="gear" title="Settings">⚙️</button></header>
+<div id="status">Ready bro</div>
+<div id="settings"><label>Personality <select id="pers"><option value="friendly">Friendly</option><option value="humor">Humor</option><option value="serious">Serious</option></select></label><label>Voice speed <input type="range" id="speed" min="0.8" max="1.25" step="0.05"></label><label><input type="checkbox" id="autolisten"> Auto-listen after reply</label><button class="ghost" id="cleardata">🗑️ Clear chat/memory</button></div>
 <button id="install">📲 Phone-e Install Koro</button>
 <div class="chips">
 <button class="chip" onclick="quick(this)">Ajker plan sajiye dao</button>
@@ -47,38 +54,80 @@ history.forEach(m=>add(m.content,m.role==='user'?'me':'vy'));greet();
 let muted=localStorage.getItem('vyron-muted')==='1';
 const muteBtn=document.getElementById('mute');muteBtn.textContent=muted?'🔇':'🔊';
 muteBtn.onclick=()=>{muted=!muted;localStorage.setItem('vyron-muted',muted?'1':'0');muteBtn.textContent=muted?'🔇':'🔊';if(muted)speechSynthesis.cancel()};
-function speak(t){if(muted)return;try{const clean=t.replace(/\*\*/g,'').replace(/^#{1,6}\s*/gm,'').replace(/`/g,'');
- const u=new SpeechSynthesisUtterance(clean.slice(0,900));const bn=/[\u0980-\u09FF]/.test(clean);
- u.lang=bn?'bn-BD':'en-US';const vs=speechSynthesis.getVoices();
- const v=vs.find(x=>bn?/^bn/i.test(x.lang):/^en/i.test(x.lang));if(v)u.voice=v;
- u.rate=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let speakToken=0;
+const statusEl=document.getElementById('status'),orb=document.querySelector('.orb');
+function setStatus(t,mode){statusEl.textContent=t;orb.className='orb'+(mode?' '+mode:'')}
+function settings(){return JSON.parse(localStorage.getItem('vyron-settings')||'{"pers":"friendly","speed":1,"autolisten":false}')}
+function saveSettings(o){localStorage.setItem('vyron-settings',JSON.stringify(o))}
+function bestVoice(bn){const vs=speechSynthesis.getVoices();let best=null,bs=-1;
+ for(const v of vs){let sc=0;const l=(v.lang||'').toLowerCase(),n=(v.name||'').toLowerCase();
+  if(bn){if(l==='bn-bd')sc+=50;else if(l.startsWith('bn'))sc+=40;else continue}
+  else{if(l==='en-us')sc+=30;else if(l.startsWith('en'))sc+=20;else continue}
+  if(n.includes('google'))sc+=15;if(n.includes('natural')||n.includes('neural')||n.includes('premium'))sc+=20;
+  if(v.localService)sc+=3;if(sc>bs){bs=sc;best=v}}
+ return best}
+function stopSpeech(){speakToken++;try{speechSynthesis.cancel()}catch(e){}setStatus('Ready bro')}
+function speak(t,onDone){if(muted){if(onDone)onDone();return}
+ try{const clean=t.replace(/\*\*/g,'').replace(/^#{1,6}\s*/gm,'').replace(/`/g,'').replace(/https?:\/\/\S+/g,'link');
+ const parts=clean.match(/[^।.!?\n]+[।.!?]?/g)||[clean];
+ const chunks=parts.map(x=>x.trim()).filter(Boolean).slice(0,4);
+ const bn=/[\u0980-\u09FF]/.test(clean),st=settings(),token=++speakToken;
+ speechSynthesis.cancel();setStatus('VYRON bolche… (tap/mic = thambe)','speaking');
+ let i=0;const next=()=>{if(token!==speakToken)return;
+   if(i>=chunks.length){setStatus('Ready bro');if(onDone)onDone();return}
+   const u=new SpeechSynthesisUtterance(chunks[i]);u.lang=bn?'bn-BD':'en-US';
+   const v=bestVoice(bn);if(v)u.voice=v;
+   u.rate=(st.speed||1)*(st.pers==='humor'?1.03:st.pers==='serious'?0.96:1);
+   u.pitch=st.pers==='humor'?1.08:st.pers==='serious'?0.92:1;
+   u.onend=()=>{i++;setTimeout(next,chunks[i-1]&&/[।.!?]$/.test(chunks[i-1])?260:120)};
+   u.onerror=()=>{i++;next()};speechSynthesis.speak(u)};
+ next()}catch(e){if(onDone)onDone()}}
 if('speechSynthesis' in window)speechSynthesis.getVoices();
 async function send(text,fromVoice){
  text=(text||inp.value).trim();if(!text)return;inp.value='';
- add(text,'me');history.push({role:'user',content:text});
- const wait=add('VYRON bhabche…','vy');
+ stopSpeech();add(text,'me');history.push({role:'user',content:text});
+ const wait=add('VYRON bhabche…','vy');setStatus('Bhabchi bro…','listening');const t0=Date.now();
  try{
-  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:"[AICSL VYRON personal assistant mode. User is Jahed, founder of AICSL, your close brother-like friend. Talk like a warm friendly brother, never formal corporate: in Bangla use তুমি (never আপনি), simple spoken tone, short natural sentences, like chatting with a friend. Mirror his language/script exactly (Bangla script, Roman Bengali, or English). Be proactive, step-by-step when needed, honest about limits. Lawful help only; authorised ethical hacking only.]\n\n"+text,history:history.slice(-10),mode:'general',task:'chat',search:true,language:'auto'})});
-  const d=await r.json();const reply=d.reply||d.error?.message||'Dukkho, ekhon uttor dite parlam na. Abar cheshta koro.';
-  wait.innerHTML=md(reply);if(fromVoice)speak(reply);history.push({role:'assistant',content:reply});
+  const instr='[AICSL VYRON personal assistant mode. User is Jahed, founder of AICSL, your close brother-like friend. Talk warm and friendly, never formal corporate: in Bangla use তুমি, simple spoken tone. Mirror his language/script exactly. Be proactive, honest about limits. Lawful help only; authorised ethical hacking only. Personality: '+settings().pers+' (humor=light jokes, serious=focused, friendly=warm). '+(fromVoice?'VOICE MODE: reply exactly: first line SPOKEN: then 2-3 short spoken sentences, conversational, no lists; then a line ---; then detailed written answer.':'')+']';
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:instr+'\n\n'+text,history:history.slice(-16),mode:'general',task:'chat',search:true,language:'auto'})});
+  const d=await r.json();let reply=d.reply||d.error?.message||'Dukkho, ekhon uttor dite parlam na. Abar cheshta koro.';
+  let spoken=reply;
+  const m=reply.match(/^SPOKEN:\s*([\s\S]*?)\n---\n([\s\S]*)$/);
+  if(m){spoken=m[1].trim();reply=m[2].trim()||spoken}
+  wait.innerHTML=md(reply);setStatus('Uttor ready ('+((Date.now()-t0)/1000).toFixed(1)+'s)');
+  if(fromVoice)speak(spoken,()=>{if(settings().autolisten&&!muted)startMic()});
+  history.push({role:'assistant',content:reply});
   localStorage.setItem('vyron-history',JSON.stringify(history.slice(-40)));
- }catch(e){wait.textContent='Internet connection-e somossa. Abar cheshta koro.'}
+ }catch(e){wait.textContent='Internet connection-e somossa. Abar cheshta koro.';setStatus('Connection somossa')}
  chat.scrollTop=chat.scrollHeight;
 }
 document.getElementById('send').onclick=()=>send();
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
 function quick(b){send(b.textContent)}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-document.getElementById('mic').onclick=()=>{
+function startMic(){
+ stopSpeech();
  if(!SR){add('Ei browser-e voice input nei. Chrome use koro.','vy');return}
- const r=new SR();r.lang='bn-BD';r.interimResults=false;
- r.onresult=e=>{inp.value=e.results[0][0].transcript;window.send(undefined,true)};
- r.onerror=()=>add('Voice shunte parlam na, abar bolo.','vy');
- r.start();add('Shunchi… bolo','vy');
-};
+ const r=new SR();r.lang='bn-BD';r.interimResults=true;r.continuous=false;
+ let final='';
+ r.onresult=e=>{let interim='';for(const res of e.results){if(res.isFinal)final+=res[0].transcript;else interim+=res[0].transcript}
+   inp.value=final||interim;setStatus('Shunchi… '+(final||interim),'listening')};
+ r.onend=()=>{if(final.trim()){inp.value=final;window.send(undefined,true)}else setStatus('Ready bro')};
+ r.onerror=()=>{setStatus('Voice shunte parlam na, abar bolo.');add('Voice shunte parlam na, abar bolo.','vy')};
+ try{r.start();setStatus('Shunchi… bolo bro','listening')}catch(e){}
+}
+document.getElementById('mic').onclick=startMic;
+chat.addEventListener('click',()=>{if(speechSynthesis.speaking)stopSpeech()});
 chat.addEventListener('dblclick',e=>{if(e.target.classList.contains('vy'))speak(e.target.textContent)});
 let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;document.getElementById('install').style.display='block'});
 document.getElementById('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;document.getElementById('install').style.display='none'}};
+(function(){const st=settings();const pers=document.getElementById('pers'),speed=document.getElementById('speed'),auto=document.getElementById('autolisten');
+ pers.value=st.pers;speed.value=st.speed;auto.checked=!!st.autolisten;
+ const upd=()=>saveSettings({pers:pers.value,speed:parseFloat(speed.value),autolisten:auto.checked});
+ pers.onchange=upd;speed.oninput=upd;auto.onchange=upd;
+ document.getElementById('gear').onclick=()=>{const el=document.getElementById('settings');el.style.display=el.style.display==='flex'?'none':'flex'};
+ document.getElementById('cleardata').onclick=()=>{if(confirm('Chat ar memory muche felbo? PIN thakbe.')){localStorage.removeItem('vyron-history');localStorage.removeItem('vyron-memory');location.reload()}};
+})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 <script>
