@@ -602,7 +602,7 @@ var SPEC={
 "iot-security-review":["Review sample connected-device risks",["Smart camera","Router","Sensor hub","Firmware version"]],
 "ar-product-viewer":["Place sample products in your room view",["Chair model","Table model","Lamp model","Sofa model"]],
 "vr-training-experience":["Practise safely in a sample virtual scene",["Safety briefing scene","Equipment scene","Emergency scene","Assessment scene"]],
-"virtual-showroom-tour":["Tour a sample showroom remotely",["Entrance","Product wall","Demo corner","Checkout desk"]],
+"virtual-showroom-tour":["Tour a sample showroom remotely",["Entrance","Product wall","Preview corner","Checkout desk"]],
 "mixed-reality-work-tools":["Digital guidance over sample real work",["Step 1 overlay","Step 2 overlay","Warning overlay","Checklist overlay"]],
 "3d-product-configurator":["Change colours, parts and options live",["Frame","Fabric","Legs","Cushions"]],
 "spatial-computing-prototype":["Interfaces in the space around you",["Floating panel","Anchor point","Gesture zone","Shared screen"]],
@@ -1273,7 +1273,7 @@ function indReport(sv,title){
   '<button class="ds-btn ds-gold" data-ds="export">Download CSV report</button>'+
   '<button class="ds-btn" data-ds="request">Request '+E(sv.name)+'</button></div></section>'+faqBlock()}
 function healthBody(sv){
- var note='<p class="ds-ok">Sample only — this demo gives no medical advice, diagnosis or treatment.</p>';
+ var note='<p class="ds-ok">Sample only — this preview gives no medical advice, diagnosis or treatment.</p>';
  if(S.page===0)return hero(sv,"Book appointment","page1")+scenarioBar(sv)+
   '<section class="ds-sec">'+indNote()+note+indMetrics([["Patients today (example)",42+S.indEntries.length],
    ["Queue waiting",6],["Beds free (example)",12],["Appointments booked",S.indEntries.length]])+
@@ -1738,7 +1738,7 @@ function hrBody(sv){
   indSearch(sv,"Mark completed")+'</section>'+faqBlock();
 }
 function legalBody(sv){
- var note='<p class="ds-ok">Sample workflow only — this demo is not legal advice.</p>';
+ var note='<p class="ds-ok">Sample workflow only — this preview is not legal advice.</p>';
  if(S.page===0)return hero(sv,"Draft sample contract","page1")+scenarioBar(sv)+
   '<section class="ds-sec">'+indNote()+note+indMetrics([["Cases / documents",items(sv).length],
    ["Hearings this week (example)",4],["Deadlines",6],["Entries",S.indEntries.length]])+
